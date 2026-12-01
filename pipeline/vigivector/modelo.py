@@ -186,7 +186,8 @@ def _graficas(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -
     sel["semana_obj"] = sel["semana"] + pd.Timedelta(weeks=h)
     for nombre, filtro in (("merida", sel["municipio_id"] == config.MUNICIPIO_PILOTO), ("peninsula", slice(None))):
         d = sel[filtro] if nombre == "merida" else sel
-        s = d.groupby("semana_obj").agg(real=(f"casos_h{h}", "sum"), pred=("pred_h2", "sum"), irv=("irv_h2", "mean"))
+        s = d.groupby("semana_obj").agg(real=(f"casos_h{h}", lambda x: x.sum(min_count=1)),
+                                        pred=("pred_h2", "sum"), irv=("irv_h2", "mean"))
         fig, ax = plt.subplots(figsize=(11, 4.2))
         ax.plot(s.index, s["real"], color="#D7263D", lw=2, label="Casos reales (DGE)")
         ax.plot(s.index, s["pred"], color="#0E5A6B", lw=2, ls="--", label="Pronóstico hecho 14 días antes")
