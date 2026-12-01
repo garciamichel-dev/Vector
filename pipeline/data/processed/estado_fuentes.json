@@ -1,0 +1,32 @@
+{
+  "inegi": {
+    "ultimo_intento": "2026-12-01T16:55:20-06:00",
+    "ultima_actualizacion": null,
+    "ok": false,
+    "detalle": "KeyError: 'LOC'"
+  },
+  "osm": {
+    "ultimo_intento": "2026-12-01T16:56:07-06:00",
+    "ultima_actualizacion": "2026-12-01T16:56:07-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "dge": {
+    "ultimo_intento": "2026-12-01T16:56:11-06:00",
+    "ultima_actualizacion": "2026-12-01T16:56:11-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "power": {
+    "ultimo_intento": "2026-12-01T16:57:55-06:00",
+    "ultima_actualizacion": "2026-12-01T16:57:55-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "imerg": {
+    "ultimo_intento": "2026-12-01T16:58:05-06:00",
+    "ultima_actualizacion": null,
+    "ok": false,
+    "detalle": "ValueError: Forma inesperada (0,) en https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDF.07/2020/01/3B-DAY.MS.MRG.3IMERG.20200101-S000000-E235959.V07B.nc4.ascii?precipitation[0:0][873:934][1076:1120]"
+  }
+}
