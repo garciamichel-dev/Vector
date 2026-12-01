@@ -123,7 +123,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
   return (
     <aside
       aria-label={zona.nombre}
-      className="fixed inset-x-0 bottom-16 md:bottom-4 md:top-20 md:left-auto md:right-4 md:w-[404px] z-30 max-h-[74vh] md:max-h-[calc(100vh-6rem)] bg-white rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+      className="fixed inset-x-0 bottom-16 md:bottom-4 md:top-20 md:left-auto md:right-4 md:w-[404px] z-30 max-h-[72dvh] md:max-h-[calc(100dvh-6rem)] bg-white rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
     >
       {/* Barra de arrastre visual en móvil */}
       <div className="md:hidden pt-2.5 pb-1 flex justify-center shrink-0">
@@ -131,11 +131,13 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
       </div>
 
       {/* Cabecera */}
-      <div className="px-5 pt-2 md:pt-5 pb-4 border-b border-slate-100 shrink-0">
+      <div className="px-5 pt-2 md:pt-5 pb-4 border-b border-slate-200 shrink-0">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-xs text-slate-500 font-medium">
-              {zona.tipo === "colonia" ? "Mérida · Colonia" : "Yucatán · Municipio"}{" "}
+            <div className="text-xs text-slate-600 font-medium">
+              {zona.tipo === "colonia"
+                ? t("ficha.subtituloColonia")
+                : t("ficha.subtituloMunicipio")}{" "}
               <span className="font-mono">({zona.id})</span>
             </div>
             <h2 className="text-xl font-bold text-slate-900 truncate mt-0.5">
@@ -145,7 +147,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
             aria-label={t("app.cerrar")}
           >
             <X className="w-5 h-5" />
@@ -183,11 +185,11 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
         <div
           className={`grid ${
             tieneCasosSemana ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
-          } gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-100`}
+          } gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-200`}
         >
           <div>
-            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
-              <Users className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-slate-600">
+              <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t("ficha.poblacion")}</span>
             </div>
             <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
@@ -196,8 +198,8 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
           </div>
           {tieneCasosSemana && (
             <div>
-              <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
-                <Activity className="w-3.5 h-3.5" aria-hidden="true" />
+              <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-slate-600">
+                <Activity className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{t("ficha.casosSemana")}</span>
               </div>
               <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
@@ -206,8 +208,8 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             </div>
           )}
           <div>
-            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
-              <School className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-slate-600">
+              <School className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t("ficha.escuelas")}</span>
             </div>
             <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
@@ -215,8 +217,8 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             </div>
           </div>
           <div>
-            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
-              <Hospital className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-slate-600">
+              <Hospital className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t("ficha.clinicas")}</span>
             </div>
             <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
@@ -259,7 +261,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             <h3 className="text-sm font-bold text-slate-900">
               {t("ficha.serieTitulo")}
             </h3>
-            <div className="flex items-center gap-3 text-[11px] text-slate-500">
+            <div className="flex items-center gap-3 text-[11px] font-medium text-slate-600">
               <span className="flex items-center gap-1">
                 <span className="w-3 h-0.5 bg-[#0E5A6B] inline-block" />
                 {t("ficha.historia")}
@@ -271,23 +273,33 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             </div>
           </div>
           {cargandoSerie ? (
-            <div className="h-36 rounded-xl bg-slate-100 animate-pulse" />
+            <div
+              className="h-36 rounded-xl bg-slate-100 border border-slate-200 p-3 flex flex-col justify-between animate-pulse"
+              aria-label={t("app.cargando")}
+            >
+              <div className="h-3 w-1/3 rounded bg-slate-200" />
+              <div className="h-20 w-full rounded bg-slate-200/70" />
+            </div>
+          ) : chartData.length === 0 ? (
+            <div className="h-28 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center p-4 text-xs text-slate-600 text-center">
+              {t("ficha.sinSerie")}
+            </div>
           ) : (
-            <div className="h-36 w-full bg-slate-50 rounded-xl p-2 border border-slate-100">
+            <div className="h-36 w-full bg-slate-50 rounded-xl p-2 border border-slate-200">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="fecha" tick={{ fontSize: 10, fill: "#64748b" }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#64748b" }} />
+                  <XAxis dataKey="fecha" tick={{ fontSize: 10, fill: "#475569" }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#475569" }} />
                   <Tooltip
                     contentStyle={{
                       borderRadius: "10px",
-                      borderColor: "#e2e8f0",
+                      borderColor: "#cbd5e1",
                       fontSize: "12px",
                     }}
                   />
                   {fechaHoyLabel && (
-                    <ReferenceLine x={fechaHoyLabel} stroke="#94a3b8" strokeDasharray="2 2" />
+                    <ReferenceLine x={fechaHoyLabel} stroke="#64748b" strokeDasharray="2 2" />
                   )}
                   <Line
                     type="monotone"
@@ -315,7 +327,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
 
           {zona.pronostico.length > 0 && (
             <div className="mt-2.5">
-              <div className="text-[11px] font-semibold text-slate-600 mb-1.5">
+              <div className="text-xs font-semibold text-slate-700 mb-1.5">
                 {t("ficha.pronosticoProximo")}
               </div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -331,15 +343,15 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
                         color: pCfg.textColor,
                       }}
                     >
-                      <div className="text-[10px] font-bold font-mono">
+                      <div className="text-[11px] font-bold font-mono">
                         +{p.horizonte_dias}d
                       </div>
                       <div className="mt-0.5 inline-flex items-center justify-center gap-1 text-[11px] font-bold">
                         <NivelIcon nivel={p.nivel} className="w-3 h-3 shrink-0" />
                         <span className="truncate">{t(pCfg.shortLabelKey)}</span>
                       </div>
-                      <div className="text-[10px] font-mono tabular-nums opacity-85">
-                        IRV {p.irv}
+                      <div className="text-[11px] font-mono font-semibold tabular-nums">
+                        {t("semaforo.irvCorto")} {p.irv}
                       </div>
                     </div>
                   );

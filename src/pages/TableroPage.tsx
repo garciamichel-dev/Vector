@@ -119,6 +119,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   const [colonias, setColonias] = useState<GeoFeature<RiskProps>[]>([]);
   const [cargandoColonias, setCargandoColonias] = useState(true);
   const [reportes, setReportes] = useState<ReporteCiudadano[]>([]);
+  const [cargandoReportes, setCargandoReportes] = useState(true);
   const [filtroEstado, setFiltroEstado] = useState<EstadoReporte | "todos">("todos");
   const [ordenDesc, setOrdenDesc] = useState(true);
 
@@ -147,6 +148,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
   // Gestión de roles (admin)
   const [usuarios, setUsuarios] = useState<UsuarioPerfil[]>([]);
+  const [errorRoles, setErrorRoles] = useState<string | null>(null);
 
   useEffect(() => {
     setCargandoColonias(true);
@@ -158,7 +160,11 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
   useEffect(() => {
     if (!authState.esMunicipalOAdmin) return;
-    const unsub = suscribirReportesCompletos((lista) => setReportes(lista));
+    setCargandoReportes(true);
+    const unsub = suscribirReportesCompletos((lista) => {
+      setReportes(lista);
+      setCargandoReportes(false);
+    });
     void listarCargasBrigadas().then(setCargasRecientes).catch(() => {});
     if (authState.esAdmin) {
       void listarUsuarios().then(setUsuarios).catch(() => {});
@@ -411,22 +417,22 @@ export const TableroPage: React.FC<TableroPageProps> = ({
         const indice_breteau = parseNumCell(row.indice_breteau);
         const brigada = String(row.brigada ?? "").trim();
 
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) errores.push("fecha (YYYY-MM-DD)");
-        if (!/^\d{5}$/.test(municipio_id)) errores.push("municipio_id (5 dígitos)");
-        if (!colonia) errores.push("colonia requerida");
-        if (!Number.isFinite(lat) || lat < 19 || lat > 22) errores.push("lat (19 a 22)");
-        if (!Number.isFinite(lng) || lng < -91 || lng > -87) errores.push("lng (-91 a -87)");
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) errores.push(t("tablero.val.fecha"));
+        if (!/^\d{5}$/.test(municipio_id)) errores.push(t("tablero.val.municipio"));
+        if (!colonia) errores.push(t("tablero.val.colonia"));
+        if (!Number.isFinite(lat) || lat < 19 || lat > 22) errores.push(t("tablero.val.lat"));
+        if (!Number.isFinite(lng) || lng < -91 || lng > -87) errores.push(t("tablero.val.lng"));
         if (tipo_registro !== "ovitrampa" && tipo_registro !== "encuesta_larvaria") {
-          errores.push("tipo_registro (ovitrampa | encuesta_larvaria)");
+          errores.push(t("tablero.val.tipo"));
         }
-        if (!Number.isFinite(huevos) || huevos < 0) errores.push("huevos >= 0");
+        if (!Number.isFinite(huevos) || huevos < 0) errores.push(t("tablero.val.huevos"));
         if (!Number.isFinite(indice_casa) || indice_casa < 0 || indice_casa > 100) {
-          errores.push("indice_casa (0-100)");
+          errores.push(t("tablero.val.ic"));
         }
         if (!Number.isFinite(indice_breteau) || indice_breteau < 0) {
-          errores.push("indice_breteau >= 0");
+          errores.push(t("tablero.val.ib"));
         }
-        if (!brigada) errores.push("brigada requerida");
+        if (!brigada) errores.push(t("tablero.val.brigada"));
 
         return {
           filaNumero: idx + 2,
@@ -474,7 +480,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     } catch (err) {
       setMensajeBrigadas({
         tipo: "error",
-        texto: err instanceof Error ? err.message : "Error al guardar la carga.",
+        texto: err instanceof Error ? err.message : t("tablero.errorGuardarCarga"),
       });
     } finally {
       setGuardandoBrigadas(false);
@@ -494,8 +500,19 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   };
 
   const cambiarRol = async (uid: string, rol: RolUsuario) => {
-    await actualizarRolUsuario(uid, rol);
-    setUsuarios((prev) => prev.map((u) => (u.uid === uid ? { ...u, rol } : u)));
+    setErrorRoles(null);
+    try {
+      await actualizarRolUsuario(uid, rol);
+      setUsuarios((prev) => prev.map((u) => (u.uid === uid ? { ...u, rol } : u)));
+    } catch {
+      setErrorRoles(t("tablero.errorRoles"));
+    }
+  };
+
+  const labelTendencia = (tendencia: RiskProps["tendencia"]) => {
+    if (tendencia === "sube") return t("ficha.tendenciaSube");
+    if (tendencia === "baja") return t("ficha.tendenciaBaja");
+    return t("ficha.tendenciaEstable");
   };
 
   return (
@@ -522,10 +539,10 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+                className={`min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
                   tab === item.id
                     ? "bg-white text-[#0E5A6B] shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
               >
                 {item.label}
@@ -538,9 +555,9 @@ export const TableroPage: React.FC<TableroPageProps> = ({
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {[
             { label: t("tablero.kpiAlerta"), val: kpis.alerta, color: "text-[#D7263D]" },
-            { label: t("tablero.kpiPrecaucion"), val: kpis.precaucion, color: "text-[#F07C1E]" },
+            { label: t("tablero.kpiPrecaucion"), val: kpis.precaucion, color: "text-[#C25406]" },
             { label: t("tablero.kpiReportes24h"), val: kpis.nuevos24h, color: "text-[#0E5A6B]" },
-            { label: t("tablero.kpiAtendidos"), val: kpis.atendidos, color: "text-[#2E9E5B]" },
+            { label: t("tablero.kpiAtendidos"), val: kpis.atendidos, color: "text-[#165730]" },
             {
               label: t("tablero.kpiPoblacionRoja"),
               val: kpis.poblacionRoja.toLocaleString("es-MX"),
@@ -551,9 +568,9 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               key={k.label}
               className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs"
             >
-              <div className="text-xs font-medium text-slate-500">{k.label}</div>
+              <div className="text-xs font-semibold text-slate-600">{k.label}</div>
               <div className={`mt-1.5 text-2xl font-bold font-mono tabular-nums ${k.color}`}>
-                {k.val}
+                {cargandoColonias ? "…" : k.val}
               </div>
             </div>
           ))}
@@ -564,23 +581,28 @@ export const TableroPage: React.FC<TableroPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Ranking de colonias */}
             <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col">
-              <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div className="p-4 border-b border-slate-200 flex items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-slate-900">
                   {t("tablero.rankingTitulo")}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setOrdenDesc((v) => !v)}
-                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  aria-label={t("tablero.ordenarPor")}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                 >
                   <ArrowDownUp className="w-3.5 h-3.5" />
-                  <span>IRV {ordenDesc ? "↓" : "↑"}</span>
+                  <span>{t("semaforo.irvCorto")} {ordenDesc ? "↓" : "↑"}</span>
                 </button>
               </div>
 
               <div className="overflow-y-auto max-h-[540px] divide-y divide-slate-100">
                 {cargandoColonias ? (
-                  <div className="p-6 text-sm text-slate-500">{t("app.cargando")}</div>
+                  <div className="p-4 space-y-3" aria-label={t("app.cargando")}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <div key={n} className="h-14 rounded-xl bg-slate-100 animate-pulse" />
+                    ))}
+                  </div>
                 ) : (
                   coloniasOrdenadas.map((feat, idx) => {
                     const p = feat.properties;
@@ -590,16 +612,19 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                         className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-6 text-xs font-mono text-slate-400 tabular-nums shrink-0">
+                          <span className="w-6 text-xs font-mono font-semibold text-slate-600 tabular-nums shrink-0">
                             #{idx + 1}
                           </span>
                           <div className="min-w-0">
                             <div className="text-sm font-semibold text-slate-900 truncate">
                               {p.nombre}
                             </div>
-                            <div className="text-[11px] text-slate-500">
-                              {p.escuelas_cercanas ?? 0} esc · {p.clinicas_cercanas ?? 0} clín ·{" "}
-                              {p.tendencia}
+                            <div className="text-xs text-slate-600">
+                              {t("tablero.resumenZona", {
+                                escuelas: p.escuelas_cercanas ?? 0,
+                                clinicas: p.clinicas_cercanas ?? 0,
+                                tendencia: labelTendencia(p.tendencia),
+                              })}
                             </div>
                           </div>
                         </div>
@@ -609,7 +634,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                           <button
                             type="button"
                             onClick={() => onVerEnMapa(p.id, "colonia")}
-                            className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#0E5A6B] hover:bg-[#0E5A6B]/5 whitespace-nowrap"
+                            className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-[#0E5A6B]/5 whitespace-nowrap"
                           >
                             {t("tablero.verEnMapa")}
                           </button>
@@ -629,7 +654,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                     <Route className="w-4 h-4 text-[#0E5A6B]" />
                     {t("tablero.rutasTitulo")}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+                  <p className="text-xs text-slate-600 mt-0.5 font-mono tabular-nums">
                     {t("tablero.recorridoTotal", {
                       km: rutaOptimizada.distanciaTotalKm,
                       paradas: rutaOptimizada.paradas.length,
@@ -646,7 +671,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                       meta?.generado_en ?? new Date().toISOString()
                     )
                   }
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {t("tablero.exportarRutaPdf")}
@@ -654,13 +679,17 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label
+                  htmlFor="tablero-salida"
+                  className="block text-xs font-semibold text-slate-800 mb-1"
+                >
                   {t("tablero.puntoSalida")}
                 </label>
                 <select
+                  id="tablero-salida"
                   value={salidaId}
                   onChange={(e) => setSalidaId(e.target.value)}
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
                 >
                   {PUNTOS_SALIDA_MERIDA.map((pt) => (
                     <option key={pt.id} value={pt.id}>
@@ -680,7 +709,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 {rutaOptimizada.paradas.map((parada) => (
                   <div
                     key={parada.zona.id}
-                    className="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-100"
+                    className="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-5 h-5 rounded-full bg-[#0E5A6B] text-white font-bold flex items-center justify-center shrink-0">
@@ -690,8 +719,8 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                         {parada.zona.nombre}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-slate-500 shrink-0 tabular-nums">
-                      <span>IRV {parada.zona.irv}</span>
+                    <div className="flex items-center gap-2 font-mono text-slate-600 shrink-0 tabular-nums">
+                      <span>{t("semaforo.irvCorto")} {parada.zona.irv}</span>
                       <span>·</span>
                       <span>+{parada.distanciaDesdeAnteriorKm} km</span>
                     </div>
@@ -710,7 +739,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                       href={tramo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
                       title={tramo.etiquetas.join(" → ")}
                     >
                       <Navigation className="w-3.5 h-3.5 shrink-0" />
@@ -720,7 +749,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                           inicio,
                           fin,
                         })}{" "}
-                        · Google Maps
+                        · {t("tablero.googleMaps")}
                       </span>
                       <ExternalLink className="w-3 h-3 shrink-0" />
                     </a>
@@ -753,10 +782,10 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                     key={est}
                     type="button"
                     onClick={() => setFiltroEstado(est)}
-                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition-colors ${
                       filtroEstado === est
                         ? "bg-[#0E5A6B] text-white border-[#0E5A6B]"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                        : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100"
                     }`}
                   >
                     {est === "todos"
@@ -768,12 +797,15 @@ export const TableroPage: React.FC<TableroPageProps> = ({
             </div>
 
             {errorBandeja && (
-              <div className="rounded-xl bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2">
+              <div
+                role="alert"
+                className="rounded-xl bg-rose-50 border border-rose-300 text-rose-900 px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2"
+              >
                 <span>{errorBandeja}</span>
                 <button
                   type="button"
                   onClick={() => setErrorBandeja(null)}
-                  className="p-1 text-rose-700 hover:text-rose-900"
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-rose-800 hover:text-rose-950 rounded-xl"
                   aria-label={t("app.cerrar")}
                 >
                   <X className="w-4 h-4" />
@@ -781,8 +813,17 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               </div>
             )}
 
-            {reportesFiltrados.length === 0 ? (
-              <div className="py-12 text-center text-sm text-slate-500">
+            {cargandoReportes ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label={t("app.cargando")}>
+                {[1, 2].map((n) => (
+                  <div
+                    key={n}
+                    className="h-52 rounded-2xl border border-slate-200 bg-slate-100 animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : reportesFiltrados.length === 0 ? (
+              <div className="py-12 text-center text-sm font-medium text-slate-600">
                 {t("tablero.sinReportes")}
               </div>
             ) : (
@@ -804,7 +845,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                             <>
                               <img
                                 src={rep.foto_url}
-                                alt={`Reporte ${rep.tipo}`}
+                                alt={`${rep.colonia_nombre ?? rep.colonia_id} · ${t(`reportar.tipos.${rep.tipo}`)}`}
                                 referrerPolicy="no-referrer"
                                 onError={() =>
                                   setImagenesRotas((prev) => ({ ...prev, [rep.id]: true }))
@@ -821,14 +862,16 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                                     )}`,
                                   })
                                 }
-                                className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                                aria-label="Ampliar fotografía"
+                                className="absolute inset-0 bg-slate-900/0 sm:group-hover:bg-slate-900/35 text-white flex items-end justify-end sm:items-center sm:justify-center p-1.5 transition-colors"
+                                aria-label={t("tablero.ampliarFoto")}
                               >
-                                <ZoomIn className="w-5 h-5" />
+                                <span className="w-7 h-7 rounded-lg bg-slate-900/70 text-white flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                  <ZoomIn className="w-4 h-4" />
+                                </span>
                               </button>
                             </>
                           ) : (
-                            <MapPin className="w-6 h-6 text-slate-400" />
+                            <MapPin className="w-6 h-6 text-slate-600" aria-hidden="true" />
                           )}
                         </div>
 
@@ -842,21 +885,21 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                                 rep.estado === "atendido"
                                   ? "bg-[#EAF7EF] border-[#2E9E5B]/40 text-[#165730]"
                                   : rep.estado === "rechazado_ia"
-                                    ? "bg-rose-50 border-rose-200 text-rose-800"
-                                    : "bg-white border-slate-200 text-slate-700"
+                                    ? "bg-rose-50 border-rose-300 text-rose-900"
+                                    : "bg-white border-slate-300 text-slate-800"
                               }`}
                             >
                               {t(`tablero.estados.${rep.estado}`)}
                             </span>
                           </div>
 
-                          <div className="text-xs text-slate-600">
+                          <div className="text-xs text-slate-700">
                             {t(`reportar.tipos.${rep.tipo}`)} ·{" "}
                             <span className="font-mono text-[11px] tabular-nums">
                               {rep.lat.toFixed(5)}, {rep.lng.toFixed(5)}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-500 font-mono">
+                          <div className="text-[11px] text-slate-600 font-mono">
                             {formatearFechaMerida(rep.creado_en, idioma)}
                           </div>
                           {rep.comentario && (
@@ -872,13 +915,13 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                         <div className="flex items-center justify-between text-[#0E5A6B] font-semibold">
                           <span className="flex items-center gap-1">
                             <Sparkles className="w-3.5 h-3.5" />
-                            {rep.ia.tipo_detectado || "Evaluación IA"}
+                            {rep.ia.tipo_detectado || t("tablero.evaluacionIa")}
                           </span>
                           <span className="font-mono tabular-nums">
                             {Math.round(rep.ia.confianza * 100)}%
                           </span>
                         </div>
-                        <p className="text-slate-600">{rep.ia.explicacion}</p>
+                        <p className="text-slate-700">{rep.ia.explicacion}</p>
                       </div>
 
                       {/* Acciones */}
@@ -891,13 +934,13 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                             rep.estado === "validado_ia"
                           }
                           onClick={() => void cambiarEstado(rep.id, "validado_ia")}
-                          className={`min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
+                          className={`min-h-[44px] sm:min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
                             rep.estado === "validado_ia"
                               ? "border-[#2E9E5B] bg-[#EAF7EF] text-[#165730]"
-                              : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
                           }`}
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2E9E5B]" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1D6B3C]" />
                           {t("tablero.validar")}
                         </button>
                         <button
@@ -908,10 +951,10 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                             rep.estado === "rechazado_ia"
                           }
                           onClick={() => void cambiarEstado(rep.id, "rechazado_ia")}
-                          className={`min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
+                          className={`min-h-[44px] sm:min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
                             rep.estado === "rechazado_ia"
-                              ? "border-rose-300 bg-rose-50 text-rose-800"
-                              : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                              ? "border-rose-400 bg-rose-50 text-rose-900"
+                              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
                           }`}
                         >
                           <XCircle className="w-3.5 h-3.5 text-[#D7263D]" />
@@ -921,7 +964,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                           type="button"
                           disabled={guardandoEste || rep.estado === "atendido"}
                           onClick={() => void cambiarEstado(rep.id, "atendido")}
-                          className="min-h-[40px] px-2 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
+                          className="min-h-[44px] sm:min-h-[40px] px-2 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
                         >
                           {t("tablero.marcarAtendido")}
                         </button>
@@ -942,7 +985,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 <h2 className="text-base font-bold text-slate-900">
                   {t("tablero.brigadasTitulo")}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5 font-mono">
+                <p className="text-xs text-slate-600 mt-0.5 font-mono">
                   fecha, municipio_id, colonia, lat, lng, tipo_registro, huevos, indice_casa, indice_breteau, brigada
                 </p>
               </div>
@@ -950,7 +993,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 <button
                   type="button"
                   onClick={descargarPlantilla}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-[#0E5A6B]" />
                   {t("tablero.descargarPlantilla")}
@@ -958,7 +1001,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 <button
                   type="button"
                   onClick={descargarPlantillaCsv}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50"
                 >
                   <Download className="w-4 h-4 text-[#0E5A6B]" />
                   {t("tablero.descargarPlantillaCsv")}
@@ -978,10 +1021,11 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
             {mensajeBrigadas && (
               <div
+                role={mensajeBrigadas.tipo === "error" ? "alert" : "status"}
                 className={`rounded-xl border px-4 py-3 text-xs font-semibold ${
                   mensajeBrigadas.tipo === "error"
-                    ? "bg-rose-50 border-rose-200 text-rose-800"
-                    : "bg-[#EAF7EF] border-[#2E9E5B]/40 text-[#165730]"
+                    ? "bg-rose-50 border-rose-300 text-rose-900"
+                    : "bg-[#EAF7EF] border-[#2E9E5B]/45 text-[#165730]"
                 }`}
               >
                 {mensajeBrigadas.texto}
@@ -1001,33 +1045,33 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                     type="button"
                     disabled={guardandoBrigadas || filasValidas.length === 0}
                     onClick={() => void confirmarGuardarBrigadas()}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#2E9E5B] text-white text-xs font-bold hover:bg-[#238249] disabled:opacity-50"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#1D6B3C] text-white text-xs font-bold hover:bg-[#165730] disabled:opacity-50"
                   >
-                    {t("tablero.confirmarCarga")}
+                    {guardandoBrigadas ? t("tablero.guardando") : t("tablero.confirmarCarga")}
                   </button>
                 </div>
 
                 {filasConError.length > 0 && filasValidas.length > 0 && (
-                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+                  <p className="text-xs font-medium text-amber-900 bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2">
                     {t("tablero.avisoSoloValidas", { validas: filasValidas.length })}
                   </p>
                 )}
 
                 <div className="overflow-x-auto border border-slate-200 rounded-xl max-h-80">
                   <table className="min-w-full text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-700">
                       <tr>
-                        <th className="px-3 py-2 text-left">Fila</th>
-                        <th className="px-3 py-2 text-left">Fecha</th>
-                        <th className="px-3 py-2 text-left">Mun.</th>
-                        <th className="px-3 py-2 text-left">Colonia</th>
-                        <th className="px-3 py-2 text-left">Coords</th>
-                        <th className="px-3 py-2 text-left">Tipo</th>
-                        <th className="px-3 py-2 text-right">Huevos</th>
-                        <th className="px-3 py-2 text-right">I. Casa</th>
-                        <th className="px-3 py-2 text-right">I. Breteau</th>
-                        <th className="px-3 py-2 text-left">Brigada</th>
-                        <th className="px-3 py-2 text-left">Validación</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.fila")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.fecha")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.mun")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.colonia")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.coords")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.tipo")}</th>
+                        <th className="px-3 py-2 text-right">{t("tablero.tabla.huevos")}</th>
+                        <th className="px-3 py-2 text-right">{t("tablero.tabla.ic")}</th>
+                        <th className="px-3 py-2 text-right">{t("tablero.tabla.ib")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.brigada")}</th>
+                        <th className="px-3 py-2 text-left">{t("tablero.tabla.validacion")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -1064,11 +1108,13 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                             <td className="px-3 py-2">{f.registro.brigada || "—"}</td>
                             <td className="px-3 py-2">
                               {tieneErr ? (
-                                <span className="text-rose-700 font-semibold">
+                                <span className="text-rose-800 font-semibold">
                                   {f.errores.join(", ")}
                                 </span>
                               ) : (
-                                <span className="text-[#165730] font-semibold">OK</span>
+                                <span className="text-[#165730] font-semibold">
+                                  {t("tablero.tabla.ok")}
+                                </span>
                               )}
                             </td>
                           </tr>
@@ -1082,20 +1128,21 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
             {cargasRecientes.length > 0 && (
               <div className="pt-2 border-t border-slate-100 space-y-2">
-                <h3 className="text-xs font-bold text-slate-700">
+                <h3 className="text-xs font-bold text-slate-800">
                   {t("tablero.historialCargas")}
                 </h3>
                 <div className="space-y-1.5">
                   {cargasRecientes.slice(0, 5).map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-100"
+                      className="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"
                     >
-                      <span className="font-semibold text-slate-800 truncate">
+                      <span className="font-semibold text-slate-900 truncate">
                         {c.archivo_nombre}
                       </span>
-                      <span className="font-mono text-slate-500 shrink-0 tabular-nums">
-                        {c.total_registros} reg · {formatearFechaMerida(c.creado_en, idioma)}
+                      <span className="font-mono text-slate-600 shrink-0 tabular-nums">
+                        {t("tablero.registrosCount", { count: c.total_registros })} ·{" "}
+                        {formatearFechaMerida(c.creado_en, idioma)}
                       </span>
                     </div>
                   ))}
@@ -1112,30 +1159,45 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               <Shield className="w-4 h-4 text-[#0E5A6B]" />
               {t("tablero.rolesTitulo")}
             </h2>
-            <div className="divide-y divide-slate-100">
-              {usuarios.map((u) => (
-                <div
-                  key={u.uid}
-                  className="py-3 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div>
-                    <div className="text-sm font-semibold text-slate-900">
-                      {u.nombre}
-                    </div>
-                    <div className="text-xs text-slate-500 font-mono">{u.email}</div>
-                  </div>
-                  <select
-                    value={u.rol}
-                    onChange={(e) => void cambiarRol(u.uid, e.target.value as RolUsuario)}
-                    className="min-h-[40px] px-3 rounded-xl border border-slate-200 text-xs font-semibold bg-white"
+            {errorRoles && (
+              <div
+                role="alert"
+                className="rounded-xl bg-rose-50 border border-rose-300 text-rose-900 px-3.5 py-2 text-xs font-medium"
+              >
+                {errorRoles}
+              </div>
+            )}
+            {usuarios.length === 0 ? (
+              <div className="py-8 text-center text-sm text-slate-600">
+                {t("tablero.sinUsuarios")}
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {usuarios.map((u) => (
+                  <div
+                    key={u.uid}
+                    className="py-3 flex flex-wrap items-center justify-between gap-3"
                   >
-                    <option value="ciudadano">ciudadano</option>
-                    <option value="municipio">municipio</option>
-                    <option value="admin">admin</option>
-                  </select>
-                </div>
-              ))}
-            </div>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">
+                        {u.nombre}
+                      </div>
+                      <div className="text-xs text-slate-600 font-mono">{u.email}</div>
+                    </div>
+                    <select
+                      aria-label={u.nombre}
+                      value={u.rol}
+                      onChange={(e) => void cambiarRol(u.uid, e.target.value as RolUsuario)}
+                      className="min-h-[44px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-900 bg-white"
+                    >
+                      <option value="ciudadano">{t("tablero.roles.ciudadano")}</option>
+                      <option value="municipio">{t("tablero.roles.municipio")}</option>
+                      <option value="admin">{t("tablero.roles.admin")}</option>
+                    </select>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -1144,6 +1206,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
       {fotoAmpliada && (
         <div
           role="dialog"
+          aria-modal="true"
           aria-label={fotoAmpliada.titulo}
           className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4"
           onClick={() => setFotoAmpliada(null)}
@@ -1152,14 +1215,14 @@ export const TableroPage: React.FC<TableroPageProps> = ({
             className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
               <span className="text-sm font-bold text-slate-900 truncate">
                 {fotoAmpliada.titulo}
               </span>
               <button
                 type="button"
                 onClick={() => setFotoAmpliada(null)}
-                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+                className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"
                 aria-label={t("tablero.cerrarFoto")}
               >
                 <X className="w-5 h-5" />

@@ -8,19 +8,26 @@
     "cargando": "Loading data...",
     "errorGenerico": "Something went wrong while loading data. Please try again.",
     "reintentar": "Retry",
-    "cerrar": "Close"
+    "cerrar": "Close",
+    "errorBoundaryTitulo": "VigiVector encountered an issue",
+    "errorBoundaryFallback": "Unexpected application error.",
+    "errorBoundaryRecargar": "Reload app",
+    "sinConexionMeta": "Update time unavailable"
   },
   "nav": {
     "mapa": "Map",
     "reportar": "Report",
     "tablero": "Dashboard",
-    "simulador": "Simulator"
+    "simulador": "Simulator",
+    "principalLabel": "Main navigation",
+    "movilLabel": "Mobile navigation"
   },
   "idioma": {
     "es": "ES",
     "en": "EN",
     "yua": "MAYA",
-    "notaMaya": "Yucatec Maya translation pending native speaker review."
+    "notaMaya": "Yucatec Maya translation pending native speaker review.",
+    "selectorLabel": "Language"
   },
   "pwa": {
     "instalar": "Install app",
@@ -35,6 +42,8 @@
   },
   "actualizacion": {
     "actualizado": "Updated: {{fecha}} (Mérida time)",
+    "actualizadoCorto": "Updated: {{fecha}}",
+    "verFuentes": "View data source details",
     "fuentesTitulo": "Data sources",
     "fuentesResumen": "Satellite data updates daily, health case counts weekly, and citizen reports in real time.",
     "zonaHorariaNota": "All dates and times are shown in America/Merida timezone.",
@@ -56,6 +65,7 @@
     "rojo": "Alert",
     "rojoCorto": "Alert",
     "irv": "IRV Index",
+    "irvCorto": "IRV",
     "leyendaTitulo": "Risk levels"
   },
   "mapa": {
@@ -71,6 +81,8 @@
     "sinZonasNivel": "No zones at {{nivel}} level on the selected date.",
     "tipoColonias": "neighborhoods",
     "tipoMunicipios": "municipalities",
+    "subtipoColonia": "Neighborhood · Mérida",
+    "subtipoMunicipio": "Municipality · Yucatán",
     "vistaMunicipios": "State view by municipality · Zoom in for neighborhoods",
     "vistaColonias": "Detailed view by Mérida neighborhoods",
     "cambiarAColonias": "Zoom to neighborhoods",
@@ -84,7 +96,8 @@
     "reporteNuevo": "New citizen report received",
     "escuela": "School",
     "clinica": "Clinic",
-    "reporteAprox": "Approximate location (~100 m)"
+    "reporteAprox": "Approximate location (~100 m)",
+    "cargandoMapa": "Loading risk map..."
   },
   "capas": {
     "riesgo": "Vector risk (IRV)",
@@ -97,6 +110,8 @@
     "lluviaDesc": "IMERG precipitation rate"
   },
   "ficha": {
+    "subtituloColonia": "Mérida · Neighborhood",
+    "subtituloMunicipio": "Yucatán · Municipality",
     "tendenciaSube": "Rising trend",
     "tendenciaEstable": "Stable trend",
     "tendenciaBaja": "Declining trend",
@@ -106,6 +121,7 @@
     "estructura": "Housing & environment conditions",
     "reportes": "Recent citizen reports",
     "serieTitulo": "Recent trend & forecast",
+    "sinSerie": "No historical series available for this zone.",
     "pronosticoProximo": "7, 14 & 21-day forecast",
     "corteFecha": "Showing date: {{fecha}}",
     "historia": "History",
@@ -130,11 +146,17 @@
     "paso3": "3. Type",
     "tomarFoto": "Take or choose photo",
     "cambiarFoto": "Retake photo",
+    "fotoAlt": "Preview of possible breeding site",
+    "exifEliminado": "EXIF stripped",
     "fotoDesc": "Images are compressed on-device and re-encoded to strip private EXIF metadata.",
     "fotoRequerida": "Please attach a photo of the site to continue.",
+    "errorFoto": "Could not process the photograph.",
+    "errorOffline": "Could not save report offline.",
+    "errorEnvio": "Could not submit the report.",
     "ubicacionTitulo": "Adjust pin on the map",
     "usarGps": "Use my current GPS",
     "ubicacionPrivacidad": "Public map markers are rounded to ~100 m to protect home privacy.",
+    "coordsDetalle": "Pin: {{lat}}, {{lng}} · Public (~100 m): {{pubLat}}, {{pubLng}}",
     "zonaDetectada": "Detected zone: {{zona}}",
     "tipoTitulo": "What type of breeding site is it?",
     "tipos": {
@@ -170,13 +192,15 @@
     "contrasena": "Password",
     "nombre": "Full name",
     "iniciarSesion": "Sign in",
+    "iniciandoSesion": "Verifying access...",
     "crearCuenta": "Create account",
     "modoRegistro": "Need an account? Register here",
     "modoLogin": "Already have an account? Sign in",
     "cerrarSesion": "Sign out",
     "sinPermisosTitulo": "Municipal access required",
     "sinPermisosDesc": "Your account ({{email}}) has citizen access. Ask an administrator to assign you a municipal or admin role.",
-    "notaEmailProvider": "Note: Google Sign-In works immediately. To use email/password, enable the Email/Password provider in Firebase Console."
+    "notaEmailProvider": "Note: Google Sign-In works immediately. To use email/password, enable the Email/Password provider in Firebase Console.",
+    "errorGoogle": "Could not sign in with Google."
   },
   "tablero": {
     "titulo": "Municipal Dashboard",
@@ -195,11 +219,13 @@
     "rankingTitulo": "Neighborhood risk ranking (IRV)",
     "ordenarPor": "Sort by",
     "verEnMapa": "View on map",
+    "resumenZona": "{{escuelas}} sch. · {{clinicas}} clin. · {{tendencia}}",
     "rutasTitulo": "Brigade route optimizer (top 15% critical)",
     "puntoSalida": "Departure base",
     "recorridoTotal": "Estimated route: {{km}} km · {{paradas}} priority neighborhoods",
     "exportarGoogleMaps": "Open leg {{tramo}} in Google Maps",
     "tramoParadas": "Leg {{tramo}} (stops {{inicio}}–{{fin}})",
+    "googleMaps": "Google Maps",
     "exportarRutaPdf": "Download route PDF",
     "bandejaTitulo": "Citizen reports inbox",
     "todosEstados": "All",
@@ -208,6 +234,8 @@
     "marcarAtendido": "Mark resolved",
     "errorActualizarEstado": "Could not update report status. Check permissions and try again.",
     "cerrarFoto": "Close preview",
+    "ampliarFoto": "Enlarge photo",
+    "evaluacionIa": "AI evaluation",
     "sinReportes": "No citizen reports in this filter yet.",
     "estados": {
       "pendiente": "Pending",
@@ -224,9 +252,45 @@
     "archivoSinFilas": "The file has no data rows or is missing required columns.",
     "avisoSoloValidas": "Rows highlighted in red contain errors and will be skipped. Only {{validas}} valid row(s) will be saved.",
     "confirmarCarga": "Confirm & save to Firestore",
+    "guardando": "Saving...",
     "cargaExitosa": "Saved {{count}} brigade records successfully.",
+    "errorGuardarCarga": "Error saving upload.",
     "historialCargas": "Recent uploads",
-    "rolesTitulo": "Municipal role management"
+    "registrosCount": "{{count}} rec.",
+    "rolesTitulo": "Municipal role management",
+    "sinUsuarios": "No registered users found yet.",
+    "errorRoles": "Could not update user role.",
+    "roles": {
+      "ciudadano": "citizen",
+      "municipio": "municipal",
+      "admin": "admin"
+    },
+    "tabla": {
+      "fila": "Row",
+      "fecha": "Date",
+      "mun": "Mun.",
+      "colonia": "Neighborhood",
+      "coords": "Coords",
+      "tipo": "Type",
+      "huevos": "Eggs",
+      "ic": "House Idx",
+      "ib": "Breteau",
+      "brigada": "Brigade",
+      "validacion": "Validation",
+      "ok": "OK"
+    },
+    "val": {
+      "fecha": "date (YYYY-MM-DD)",
+      "municipio": "municipio_id (5 digits)",
+      "colonia": "neighborhood required",
+      "lat": "lat (19 to 22)",
+      "lng": "lng (-91 to -87)",
+      "tipo": "tipo_registro (ovitrampa | encuesta_larvaria)",
+      "huevos": "huevos >= 0",
+      "ic": "indice_casa (0-100)",
+      "ib": "indice_breteau >= 0",
+      "brigada": "brigade required"
+    }
   },
   "simulador": {
     "titulo": "\"What if…?\" Simulator & Monthly PDF",
@@ -243,6 +307,8 @@
     "semana3": "Week +3 (+21 days)",
     "casosEvitados": "Estimated cases avoided",
     "reduccionIrv": "Average IRV reduction",
+    "pts": "pts",
+    "cargandoSimulacion": "Computing projection...",
     "sinIntervencion": "Without intervention",
     "conIntervencion": "With intervention",
     "pdfTitulo": "Monthly epidemiological PDF report",

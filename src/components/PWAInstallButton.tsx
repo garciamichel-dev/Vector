@@ -15,9 +15,10 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={() => void install()}
-        className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-semibold hover:bg-[#0b4856] transition-colors whitespace-nowrap shrink-0"
+        aria-label={t("pwa.instalar")}
+        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[40px] min-w-[44px] px-3 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-semibold hover:bg-[#0b4856] transition-colors whitespace-nowrap shrink-0"
       >
-        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+        <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">{t("pwa.instalar")}</span>
       </button>
     );
@@ -29,24 +30,34 @@ export const PWAInstallButton: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+          aria-label={t("pwa.instalarIOS")}
+          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[40px] min-w-[44px] px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-[#0E5A6B]" aria-hidden="true" />
+          <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#0E5A6B]" aria-hidden="true" />
           <span className="hidden sm:inline">{t("pwa.instalarIOS")}</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("pwa.iosTitulo")}
+            onClick={() => setShowIOSGuide(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl border border-slate-200"
+            >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-base font-bold text-slate-900">{t("pwa.iosTitulo")}</h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  className="p-2 -mr-2 -mt-2 text-slate-500 hover:text-slate-900 rounded-lg"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 -mt-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
                   aria-label={t("app.cerrar")}
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
               <ol className="mt-4 space-y-2.5 text-sm text-slate-700">

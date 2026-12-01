@@ -8,19 +8,26 @@
     "cargando": "Cargando información...",
     "errorGenerico": "Ocurrió un inconveniente al cargar los datos. Intenta de nuevo.",
     "reintentar": "Reintentar",
-    "cerrar": "Cerrar"
+    "cerrar": "Cerrar",
+    "errorBoundaryTitulo": "VigiVector encontró un inconveniente",
+    "errorBoundaryFallback": "Error inesperado en la aplicación.",
+    "errorBoundaryRecargar": "Recargar aplicación",
+    "sinConexionMeta": "Sin datos de actualización"
   },
   "nav": {
     "mapa": "Mapa",
     "reportar": "Reportar",
     "tablero": "Tablero",
-    "simulador": "Simulador"
+    "simulador": "Simulador",
+    "principalLabel": "Navegación principal",
+    "movilLabel": "Navegación móvil"
   },
   "idioma": {
     "es": "ES",
     "en": "EN",
     "yua": "MAYA",
-    "notaMaya": "Traducción al maya yucateco pendiente de revisión por hablante nativo."
+    "notaMaya": "Traducción al maya yucateco pendiente de revisión por hablante nativo.",
+    "selectorLabel": "Idioma"
   },
   "pwa": {
     "instalar": "Instalar app",
@@ -35,6 +42,8 @@
   },
   "actualizacion": {
     "actualizado": "Actualizado: {{fecha}} (hora de Mérida)",
+    "actualizadoCorto": "Act.: {{fecha}}",
+    "verFuentes": "Ver detalle de fuentes de datos",
     "fuentesTitulo": "Fuentes de datos",
     "fuentesResumen": "Los datos satelitales se actualizan a diario, los casos de salud cada semana y los reportes ciudadanos al instante.",
     "zonaHorariaNota": "Todas las fechas y horas se muestran en zona horaria America/Merida.",
@@ -56,6 +65,7 @@
     "rojo": "Alerta",
     "rojoCorto": "Alerta",
     "irv": "Índice IRV",
+    "irvCorto": "IRV",
     "leyendaTitulo": "Semáforo de riesgo"
   },
   "mapa": {
@@ -71,6 +81,8 @@
     "sinZonasNivel": "No hay zonas en nivel {{nivel}} en la fecha seleccionada.",
     "tipoColonias": "colonias",
     "tipoMunicipios": "municipios",
+    "subtipoColonia": "Colonia · Mérida",
+    "subtipoMunicipio": "Municipio · Yucatán",
     "vistaMunicipios": "Vista estatal por municipios · Acerca para ver colonias",
     "vistaColonias": "Vista detallada por colonias de Mérida",
     "cambiarAColonias": "Acercar a colonias",
@@ -84,7 +96,8 @@
     "reporteNuevo": "Nuevo reporte ciudadano recibido",
     "escuela": "Escuela",
     "clinica": "Clínica",
-    "reporteAprox": "Ubicación aproximada (~100 m)"
+    "reporteAprox": "Ubicación aproximada (~100 m)",
+    "cargandoMapa": "Cargando mapa de riesgo..."
   },
   "capas": {
     "riesgo": "Riesgo vectorial (IRV)",
@@ -97,6 +110,8 @@
     "lluviaDesc": "Tasa de precipitación IMERG"
   },
   "ficha": {
+    "subtituloColonia": "Mérida · Colonia",
+    "subtituloMunicipio": "Yucatán · Municipio",
     "tendenciaSube": "Tendencia al alza",
     "tendenciaEstable": "Tendencia estable",
     "tendenciaBaja": "Tendencia a la baja",
@@ -106,6 +121,7 @@
     "estructura": "Condiciones de vivienda y entorno",
     "reportes": "Reportes ciudadanos recientes",
     "serieTitulo": "Evolución reciente y pronóstico",
+    "sinSerie": "Sin historial disponible para esta zona.",
     "pronosticoProximo": "Pronóstico a 7, 14 y 21 días",
     "corteFecha": "Fecha mostrada: {{fecha}}",
     "historia": "Historia",
@@ -130,11 +146,17 @@
     "paso3": "3. Tipo",
     "tomarFoto": "Tomar o elegir fotografía",
     "cambiarFoto": "Tomar otra foto",
+    "fotoAlt": "Vista previa del posible criadero",
+    "exifEliminado": "EXIF eliminado",
     "fotoDesc": "La foto se comprime en tu dispositivo y se eliminan metadatos de ubicación privada (EXIF) antes de enviarla.",
     "fotoRequerida": "Agrega una fotografía del posible criadero para continuar.",
+    "errorFoto": "No se pudo procesar la fotografía.",
+    "errorOffline": "No se pudo guardar sin conexión.",
+    "errorEnvio": "No se pudo enviar el reporte.",
     "ubicacionTitulo": "Ajusta el punto en el mapa",
     "usarGps": "Usar mi GPS actual",
     "ubicacionPrivacidad": "En el mapa público solo se mostrará un área aproximada (~100 m) para proteger la privacidad de las viviendas.",
+    "coordsDetalle": "Pin: {{lat}}, {{lng}} · Pública (~100 m): {{pubLat}}, {{pubLng}}",
     "zonaDetectada": "Zona identificada: {{zona}}",
     "tipoTitulo": "¿Qué tipo de criadero observas?",
     "tipos": {
@@ -170,13 +192,15 @@
     "contrasena": "Contraseña",
     "nombre": "Nombre completo",
     "iniciarSesion": "Iniciar sesión",
+    "iniciandoSesion": "Verificando acceso...",
     "crearCuenta": "Crear cuenta",
     "modoRegistro": "¿No tienes cuenta? Regístrate aquí",
     "modoLogin": "¿Ya tienes cuenta? Inicia sesión",
     "cerrarSesion": "Cerrar sesión",
     "sinPermisosTitulo": "Cuenta sin acceso municipal",
     "sinPermisosDesc": "Tu cuenta ({{email}}) tiene rol ciudadano. Solicita a un administrador que habilite tu rol de municipio o admin para entrar al tablero.",
-    "notaEmailProvider": "Nota: El inicio con Google está listo. Para usar correo y contraseña, habilita el proveedor Email/Password en la consola de Firebase."
+    "notaEmailProvider": "Nota: El inicio con Google está listo. Para usar correo y contraseña, habilita el proveedor Email/Password en la consola de Firebase.",
+    "errorGoogle": "No se pudo iniciar sesión con Google."
   },
   "tablero": {
     "titulo": "Tablero Municipal",
@@ -195,11 +219,13 @@
     "rankingTitulo": "Ranking de colonias por riesgo (IRV)",
     "ordenarPor": "Ordenar por",
     "verEnMapa": "Ver en mapa",
+    "resumenZona": "{{escuelas}} esc. · {{clinicas}} clín. · {{tendencia}}",
     "rutasTitulo": "Optimizador de rutas de brigadas (15% más crítico)",
     "puntoSalida": "Punto de salida",
     "recorridoTotal": "Recorrido estimado: {{km}} km · {{paradas}} colonias prioritarias",
     "exportarGoogleMaps": "Abrir tramo {{tramo}} en Google Maps",
     "tramoParadas": "Tramo {{tramo}} (paradas {{inicio}}–{{fin}})",
+    "googleMaps": "Google Maps",
     "exportarRutaPdf": "Descargar ruta PDF",
     "bandejaTitulo": "Bandeja de reportes ciudadanos",
     "todosEstados": "Todos",
@@ -208,6 +234,8 @@
     "marcarAtendido": "Marcar atendido",
     "errorActualizarEstado": "No se pudo actualizar el estado del reporte. Verifica tus permisos o intenta de nuevo.",
     "cerrarFoto": "Cerrar vista previa",
+    "ampliarFoto": "Ampliar fotografía",
+    "evaluacionIa": "Evaluación IA",
     "sinReportes": "No hay reportes registrados en esta categoría todavía.",
     "estados": {
       "pendiente": "Pendiente",
@@ -224,9 +252,45 @@
     "avisoSoloValidas": "Las filas resaltadas en rojo tienen errores y se omitirán. Se guardarán {{validas}} fila(s) válida(s).",
     "vistaPrevia": "Vista previa de validación ({{validas}} válidas / {{errores}} con errores)",
     "confirmarCarga": "Confirmar y guardar en Firestore",
+    "guardando": "Guardando...",
     "cargaExitosa": "Se guardaron {{count}} registros de brigadas correctamente.",
+    "errorGuardarCarga": "Error al guardar la carga.",
     "historialCargas": "Cargas recientes",
-    "rolesTitulo": "Gestión de roles municipales"
+    "registrosCount": "{{count}} reg.",
+    "rolesTitulo": "Gestión de roles municipales",
+    "sinUsuarios": "No hay usuarios registrados todavía.",
+    "errorRoles": "No se pudo actualizar el rol del usuario.",
+    "roles": {
+      "ciudadano": "ciudadano",
+      "municipio": "municipio",
+      "admin": "admin"
+    },
+    "tabla": {
+      "fila": "Fila",
+      "fecha": "Fecha",
+      "mun": "Mun.",
+      "colonia": "Colonia",
+      "coords": "Coords",
+      "tipo": "Tipo",
+      "huevos": "Huevos",
+      "ic": "I. Casa",
+      "ib": "I. Breteau",
+      "brigada": "Brigada",
+      "validacion": "Validación",
+      "ok": "OK"
+    },
+    "val": {
+      "fecha": "fecha (YYYY-MM-DD)",
+      "municipio": "municipio_id (5 dígitos)",
+      "colonia": "colonia requerida",
+      "lat": "lat (19 a 22)",
+      "lng": "lng (-91 a -87)",
+      "tipo": "tipo_registro (ovitrampa | encuesta_larvaria)",
+      "huevos": "huevos >= 0",
+      "ic": "indice_casa (0-100)",
+      "ib": "indice_breteau >= 0",
+      "brigada": "brigada requerida"
+    }
   },
   "simulador": {
     "titulo": "Simulador \"¿Qué pasa si…?\" y Reporte Mensual",
@@ -243,6 +307,8 @@
     "semana3": "Semana +3 (+21 días)",
     "casosEvitados": "Casos estimados evitados",
     "reduccionIrv": "Reducción promedio de IRV",
+    "pts": "pts",
+    "cargandoSimulacion": "Calculando proyección...",
     "sinIntervencion": "Sin intervención",
     "conIntervencion": "Con intervención",
     "pdfTitulo": "Reporte mensual epidemiológico PDF",

@@ -21,6 +21,7 @@ const AppContent: React.FC = () => {
 
   const [vista, setVista] = useState<VistaActiva>("mapa");
   const [meta, setMeta] = useState<Meta | null>(null);
+  const [metaError, setMetaError] = useState(false);
   const [reportesPublicos, setReportesPublicos] = useState<ReportePublico[]>([]);
   const [nuevoReporteToast, setNuevoReporteToast] = useState<ReportePublico | null>(null);
   const idsConocidosRef = useRef<Set<string> | null>(null);
@@ -39,15 +40,24 @@ const AppContent: React.FC = () => {
     tipo: "municipio" | "colonia";
   } | null>(null);
 
-  // Cargar metadatos de actualización de fuentes
-  useEffect(() => {
+  const cargarMeta = useCallback(() => {
+    setMetaError(false);
     dataProvider
       .getMeta()
-      .then(setMeta)
+      .then((res) => {
+        setMeta(res);
+        setMetaError(false);
+      })
       .catch((err) => {
         console.error("No se pudieron cargar los metadatos:", err);
+        setMetaError(true);
       });
   }, []);
+
+  // Cargar metadatos de actualización de fuentes
+  useEffect(() => {
+    cargarMeta();
+  }, [cargarMeta]);
 
   // Listener en tiempo real de reportes ciudadanos públicos (Firestore)
   useEffect(() => {
@@ -144,6 +154,8 @@ const AppContent: React.FC = () => {
           setVista(v);
         }}
         meta={meta}
+        metaError={metaError}
+        onRetryMeta={cargarMeta}
         authState={authState}
       >
         {vista === "mapa" && (

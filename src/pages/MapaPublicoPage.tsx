@@ -91,6 +91,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   } | null>(null);
   const [nivelFoco, setNivelFoco] = useState<Nivel | null>(null);
   const [avisoNivel, setAvisoNivel] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   const [busqueda, setBusqueda] = useState("");
   const [busquedaAbierta, setBusquedaAbierta] = useState(false);
@@ -166,7 +167,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
     return () => {
       activo = false;
     };
-  }, [pasoActual.fechaIso, t]);
+  }, [pasoActual.fechaIso, reloadNonce, t]);
 
   // 2. Animación automática de la línea de tiempo y desplazamiento suave al botón activo
   useEffect(() => {
@@ -236,6 +237,13 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       "bottom-right"
     );
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+    map.on("error", (ev) => {
+      const msg = ev?.error?.message ?? String(ev?.error ?? "");
+      if (msg) {
+        console.warn("MapLibre notice:", msg);
+      }
+    });
 
     // Cambio inmediato al cruzar zoom >= 12 durante el desplazamiento, sin esperar a zoomend
     map.on("zoom", () => {
@@ -878,27 +886,28 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[calc(100vh-6rem)] md:h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-100">
+    <div className="relative flex-1 w-full h-full min-h-[420px] overflow-hidden bg-slate-100">
       {/* Contenedor MapLibre */}
       <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
 
       {/* Controles flotantes superiores */}
-      <div className="absolute top-3 left-3 right-3 z-20 flex flex-col gap-2 pointer-events-none">
+      <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 z-20 flex flex-col gap-2 pointer-events-none">
         <div className="flex flex-wrap items-center gap-2">
           {/* Buscador */}
-          <div ref={searchBoxRef} className="relative pointer-events-auto w-full sm:w-72">
-            <div className="flex items-center bg-white rounded-xl border border-slate-200 shadow-md px-3 min-h-[44px]">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+          <div ref={searchBoxRef} className="relative pointer-events-auto flex-1 min-w-[200px] sm:flex-none sm:w-72">
+            <div className="flex items-center bg-white rounded-xl border border-slate-300 shadow-md px-3 min-h-[44px]">
+              <Search className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
               <input
                 type="text"
                 value={busqueda}
+                aria-label={t("mapa.buscarPlaceholder")}
                 onFocus={() => setBusquedaAbierta(true)}
                 onChange={(e) => {
                   setBusqueda(e.target.value);
                   setBusquedaAbierta(true);
                 }}
                 placeholder={t("mapa.buscarPlaceholder")}
-                className="w-full px-2.5 py-2 text-sm bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="w-full px-2.5 py-2 text-sm bg-transparent text-slate-900 placeholder:text-slate-500 focus:outline-none"
               />
               {busqueda && (
                 <button
@@ -907,7 +916,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                     setBusqueda("");
                     setBusquedaAbierta(false);
                   }}
-                  className="p-1 text-slate-400 hover:text-slate-700"
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-xl"
                   aria-label={t("app.cerrar")}
                 >
                   <X className="w-4 h-4" />
@@ -918,7 +927,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             {busquedaAbierta && busqueda.trim().length > 0 && (
               <div className="mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden max-h-64 overflow-y-auto">
                 {resultadosBusqueda.length === 0 ? (
-                  <div className="px-4 py-3 text-xs text-slate-500">
+                  <div className="px-4 py-3 text-xs font-medium text-slate-600">
                     {t("mapa.sinResultados")}
                   </div>
                 ) : (
@@ -927,14 +936,16 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                       key={feat.properties.id}
                       type="button"
                       onClick={() => seleccionarResultado(feat)}
-                      className="w-full min-h-[44px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-slate-50 border-b border-slate-100 last:border-0"
+                      className="w-full min-h-[48px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-slate-50 border-b border-slate-100 last:border-0"
                     >
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-slate-900 truncate">
                           {feat.properties.nombre}
                         </div>
-                        <div className="text-[11px] text-slate-500">
-                          {feat.properties.tipo === "colonia" ? "Colonia · Mérida" : "Municipio"}
+                        <div className="text-xs text-slate-600">
+                          {feat.properties.tipo === "colonia"
+                            ? t("mapa.subtipoColonia")
+                            : t("mapa.subtipoMunicipio")}
                         </div>
                       </div>
                       <NivelBadge
@@ -950,106 +961,118 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             )}
           </div>
 
-          {/* Botón Mi ubicación */}
-          <button
-            type="button"
-            onClick={manejarMiUbicacion}
-            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
-          >
-            <Crosshair className="w-4 h-4" aria-hidden="true" />
-            <span>{t("mapa.miUbicacion")}</span>
-          </button>
-
-          {/* Selector de capas */}
-          <div ref={layersBoxRef} className="relative pointer-events-auto">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Botón Mi ubicación */}
             <button
               type="button"
-              onClick={() => setCapasAbiertas((v) => !v)}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-md text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
-              aria-expanded={capasAbiertas}
+              onClick={manejarMiUbicacion}
+              className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
             >
-              <Layers className="w-4 h-4 text-[#0E5A6B]" aria-hidden="true" />
-              <span>{t("mapa.capas")}</span>
+              <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{t("mapa.miUbicacion")}</span>
             </button>
 
-            {capasAbiertas && (
-              <div className="absolute left-0 sm:left-auto sm:right-0 top-12 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-30 space-y-2">
-                {CAPAS_CONFIG.map((capa) => (
-                  <label
-                    key={capa.id}
-                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={capasActivas[capa.id]}
-                      onChange={() => toggleCapa(capa.id)}
-                      className="mt-1 h-4 w-4 accent-[#0E5A6B] rounded"
-                    />
-                    <div className="text-xs">
-                      <div className="font-semibold text-slate-900">{t(capa.labelKey)}</div>
-                      <div className="text-slate-500 leading-snug">{t(capa.descKey)}</div>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            )}
+            {/* Selector de capas */}
+            <div ref={layersBoxRef} className="relative pointer-events-auto">
+              <button
+                type="button"
+                onClick={() => setCapasAbiertas((v) => !v)}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                aria-expanded={capasAbiertas}
+              >
+                <Layers className="w-4 h-4 text-[#0E5A6B] shrink-0" aria-hidden="true" />
+                <span>{t("mapa.capas")}</span>
+              </button>
+
+              {capasAbiertas && (
+                <div className="absolute right-0 top-12 w-72 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-30 space-y-1.5">
+                  {CAPAS_CONFIG.map((capa) => (
+                    <label
+                      key={capa.id}
+                      className="flex items-center gap-3 min-h-[44px] p-2 rounded-xl hover:bg-slate-50 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={capasActivas[capa.id]}
+                        onChange={() => toggleCapa(capa.id)}
+                        className="h-5 w-5 accent-[#0E5A6B] rounded shrink-0"
+                      />
+                      <div className="text-xs">
+                        <div className="font-semibold text-slate-900">{t(capa.labelKey)}</div>
+                        <div className="text-slate-600 leading-snug">{t(capa.descKey)}</div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Chips interactivos de resumen de alerta / precaución / vigilancia + conmutador de escala */}
-        <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => enfocarNivel("rojo")}
-            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#8E1222] hover:bg-[#FDECEF] transition-all ${
-              nivelFoco === "rojo"
-                ? "border-[#D7263D] ring-2 ring-[#D7263D]/30"
-                : "border-[#D7263D]/40"
-            }`}
-          >
-            <NivelIcon nivel="rojo" className="w-3.5 h-3.5 text-[#D7263D]" />
-            <span className="tabular-nums">
-              {t("mapa.resumenAlerta", {
-                count: resumen.rojo,
-                tipo: resumen.tipoLabel,
-              })}
-            </span>
-          </button>
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pointer-events-auto">
+          {cargandoDatos && !coleccionActiva ? (
+            <>
+              <div className="h-[44px] sm:h-[38px] w-40 rounded-xl bg-white/90 border border-slate-200 animate-pulse shrink-0" />
+              <div className="h-[44px] sm:h-[38px] w-32 rounded-xl bg-white/90 border border-slate-200 animate-pulse shrink-0" />
+              <div className="h-[44px] sm:h-[38px] w-32 rounded-xl bg-white/90 border border-slate-200 animate-pulse shrink-0" />
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => enfocarNivel("rojo")}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl backdrop-blur-xs border shadow-md text-xs font-extrabold transition-all whitespace-nowrap shrink-0 ${
+                  resumen.rojo > 0
+                    ? "bg-[#FDECEF] text-[#7A0D1C] border-[#D7263D] vigi-pulse-red hover:bg-[#fbd7de]"
+                    : "bg-white/95 text-[#8E1222] border-[#D7263D]/40 hover:bg-[#FDECEF]"
+                } ${nivelFoco === "rojo" ? "ring-2 ring-[#D7263D]/45" : ""}`}
+              >
+                <NivelIcon nivel="rojo" className="w-4 h-4 text-[#D7263D] shrink-0" />
+                <span className="tabular-nums">
+                  {t("mapa.resumenAlerta", {
+                    count: resumen.rojo,
+                    tipo: resumen.tipoLabel,
+                  })}
+                </span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => enfocarNivel("naranja")}
-            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#8C3F04] hover:bg-[#FFF1E6] transition-all ${
-              nivelFoco === "naranja"
-                ? "border-[#F07C1E] ring-2 ring-[#F07C1E]/30"
-                : "border-[#F07C1E]/40"
-            }`}
-          >
-            <NivelIcon nivel="naranja" className="w-3.5 h-3.5 text-[#F07C1E]" />
-            <span className="tabular-nums">
-              {t("mapa.resumenPrecaucion", { count: resumen.naranja })}
-            </span>
-          </button>
+              <button
+                type="button"
+                onClick={() => enfocarNivel("naranja")}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#7C3503] hover:bg-[#FFF1E6] transition-all whitespace-nowrap shrink-0 ${
+                  nivelFoco === "naranja"
+                    ? "border-[#F07C1E] ring-2 ring-[#F07C1E]/35"
+                    : "border-[#F07C1E]/50"
+                }`}
+              >
+                <NivelIcon nivel="naranja" className="w-3.5 h-3.5 text-[#D9640A] shrink-0" />
+                <span className="tabular-nums">
+                  {t("mapa.resumenPrecaucion", { count: resumen.naranja })}
+                </span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => enfocarNivel("amarillo")}
-            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#785A04] hover:bg-[#FEF9E3] transition-all ${
-              nivelFoco === "amarillo"
-                ? "border-[#F2C230] ring-2 ring-[#F2C230]/35"
-                : "border-[#F2C230]/50"
-            }`}
-          >
-            <NivelIcon nivel="amarillo" className="w-3.5 h-3.5 text-[#A67F0A]" />
-            <span className="tabular-nums">
-              {t("mapa.resumenVigilancia", { count: resumen.amarillo })}
-            </span>
-          </button>
+              <button
+                type="button"
+                onClick={() => enfocarNivel("amarillo")}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#664B02] hover:bg-[#FEF9E3] transition-all whitespace-nowrap shrink-0 ${
+                  nivelFoco === "amarillo"
+                    ? "border-[#D9A711] ring-2 ring-[#F2C230]/40"
+                    : "border-[#D9A711]/55"
+                }`}
+              >
+                <NivelIcon nivel="amarillo" className="w-3.5 h-3.5 text-[#8F6C05] shrink-0" />
+                <span className="tabular-nums">
+                  {t("mapa.resumenVigilancia", { count: resumen.amarillo })}
+                </span>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
             onClick={alternarEscala}
-            className="inline-flex items-center gap-1.5 min-h-[36px] text-[11px] font-semibold text-[#0E5A6B] bg-white/95 hover:bg-slate-50 px-2.5 py-1 rounded-xl border border-slate-200 shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] text-xs font-semibold text-[#0E5A6B] bg-white/95 hover:bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-300 shadow-2xs transition-colors whitespace-nowrap shrink-0"
             title={
               mostrandoColonias
                 ? t("mapa.cambiarAMunicipios")
@@ -1057,9 +1080,9 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             }
           >
             {mostrandoColonias ? (
-              <ZoomOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ZoomOut className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
             ) : (
-              <ZoomIn className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ZoomIn className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
             )}
             <span className="hidden sm:inline">
               {mostrandoColonias ? t("mapa.vistaColonias") : t("mapa.vistaMunicipios")}
@@ -1072,18 +1095,21 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
         {/* Aviso si no hay zonas en el nivel clicado */}
         {avisoNivel && (
-          <div className="pointer-events-auto self-start bg-white rounded-xl border border-slate-200 shadow-md px-3 py-1.5 text-xs font-medium text-slate-700">
+          <div
+            role="status"
+            className="pointer-events-auto self-start bg-white rounded-xl border border-slate-300 shadow-md px-3.5 py-2 text-xs font-semibold text-slate-800"
+          >
             {avisoNivel}
           </div>
         )}
 
         {/* Banner de resultado Mi ubicación */}
         {miUbicacionMsg && (
-          <div className="pointer-events-auto self-start bg-white rounded-xl border border-slate-200 shadow-lg px-3.5 py-2.5 flex items-center gap-3 max-w-sm">
+          <div className="pointer-events-auto self-start bg-white rounded-xl border border-slate-300 shadow-lg px-3.5 py-2.5 flex items-center gap-3 max-w-sm">
             <MapPin className="w-4 h-4 text-[#0E5A6B] shrink-0" aria-hidden="true" />
             <div className="text-xs min-w-0">
               <div className="font-semibold text-slate-900">{t("mapa.miUbicacionTitulo")}</div>
-              <div className="text-slate-600 mt-0.5">{miUbicacionMsg.texto}</div>
+              <div className="text-slate-700 mt-0.5">{miUbicacionMsg.texto}</div>
               {miUbicacionMsg.nivel && (
                 <div className="mt-1">
                   <NivelBadge nivel={miUbicacionMsg.nivel} size="sm" irv={miUbicacionMsg.irv} />
@@ -1093,7 +1119,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             <button
               type="button"
               onClick={() => setMiUbicacionMsg(null)}
-              className="p-1 text-slate-400 hover:text-slate-700"
+              className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
               aria-label={t("app.cerrar")}
             >
               <X className="w-4 h-4" />
@@ -1103,36 +1129,54 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
         {/* Toast breve al recibir reporte ciudadano en tiempo real */}
         {nuevoReporteToast && (
-          <div className="pointer-events-auto self-start bg-[#0E5A6B] text-white rounded-xl shadow-lg px-3.5 py-2 flex items-center gap-2 text-xs font-semibold animate-bounce">
+          <div
+            role="status"
+            className="pointer-events-auto self-start bg-[#0E5A6B] text-white rounded-xl shadow-lg px-3.5 py-2 flex items-center gap-2 text-xs font-semibold"
+          >
             <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t("mapa.reporteNuevo")}</span>
           </div>
         )}
+
+        {/* Estado de carga o error de red con botón reintentar */}
+        {cargandoDatos && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-auto self-start bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-md inline-flex items-center gap-2"
+          >
+            <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0E5A6B] border-t-transparent animate-spin shrink-0" />
+            <span>{t("mapa.cargandoMapa")}</span>
+          </div>
+        )}
+
+        {errorDatos && (
+          <div
+            role="alert"
+            className="pointer-events-auto self-start bg-rose-50 border border-rose-300 text-rose-900 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-md flex items-center gap-3"
+          >
+            <span>{errorDatos}</span>
+            <button
+              type="button"
+              onClick={() => setReloadNonce((n) => n + 1)}
+              className="min-h-[36px] px-3 py-1 rounded-lg bg-[#D7263D] text-white text-xs font-bold hover:bg-[#b51d31] shrink-0"
+            >
+              {t("app.reintentar")}
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Esqueleto discreto mientras se cargan polígonos */}
-      {cargandoDatos && (
-        <div className="absolute top-32 left-3 z-20 bg-white/90 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
-          {t("app.cargando")}
-        </div>
-      )}
-
-      {errorDatos && (
-        <div className="absolute top-32 left-3 z-20 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-3.5 py-2 text-xs font-medium shadow-sm">
-          {errorDatos}
-        </div>
-      )}
-
       {/* Leyenda fija y compacta (escritorio siempre expandida; móvil compacta con expansión opcional) */}
-      <div className="hidden sm:block absolute left-3 bottom-32 z-20 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-md p-2.5">
-        <div className="text-[11px] font-bold text-slate-700 mb-1.5">
+      <div className="hidden sm:block absolute left-3 bottom-32 z-20 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md p-2.5">
+        <div className="text-[11px] font-bold text-slate-800 mb-1.5">
           {t("semaforo.leyendaTitulo")}
         </div>
         <div className="space-y-1">
           {NIVELES_LEYENDA.map((nivel) => {
             const cfg = SEMAFORO[nivel];
             return (
-              <div key={nivel} className="flex items-center gap-2 text-[11px] text-slate-700">
+              <div key={nivel} className="flex items-center gap-2 text-[11px] text-slate-800">
                 <span
                   className="w-3.5 h-3.5 rounded-sm border shrink-0"
                   style={{
@@ -1142,7 +1186,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 />
                 <NivelIcon nivel={nivel} className="w-3 h-3 shrink-0" />
                 <span className="font-medium whitespace-nowrap">{t(cfg.shortLabelKey)}</span>
-                <span className="font-mono text-[10px] text-slate-500 ml-auto pl-2 tabular-nums">
+                <span className="font-mono text-[10px] text-slate-600 ml-auto pl-2 tabular-nums">
                   {cfg.min}–{cfg.max}
                 </span>
               </div>
@@ -1152,27 +1196,27 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       </div>
 
       {/* Leyenda compacta fija en móvil */}
-      <div className="sm:hidden absolute left-2 bottom-[118px] z-20">
+      <div className="sm:hidden absolute left-2.5 bottom-[134px] z-20">
         {leyendaMovilAbierta ? (
-          <div className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-md p-2.5 w-52">
+          <div className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md p-3 w-56">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-bold text-slate-700">
+              <span className="text-xs font-bold text-slate-800">
                 {t("semaforo.leyendaTitulo")}
               </span>
               <button
                 type="button"
                 onClick={() => setLeyendaMovilAbierta(false)}
-                className="p-0.5 text-slate-400 hover:text-slate-700"
+                className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-xl"
                 aria-label={t("app.cerrar")}
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {NIVELES_LEYENDA.map((nivel) => {
                 const cfg = SEMAFORO[nivel];
                 return (
-                  <div key={nivel} className="flex items-center gap-1.5 text-[11px] text-slate-700">
+                  <div key={nivel} className="flex items-center gap-1.5 text-xs text-slate-800">
                     <span
                       className="w-3 h-3 rounded-sm border shrink-0"
                       style={{
@@ -1180,9 +1224,9 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                         borderColor: cfg.borderColor,
                       }}
                     />
-                    <NivelIcon nivel={nivel} className="w-3 h-3 shrink-0" />
+                    <NivelIcon nivel={nivel} className="w-3.5 h-3.5 shrink-0" />
                     <span className="font-medium truncate">{t(cfg.shortLabelKey)}</span>
-                    <span className="font-mono text-[10px] text-slate-500 ml-auto tabular-nums">
+                    <span className="font-mono text-[11px] text-slate-600 ml-auto tabular-nums">
                       {cfg.min}–{cfg.max}
                     </span>
                   </div>
@@ -1194,7 +1238,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
           <button
             type="button"
             onClick={() => setLeyendaMovilAbierta(true)}
-            className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-sm px-2.5 py-1.5 flex items-center gap-1.5 text-[10px] font-bold text-slate-700"
+            className="min-h-[44px] bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md px-3 py-2 flex items-center gap-1.5 text-xs font-bold text-slate-800"
             aria-label={t("semaforo.leyendaTitulo")}
           >
             {NIVELES_LEYENDA.map((nivel) => (
@@ -1214,28 +1258,28 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
       {/* Línea de tiempo inferior: 8 semanas pasadas, Hoy, +7, +14, +21 días */}
       <div className="absolute bottom-2 left-2 right-2 sm:left-3 sm:right-3 md:right-[424px] z-20 pointer-events-none flex flex-col gap-1.5">
-        <div className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-2 flex flex-col gap-1.5">
+        <div className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl border border-slate-300 shadow-lg p-2 flex flex-col gap-1.5">
           {/* Barra superior de estado del corte temporal */}
-          <div className="flex items-center justify-between gap-2 px-1 text-[11px]">
+          <div className="flex items-center justify-between gap-2 px-1 text-xs">
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="font-bold text-slate-800 truncate">
+              <span className="font-bold text-slate-900 truncate">
                 {pasoActual.etiquetaCompleta}
               </span>
               {pasoActual.esPronostico ? (
-                <span className="px-1.5 py-0.5 rounded-md border border-dashed border-amber-400 bg-amber-50 text-[10px] font-bold text-amber-900 shrink-0">
+                <span className="px-2 py-0.5 rounded-md border border-dashed border-amber-500 bg-amber-50 text-[11px] font-bold text-amber-950 shrink-0">
                   {t("mapa.pronostico")}
                 </span>
               ) : pasoActual.esHoy ? (
-                <span className="px-1.5 py-0.5 rounded-md bg-[#0E5A6B]/10 text-[10px] font-bold text-[#0E5A6B] shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-[#0E5A6B]/10 text-[11px] font-bold text-[#0E5A6B] shrink-0">
                   {t("mapa.hoy")}
                 </span>
               ) : (
-                <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-medium text-slate-600 shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-semibold text-slate-700 shrink-0">
                   {t("mapa.historico")}
                 </span>
               )}
             </div>
-            <span className="hidden sm:inline text-[10px] font-mono text-slate-500 shrink-0 tabular-nums">
+            <span className="hidden sm:inline text-[11px] font-mono text-slate-600 shrink-0 tabular-nums">
               {pasoActual.fechaIso}
             </span>
           </div>
@@ -1245,7 +1289,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             <button
               type="button"
               onClick={() => setReproduciendo((v) => !v)}
-              className="min-w-[40px] min-h-[40px] rounded-xl bg-[#0E5A6B] text-white flex items-center justify-center hover:bg-[#0b4856] transition-colors shrink-0"
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-[#0E5A6B] text-white flex items-center justify-center hover:bg-[#0b4856] transition-colors shrink-0"
               aria-label={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
               title={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
             >
@@ -1266,12 +1310,12 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                       setReproduciendo(false);
                       setPasoIdx(paso.indice);
                     }}
-                    className={`min-h-[38px] px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
+                    className={`min-h-[44px] sm:min-h-[38px] px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
                       activo
                         ? "bg-[#0E5A6B] text-white border-[#0E5A6B] shadow-xs"
                         : paso.esHoy
-                          ? "bg-[#0E5A6B]/10 text-[#0E5A6B] border-[#0E5A6B]/30 hover:bg-[#0E5A6B]/15"
-                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                          ? "bg-[#0E5A6B]/10 text-[#0E5A6B] border-[#0E5A6B]/40 hover:bg-[#0E5A6B]/15"
+                          : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100"
                     }`}
                   >
                     {paso.etiquetaCorta}
@@ -1281,14 +1325,14 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
               {/* Bloque visualmente distinguido para el pronóstico (+7, +14, +21 días) */}
               <div
-                className="flex items-center gap-1 pl-2 pr-1.5 py-0.5 rounded-xl border border-dashed border-amber-400 shrink-0"
+                className="flex items-center gap-1 pl-2 pr-1.5 py-0.5 rounded-xl border border-dashed border-amber-500 shrink-0"
                 style={{
                   backgroundImage:
-                    "repeating-linear-gradient(-45deg, rgba(242, 194, 48, 0.14), rgba(242, 194, 48, 0.14) 6px, rgba(255, 255, 255, 0.75) 6px, rgba(255, 255, 255, 0.75) 12px)",
+                    "repeating-linear-gradient(-45deg, rgba(242, 194, 48, 0.16), rgba(242, 194, 48, 0.16) 6px, rgba(255, 255, 255, 0.8) 6px, rgba(255, 255, 255, 0.8) 12px)",
                 }}
                 aria-label={t("mapa.pronostico")}
               >
-                <span className="text-[10px] font-bold uppercase tracking-wide text-amber-900 px-1 select-none">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-amber-950 px-1 select-none">
                   {t("mapa.pronostico")}
                 </span>
                 {pasosPronostico.map((paso) => {
@@ -1304,10 +1348,10 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                         setReproduciendo(false);
                         setPasoIdx(paso.indice);
                       }}
-                      className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors border ${
+                      className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors border ${
                         activo
-                          ? "bg-[#F07C1E] text-white border-[#A84E06] shadow-xs"
-                          : "bg-white/90 text-amber-950 border-dashed border-amber-400 hover:bg-amber-50"
+                          ? "bg-[#D9640A] text-white border-[#8C3F04] shadow-xs"
+                          : "bg-white/95 text-amber-950 border-dashed border-amber-500 hover:bg-amber-50"
                       }`}
                     >
                       {paso.etiquetaCorta}
@@ -1319,10 +1363,10 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
           </div>
         </div>
 
-        {/* Pie legal compacto visible en móvil y escritorio */}
-        <div className="md:hidden pointer-events-auto bg-white/90 rounded-xl border border-slate-200 px-3 py-1 flex items-center justify-between gap-2 text-[10px] text-slate-600">
+        {/* Pie legal compacto visible en móvil */}
+        <div className="md:hidden pointer-events-auto bg-white/95 rounded-xl border border-slate-200 px-3 py-1 flex items-center justify-between gap-2 text-[11px] text-slate-700">
           <span className="truncate">{t("app.avisoLegal")}</span>
-          <span className="font-mono shrink-0">{t("app.version", { version: APP_VERSION })}</span>
+          <span className="font-mono font-semibold shrink-0">{t("app.version", { version: APP_VERSION })}</span>
         </div>
       </div>
 

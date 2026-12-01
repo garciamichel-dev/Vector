@@ -40,6 +40,8 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
   const [mapReady, setMapReady] = useState(false);
 
   const [colonias, setColonias] = useState<GeoFeature<RiskProps>[]>([]);
+  const [cargandoColonias, setCargandoColonias] = useState(true);
+  const [simulando, setSimulando] = useState(false);
   const [seleccionadas, setSeleccionadas] = useState<string[]>([]);
   const [porcentaje, setPorcentaje] = useState(60);
   const [semanaIntervencion, setSemanaIntervencion] = useState<1 | 2 | 3>(1);
@@ -48,6 +50,7 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
   const [generandoPdf, setGenerandoPdf] = useState(false);
 
   useEffect(() => {
+    setCargandoColonias(true);
     dataProvider
       .getColonias(MAPA_CONFIG.municipioPilotoId, getHoyMeridaIso())
       .then((col) => {
@@ -57,7 +60,8 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
           .slice(0, 10)
           .map((f) => f.properties.id);
         setSeleccionadas(top10);
-      });
+      })
+      .finally(() => setCargandoColonias(false));
   }, []);
 
   useEffect(() => {
@@ -69,9 +73,11 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
   useEffect(() => {
     if (seleccionadas.length === 0) {
       setResultado(null);
+      setSimulando(false);
       return;
     }
     let activo = true;
+    setSimulando(true);
     dataProvider
       .simular({
         zonaIds: seleccionadas,
@@ -80,6 +86,9 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
       })
       .then((res) => {
         if (activo) setResultado(res);
+      })
+      .finally(() => {
+        if (activo) setSimulando(false);
       });
     return () => {
       activo = false;
@@ -250,45 +259,53 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
               <span className="text-sm font-bold text-slate-900">
                 {t("simulador.zonasSeleccionadas", { count: seleccionadas.length })}
               </span>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={elegir10MasCriticas}
-                  className="min-h-[36px] px-3 py-1 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856]"
+                  className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856]"
                 >
                   {t("simulador.diezMasCriticas")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSeleccionadas([])}
-                  className="min-h-[36px] px-3 py-1 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                 >
                   {t("simulador.limpiarSeleccion")}
                 </button>
               </div>
             </div>
 
-            <p className="text-xs text-slate-500">{t("simulador.seleccionarZonas")}</p>
+            <p className="text-xs text-slate-600">{t("simulador.seleccionarZonas")}</p>
 
-            <div
-              ref={mapContainerRef}
-              className="w-full h-72 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"
-            />
+            <div className="relative w-full h-72 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+              <div ref={mapContainerRef} className="w-full h-full" />
+              {cargandoColonias && (
+                <div className="absolute inset-0 bg-slate-100/80 flex items-center justify-center text-xs font-semibold text-slate-700">
+                  {t("app.cargando")}
+                </div>
+              )}
+            </div>
 
             {/* Controles de intervención */}
             <div className="space-y-4 pt-1">
               <div>
-                <div className="flex justify-between text-xs font-semibold text-slate-800 mb-1.5">
+                <label
+                  htmlFor="sim-slider"
+                  className="flex justify-between text-xs font-semibold text-slate-800 mb-1.5"
+                >
                   <span>{t("simulador.porcentajeEliminados", { pct: porcentaje })}</span>
-                </div>
+                </label>
                 <input
+                  id="sim-slider"
                   type="range"
                   min={0}
                   max={100}
                   step={5}
                   value={porcentaje}
                   onChange={(e) => setPorcentaje(Number(e.target.value))}
-                  className="w-full accent-[#0E5A6B]"
+                  className="w-full h-9 accent-[#0E5A6B] cursor-pointer"
                 />
               </div>
 
@@ -302,10 +319,10 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
                       key={sem}
                       type="button"
                       onClick={() => setSemanaIntervencion(sem)}
-                      className={`min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                      className={`min-h-[44px] px-2 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
                         semanaIntervencion === sem
                           ? "bg-[#0E5A6B] text-white border-[#0E5A6B]"
-                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                          : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100"
                       }`}
                     >
                       {t(`simulador.semana${sem}`)}
@@ -320,25 +337,32 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-[#EAF7EF] border border-[#2E9E5B]/30 p-4">
+                <div className="rounded-xl bg-[#EAF7EF] border border-[#2E9E5B]/40 p-4">
                   <div className="text-xs font-semibold text-[#165730]">
                     {t("simulador.casosEvitados")}
                   </div>
-                  <div className="mt-1 text-3xl font-bold font-mono tabular-nums text-[#165730]">
-                    {resultado?.casos_evitados ?? 0}
+                  <div className="mt-1 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#165730]">
+                    {simulando ? "…" : (resultado?.casos_evitados ?? 0)}
                   </div>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-                  <div className="text-xs font-semibold text-slate-600">
+                  <div className="text-xs font-semibold text-slate-700">
                     {t("simulador.reduccionIrv")}
                   </div>
-                  <div className="mt-1 text-3xl font-bold font-mono tabular-nums text-[#0E5A6B]">
-                    -{resultado?.reduccion_irv_promedio ?? 0} pts
+                  <div className="mt-1 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#0E5A6B]">
+                    {simulando
+                      ? "…"
+                      : `-${resultado?.reduccion_irv_promedio ?? 0} ${t("simulador.pts")}`}
                   </div>
                 </div>
               </div>
 
               <div className="h-72 w-full">
+                {simulando && !resultado ? (
+                  <div className="h-full rounded-xl bg-slate-100 flex items-center justify-center text-xs font-medium text-slate-600 animate-pulse">
+                    {t("simulador.cargandoSimulacion")}
+                  </div>
+                ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
                     data={chartData}
@@ -373,6 +397,7 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
                     />
                   </LineChart>
                 </ResponsiveContainer>
+                )}
               </div>
             </div>
 

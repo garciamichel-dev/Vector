@@ -246,7 +246,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
       setFoto(procesada);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "No se pudo procesar la fotografía."
+        err instanceof Error ? err.message : t("reportar.errorFoto")
       );
     } finally {
       setProcesandoFoto(false);
@@ -285,7 +285,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
         setPaso(4);
       } catch (err) {
         setErrorMsg(
-          err instanceof Error ? err.message : "No se pudo guardar sin conexión."
+          err instanceof Error ? err.message : t("reportar.errorOffline")
         );
       } finally {
         setEnviando(false);
@@ -322,12 +322,12 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
           setPaso(4);
         } catch (idbErr) {
           setErrorMsg(
-            idbErr instanceof Error ? idbErr.message : "No se pudo guardar sin conexión."
+            idbErr instanceof Error ? idbErr.message : t("reportar.errorOffline")
           );
         }
       } else {
         setErrorMsg(
-          err instanceof Error ? err.message : "No se pudo enviar el reporte."
+          err instanceof Error ? err.message : t("reportar.errorEnvio")
         );
       }
     } finally {
@@ -370,8 +370,8 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
                   activo
                     ? "bg-[#0E5A6B] text-white border-[#0E5A6B]"
                     : completado
-                      ? "bg-[#EAF7EF] text-[#165730] border-[#2E9E5B]/40"
-                      : "bg-white text-slate-500 border-slate-200"
+                      ? "bg-[#EAF7EF] text-[#165730] border-[#2E9E5B]/45"
+                      : "bg-white text-slate-700 border-slate-300"
                 }`}
               >
                 {item.label}
@@ -382,7 +382,10 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
       )}
 
       {errorMsg && (
-        <div className="mb-4 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-sm text-rose-800">
+        <div
+          role="alert"
+          className="mb-4 rounded-xl bg-rose-50 border border-rose-300 p-3.5 text-sm font-medium text-rose-900"
+        >
           {errorMsg}
         </div>
       )}
@@ -404,18 +407,18 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               <div className="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3]">
                 <img
                   src={foto.dataUrl}
-                  alt="Vista previa del posible criadero"
+                  alt={t("reportar.fotoAlt")}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                 <span className="font-mono tabular-nums">
-                  {foto.width}×{foto.height} px · EXIF eliminado
+                  {foto.width}×{foto.height} px · {t("reportar.exifEliminado")}
                 </span>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-slate-800 font-semibold hover:bg-slate-50"
                 >
                   <RefreshCw className="w-4 h-4" />
                   {t("reportar.cambiarFoto")}
@@ -427,7 +430,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               type="button"
               disabled={procesandoFoto}
               onClick={() => fileInputRef.current?.click()}
-              className="w-full min-h-[220px] rounded-2xl border-2 border-dashed border-[#0E5A6B]/40 bg-[#0E5A6B]/5 hover:bg-[#0E5A6B]/10 transition-colors flex flex-col items-center justify-center gap-3 p-6 text-center"
+              className="w-full min-h-[220px] rounded-2xl border-2 border-dashed border-[#0E5A6B]/45 bg-[#0E5A6B]/5 hover:bg-[#0E5A6B]/10 transition-colors flex flex-col items-center justify-center gap-3 p-6 text-center"
             >
               <div className="w-14 h-14 rounded-2xl bg-[#0E5A6B] text-white flex items-center justify-center shadow-sm">
                 <Camera className="w-7 h-7" />
@@ -435,7 +438,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               <span className="text-base font-bold text-[#0E5A6B]">
                 {procesandoFoto ? t("app.cargando") : t("reportar.tomarFoto")}
               </span>
-              <span className="text-xs text-slate-600 max-w-sm">
+              <span className="text-xs text-slate-700 max-w-sm">
                 {t("reportar.fotoDesc")}
               </span>
             </button>
@@ -469,14 +472,14 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
             <button
               type="button"
               onClick={obtenerGps}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
             >
               <Crosshair className="w-4 h-4" />
               {t("reportar.usarGps")}
             </button>
           </div>
 
-          {gpsEstado && <p className="text-xs text-amber-700">{gpsEstado}</p>}
+          {gpsEstado && <p className="text-xs font-medium text-amber-800">{gpsEstado}</p>}
 
           <div
             ref={miniMapRef}
@@ -488,11 +491,15 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               <MapPin className="w-4 h-4 text-[#0E5A6B]" />
               <span>{t("reportar.zonaDetectada", { zona: zonaDetectada.nombre })}</span>
             </div>
-            <div className="font-mono text-[11px] text-slate-500 tabular-nums">
-              Pin: {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)} · Pública (~100 m):{" "}
-              {publica.lat_publica.toFixed(3)}, {publica.lng_publica.toFixed(3)}
+            <div className="font-mono text-[11px] text-slate-600 tabular-nums">
+              {t("reportar.coordsDetalle", {
+                lat: coords.lat.toFixed(5),
+                lng: coords.lng.toFixed(5),
+                pubLat: publica.lat_publica.toFixed(3),
+                pubLng: publica.lng_publica.toFixed(3),
+              })}
             </div>
-            <p className="text-slate-600">{t("reportar.ubicacionPrivacidad")}</p>
+            <p className="text-slate-700">{t("reportar.ubicacionPrivacidad")}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
@@ -534,7 +541,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
                   className={`min-h-[96px] p-3 rounded-2xl border flex flex-col items-center justify-center gap-2 text-center transition-all ${
                     seleccionado
                       ? "bg-[#0E5A6B] text-white border-[#0E5A6B] shadow-sm"
-                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100"
                   }`}
                 >
                   {item.icon}
@@ -547,20 +554,24 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label
+              htmlFor="reportar-comentario"
+              className="block text-xs font-semibold text-slate-800 mb-1.5"
+            >
               {t("reportar.comentarioLabel")}
             </label>
             <textarea
+              id="reportar-comentario"
               rows={3}
               maxLength={500}
               value={comentario}
               onChange={(e) => setComentario(e.target.value)}
               placeholder={t("reportar.comentarioPlaceholder")}
-              className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
+              className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
             />
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">
+          <div className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
             <ShieldCheck className="w-4 h-4 text-[#0E5A6B] shrink-0 mt-0.5" />
             <span>{t("reportar.privacidadAviso")}</span>
           </div>
@@ -570,7 +581,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               type="button"
               disabled={enviando}
               onClick={() => setPaso(2)}
-              className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-50 disabled:opacity-50"
+              className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 text-slate-800 text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-50 disabled:opacity-50"
             >
               <ChevronLeft className="w-4 h-4" />
               {t("reportar.atras")}
@@ -581,6 +592,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               onClick={() => void manejarEnvio()}
               className="min-h-[48px] px-4 py-3 rounded-xl bg-[#0E5A6B] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#0b4856] disabled:opacity-60"
             >
+              {enviando && <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />}
               <span>{enviando ? t("reportar.enviando") : t("reportar.enviar")}</span>
             </button>
           </div>

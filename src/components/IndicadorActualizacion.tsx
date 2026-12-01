@@ -1,4 +1,4 @@
-import { Clock, Database, X } from "lucide-react";
+import { AlertCircle, Clock, Database, RefreshCw, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
@@ -6,10 +6,16 @@ import { formatearFechaMerida, formatearTiempoRelativo } from "../utils/fechas";
 
 interface IndicadorActualizacionProps {
   meta: Meta | null;
+  metaError?: boolean;
+  onRetry?: () => void;
 }
 
 /** Indicador superior obligatorio de última actualización en hora de Mérida y panel de Fuentes de datos. */
-export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ meta }) => {
+export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
+  meta,
+  metaError = false,
+  onRetry,
+}) => {
   const { idioma, t } = useI18n();
   const [abierto, setAbierto] = useState(false);
   const [, setTick] = useState(0);
@@ -31,8 +37,32 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ 
   }, [abierto]);
 
   if (!meta) {
+    if (metaError) {
+      return (
+        <div className="inline-flex items-center gap-2 min-h-[40px] px-3 py-1 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{t("app.sinConexionMeta")}</span>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-900 text-white hover:bg-amber-800 text-[11px] font-bold shrink-0"
+            >
+              <RefreshCw className="w-3 h-3" aria-hidden="true" />
+              {t("app.reintentar")}
+            </button>
+          )}
+        </div>
+      );
+    }
     return (
-      <div className="h-9 w-48 rounded-xl bg-slate-100 animate-pulse" aria-hidden="true" />
+      <div
+        className="min-h-[40px] w-full max-w-[260px] rounded-xl bg-slate-100 border border-slate-200 px-3 flex items-center gap-2 animate-pulse"
+        aria-label={t("app.cargando")}
+      >
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0" />
+        <span className="h-3 w-36 rounded bg-slate-200" />
+      </div>
     );
   }
 
@@ -64,31 +94,38 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ 
       <button
         type="button"
         onClick={() => setAbierto((v) => !v)}
-        className="flex items-center gap-2 min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors text-left shadow-2xs max-w-full"
+        className="flex items-center justify-between gap-2 min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition-colors text-left shadow-2xs w-full sm:w-auto max-w-full"
         aria-expanded={abierto}
+        aria-label={`${t("actualizacion.actualizado", { fecha: fechaFormateada })} · ${relativo}. ${t("actualizacion.verFuentes")}`}
       >
-        <span
-          className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-            hayRetraso ? "bg-amber-500" : "bg-[#2E9E5B]"
-          }`}
-          aria-hidden="true"
-        />
-        <span className="text-xs text-slate-700 font-medium truncate">
-          {t("actualizacion.actualizado", { fecha: fechaFormateada })}
-        </span>
-        <span className="text-xs font-mono text-slate-500 whitespace-nowrap shrink-0 tabular-nums">
-          · {relativo}
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+              hayRetraso ? "bg-amber-600" : "bg-[#2E9E5B]"
+            }`}
+            aria-hidden="true"
+          />
+          <span className="hidden sm:inline text-xs text-slate-800 font-semibold truncate">
+            {t("actualizacion.actualizado", { fecha: fechaFormateada })}
+          </span>
+          <span className="sm:hidden text-xs text-slate-800 font-semibold truncate">
+            {t("actualizacion.actualizadoCorto", { fecha: fechaFormateada })}
+          </span>
+        </div>
+        <span className="text-xs font-mono font-bold text-[#0E5A6B] bg-[#0E5A6B]/10 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0 tabular-nums">
+          {relativo}
         </span>
       </button>
 
       {abierto && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-slate-900/20"
+            className="fixed inset-0 z-40 bg-slate-900/25"
             onClick={() => setAbierto(false)}
           />
           <div
             role="dialog"
+            aria-modal="true"
             aria-label={t("actualizacion.fuentesTitulo")}
             className="fixed sm:absolute left-3 right-3 sm:left-0 sm:right-auto top-16 sm:top-12 z-50 sm:w-[460px] max-h-[78vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-xl p-5"
           >
@@ -102,32 +139,32 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ 
               <button
                 type="button"
                 onClick={() => setAbierto(false)}
-                className="min-w-[36px] min-h-[36px] flex items-center justify-center -mr-1.5 -mt-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 -mt-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
                 aria-label={t("app.cerrar")}
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            <p className="mt-2 text-xs text-slate-700 leading-relaxed">
               {t("actualizacion.fuentesResumen")}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-[#0E5A6B]">
+            <p className="mt-1 text-xs font-semibold text-[#0E5A6B]">
               {t("actualizacion.zonaHorariaNota")}
             </p>
 
-            <div className="mt-3.5 divide-y divide-slate-100">
+            <div className="mt-3.5 divide-y divide-slate-200">
               {meta.fuentes.map((fuente) => (
                 <div
                   key={fuente.id}
-                  className="py-2.5 flex items-start justify-between gap-3 text-xs"
+                  className="py-3 flex items-start justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-semibold text-slate-900">
                       {fuente.nombre}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-slate-500 font-mono tabular-nums">
-                      <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-slate-600 font-mono tabular-nums">
+                      <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{formatearFechaMerida(fuente.ultima_actualizacion, idioma)}</span>
                       <span>·</span>
                       <span>{formatearTiempoRelativo(fuente.ultima_actualizacion, idioma)}</span>
@@ -139,8 +176,8 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ 
                         fuente.estado === "al_dia"
                           ? "text-[#165730]"
                           : fuente.estado === "retrasada"
-                            ? "text-amber-700"
-                            : "text-slate-500"
+                            ? "text-amber-800"
+                            : "text-slate-700"
                       }`}
                     >
                       <span
@@ -148,14 +185,14 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({ 
                           fuente.estado === "al_dia"
                             ? "bg-[#2E9E5B]"
                             : fuente.estado === "retrasada"
-                              ? "bg-amber-500"
-                              : "bg-slate-400"
+                              ? "bg-amber-600"
+                              : "bg-slate-500"
                         }`}
                         aria-hidden="true"
                       />
                       <span>{labelEstado(fuente.estado)}</span>
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[11px] text-slate-600">
                       {labelFrecuencia(fuente.frecuencia)}
                     </div>
                   </div>

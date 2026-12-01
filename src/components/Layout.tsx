@@ -22,6 +22,8 @@ interface LayoutProps {
   vista: VistaActiva;
   onChangeVista: (v: VistaActiva) => void;
   meta: Meta | null;
+  metaError?: boolean;
+  onRetryMeta?: () => void;
   authState: AuthState;
   children: React.ReactNode;
 }
@@ -30,6 +32,8 @@ export const Layout: React.FC<LayoutProps> = ({
   vista,
   onChangeVista,
   meta,
+  metaError = false,
+  onRetryMeta,
   authState,
   children,
 }) => {
@@ -50,26 +54,35 @@ export const Layout: React.FC<LayoutProps> = ({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div
+      className={`${
+        vista === "mapa" ? "h-[100dvh] overflow-hidden" : "min-h-[100dvh]"
+      } flex flex-col bg-slate-50 text-slate-900`}
+    >
       {/* Barra superior compacta */}
-      <header className="sticky top-0 z-40 h-14 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 h-14 shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => onChangeVista("mapa")}
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A6B] rounded-lg"
+            aria-label={t("app.nombre")}
+            className="min-h-[44px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A6B] rounded-lg"
           >
             <LogoVigiVector />
           </button>
 
           <div className="hidden lg:block min-w-0">
-            <IndicadorActualizacion meta={meta} />
+            <IndicadorActualizacion
+              meta={meta}
+              metaError={metaError}
+              onRetry={onRetryMeta}
+            />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {mockMode && (
-            <span className="hidden xl:inline-block text-[11px] font-mono font-semibold tracking-wide text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg whitespace-nowrap">
+            <span className="hidden xl:inline-block text-[11px] font-mono font-semibold tracking-wide text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-1 rounded-lg whitespace-nowrap">
               {t("app.demoBadge")}
             </span>
           )}
@@ -77,18 +90,19 @@ export const Layout: React.FC<LayoutProps> = ({
           {/* Selector de idioma ES / EN / MAYA */}
           <div
             role="group"
-            aria-label="Idioma"
-            className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200"
+            aria-label={t("idioma.selectorLabel")}
+            className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300"
           >
             {idiomas.map((lang) => (
               <button
                 key={lang.id}
                 type="button"
                 onClick={() => setIdioma(lang.id)}
-                className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                aria-pressed={idioma === lang.id}
+                className={`min-h-[40px] sm:min-h-[36px] px-2.5 py-1 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                   idioma === lang.id
                     ? "bg-white text-[#0E5A6B] shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
               >
                 {lang.label}
@@ -99,26 +113,42 @@ export const Layout: React.FC<LayoutProps> = ({
           <PWAInstallButton />
 
           {authState.user && (
-            <button
-              type="button"
-              onClick={() => void cerrarSesion()}
-              title={t("auth.cerrarSesion")}
-              className="hidden md:inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-            >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="max-w-[110px] truncate">{authState.perfil?.nombre ?? authState.user.email}</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => void cerrarSesion()}
+                title={t("auth.cerrarSesion")}
+                aria-label={t("auth.cerrarSesion")}
+                className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => void cerrarSesion()}
+                title={t("auth.cerrarSesion")}
+                aria-label={t("auth.cerrarSesion")}
+                className="hidden md:inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="max-w-[110px] truncate">{authState.perfil?.nombre ?? authState.user.email}</span>
+              </button>
+            </>
           )}
         </div>
       </header>
 
       {/* Franja móvil compacta de actualización + etiqueta demo */}
-      <div className="lg:hidden bg-white border-b border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 z-30">
+      <div className="lg:hidden shrink-0 bg-white border-b border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 z-30">
         <div className="min-w-0 flex-1">
-          <IndicadorActualizacion meta={meta} />
+          <IndicadorActualizacion
+            meta={meta}
+            metaError={metaError}
+            onRetry={onRetryMeta}
+          />
         </div>
         {mockMode && (
-          <span className="text-[10px] font-mono font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
+          <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-50 border border-amber-300 px-2 py-1 rounded-md whitespace-nowrap shrink-0">
             {t("app.demoBadge")}
           </span>
         )}
@@ -126,7 +156,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       {/* Aviso breve de traducción al maya pendiente de revisión */}
       {idioma === "yua" && (
-        <div className="bg-[#0E5A6B]/10 border-b border-[#0E5A6B]/20 px-4 py-1 text-center text-[11px] font-medium text-[#0E5A6B]">
+        <div className="shrink-0 bg-[#0E5A6B]/10 border-b border-[#0E5A6B]/20 px-4 py-1 text-center text-[11px] font-semibold text-[#0E5A6B]">
           {t("idioma.notaMaya")}
         </div>
       )}
@@ -134,7 +164,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Cuerpo principal con barra lateral en escritorio */}
       <div className="flex-1 flex min-h-0 relative">
         <aside className="hidden md:flex flex-col justify-between w-56 shrink-0 bg-white border-r border-slate-200 p-3 z-20">
-          <nav className="space-y-1" aria-label="Navegación principal">
+          <nav className="space-y-1" aria-label={t("nav.principalLabel")}>
             {navItems.map((item) => {
               const activo = vista === item.id;
               return (
@@ -142,6 +172,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onChangeVista(item.id)}
+                  aria-current={activo ? "page" : undefined}
                   className={`w-full min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap ${
                     activo
                       ? "bg-[#0E5A6B] text-white shadow-xs"
@@ -155,22 +186,26 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          <footer className="pt-4 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5 px-1">
+          <footer className="pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-1.5 px-1">
             <p className="leading-snug">{t("app.avisoLegal")}</p>
-            <p className="font-mono text-slate-400">
-              VigiVector {t("app.version", { version: APP_VERSION })}
+            <p className="font-mono text-slate-600 font-semibold">
+              {t("app.nombre")} {t("app.version", { version: APP_VERSION })}
             </p>
           </footer>
         </aside>
 
-        <main className="flex-1 min-w-0 relative pb-16 md:pb-0">
+        <main
+          className={`flex-1 min-w-0 min-h-0 relative pb-16 md:pb-0 ${
+            vista === "mapa" ? "flex flex-col" : ""
+          }`}
+        >
           {children}
         </main>
       </div>
 
-      {/* Navegación inferior en móvil (Mapa · Reportar · Tablero) */}
+      {/* Navegación inferior en móvil */}
       <nav
-        aria-label="Navegación móvil"
+        aria-label={t("nav.movilLabel")}
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 items-center"
       >
         {navItems.map((item) => {
@@ -180,10 +215,17 @@ export const Layout: React.FC<LayoutProps> = ({
               key={item.id}
               type="button"
               onClick={() => onChangeVista(item.id)}
-              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
-                activo ? "text-[#0E5A6B]" : "text-slate-500"
+              aria-current={activo ? "page" : undefined}
+              className={`relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition-colors ${
+                activo ? "text-[#0E5A6B]" : "text-slate-600 hover:text-slate-900"
               }`}
             >
+              {activo && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-4 h-0.5 rounded-full bg-[#0E5A6B]"
+                />
+              )}
               {item.icon}
               <span className="truncate max-w-[78px]">{item.label}</span>
             </button>

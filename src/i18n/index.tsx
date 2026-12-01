@@ -76,6 +76,24 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
+export function traducirEstatico(
+  clave: string,
+  vars?: Record<string, string | number>
+): string {
+  let lang: Idioma = "es";
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "es" || saved === "en" || saved === "yua") {
+      lang = saved;
+    }
+  } catch {
+    // Sin acceso a localStorage
+  }
+  const seleccionado = buscarClave(DICCIONARIOS[lang], clave);
+  const respaldo = seleccionado ?? buscarClave(DICCIONARIOS.es, clave) ?? clave;
+  return interpolar(respaldo, vars);
+}
+
 export function useI18n(): I18nContextValue {
   const ctx = useContext(I18nContext);
   if (!ctx) {
