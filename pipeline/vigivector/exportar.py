@@ -70,7 +70,7 @@ def _colonias_base() -> pd.DataFrame:
         for i, g in enumerate(geoms):
             if i not in asignados and ruta_col.exists() and len(col):
                 d = ((col["lon"] - g.centroid.x) ** 2 + (col["lat"] - g.centroid.y) ** 2) ** 0.5
-                if d.min() < 0.004:
+                if d.min() < 0.012:  # ~1.2 km
                     asignados[i] = col.loc[d.idxmin(), "nombre"]
         for i, n in asignados.items():
             ag.loc[i, "nombre"] = f"{n} (AGEB {ag.loc[i, 'ageb']})"
@@ -189,7 +189,7 @@ def ejecutar() -> None:
         ventana[f"irv_h{h}"] = modelos[h].irv(ventana)
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
-    ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].shift(1)
+    ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill()
 
     colonias = _colonias_base()
     salida = config.SALIDA_WEB

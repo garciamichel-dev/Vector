@@ -28,7 +28,8 @@ REZAGO_CASOS = 2
 HORIZONTES = (0, 1, 2, 3)
 
 GRUPOS = {
-    "casos": ["inc_l2", "inc_l3", "inc_l4", "inc_4s", "inc_tend", "vec_inc_l2", "vec_inc_4s", "casos_4s_log"],
+    "casos": ["inc_l2", "inc_l3", "inc_l4", "inc_4s", "inc_tend", "vec_inc_l2", "vec_inc_4s", "casos_4s_log",
+              "razon_umbral_l2", "razon_umbral_4s", "log_umbral"],
     "clima": ["lluvia_2s", "lluvia_l2_4s", "lluvia_l6_4s", "dias_lluvia_4s", "t_media_4s", "t_min_4s",
               "dias_optimos_4s", "hr_media_4s", "lluvia_max_4s", "sen_sem", "cos_sem"],
     "estructura": ["log_poblacion", "log_densidad", "pct_sin_agua_dentro", "pct_tinaco", "pct_sin_drenaje",
@@ -78,8 +79,15 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
     p = pd.DataFrame(index=idx).reset_index().merge(base, on="municipio_id", how="left")
 
     p = p.merge(casos, on=["municipio_id", "semana"], how="left")
-    ultima_semana_casos = casos["semana"].max()
-    p["casos"] = p["casos"].fillna(0).where(p["semana"] <= ultima_semana_casos)
+    # Semanas sin datos completos: las últimas 2 semanas antes de cada corte anual de la DGE
+    # (los casos de fin de año llegan después y no aparecen en la base de ese año).
+    p["casos"] = p["casos"].fillna(0)
+    cortes = json.loads((config.PROCESADOS / "dge_fuentes.json").read_text())
+    for anio, info in cortes.items():
+        limite = pd.Timestamp(info["corte"]) - pd.Timedelta(days=14)
+        incompletas = (p["semana"].dt.year == int(anio)) & (p["semana"] > limite)
+        p.loc[incompletas, "casos"] = np.nan
+    p.loc[p["semana"] > casos["semana"].max(), "casos"] = np.nan
     p = p.merge(clima, on=["municipio_id", "semana"], how="left")
     if lluvia is not None:
         p = p.merge(lluvia[["municipio_id", "semana", "lluvia_mm", "lluvia_max_dia", "dias_lluvia"]],
@@ -91,7 +99,11 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
 
     g = p.groupby("municipio_id", sort=False)
     pob = p["poblacion"].clip(lower=100)
-    p["inc"] = p["casos"] / pob * 1e5
+    # Para las variables, los huecos de fin de año se rellenan con la última semana conocida
+    # (los objetivos sí quedan vacíos). Después de la última semana publicada no se rellena.
+    ultima = casos["semana"].max()
+    p["casos_var"] = g["casos"].ffill(limit=3).where(p["semana"] <= ultima)
+    p["inc"] = p["casos_var"] / pob * 1e5
 
     def rez(col, k):
         return g[col].shift(k)
@@ -106,7 +118,7 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
         p[f"inc_l{k}"] = rez("inc", k)
     p["inc_4s"] = suma("inc", 4, REZAGO_CASOS)
     p["inc_tend"] = p["inc_l2"] - p["inc_l5"]
-    p["casos_4s_log"] = np.log1p(suma("casos", 4, REZAGO_CASOS))
+    p["casos_4s_log"] = np.log1p(suma("casos_var", 4, REZAGO_CASOS))
 
     # Rezago espacial: incidencia media de municipios vecinos
     vec = vecinos()
@@ -155,4 +167,9 @@ def etiquetar(p: pd.DataFrame, hasta_anio: int) -> pd.DataFrame:
         y = (p[f"casos_h{h}"] >= p["umbral_brote"]).astype(float)
         p[f"y_h{h}"] = y.where(p[f"casos_h{h}"].notna())
     p["brote"] = (p["casos"] >= p["umbral_brote"]).astype(float).where(p["casos"].notna())
+    # Casos recientes relativos al umbral propio del municipio (¿qué tan cerca está de un brote?)
+    g = p.groupby("municipio_id", sort=False)["casos_var"]
+    p["razon_umbral_l2"] = g.shift(2) / p["umbral_brote"]
+    p["razon_umbral_4s"] = g.transform(lambda x: x.shift(2).rolling(4, min_periods=2).mean()) / p["umbral_brote"]
+    p["log_umbral"] = np.log1p(p["umbral_brote"])
     return p

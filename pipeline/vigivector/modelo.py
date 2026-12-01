@@ -6,7 +6,12 @@ Esquema de validación (sin fuga de información):
   prueba:        semanas objetivo de ANIO_PRUEBA (el modelo nunca las vio)
   2026:          validación en vivo (se reporta aparte; los datos más recientes están incompletos)
 
-El IRV (0-100) es la probabilidad calibrada de brote × 100.
+El IRV (0-100) es una escala de riesgo anclada a puntos de operación medidos en el año de
+calibración (los brotes de ese año que el modelo habría detectado):
+  IRV 25 (amarillo, vigilancia)  → umbral que detecta el 95 % de las semanas de brote
+  IRV 50 (naranja, precaución)   → umbral que detecta el 80 %  ← "alerta" en el backtesting
+  IRV 70 (rojo, alerta)          → umbral que detecta el 50 % (los casos más claros)
+Así los colores significan lo mismo cada año, aunque cambie la proporción de brotes.
 """
 from __future__ import annotations
 
@@ -17,7 +22,6 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import r2_score, roc_auc_score
 
 from . import config
@@ -28,7 +32,8 @@ log = logging.getLogger("vigivector.modelo")
 PARAMS_CLF = dict(n_estimators=400, max_depth=4, learning_rate=0.04, subsample=0.8, colsample_bytree=0.8,
                   min_child_weight=5, reg_lambda=2.0, eval_metric="logloss", tree_method="hist", n_jobs=4)
 PARAMS_REG = dict(n_estimators=400, max_depth=4, learning_rate=0.04, subsample=0.8, colsample_bytree=0.8,
-                  min_child_weight=5, objective="count:poisson", tree_method="hist", n_jobs=4)
+                  min_child_weight=5, objective="reg:squarederror", tree_method="hist", n_jobs=4)
+SENSIBILIDAD_ANCLAS = {25: 0.95, 50: 0.80, 70: 0.50}
 UMBRAL_ALERTA = 50  # IRV >= 50 (naranja o rojo) se considera alerta emitida
 
 
@@ -36,14 +41,15 @@ UMBRAL_ALERTA = 50  # IRV >= 50 (naranja o rojo) se considera alerta emitida
 class ModeloHorizonte:
     h: int
     clf: xgb.XGBClassifier
-    iso: IsotonicRegression
+    anclas: np.ndarray   # probabilidades que corresponden a IRV 0, 25, 50, 70, 100
     reg: xgb.XGBRegressor
 
     def irv(self, X: pd.DataFrame) -> np.ndarray:
-        return 100 * self.iso.predict(self.clf.predict_proba(X[VARIABLES])[:, 1])
+        prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
+        return np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
 
     def casos(self, X: pd.DataFrame) -> np.ndarray:
-        return self.reg.predict(X[VARIABLES])
+        return np.clip(np.expm1(self.reg.predict(X[VARIABLES])), 0, None)
 
     def componentes(self, X: pd.DataFrame) -> pd.DataFrame:
         """Aporte de cada grupo (clima, casos, estructura) en escala 0-100 (50 = neutro)."""
@@ -60,11 +66,18 @@ def _ajustar(df: pd.DataFrame, h: int, calib: pd.DataFrame) -> ModeloHorizonte:
     pos = max(1.0, (y == 0).sum() / max(1, (y == 1).sum()))
     clf = xgb.XGBClassifier(**PARAMS_CLF, scale_pos_weight=min(pos, 20))
     clf.fit(df[VARIABLES], y)
-    iso = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1)
-    iso.fit(clf.predict_proba(calib[VARIABLES])[:, 1], calib[f"y_h{h}"])
+    # Puntos de operación: percentiles de la probabilidad entre las semanas de brote del año de calibración
+    p_pos = clf.predict_proba(calib.loc[calib[f"y_h{h}"] == 1, VARIABLES])[:, 1]
+    if len(p_pos) < 5:  # sin brotes suficientes para calibrar: usar los de entrenamiento
+        p_pos = clf.predict_proba(df.loc[y == 1, VARIABLES])[:, 1]
+    a = [np.quantile(p_pos, 1 - SENSIBILIDAD_ANCLAS[k]) for k in (25, 50, 70)]
+    anclas = [0.0]
+    for v in a:
+        anclas.append(max(v, anclas[-1] + 1e-6))
+    anclas.append(max(1.0, anclas[-1] + 1e-6))
     reg = xgb.XGBRegressor(**PARAMS_REG)
-    reg.fit(df[VARIABLES], df[f"casos_h{h}"])
-    return ModeloHorizonte(h, clf, iso, reg)
+    reg.fit(df[VARIABLES], np.log1p(df[f"casos_h{h}"]))
+    return ModeloHorizonte(h, clf, np.array(anclas), reg)
 
 
 def _anio_objetivo(p: pd.DataFrame, h: int) -> pd.Series:
@@ -105,8 +118,11 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
         btp, bfn = int((base & (y == 1)).sum()), int((~base & (y == 1)).sum())
         bfp, btn = int((base & (y == 0)).sum()), int((~base & (y == 0)).sum())
         pred = m.casos(sel)
+        rojo = irv >= 70
         res["horizontes"][str(h)] = {
             "dias": 7 * h,
+            "rojo_sensibilidad": round(int((rojo & (y == 1)).sum()) / max(1, int(y.sum())), 3),
+            "rojo_precision": round(int((rojo & (y == 1)).sum()) / max(1, int(rojo.sum())), 3),
             "filas": int(len(sel)),
             "semanas_brote": int(y.sum()),
             "auc": round(float(roc_auc_score(y, irv)), 3) if 0 < y.sum() < len(y) else None,
