@@ -12,8 +12,8 @@
     "detalle": ""
   },
   "dge": {
-    "ultimo_intento": "2026-12-01T16:56:11-06:00",
-    "ultima_actualizacion": "2026-12-01T16:56:11-06:00",
+    "ultimo_intento": "2026-12-01T17:03:58-06:00",
+    "ultima_actualizacion": "2026-12-01T17:03:58-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -24,9 +24,9 @@
     "detalle": ""
   },
   "imerg": {
-    "ultimo_intento": "2026-12-01T17:02:00-06:00",
+    "ultimo_intento": "2026-12-01T17:19:20-06:00",
     "ultima_actualizacion": null,
     "ok": false,
-    "detalle": ", 0, 0, 0\nprecipitation.precipitation[precipitation.time=14605][precipitation.lon=-92.45], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.11, 0, 0.045, 0.185, 0.155, 0, 0, 0, 0, 0, 0, 0, 0.035, 0.155, 0.095, 0.44, 0.19, 0.11, 0.11, 0.075, 0.05, 0.01, 0, 0, 0, 0, 0.005, 0.005, 0.005, 0, 0.005, 0.005, 0, 0.01, 0.015, 0.005\nprecipitation.precipitation[precipitation.time=14605][precipitation.lon=-92.35], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.16, 0.24, 0.035, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.035, 0.03, 0.025, 0.095, 0.1, 0.085, 0."
+    "detalle": "HTTPError: 401 Client Error: Unauthorized for url: https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDF.07/2022/03/3B-DAY.MS.MRG.3IMERG.20220324-S000000-E235959.V07B.nc4.ascii?precipitation%5B0:0%5D%5B873:934%5D%5B1076:1120%5D"
   }
 }
