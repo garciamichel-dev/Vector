@@ -46,6 +46,13 @@ _FILA = re.compile(r"^(?:[\w.]*)?((?:\[\d+\])+),\s*(.*)$")
 
 class _Cliente:
     def __init__(self):
+        self._nueva_sesion()
+        self._candado = threading.Lock()
+        self.version: dict[str, str] = {}
+        self.orden_lon_lat: bool | None = None
+        self.fallidos = 0
+
+    def _nueva_sesion(self) -> None:
         import earthaccess
         earthaccess.login(strategy="environment")
         self.s = earthaccess.get_requests_https_session()
@@ -53,9 +60,6 @@ class _Cliente:
         from urllib3.util.retry import Retry
         reintento = Retry(total=6, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",))
         self.s.mount("https://", HTTPAdapter(max_retries=reintento, pool_maxsize=8))
-        self._candado = threading.Lock()
-        self.version: dict[str, str] = {}
-        self.orden_lon_lat: bool | None = None
 
     def _url(self, producto: str, d: dt.date, version: str) -> str:
         carpeta, archivo = PRODUCTOS[producto]
@@ -81,6 +85,22 @@ class _Cliente:
         raise RuntimeError(f"No se encontró IMERG {producto} para {d}. ¿Autorizaste GES DISC en Earthdata?")
 
     def dia(self, producto: str, d: dt.date) -> np.ndarray | None:
+        """Como _dia, pero un día que falla no detiene la descarga: se reintenta en la próxima corrida."""
+        for intento in range(2):
+            try:
+                return self._dia(producto, d)
+            except Exception as e:
+                if "401" in str(e) and intento == 0:
+                    with self._candado:
+                        log.info("IMERG: sesión de Earthdata expirada, renovando")
+                        self._nueva_sesion()
+                    continue
+                self.fallidos += 1
+                log.warning("IMERG %s %s falló: %s", producto, d, str(e)[:200])
+                return None
+        return None
+
+    def _dia(self, producto: str, d: dt.date) -> np.ndarray | None:
         """Matriz [lat, lon] de lluvia (mm/día) para la caja de la Península."""
         self._detectar(producto, d)
         if self.orden_lon_lat is False:
@@ -163,6 +183,8 @@ def ejecutar(hoy: dt.date | None = None) -> None:
                 dias.setdefault(d, (a, "late"))  # Final tiene prioridad
         mes = (mes.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
 
+    if cliente.fallidos:
+        log.warning("IMERG: %d días fallaron y se reintentarán en la próxima corrida", cliente.fallidos)
     celdas = _celdas_por_municipio()
     filas = []
     for d, (a, prod) in sorted(dias.items()):
