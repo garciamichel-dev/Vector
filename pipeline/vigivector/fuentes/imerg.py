@@ -1,0 +1,167 @@
+"""NASA GPM IMERG: lluvia diaria satelital (~10 km) recortada a la Península vía OPeNDAP.
+
+Requiere cuenta NASA Earthdata (variables EARTHDATA_USERNAME / EARTHDATA_PASSWORD) y la
+aplicación "NASA GESDISC DATA ARCHIVE" autorizada en el perfil de Earthdata.
+
+- Historia: producto Final (GPM_3IMERGDF, latencia ~3.5 meses, mejor calidad).
+- Últimos meses: producto Late (GPM_3IMERGDL, latencia ~14 h).
+
+Salida: data/processed/lluvia_semanal.csv (municipio_id, semana, lluvia_mm, lluvia_max_dia, dias_lluvia, producto)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import pandas as pd
+from shapely.geometry import Point, shape
+
+from .. import config
+
+log = logging.getLogger("vigivector.imerg")
+
+OPENDAP = "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3"
+PRODUCTOS = {
+    "final": ("GPM_3IMERGDF.07", "3B-DAY.MS.MRG.3IMERG.{d:%Y%m%d}-S000000-E235959.{v}.nc4"),
+    "late": ("GPM_3IMERGDL.07", "3B-DAY-L.MS.MRG.3IMERG.{d:%Y%m%d}-S000000-E235959.{v}.nc4"),
+}
+VERSIONES = ("V07B", "V07C", "V07A")
+LATENCIA_FINAL_DIAS = 110
+
+# Índices de la malla global 0.1°: centro de celda = -179.95 + 0.1·i (lon), -89.95 + 0.1·j (lat)
+I0 = int(round((config.BBOX["lon_min"] + 179.95) / 0.1))
+I1 = int(round((config.BBOX["lon_max"] + 179.95) / 0.1))
+J0 = int(round((config.BBOX["lat_min"] + 89.95) / 0.1))
+J1 = int(round((config.BBOX["lat_max"] + 89.95) / 0.1))
+LONS = -179.95 + 0.1 * np.arange(I0, I1 + 1)
+LATS = -89.95 + 0.1 * np.arange(J0, J1 + 1)
+
+_FILA = re.compile(r"^(?:[\w.]*)?((?:\[\d+\])+),\s*(.*)$")
+
+
+class _Cliente:
+    def __init__(self):
+        import earthaccess
+        earthaccess.login(strategy="environment")
+        self.s = earthaccess.get_requests_https_session()
+        self.version: dict[str, str] = {}
+        self.orden_lon_lat: bool | None = None
+
+    def _url(self, producto: str, d: dt.date, version: str) -> str:
+        carpeta, archivo = PRODUCTOS[producto]
+        return f"{OPENDAP}/{carpeta}/{d:%Y}/{d:%m}/{archivo.format(d=d, v=version)}"
+
+    def _detectar(self, producto: str, d: dt.date) -> None:
+        """Encuentra la versión publicada y el orden de dimensiones (lee el .dds una vez)."""
+        if producto in self.version:
+            return
+        for v in VERSIONES:
+            r = self.s.get(self._url(producto, d, v) + ".dds", timeout=120)
+            if r.status_code == 200:
+                self.version[producto] = v
+                m = re.search(r"precipitation\[(\w+) = \d+\]\[(\w+) = \d+\]\[(\w+) = \d+\]", r.text)
+                if m:
+                    self.orden_lon_lat = m.group(2) == "lon"
+                log.info("IMERG %s versión %s; dims %s", producto, v, m.groups() if m else r.text[:200])
+                return
+            log.info("IMERG %s %s → HTTP %s", producto, v, r.status_code)
+        raise RuntimeError(f"No se encontró IMERG {producto} para {d}. ¿Autorizaste GES DISC en Earthdata?")
+
+    def dia(self, producto: str, d: dt.date) -> np.ndarray | None:
+        """Matriz [lat, lon] de lluvia (mm/día) para la caja de la Península."""
+        self._detectar(producto, d)
+        if self.orden_lon_lat is False:
+            sub = f"[0:0][{J0}:{J1}][{I0}:{I1}]"
+        else:
+            sub = f"[0:0][{I0}:{I1}][{J0}:{J1}]"
+        url = self._url(producto, d, self.version[producto]) + ".ascii?precipitation" + sub
+        r = self.s.get(url, timeout=120)
+        if r.status_code == 404:
+            return None
+        r.raise_for_status()
+        filas = []
+        for linea in r.text.splitlines():
+            m = _FILA.match(linea.strip())
+            if m and m.group(1).count("[") >= 2:
+                filas.append([float(x) for x in m.group(2).split(",")])
+        a = np.array(filas, dtype=float)
+        if self.orden_lon_lat is not False:
+            a = a.T  # (lon, lat) → (lat, lon)
+        if a.shape != (len(LATS), len(LONS)):
+            raise ValueError(f"Forma inesperada {a.shape} en {url}")
+        a[a < 0] = np.nan
+        return a
+
+
+def _mes(cliente: _Cliente, producto: str, anio: int, mes: int, hasta: dt.date) -> dict:
+    """Descarga (o lee de caché) todos los días disponibles de un mes."""
+    cache = config.CACHE / "imerg" / f"{producto}_{anio}{mes:02d}.npz"
+    previos = {}
+    if cache.exists():
+        z = np.load(cache)
+        previos = {dt.date.fromisoformat(k): z[k] for k in z.files}
+    dias = [dt.date(anio, mes, 1) + dt.timedelta(n) for n in range(31)]
+    dias = [d for d in dias if d.month == mes and d <= hasta and d not in previos]
+    if dias:
+        with ThreadPoolExecutor(8) as ex:
+            for d, a in zip(dias, ex.map(lambda d: cliente.dia(producto, d), dias)):
+                if a is not None:
+                    previos[d] = a
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(cache, **{d.isoformat(): a for d, a in previos.items()})
+        log.info("IMERG %s %d-%02d: %d días", producto, anio, mes, len(previos))
+    return previos
+
+
+def _celdas_por_municipio() -> dict[str, list[tuple[int, int]]]:
+    munis = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
+    mal_lon, mal_lat = np.meshgrid(LONS, LATS)
+    salida = {}
+    for f in munis:
+        g = shape(f["geometry"])
+        minx, miny, maxx, maxy = g.bounds
+        cand = np.argwhere((mal_lon >= minx) & (mal_lon <= maxx) & (mal_lat >= miny) & (mal_lat <= maxy))
+        dentro = [(int(j), int(i)) for j, i in cand if g.contains(Point(LONS[i], LATS[j]))]
+        if not dentro:  # municipio más chico que una celda: la celda más cercana
+            p = f["properties"]
+            dentro = [(int(np.abs(LATS - p["lat"]).argmin()), int(np.abs(LONS - p["lon"]).argmin()))]
+        salida[f["properties"]["id"]] = dentro
+    return salida
+
+
+def ejecutar(hoy: dt.date | None = None) -> None:
+    hoy = hoy or dt.date.today()
+    cliente = _Cliente()
+    corte_final = hoy - dt.timedelta(days=LATENCIA_FINAL_DIAS)
+    dias: dict[dt.date, tuple[np.ndarray, str]] = {}
+    mes = dt.date(config.ANIO_INICIO, 1, 1)
+    while mes <= hoy:
+        if mes <= corte_final:
+            for d, a in _mes(cliente, "final", mes.year, mes.month, hoy).items():
+                dias[d] = (a, "final")
+        fin_mes = (mes.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+        if fin_mes > corte_final - dt.timedelta(days=31):
+            for d, a in _mes(cliente, "late", mes.year, mes.month, hoy - dt.timedelta(days=1)).items():
+                dias.setdefault(d, (a, "late"))  # Final tiene prioridad
+        mes = (mes.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+
+    celdas = _celdas_por_municipio()
+    filas = []
+    for d, (a, prod) in sorted(dias.items()):
+        for mid, cs in celdas.items():
+            vals = [a[j, i] for j, i in cs]
+            filas.append((mid, d, float(np.nanmean(vals)) if np.isfinite(vals).any() else np.nan, prod))
+    diario = pd.DataFrame(filas, columns=["municipio_id", "fecha", "lluvia", "producto"])
+    diario["fecha"] = pd.to_datetime(diario["fecha"])
+    diario["semana"] = (diario["fecha"] - pd.to_timedelta((diario["fecha"].dt.dayofweek + 1) % 7, unit="D")).dt.date
+    sem = diario.groupby(["municipio_id", "semana"]).agg(
+        lluvia_mm=("lluvia", "sum"), lluvia_max_dia=("lluvia", "max"),
+        dias_lluvia=("lluvia", lambda x: int((x > 1).sum())), dias_imerg=("lluvia", "count"),
+        producto=("producto", lambda x: "late" if (x == "late").any() else "final"),
+    ).reset_index()
+    sem.round(2).to_csv(config.PROCESADOS / "lluvia_semanal.csv", index=False)
+    log.info("lluvia_semanal.csv: %d filas; último día %s", len(sem), max(dias))

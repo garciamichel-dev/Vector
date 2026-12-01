@@ -1,0 +1,122 @@
+"""Secretaría de Salud (DGE/SINAVE): datos abiertos de dengue por caso.
+
+La DGE publica cada semana una base nacional (un renglón por caso). Para cada año tomamos
+la última base publicada de ese año (la más completa) y para el año en curso la más reciente.
+Filtramos la Península, descartamos casos "descartados" y contamos casos por municipio de
+residencia y semana epidemiológica (domingo a sábado) según fecha de inicio de síntomas.
+
+Salida: data/processed/casos_semanales.csv  (municipio_id, semana, casos)
+        data/processed/dge_fuentes.json     (qué archivo se usó por año y su fecha de corte)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import io
+import json
+import logging
+import zipfile
+
+import pandas as pd
+
+from .. import config
+from ..red import descargar, existe, sesion
+
+log = logging.getLogger("vigivector.dge")
+
+BASE = "https://datosabiertos.salud.gob.mx/gobmx/salud/datos_abiertos/etv"
+ACTUAL = [f"{BASE}/datos_abiertos_dengue.zip", f"{BASE}/datos_abiertos_dengue.csv.zip"]
+
+
+def _url_historico(fecha: dt.date) -> str:
+    return f"{BASE}/historicos/{fecha.year}/datos_abiertos_dengue_{fecha:%d%m%y}.zip"
+
+
+def _buscar_ultima(s, anio: int, hasta: dt.date) -> tuple[str, dt.date] | None:
+    """Recorre hacia atrás desde 'hasta' buscando la última base publicada del año."""
+    d = hasta
+    while d.year == anio and (hasta - d).days <= 70:
+        url = _url_historico(d)
+        if existe(s, url):
+            return url, d
+        d -= dt.timedelta(days=1)
+    return None
+
+
+def _columna(cols, *candidatas):
+    mapa = {c.upper().strip(): c for c in cols}
+    for c in candidatas:
+        if c in mapa:
+            return mapa[c]
+    raise KeyError(f"Ninguna de {candidatas} en columnas {list(cols)[:40]}")
+
+
+def _leer(zip_path) -> pd.DataFrame:
+    with zipfile.ZipFile(zip_path) as z:
+        nombre = [n for n in z.namelist() if n.lower().endswith(".csv")][0]
+        crudo = z.read(nombre)
+    for cod in ("utf-8-sig", "latin-1"):
+        try:
+            cab = pd.read_csv(io.BytesIO(crudo), nrows=0, encoding=cod).columns
+            break
+        except UnicodeDecodeError:
+            continue
+    c_ent = _columna(cab, "ENTIDAD_RES")
+    c_mun = _columna(cab, "MUNICIPIO_RES")
+    c_fec = _columna(cab, "FECHA_SIGN_SINTOMAS", "FECHA_INICIO_SINTOMAS")
+    c_est = _columna(cab, "ESTATUS_CASO")
+    c_id = next((c for c in cab if c.upper() == "ID_REGISTRO"), None)
+    usar = [c for c in (c_id, c_ent, c_mun, c_fec, c_est) if c]
+    log.info("  %s: columnas usadas %s", zip_path.name, usar)
+    partes = []
+    for trozo in pd.read_csv(io.BytesIO(crudo), usecols=usar, dtype=str, encoding=cod, chunksize=500_000):
+        trozo[c_ent] = trozo[c_ent].str.strip().str.zfill(2)
+        partes.append(trozo[trozo[c_ent].isin(config.ENTIDADES)])
+    df = pd.concat(partes).rename(columns={c_ent: "ent", c_mun: "mun", c_fec: "fecha", c_est: "estatus"})
+    if c_id:
+        df = df.rename(columns={c_id: "id_registro"})
+    log.info("  valores ESTATUS_CASO: %s", df["estatus"].value_counts().to_dict())
+    return df
+
+
+def ejecutar(hoy: dt.date | None = None) -> None:
+    s = sesion()
+    hoy = hoy or dt.date.today()
+    fuentes, tablas = {}, []
+    for anio in range(config.ANIO_INICIO, hoy.year + 1):
+        hasta = min(dt.date(anio, 12, 31), hoy)
+        hallado = _buscar_ultima(s, anio, hasta)
+        if hallado is None and anio == hoy.year:
+            for url in ACTUAL:
+                if existe(s, url):
+                    hallado = (url, hoy)
+                    break
+        if hallado is None:
+            log.warning("Sin base de dengue para %s", anio)
+            continue
+        url, corte = hallado
+        # Años cerrados se cachean para siempre; el año en curso se renueva con cada corte
+        destino = config.CACHE / "dge" / f"dengue_{corte:%Y%m%d}.zip"
+        descargar(s, url, destino)
+        df = _leer(destino)
+        df["anio_base"] = anio
+        tablas.append(df)
+        fuentes[str(anio)] = {"url": url, "corte": corte.isoformat(), "casos_peninsula": int(len(df))}
+
+    todo = pd.concat(tablas, ignore_index=True)
+    if "id_registro" in todo:  # una base puede traer casos del año anterior; nos quedamos con la más reciente
+        todo = todo.sort_values("anio_base").drop_duplicates("id_registro", keep="last")
+    todo["estatus"] = todo["estatus"].str.strip()
+    # Catálogo DGE: 1 = probable, 2 = confirmado, 3 = descartado; se excluyen descartados
+    todo = todo[todo["estatus"] != "3"]
+    muestra = todo["fecha"].dropna().astype(str).head(50)
+    dia_primero = bool(muestra.str.contains("/").any())
+    todo["fecha"] = pd.to_datetime(todo["fecha"], errors="coerce", dayfirst=dia_primero)
+    todo = todo.dropna(subset=["fecha"])
+    # Semana epidemiológica: domingo a sábado; la etiquetamos con su domingo de inicio
+    todo["semana"] = (todo["fecha"] - pd.to_timedelta((todo["fecha"].dt.dayofweek + 1) % 7, unit="D")).dt.date
+    todo["municipio_id"] = todo["ent"] + todo["mun"].str.strip().str.zfill(3)
+    semanal = todo.groupby(["municipio_id", "semana"]).size().rename("casos").reset_index()
+    semanal = semanal[semanal["semana"] >= dt.date(config.ANIO_INICIO, 1, 1)]
+    semanal.to_csv(config.PROCESADOS / "casos_semanales.csv", index=False)
+    (config.PROCESADOS / "dge_fuentes.json").write_text(json.dumps(fuentes, indent=2, ensure_ascii=False))
+    log.info("casos_semanales.csv: %d filas, %d casos", len(semanal), int(semanal["casos"].sum()))
