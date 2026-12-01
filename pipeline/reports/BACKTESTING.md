@@ -1,6 +1,6 @@
 # VigiVector — Backtesting 2025
 
-Generado: 2026-12-01T23:54:21. Región de entrenamiento: Península de Yucatán (130 municipios).
+Generado: 2026-12-01T23:57:47. Región de entrenamiento: Península de Yucatán (130 municipios).
 Entrenamiento: semanas de 2020 a 2023; calibración: 2024; prueba: 2025 (datos que el modelo nunca vio).
 
 **Brote** = semana en que un municipio alcanza al menos max(3, percentil 90 de sus casos semanales históricos). **Alerta** = IRV ≥ 50. Las variables de casos usan rezago de 2 semanas para simular el retraso real de notificación.
