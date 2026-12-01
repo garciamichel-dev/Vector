@@ -127,9 +127,9 @@ def descargar_agebs() -> None:
 
 def _leer_csv_de_zip(ruta, patron: str) -> pd.DataFrame:
     with zipfile.ZipFile(ruta) as z:
-        nombres = [n for n in z.namelist() if n.lower().endswith(".csv") and patron in n.lower()]
-        if not nombres:
-            nombres = [n for n in z.namelist() if n.lower().endswith(".csv")]
+        csvs = [i for i in z.infolist() if i.filename.lower().endswith(".csv")]
+        datos_ = [i for i in csvs if "conjunto_de_datos" in i.filename.lower()] or csvs
+        nombres = [max(datos_, key=lambda i: i.file_size).filename]  # el archivo de datos (no los catálogos)
         log.info("  %s → %s", ruta.name, nombres[0])
         datos = z.read(nombres[0])
     for cod in ("utf-8-sig", "latin-1"):

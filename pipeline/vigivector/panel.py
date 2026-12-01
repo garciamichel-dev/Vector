@@ -1,0 +1,158 @@
+"""Construcción del panel semanal municipio × semana con variables y objetivos.
+
+Convenciones
+- Semana epidemiológica de domingo a sábado, etiquetada con su domingo.
+- Semana de referencia t = semana en la que se toma la decisión.
+- Retraso de notificación: los casos de las semanas t y t-1 aún no están completos cuando se
+  decide, así que las variables de casos usan rezagos >= 2 semanas (como en la operación real).
+- El clima satelital llega con 1-2 días de retraso: se usa hasta la semana t.
+- Objetivo h (h = 0..3): ¿habrá brote en la semana t+h? (0 = semana actual, 1 = +7 días, ...)
+- Brote en un municipio: casos semanales >= max(3, percentil 90 de sus casos semanales en el
+  periodo de entrenamiento). Es un umbral relativo a cada municipio (canal endémico simplificado).
+"""
+from __future__ import annotations
+
+import json
+import logging
+
+import numpy as np
+import pandas as pd
+from shapely.geometry import shape
+from shapely.strtree import STRtree
+
+from . import config
+
+log = logging.getLogger("vigivector.panel")
+
+REZAGO_CASOS = 2
+HORIZONTES = (0, 1, 2, 3)
+
+GRUPOS = {
+    "casos": ["inc_l2", "inc_l3", "inc_l4", "inc_4s", "inc_tend", "vec_inc_l2", "vec_inc_4s", "casos_4s_log"],
+    "clima": ["lluvia_2s", "lluvia_l2_4s", "lluvia_l6_4s", "dias_lluvia_4s", "t_media_4s", "t_min_4s",
+              "dias_optimos_4s", "hr_media_4s", "lluvia_max_4s", "sen_sem", "cos_sem"],
+    "estructura": ["log_poblacion", "log_densidad", "pct_sin_agua_dentro", "pct_tinaco", "pct_sin_drenaje",
+                   "pct_piso_tierra", "escolaridad"],
+}
+VARIABLES = [v for g in GRUPOS.values() for v in g]
+
+
+def _leer(nombre: str, **kw) -> pd.DataFrame:
+    df = pd.read_csv(config.PROCESADOS / nombre, dtype={"municipio_id": str, "id": str}, **kw)
+    if "semana" in df:
+        df["semana"] = pd.to_datetime(df["semana"])
+    return df
+
+
+def vecinos() -> dict[str, list[str]]:
+    feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
+    ids = [f["properties"]["id"] for f in feats]
+    geoms = [shape(f["geometry"]).buffer(0.01) for f in feats]  # ~1 km: tolera la simplificación
+    arbol = STRtree(geoms)
+    return {ids[i]: [ids[j] for j in arbol.query(g, predicate="intersects") if j != i] for i, g in enumerate(geoms)}
+
+
+def umbral_brote(casos: pd.DataFrame, hasta_anio: int) -> pd.Series:
+    """Umbral por municipio a partir de los años <= hasta_anio."""
+    ent = casos[casos["semana"].dt.year <= hasta_anio]
+    q90 = ent.groupby("municipio_id")["casos"].quantile(0.90)
+    return np.maximum(3, np.ceil(q90))
+
+
+def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
+    munis = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
+    base = pd.DataFrame([f["properties"] for f in munis]).rename(columns={"id": "municipio_id"})
+    censo = _leer("censo_municipios.csv").rename(columns={"id": "municipio_id"})
+    base = base.merge(censo, on="municipio_id", how="left")
+
+    casos = _leer("casos_semanales.csv")
+    clima = _leer("clima_semanal.csv")
+    lluvia = _leer("lluvia_semanal.csv") if (config.PROCESADOS / "lluvia_semanal.csv").exists() else None
+
+    hoy = pd.Timestamp.today().normalize()
+    dom_actual = hoy - pd.Timedelta(days=(hoy.dayofweek + 1) % 7)
+    # Semana vigente = última semana completa (la actual aún no termina y su clima está incompleto)
+    semana_max = semana_max or (dom_actual - pd.Timedelta(weeks=1))
+    semanas = pd.date_range(f"{config.ANIO_INICIO}-01-05", semana_max, freq="7D")  # 5-ene-2020 fue domingo
+    idx = pd.MultiIndex.from_product([base["municipio_id"], semanas], names=["municipio_id", "semana"])
+    p = pd.DataFrame(index=idx).reset_index().merge(base, on="municipio_id", how="left")
+
+    p = p.merge(casos, on=["municipio_id", "semana"], how="left")
+    ultima_semana_casos = casos["semana"].max()
+    p["casos"] = p["casos"].fillna(0).where(p["semana"] <= ultima_semana_casos)
+    p = p.merge(clima, on=["municipio_id", "semana"], how="left")
+    if lluvia is not None:
+        p = p.merge(lluvia[["municipio_id", "semana", "lluvia_mm", "lluvia_max_dia", "dias_lluvia"]],
+                    on=["municipio_id", "semana"], how="left")
+        p["lluvia"] = p["lluvia_mm"].fillna(p["lluvia_power"])   # IMERG; si falta, POWER
+    else:
+        p["lluvia"], p["lluvia_max_dia"], p["dias_lluvia"] = p["lluvia_power"], np.nan, np.nan
+    p = p.sort_values(["municipio_id", "semana"]).reset_index(drop=True)
+
+    g = p.groupby("municipio_id", sort=False)
+    pob = p["poblacion"].clip(lower=100)
+    p["inc"] = p["casos"] / pob * 1e5
+
+    def rez(col, k):
+        return g[col].shift(k)
+
+    def suma(col, ventana, desde=0):
+        return g[col].transform(lambda x: x.shift(desde).rolling(ventana, min_periods=max(1, ventana // 2)).sum())
+
+    def media(col, ventana, desde=0):
+        return g[col].transform(lambda x: x.shift(desde).rolling(ventana, min_periods=max(1, ventana // 2)).mean())
+
+    for k in (2, 3, 4, 5):
+        p[f"inc_l{k}"] = rez("inc", k)
+    p["inc_4s"] = suma("inc", 4, REZAGO_CASOS)
+    p["inc_tend"] = p["inc_l2"] - p["inc_l5"]
+    p["casos_4s_log"] = np.log1p(suma("casos", 4, REZAGO_CASOS))
+
+    # Rezago espacial: incidencia media de municipios vecinos
+    vec = vecinos()
+    inc_l2 = p.set_index(["municipio_id", "semana"])["inc_l2"]
+    inc_4s = p.set_index(["municipio_id", "semana"])["inc_4s"]
+    filas_vec = [(m, v) for m, vs in vec.items() for v in vs]
+    mapa = pd.DataFrame(filas_vec, columns=["municipio_id", "vecino"])
+    tmp = p[["municipio_id", "semana"]].merge(mapa, on="municipio_id", how="left")
+    tmp["vec_inc_l2"] = inc_l2.reindex(pd.MultiIndex.from_arrays([tmp["vecino"], tmp["semana"]])).values
+    tmp["vec_inc_4s"] = inc_4s.reindex(pd.MultiIndex.from_arrays([tmp["vecino"], tmp["semana"]])).values
+    agg = tmp.groupby(["municipio_id", "semana"])[["vec_inc_l2", "vec_inc_4s"]].mean().reset_index()
+    p = p.merge(agg, on=["municipio_id", "semana"], how="left")
+    g = p.groupby("municipio_id", sort=False)
+
+    # Clima (hasta la semana t)
+    p["lluvia_2s"] = suma("lluvia", 2)
+    p["lluvia_l2_4s"] = suma("lluvia", 4, 2)
+    p["lluvia_l6_4s"] = suma("lluvia", 4, 6)
+    p["dias_lluvia_4s"] = suma("dias_lluvia", 4)
+    p["lluvia_max_4s"] = g["lluvia_max_dia"].transform(lambda x: x.rolling(4, min_periods=1).max())
+    p["t_media_4s"] = media("t_media", 4)
+    p["t_min_4s"] = media("t_min", 4)
+    p["dias_optimos_4s"] = suma("dias_optimos", 4)
+    p["hr_media_4s"] = media("hr_media", 4)
+    sem_anio = p["semana"].dt.isocalendar().week.astype(float)
+    p["sen_sem"] = np.sin(2 * np.pi * sem_anio / 52.18)
+    p["cos_sem"] = np.cos(2 * np.pi * sem_anio / 52.18)
+
+    # Estructura (Censo 2020)
+    p["log_poblacion"] = np.log10(p["poblacion"].clip(lower=1))
+    p["log_densidad"] = np.log10((p["poblacion"] / p["area_km2"].clip(lower=0.1)).clip(lower=0.01))
+
+    # Objetivos
+    for h in HORIZONTES:
+        p[f"casos_h{h}"] = g["casos"].shift(-h)
+    return p
+
+
+def etiquetar(p: pd.DataFrame, hasta_anio: int) -> pd.DataFrame:
+    """Agrega y_h (brote en t+h) usando umbrales calculados con años <= hasta_anio."""
+    casos = p[["municipio_id", "semana", "casos"]].dropna()
+    umbral = umbral_brote(casos, hasta_anio)
+    p = p.copy()
+    p["umbral_brote"] = p["municipio_id"].map(umbral).fillna(3)
+    for h in HORIZONTES:
+        y = (p[f"casos_h{h}"] >= p["umbral_brote"]).astype(float)
+        p[f"y_h{h}"] = y.where(p[f"casos_h{h}"].notna())
+    p["brote"] = (p["casos"] >= p["umbral_brote"]).astype(float).where(p["casos"].notna())
+    return p

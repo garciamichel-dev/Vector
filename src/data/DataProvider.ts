@@ -1,5 +1,6 @@
 import { ApiDataProvider } from "./ApiDataProvider";
 import { MockDataProvider } from "./MockDataProvider";
+import { StaticDataProvider } from "./StaticDataProvider";
 import type {
   FeatureCollection,
   Meta,
@@ -22,13 +23,25 @@ export interface DataProvider {
 }
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").trim();
+/**
+ * Datos reales en archivos estáticos generados por el pipeline (public/data/v1).
+ * VITE_DATOS_URL permite apuntar a otra ubicación; "demo" fuerza los datos de demostración.
+ */
+const datosUrl = (import.meta.env.VITE_DATOS_URL ?? "/data/v1").trim();
+
+const staticProvider =
+  !apiBaseUrl && datosUrl !== "demo" ? new StaticDataProvider(datosUrl) : null;
 
 /** Indica si la aplicación está operando con datos de demostración locales. */
 export function isMockDataMode(): boolean {
-  return apiBaseUrl.length === 0;
+  if (apiBaseUrl) return false;
+  return staticProvider ? staticProvider.enRespaldo : true;
 }
 
-/** Instancia única seleccionada automáticamente según exista VITE_API_BASE_URL. */
+/**
+ * Instancia única: API externa si existe VITE_API_BASE_URL; si no, datos reales estáticos
+ * del pipeline (con respaldo automático a demostración); o demostración si VITE_DATOS_URL=demo.
+ */
 export const dataProvider: DataProvider = apiBaseUrl
   ? new ApiDataProvider(apiBaseUrl)
-  : new MockDataProvider();
+  : staticProvider ?? new MockDataProvider();

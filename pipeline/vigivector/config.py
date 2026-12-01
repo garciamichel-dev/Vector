@@ -10,10 +10,10 @@ RAIZ_REPO = RAIZ_PIPELINE.parent
 # Descargas crudas (no se suben a git; en GitHub Actions viven en actions/cache)
 CACHE = Path(os.environ.get("VV_CACHE", RAIZ_PIPELINE / ".cache"))
 # Datos procesados pequeños (sí se suben a git, para inspección y reproducibilidad)
-PROCESADOS = RAIZ_PIPELINE / "data" / "processed"
-REPORTES = RAIZ_PIPELINE / "reports"
+PROCESADOS = Path(os.environ.get("VV_PROCESADOS", RAIZ_PIPELINE / "data" / "processed"))
+REPORTES = Path(os.environ.get("VV_REPORTES", RAIZ_PIPELINE / "reports"))
 # Salida que consume la app web (servida como archivos estáticos)
-SALIDA_WEB = RAIZ_REPO / "public" / "data" / "v1"
+SALIDA_WEB = Path(os.environ.get("VV_SALIDA_WEB", RAIZ_REPO / "public" / "data" / "v1"))
 
 for _d in (CACHE, PROCESADOS, REPORTES, SALIDA_WEB):
     _d.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import logging
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -48,6 +49,11 @@ class _Cliente:
         import earthaccess
         earthaccess.login(strategy="environment")
         self.s = earthaccess.get_requests_https_session()
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        reintento = Retry(total=6, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",))
+        self.s.mount("https://", HTTPAdapter(max_retries=reintento, pool_maxsize=8))
+        self._candado = threading.Lock()
         self.version: dict[str, str] = {}
         self.orden_lon_lat: bool | None = None
 
@@ -57,8 +63,11 @@ class _Cliente:
 
     def _detectar(self, producto: str, d: dt.date) -> None:
         """Encuentra la versión publicada y el orden de dimensiones (lee el .dds una vez)."""
-        if producto in self.version:
-            return
+        with self._candado:
+            if producto not in self.version:
+                self._detectar_sin_candado(producto, d)
+
+    def _detectar_sin_candado(self, producto: str, d: dt.date) -> None:
         for v in VERSIONES:
             r = self.s.get(self._url(producto, d, v) + ".dds", timeout=120)
             if r.status_code == 200:
@@ -92,7 +101,7 @@ class _Cliente:
         if self.orden_lon_lat is not False:
             a = a.T  # (lon, lat) → (lat, lon)
         if a.shape != (len(LATS), len(LONS)):
-            raise ValueError(f"Forma inesperada {a.shape} en {url}")
+            raise ValueError(f"Forma inesperada {a.shape} en {url}\nRespuesta ({r.headers.get('content-type')}):\n{r.text[:1500]}")
         a[a < 0] = np.nan
         return a
 
@@ -107,7 +116,7 @@ def _mes(cliente: _Cliente, producto: str, anio: int, mes: int, hasta: dt.date) 
     dias = [dt.date(anio, mes, 1) + dt.timedelta(n) for n in range(31)]
     dias = [d for d in dias if d.month == mes and d <= hasta and d not in previos]
     if dias:
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(4) as ex:
             for d, a in zip(dias, ex.map(lambda d: cliente.dia(producto, d), dias)):
                 if a is not None:
                     previos[d] = a
