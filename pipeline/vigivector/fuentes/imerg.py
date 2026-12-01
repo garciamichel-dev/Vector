@@ -94,9 +94,14 @@ class _Cliente:
         r.raise_for_status()
         filas = []
         for linea in r.text.splitlines():
-            m = _FILA.match(linea.strip())
-            if m and m.group(1).count("[") >= 2:
-                filas.append([float(x) for x in m.group(2).split(",")])
+            linea = linea.strip()
+            # Formato Hyrax: "precipitation.precipitation[precipitation.time=..][precipitation.lon=-92.65], v1, v2, ..."
+            # o bien "[0][3], v1, v2, ..."
+            if linea.startswith("precipitation.precipitation[") or _FILA.match(linea):
+                cierre = linea.rfind("]")
+                valores = linea[cierre + 1:].lstrip(", ").split(",")
+                if len(valores) > 1:
+                    filas.append([float(x) for x in valores])
         a = np.array(filas, dtype=float)
         if self.orden_lon_lat is not False:
             a = a.T  # (lon, lat) → (lat, lon)

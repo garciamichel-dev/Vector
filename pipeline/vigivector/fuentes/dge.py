@@ -50,6 +50,17 @@ def _columna(cols, *candidatas):
     raise KeyError(f"Ninguna de {candidatas} en columnas {list(cols)[:40]}")
 
 
+def _fechas(col: pd.Series) -> pd.Series:
+    """Cada base trae su propio formato de fecha: elegimos el que interpreta más valores."""
+    muestra = col.dropna().astype(str).str.strip().head(2000)
+    mejor, aciertos = None, -1
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%Y", "%m/%d/%Y"):
+        n = pd.to_datetime(muestra, format=fmt, errors="coerce").notna().sum()
+        if n > aciertos:
+            mejor, aciertos = fmt, n
+    return pd.to_datetime(col.astype(str).str.strip().str[:10], format=mejor, errors="coerce")
+
+
 def _leer(zip_path) -> pd.DataFrame:
     with zipfile.ZipFile(zip_path) as z:
         nombre = [n for n in z.namelist() if n.lower().endswith(".csv")][0]
@@ -74,6 +85,8 @@ def _leer(zip_path) -> pd.DataFrame:
     df = pd.concat(partes).rename(columns={c_ent: "ent", c_mun: "mun", c_fec: "fecha", c_est: "estatus"})
     if c_id:
         df = df.rename(columns={c_id: "id_registro"})
+    df["fecha"] = _fechas(df["fecha"])
+    log.info("  fechas: %s a %s (%d sin fecha válida)", df["fecha"].min(), df["fecha"].max(), int(df["fecha"].isna().sum()))
     log.info("  valores ESTATUS_CASO: %s", df["estatus"].value_counts().to_dict())
     return df
 
@@ -103,14 +116,11 @@ def ejecutar(hoy: dt.date | None = None) -> None:
         fuentes[str(anio)] = {"url": url, "corte": corte.isoformat(), "casos_peninsula": int(len(df))}
 
     todo = pd.concat(tablas, ignore_index=True)
-    if "id_registro" in todo:  # una base puede traer casos del año anterior; nos quedamos con la más reciente
-        todo = todo.sort_values("anio_base").drop_duplicates("id_registro", keep="last")
+    if "id_registro" in todo:  # una base puede traer casos del año anterior: se quitan duplicados exactos
+        todo = todo.sort_values("anio_base").drop_duplicates(["id_registro", "fecha", "ent", "mun"], keep="last")
     todo["estatus"] = todo["estatus"].str.strip()
     # Catálogo DGE: 1 = probable, 2 = confirmado, 3 = descartado; se excluyen descartados
     todo = todo[todo["estatus"] != "3"]
-    muestra = todo["fecha"].dropna().astype(str).head(50)
-    dia_primero = bool(muestra.str.contains("/").any())
-    todo["fecha"] = pd.to_datetime(todo["fecha"], errors="coerce", dayfirst=dia_primero)
     todo = todo.dropna(subset=["fecha"])
     # Semana epidemiológica: domingo a sábado; la etiquetamos con su domingo de inicio
     todo["semana"] = (todo["fecha"] - pd.to_timedelta((todo["fecha"].dt.dayofweek + 1) % 7, unit="D")).dt.date
