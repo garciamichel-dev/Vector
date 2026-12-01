@@ -1,0 +1,246 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Red de seguridad global: denegar todo por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitivas base reutilizables
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'garcia.michel@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin'
+      );
+    }
+
+    function isMunicipalOrAdmin() {
+      return isAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol in ['municipio', 'admin']
+      );
+    }
+
+    function isValidTipoCriadero(tipo) {
+      return tipo is string && tipo in [
+        'llanta',
+        'cubeta_tambo',
+        'lote_baldio',
+        'alcantarilla',
+        'florero_panteon',
+        'otro'
+      ];
+    }
+
+    function isValidEstadoReporte(estado) {
+      return estado is string && estado in [
+        'pendiente',
+        'validado_ia',
+        'dudoso',
+        'rechazado_ia',
+        'atendido'
+      ];
+    }
+
+    function isValidEstadoInicial(estado) {
+      return estado is string && estado in [
+        'pendiente',
+        'validado_ia',
+        'dudoso',
+        'rechazado_ia'
+      ];
+    }
+
+    function isValidEvaluacionIA(ia) {
+      return ia is map &&
+        ia.keys().hasAll(['es_criadero', 'confianza', 'tipo_detectado', 'explicacion']) &&
+        ia.keys().hasOnly(['es_criadero', 'confianza', 'tipo_detectado', 'explicacion']) &&
+        ia.es_criadero is bool &&
+        ia.confianza is number && ia.confianza >= 0 && ia.confianza <= 1 &&
+        ia.tipo_detectado is string && ia.tipo_detectado.size() <= 120 &&
+        ia.explicacion is string && ia.explicacion.size() <= 500;
+    }
+
+    function isValidYucatanCoords(lat, lng) {
+      return lat is number && lat >= 19.0 && lat <= 22.0 &&
+        lng is number && lng >= -91.0 && lng <= -87.0;
+    }
+
+    function isValidFotoUrl(url) {
+      return url is string && url.size() >= 1 && url.size() <= 1000 &&
+        (url.matches('^https://.*') || url.matches('^/uploads/reportes/[a-zA-Z0-9_.\\-]+$'));
+    }
+
+    function isValidReporteCiudadano(data) {
+      return data.keys().hasAll([
+          'creado_en', 'lat', 'lng', 'lat_publica', 'lng_publica',
+          'foto_url', 'tipo', 'comentario', 'estado', 'ia',
+          'municipio_id', 'colonia_id'
+        ]) &&
+        data.keys().hasOnly([
+          'creado_en', 'lat', 'lng', 'lat_publica', 'lng_publica',
+          'foto_url', 'tipo', 'comentario', 'estado', 'ia',
+          'municipio_id', 'colonia_id', 'colonia_nombre'
+        ]) &&
+        data.creado_en is timestamp &&
+        isValidYucatanCoords(data.lat, data.lng) &&
+        isValidYucatanCoords(data.lat_publica, data.lng_publica) &&
+        isValidFotoUrl(data.foto_url) &&
+        isValidTipoCriadero(data.tipo) &&
+        data.comentario is string && data.comentario.size() <= 500 &&
+        isValidEstadoReporte(data.estado) &&
+        isValidEvaluacionIA(data.ia) &&
+        isValidId(data.municipio_id) &&
+        isValidId(data.colonia_id) &&
+        (!('colonia_nombre' in data) || (data.colonia_nombre is string && data.colonia_nombre.size() <= 120));
+    }
+
+    function isValidReportePublico(data) {
+      return data.keys().hasAll([
+          'creado_en', 'lat_publica', 'lng_publica', 'tipo', 'estado', 'municipio_id', 'colonia_id'
+        ]) &&
+        data.keys().hasOnly([
+          'creado_en', 'lat_publica', 'lng_publica', 'tipo', 'estado', 'municipio_id', 'colonia_id'
+        ]) &&
+        data.creado_en is timestamp &&
+        isValidYucatanCoords(data.lat_publica, data.lng_publica) &&
+        isValidTipoCriadero(data.tipo) &&
+        isValidEstadoReporte(data.estado) &&
+        isValidId(data.municipio_id) &&
+        isValidId(data.colonia_id);
+    }
+
+    function isValidUsuarioPerfil(data, targetUid) {
+      return data.keys().hasAll(['uid', 'email', 'nombre', 'rol', 'creado_en']) &&
+        data.keys().hasOnly(['uid', 'email', 'nombre', 'rol', 'creado_en']) &&
+        data.uid is string && data.uid == targetUid && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() <= 200 &&
+        data.nombre is string && data.nombre.size() <= 120 &&
+        data.rol is string && data.rol in ['ciudadano', 'municipio', 'admin'] &&
+        data.creado_en is timestamp;
+    }
+
+    function isValidBrigadaCarga(data) {
+      return data.keys().hasAll([
+          'creado_en', 'usuario_uid', 'usuario_email', 'archivo_nombre', 'total_registros', 'registros'
+        ]) &&
+        data.keys().hasOnly([
+          'creado_en', 'usuario_uid', 'usuario_email', 'archivo_nombre', 'total_registros', 'registros'
+        ]) &&
+        data.creado_en is timestamp &&
+        data.usuario_uid is string && data.usuario_uid == request.auth.uid && data.usuario_uid.size() <= 128 &&
+        data.usuario_email is string && data.usuario_email.size() <= 200 &&
+        data.archivo_nombre is string && data.archivo_nombre.size() >= 1 && data.archivo_nombre.size() <= 180 &&
+        data.total_registros is int && data.total_registros >= 1 && data.total_registros <= 500 &&
+        data.registros is list && data.registros.size() >= 1 && data.registros.size() <= 500 &&
+        data.registros[0] is map;
+    }
+
+    // Documento de prueba de conectividad de arranque
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Reportes ciudadanos completos (PII / ubicación exacta restringida a municipio/admin)
+    match /reportes/{reporteId} {
+      allow get: if isValidId(reporteId) && isMunicipalOrAdmin();
+      allow list: if isMunicipalOrAdmin();
+      allow create: if isValidId(reporteId) &&
+        isValidReporteCiudadano(incoming()) &&
+        incoming().creado_en == request.time &&
+        isValidEstadoInicial(incoming().estado) &&
+        existsAfter(/databases/$(database)/documents/reportes_publicos/$(reporteId));
+      allow update: if isValidId(reporteId) &&
+        isMunicipalOrAdmin() &&
+        isValidReporteCiudadano(incoming()) &&
+        (existing().estado != 'atendido' || isAdmin()) &&
+        incoming().creado_en == existing().creado_en &&
+        incoming().lat == existing().lat &&
+        incoming().lng == existing().lng &&
+        incoming().lat_publica == existing().lat_publica &&
+        incoming().lng_publica == existing().lng_publica &&
+        incoming().foto_url == existing().foto_url &&
+        incoming().municipio_id == existing().municipio_id &&
+        incoming().colonia_id == existing().colonia_id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['estado']);
+    }
+
+    // Proyección pública con coordenadas aproximadas (~100 m)
+    match /reportes_publicos/{reporteId} {
+      allow get: if isValidId(reporteId);
+      allow list: if true;
+      allow create: if isValidId(reporteId) &&
+        isValidReportePublico(incoming()) &&
+        incoming().creado_en == request.time &&
+        isValidEstadoInicial(incoming().estado) &&
+        existsAfter(/databases/$(database)/documents/reportes/$(reporteId));
+      allow update: if isValidId(reporteId) &&
+        isMunicipalOrAdmin() &&
+        isValidReportePublico(incoming()) &&
+        (existing().estado != 'atendido' || isAdmin()) &&
+        incoming().creado_en == existing().creado_en &&
+        incoming().lat_publica == existing().lat_publica &&
+        incoming().lng_publica == existing().lng_publica &&
+        incoming().municipio_id == existing().municipio_id &&
+        incoming().colonia_id == existing().colonia_id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['estado']);
+    }
+
+    // Perfiles de usuario y roles
+    match /usuarios/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) &&
+        isVerifiedUser() &&
+        isValidUsuarioPerfil(incoming(), uid) &&
+        incoming().creado_en == request.time && (
+          (request.auth.uid == uid && incoming().rol == 'ciudadano') ||
+          (request.auth.uid == uid && isBootstrappedAdmin() && incoming().rol == 'admin') ||
+          isAdmin()
+        );
+      allow update: if isValidId(uid) &&
+        isAdmin() &&
+        isValidUsuarioPerfil(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().creado_en == existing().creado_en &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'nombre']);
+    }
+
+    // Cargas de ovitrampas y encuestas larvarias por brigadas
+    match /brigadas_cargas/{cargaId} {
+      allow get: if isValidId(cargaId) && isMunicipalOrAdmin();
+      allow list: if isMunicipalOrAdmin();
+      allow create: if isValidId(cargaId) &&
+        isMunicipalOrAdmin() &&
+        isValidBrigadaCarga(incoming()) &&
+        incoming().creado_en == request.time;
+    }
+  }
+}

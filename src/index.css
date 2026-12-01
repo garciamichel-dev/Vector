@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --brand-primary: #0E5A6B;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Pulso sutil para alertas rojas en UI y mapa respetando prefers-reduced-motion */
+@keyframes vigi-alert-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(215, 38, 61, 0.36);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(215, 38, 61, 0);
+  }
+}
+
+.vigi-pulse-red {
+  animation: vigi-alert-pulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vigi-pulse-red {
+    animation: none;
+  }
+}
+
+/* Safe area para barras inferiores en iOS/Android */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ocultar barras de scroll horizontales en carruseles táctiles */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ajustes limpios de controles de MapLibre */
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-bottom-left {
+  z-index: 10;
+}

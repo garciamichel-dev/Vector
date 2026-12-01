@@ -1,0 +1,179 @@
+/** Niveles del semáforo de riesgo vectorial. */
+export type Nivel = "verde" | "amarillo" | "naranja" | "rojo";
+
+/** Propiedades epidemiológicas de cada municipio o colonia. */
+export interface RiskProps {
+  id: string; // municipio: clave INEGI de 5 dígitos (Mérida = "31050"); colonia: clave AGEB/CVEGEO
+  nombre: string;
+  tipo: "municipio" | "colonia";
+  irv: number; // Índice de Riesgo Vectorial, 0 a 100
+  nivel: Nivel;
+  tendencia: "sube" | "estable" | "baja";
+  componentes: {
+    clima: number;
+    casos: number;
+    estructura: number;
+    reportes: number;
+  }; // cada uno 0-100
+  casos_semana?: number; // solo municipios
+  poblacion?: number;
+  escuelas_cercanas?: number;
+  clinicas_cercanas?: number;
+  es_estimacion: boolean; // true para colonias
+  pronostico: { horizonte_dias: 7 | 14 | 21; irv: number; nivel: Nivel }[];
+}
+
+export interface FuenteMeta {
+  id: "nasa_clima" | "nasa_lluvia" | "salud" | "inegi" | "reportes" | "brigadas";
+  nombre: string;
+  ultima_actualizacion: string; // ISO 8601 con zona horaria
+  frecuencia: "tiempo_real" | "diaria" | "semanal" | "estatica";
+  estado: "al_dia" | "retrasada" | "sin_datos";
+}
+
+export interface Meta {
+  generado_en: string; // ISO 8601: fecha/hora de la última actualización del mapa
+  region: string;
+  fuentes: FuenteMeta[];
+}
+
+export interface SeriePunto {
+  fecha: string;
+  irv: number;
+  casos?: number;
+  es_pronostico: boolean;
+}
+
+export interface GeoGeometry {
+  type: "Polygon";
+  coordinates: number[][][];
+}
+
+export interface GeoFeature<P = RiskProps> {
+  type: "Feature";
+  id?: string;
+  properties: P;
+  geometry: GeoGeometry;
+}
+
+export interface FeatureCollection<P = RiskProps> {
+  type: "FeatureCollection";
+  features: GeoFeature<P>[];
+}
+
+export interface SimulacionParams {
+  zonaIds: string[];
+  porcentajeEliminacion: number; // 0 a 100
+  semanaIntervencion: 1 | 2 | 3; // +7, +14 o +21 días
+}
+
+export interface SimulacionPunto {
+  semanaLabel: string;
+  fecha: string;
+  irvSinIntervencion: number;
+  irvConIntervencion: number;
+  casosSinIntervencion: number;
+  casosConIntervencion: number;
+}
+
+export interface SimulacionResultado {
+  es_ilustrativa: boolean;
+  casos_evitados: number;
+  reduccion_irv_promedio: number;
+  curva: SimulacionPunto[];
+}
+
+export interface PuntoInfraestructura {
+  id: string;
+  nombre: string;
+  tipo: "escuela" | "clinica";
+  lat: number;
+  lng: number;
+  coloniaNombre: string;
+}
+
+export type TipoCriadero =
+  | "llanta"
+  | "cubeta_tambo"
+  | "lote_baldio"
+  | "alcantarilla"
+  | "florero_panteon"
+  | "otro";
+
+export type EstadoReporte =
+  | "pendiente"
+  | "validado_ia"
+  | "dudoso"
+  | "rechazado_ia"
+  | "atendido";
+
+export interface EvaluacionIA {
+  es_criadero: boolean;
+  confianza: number;
+  tipo_detectado: string;
+  explicacion: string;
+}
+
+/** Documento completo en `reportes/{id}` (acceso restringido a municipio/admin). */
+export interface ReporteCiudadano {
+  id: string;
+  creado_en: string;
+  lat: number;
+  lng: number;
+  lat_publica: number;
+  lng_publica: number;
+  foto_url: string;
+  tipo: TipoCriadero;
+  comentario: string;
+  estado: EstadoReporte;
+  ia: EvaluacionIA;
+  municipio_id: string;
+  colonia_id: string;
+  colonia_nombre?: string;
+}
+
+/** Proyección pública en `reportes_publicos/{id}` con ubicación redondeada ~100 m. */
+export interface ReportePublico {
+  id: string;
+  creado_en: string;
+  lat_publica: number;
+  lng_publica: number;
+  tipo: TipoCriadero;
+  estado: EstadoReporte;
+  municipio_id: string;
+  colonia_id: string;
+  es_nuevo?: boolean;
+}
+
+export type RolUsuario = "ciudadano" | "municipio" | "admin";
+
+export interface UsuarioPerfil {
+  uid: string;
+  email: string;
+  nombre: string;
+  rol: RolUsuario;
+  creado_en: string;
+}
+
+export interface BrigadaRegistro {
+  fecha: string;
+  municipio_id: string;
+  colonia: string;
+  lat: number;
+  lng: number;
+  tipo_registro: "ovitrampa" | "encuesta_larvaria";
+  huevos: number;
+  indice_casa: number;
+  indice_breteau: number;
+  brigada: string;
+}
+
+export interface BrigadaCarga {
+  id: string;
+  creado_en: string;
+  usuario_uid: string;
+  usuario_email: string;
+  archivo_nombre: string;
+  total_registros: number;
+  registros: BrigadaRegistro[];
+}

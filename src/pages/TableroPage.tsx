@@ -1,0 +1,1181 @@
+import {
+  ArrowDownUp,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileSpreadsheet,
+  MapPin,
+  Navigation,
+  Route,
+  Shield,
+  Sparkles,
+  Upload,
+  X,
+  XCircle,
+  ZoomIn,
+} from "lucide-react";
+import * as maplibregl from "maplibre-gl";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import * as XLSX from "xlsx";
+import { AuthGate } from "../components/AuthGate";
+import { NivelBadge } from "../components/NivelBadge";
+import { MAPA_CONFIG } from "../config/capas";
+import { dataProvider } from "../data/DataProvider";
+import type {
+  BrigadaCarga,
+  BrigadaRegistro,
+  EstadoReporte,
+  GeoFeature,
+  Meta,
+  ReporteCiudadano,
+  RiskProps,
+  RolUsuario,
+  UsuarioPerfil,
+} from "../data/types";
+import type { AuthState } from "../hooks/useAuth";
+import { useI18n } from "../i18n";
+import {
+  actualizarEstadoReporte,
+  actualizarRolUsuario,
+  guardarCargaBrigadas,
+  listarCargasBrigadas,
+  listarUsuarios,
+  suscribirReportesCompletos,
+} from "../services/reportes";
+import { formatearFechaMerida, getHoyMeridaIso } from "../utils/fechas";
+import { exportarRutaBrigadaPdf } from "../utils/pdf";
+import {
+  optimizarRutaBrigadas,
+  PUNTOS_SALIDA_MERIDA,
+} from "../utils/rutas";
+
+interface TableroPageProps {
+  authState: AuthState;
+  meta: Meta | null;
+  onVerEnMapa: (id: string, tipo: "municipio" | "colonia") => void;
+}
+
+type TabTablero = "rutas" | "bandeja" | "brigadas" | "equipo";
+
+interface FilaValidada {
+  filaNumero: number;
+  registro: BrigadaRegistro;
+  errores: string[];
+}
+
+const COLUMNAS_BRIGADAS = [
+  "fecha",
+  "municipio_id",
+  "colonia",
+  "lat",
+  "lng",
+  "tipo_registro",
+  "huevos",
+  "indice_casa",
+  "indice_breteau",
+  "brigada",
+] as const;
+
+/** Parsea celdas numéricas sin convertir cadenas vacías en 0. */
+function parseNumCell(val: unknown): number {
+  if (typeof val === "number") return Number.isFinite(val) ? val : Number.NaN;
+  if (typeof val === "string") {
+    const trimmed = val.trim().replace(",", ".");
+    if (!trimmed) return Number.NaN;
+    const n = Number(trimmed);
+    return Number.isFinite(n) ? n : Number.NaN;
+  }
+  return Number.NaN;
+}
+
+/** Normaliza fecha desde string YYYY-MM-DD, Date o número serial de Excel. */
+function normalizarFechaBrigada(val: unknown): string {
+  if (val instanceof Date && !Number.isNaN(val.getTime())) {
+    return val.toISOString().slice(0, 10);
+  }
+  if (typeof val === "number" && Number.isFinite(val) && val > 20000 && val < 90000) {
+    // Conversión estándar de serial de fecha de Excel (época 1899-12-30)
+    const utcMs = Math.round((val - 25569) * 86400 * 1000);
+    const dt = new Date(utcMs);
+    if (!Number.isNaN(dt.getTime())) {
+      return dt.toISOString().slice(0, 10);
+    }
+  }
+  const s = String(val ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // Aceptar DD/MM/YYYY y normalizar a YYYY-MM-DD
+  const dmy = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (dmy) return `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
+  return s;
+}
+
+export const TableroPage: React.FC<TableroPageProps> = ({
+  authState,
+  meta,
+  onVerEnMapa,
+}) => {
+  const { idioma, t } = useI18n();
+  const [tab, setTab] = useState<TabTablero>("rutas");
+  const [colonias, setColonias] = useState<GeoFeature<RiskProps>[]>([]);
+  const [cargandoColonias, setCargandoColonias] = useState(true);
+  const [reportes, setReportes] = useState<ReporteCiudadano[]>([]);
+  const [filtroEstado, setFiltroEstado] = useState<EstadoReporte | "todos">("todos");
+  const [ordenDesc, setOrdenDesc] = useState(true);
+
+  // Bandeja: estados de actualización y modal de foto
+  const [actualizandoReporteId, setActualizandoReporteId] = useState<string | null>(null);
+  const [errorBandeja, setErrorBandeja] = useState<string | null>(null);
+  const [fotoAmpliada, setFotoAmpliada] = useState<{ url: string; titulo: string } | null>(
+    null
+  );
+  const [imagenesRotas, setImagenesRotas] = useState<Record<string, boolean>>({});
+
+  // Optimizador de rutas
+  const [salidaId, setSalidaId] = useState(PUNTOS_SALIDA_MERIDA[0].id);
+  const routeMapRef = useRef<HTMLDivElement | null>(null);
+  const routeMapInstanceRef = useRef<maplibregl.Map | null>(null);
+
+  // Carga CSV / XLSX
+  const [archivoNombre, setArchivoNombre] = useState("");
+  const [filasValidadas, setFilasValidadas] = useState<FilaValidada[]>([]);
+  const [guardandoBrigadas, setGuardandoBrigadas] = useState(false);
+  const [mensajeBrigadas, setMensajeBrigadas] = useState<{
+    tipo: "ok" | "error";
+    texto: string;
+  } | null>(null);
+  const [cargasRecientes, setCargasRecientes] = useState<BrigadaCarga[]>([]);
+
+  // Gestión de roles (admin)
+  const [usuarios, setUsuarios] = useState<UsuarioPerfil[]>([]);
+
+  useEffect(() => {
+    setCargandoColonias(true);
+    dataProvider
+      .getColonias(MAPA_CONFIG.municipioPilotoId, getHoyMeridaIso())
+      .then((col) => setColonias(col.features))
+      .finally(() => setCargandoColonias(false));
+  }, []);
+
+  useEffect(() => {
+    if (!authState.esMunicipalOAdmin) return;
+    const unsub = suscribirReportesCompletos((lista) => setReportes(lista));
+    void listarCargasBrigadas().then(setCargasRecientes).catch(() => {});
+    if (authState.esAdmin) {
+      void listarUsuarios().then(setUsuarios).catch(() => {});
+    }
+    return () => unsub();
+  }, [authState.esMunicipalOAdmin, authState.esAdmin]);
+
+  useEffect(() => {
+    if (!fotoAmpliada) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFotoAmpliada(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fotoAmpliada]);
+
+  const salidaActual =
+    PUNTOS_SALIDA_MERIDA.find((p) => p.id === salidaId) ?? PUNTOS_SALIDA_MERIDA[0];
+
+  const rutaOptimizada = useMemo(
+    () => optimizarRutaBrigadas(colonias, salidaActual),
+    [colonias, salidaActual]
+  );
+
+  // Dibujar ruta optimizada en mapa integrado y ajustar encuadre completo
+  useEffect(() => {
+    if (tab !== "rutas" || !routeMapRef.current || rutaOptimizada.paradas.length === 0) {
+      return;
+    }
+
+    const map = new maplibregl.Map({
+      container: routeMapRef.current,
+      style: MAPA_CONFIG.baseStyleUrl,
+      center: [salidaActual.lng, salidaActual.lat],
+      zoom: 11.4,
+      attributionControl: false,
+    });
+    map.addControl(
+      new maplibregl.AttributionControl({
+        compact: true,
+        customAttribution: MAPA_CONFIG.atribucion,
+      }),
+      "bottom-right"
+    );
+
+    map.on("load", () => {
+      const lineCoords: [number, number][] = [
+        [salidaActual.lng, salidaActual.lat],
+        ...rutaOptimizada.paradas.map((p) => [p.lng, p.lat] as [number, number]),
+      ];
+
+      map.addSource("ruta-line", {
+        type: "geojson",
+        data: {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "LineString", coordinates: lineCoords },
+        },
+      });
+
+      map.addLayer({
+        id: "ruta-line-layer",
+        type: "line",
+        source: "ruta-line",
+        paint: {
+          "line-color": "#0E5A6B",
+          "line-width": 3.5,
+          "line-dasharray": [2, 1],
+        },
+      });
+
+      // Marcador de salida
+      new maplibregl.Marker({ color: "#0f172a" })
+        .setLngLat([salidaActual.lng, salidaActual.lat])
+        .setPopup(new maplibregl.Popup().setText(salidaActual.nombre))
+        .addTo(map);
+
+      // Marcadores numerados de paradas
+      rutaOptimizada.paradas.forEach((p) => {
+        const el = document.createElement("div");
+        el.className =
+          "w-7 h-7 rounded-full bg-[#D7263D] text-white text-xs font-bold flex items-center justify-center border-2 border-white shadow";
+        el.textContent = String(p.orden);
+        new maplibregl.Marker({ element: el })
+          .setLngLat([p.lng, p.lat])
+          .setPopup(
+            new maplibregl.Popup().setText(`${p.orden}. ${p.zona.nombre} (IRV ${p.zona.irv})`)
+          )
+          .addTo(map);
+      });
+
+      const bounds = new maplibregl.LngLatBounds(
+        [salidaActual.lng, salidaActual.lat],
+        [salidaActual.lng, salidaActual.lat]
+      );
+      lineCoords.forEach((coord) => bounds.extend(coord));
+      map.fitBounds(bounds, { padding: 48, maxZoom: 13, duration: 500 });
+    });
+
+    routeMapInstanceRef.current = map;
+    return () => {
+      map.remove();
+      routeMapInstanceRef.current = null;
+    };
+  }, [tab, rutaOptimizada, salidaActual]);
+
+  const kpis = useMemo(() => {
+    const alerta = colonias.filter((c) => c.properties.nivel === "rojo");
+    const precaucion = colonias.filter((c) => c.properties.nivel === "naranja");
+    const hace24h = Date.now() - 24 * 60 * 60 * 1000;
+    const nuevos24h = reportes.filter(
+      (r) => new Date(r.creado_en).getTime() >= hace24h
+    ).length;
+    const atendidos = reportes.filter((r) => r.estado === "atendido").length;
+    const poblacionRoja = alerta.reduce(
+      (acc, c) => acc + (c.properties.poblacion ?? 0),
+      0
+    );
+    return {
+      alerta: alerta.length,
+      precaucion: precaucion.length,
+      nuevos24h,
+      atendidos,
+      poblacionRoja,
+    };
+  }, [colonias, reportes]);
+
+  const coloniasOrdenadas = useMemo(() => {
+    return [...colonias].sort((a, b) =>
+      ordenDesc
+        ? b.properties.irv - a.properties.irv
+        : a.properties.irv - b.properties.irv
+    );
+  }, [colonias, ordenDesc]);
+
+  const reportesFiltrados = useMemo(() => {
+    if (filtroEstado === "todos") return reportes;
+    return reportes.filter((r) => r.estado === filtroEstado);
+  }, [reportes, filtroEstado]);
+
+  const filasEjemploPlantilla = () => [
+    {
+      fecha: getHoyMeridaIso(),
+      municipio_id: "31050",
+      colonia: "Emiliano Zapata Sur",
+      lat: 20.9225,
+      lng: -89.6225,
+      tipo_registro: "ovitrampa",
+      huevos: 64,
+      indice_casa: 12.5,
+      indice_breteau: 18.2,
+      brigada: "Brigada Sur-01",
+    },
+    {
+      fecha: getHoyMeridaIso(),
+      municipio_id: "31050",
+      colonia: "Pacabtún",
+      lat: 20.9712,
+      lng: -89.5675,
+      tipo_registro: "encuesta_larvaria",
+      huevos: 0,
+      indice_casa: 15.0,
+      indice_breteau: 21.4,
+      brigada: "Brigada Oriente-03",
+    },
+  ];
+
+  // Descargar plantilla XLSX de brigadas
+  const descargarPlantilla = () => {
+    const ws = XLSX.utils.json_to_sheet(filasEjemploPlantilla());
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Brigadas");
+    XLSX.writeFile(wb, "Plantilla_Brigadas_VigiVector.xlsx");
+  };
+
+  // Descargar plantilla CSV de brigadas
+  const descargarPlantillaCsv = () => {
+    const ws = XLSX.utils.json_to_sheet(filasEjemploPlantilla());
+    const csv = XLSX.utils.sheet_to_csv(ws);
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Plantilla_Brigadas_VigiVector.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  // Validar archivo CSV o XLSX por fila
+  const manejarArchivoBrigadas = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setMensajeBrigadas(null);
+    setArchivoNombre(file.name);
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const wb = XLSX.read(buffer, { type: "array", cellDates: true });
+      const firstSheet = wb.Sheets[wb.SheetNames[0]];
+      if (!firstSheet) {
+        setFilasValidadas([]);
+        setMensajeBrigadas({ tipo: "error", texto: t("tablero.archivoSinFilas") });
+        return;
+      }
+
+      const rawRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(firstSheet, {
+        defval: "",
+      });
+
+      if (rawRows.length === 0) {
+        setFilasValidadas([]);
+        setMensajeBrigadas({ tipo: "error", texto: t("tablero.archivoSinFilas") });
+        return;
+      }
+
+      // Normalizar nombres de encabezados (espacios / mayúsculas / BOM)
+      const normalizedRows = rawRows.map((raw) => {
+        const out: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(raw)) {
+          const cleanKey = k.replace(/^\uFEFF/, "").trim().toLowerCase();
+          out[cleanKey] = v;
+        }
+        return out;
+      });
+
+      const presentes = new Set(Object.keys(normalizedRows[0]));
+      const faltantes = COLUMNAS_BRIGADAS.filter((col) => !presentes.has(col));
+      if (faltantes.length > 0) {
+        setFilasValidadas([]);
+        setMensajeBrigadas({
+          tipo: "error",
+          texto: `${t("tablero.archivoSinFilas")} (${faltantes.join(", ")})`,
+        });
+        return;
+      }
+
+      const validadas: FilaValidada[] = normalizedRows.map((row, idx) => {
+        const errores: string[] = [];
+        const fecha = normalizarFechaBrigada(row.fecha);
+        const municipio_id = String(row.municipio_id ?? "").trim();
+        const colonia = String(row.colonia ?? "").trim();
+        const lat = parseNumCell(row.lat);
+        const lng = parseNumCell(row.lng);
+        const tipo_registro = String(row.tipo_registro ?? "").trim().toLowerCase();
+        const huevos = parseNumCell(row.huevos);
+        const indice_casa = parseNumCell(row.indice_casa);
+        const indice_breteau = parseNumCell(row.indice_breteau);
+        const brigada = String(row.brigada ?? "").trim();
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) errores.push("fecha (YYYY-MM-DD)");
+        if (!/^\d{5}$/.test(municipio_id)) errores.push("municipio_id (5 dígitos)");
+        if (!colonia) errores.push("colonia requerida");
+        if (!Number.isFinite(lat) || lat < 19 || lat > 22) errores.push("lat (19 a 22)");
+        if (!Number.isFinite(lng) || lng < -91 || lng > -87) errores.push("lng (-91 a -87)");
+        if (tipo_registro !== "ovitrampa" && tipo_registro !== "encuesta_larvaria") {
+          errores.push("tipo_registro (ovitrampa | encuesta_larvaria)");
+        }
+        if (!Number.isFinite(huevos) || huevos < 0) errores.push("huevos >= 0");
+        if (!Number.isFinite(indice_casa) || indice_casa < 0 || indice_casa > 100) {
+          errores.push("indice_casa (0-100)");
+        }
+        if (!Number.isFinite(indice_breteau) || indice_breteau < 0) {
+          errores.push("indice_breteau >= 0");
+        }
+        if (!brigada) errores.push("brigada requerida");
+
+        return {
+          filaNumero: idx + 2,
+          registro: {
+            fecha,
+            municipio_id,
+            colonia,
+            lat: Number.isFinite(lat) ? lat : 0,
+            lng: Number.isFinite(lng) ? lng : 0,
+            tipo_registro:
+              tipo_registro === "encuesta_larvaria" ? "encuesta_larvaria" : "ovitrampa",
+            huevos: Number.isFinite(huevos) ? huevos : 0,
+            indice_casa: Number.isFinite(indice_casa) ? indice_casa : 0,
+            indice_breteau: Number.isFinite(indice_breteau) ? indice_breteau : 0,
+            brigada,
+          },
+          errores,
+        };
+      });
+
+      setFilasValidadas(validadas);
+    } catch {
+      setFilasValidadas([]);
+      setMensajeBrigadas({ tipo: "error", texto: t("tablero.archivoSinFilas") });
+    }
+  };
+
+  const filasValidas = filasValidadas.filter((f) => f.errores.length === 0);
+  const filasConError = filasValidadas.filter((f) => f.errores.length > 0);
+
+  const confirmarGuardarBrigadas = async () => {
+    if (filasValidas.length === 0) return;
+    setGuardandoBrigadas(true);
+    setMensajeBrigadas(null);
+    try {
+      const lote = filasValidas.slice(0, 500).map((f) => f.registro);
+      await guardarCargaBrigadas(archivoNombre || "carga_brigadas.xlsx", lote);
+      setMensajeBrigadas({
+        tipo: "ok",
+        texto: t("tablero.cargaExitosa", { count: lote.length }),
+      });
+      setFilasValidadas([]);
+      const cargas = await listarCargasBrigadas();
+      setCargasRecientes(cargas);
+    } catch (err) {
+      setMensajeBrigadas({
+        tipo: "error",
+        texto: err instanceof Error ? err.message : "Error al guardar la carga.",
+      });
+    } finally {
+      setGuardandoBrigadas(false);
+    }
+  };
+
+  const cambiarEstado = async (reporteId: string, estado: EstadoReporte) => {
+    setErrorBandeja(null);
+    setActualizandoReporteId(reporteId);
+    try {
+      await actualizarEstadoReporte(reporteId, estado);
+    } catch {
+      setErrorBandeja(t("tablero.errorActualizarEstado"));
+    } finally {
+      setActualizandoReporteId(null);
+    }
+  };
+
+  const cambiarRol = async (uid: string, rol: RolUsuario) => {
+    await actualizarRolUsuario(uid, rol);
+    setUsuarios((prev) => prev.map((u) => (u.uid === uid ? { ...u, rol } : u)));
+  };
+
+  return (
+    <AuthGate authState={authState}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-24 md:pb-10">
+        {/* Encabezado */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">{t("tablero.titulo")}</h1>
+            <p className="text-sm text-slate-600">{t("tablero.subtitulo")}</p>
+          </div>
+          <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
+            {(
+              [
+                { id: "rutas", label: t("tablero.tabs.rutas") },
+                { id: "bandeja", label: t("tablero.tabs.bandeja") },
+                { id: "brigadas", label: t("tablero.tabs.brigadas") },
+                ...(authState.esAdmin
+                  ? [{ id: "equipo" as const, label: t("tablero.tabs.equipo") }]
+                  : []),
+              ] as { id: TabTablero; label: string }[]
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors ${
+                  tab === item.id
+                    ? "bg-white text-[#0E5A6B] shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 5 KPIs principales */}
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          {[
+            { label: t("tablero.kpiAlerta"), val: kpis.alerta, color: "text-[#D7263D]" },
+            { label: t("tablero.kpiPrecaucion"), val: kpis.precaucion, color: "text-[#F07C1E]" },
+            { label: t("tablero.kpiReportes24h"), val: kpis.nuevos24h, color: "text-[#0E5A6B]" },
+            { label: t("tablero.kpiAtendidos"), val: kpis.atendidos, color: "text-[#2E9E5B]" },
+            {
+              label: t("tablero.kpiPoblacionRoja"),
+              val: kpis.poblacionRoja.toLocaleString("es-MX"),
+              color: "text-slate-900",
+            },
+          ].map((k) => (
+            <div
+              key={k.label}
+              className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs"
+            >
+              <div className="text-xs font-medium text-slate-500">{k.label}</div>
+              <div className={`mt-1.5 text-2xl font-bold font-mono tabular-nums ${k.color}`}>
+                {k.val}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* TAB 1: RANKING DE COLONIAS + OPTIMIZADOR DE RUTAS */}
+        {tab === "rutas" && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Ranking de colonias */}
+            <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col">
+              <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900">
+                  {t("tablero.rankingTitulo")}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setOrdenDesc((v) => !v)}
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <ArrowDownUp className="w-3.5 h-3.5" />
+                  <span>IRV {ordenDesc ? "↓" : "↑"}</span>
+                </button>
+              </div>
+
+              <div className="overflow-y-auto max-h-[540px] divide-y divide-slate-100">
+                {cargandoColonias ? (
+                  <div className="p-6 text-sm text-slate-500">{t("app.cargando")}</div>
+                ) : (
+                  coloniasOrdenadas.map((feat, idx) => {
+                    const p = feat.properties;
+                    return (
+                      <div
+                        key={p.id}
+                        className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="w-6 text-xs font-mono text-slate-400 tabular-nums shrink-0">
+                            #{idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-slate-900 truncate">
+                              {p.nombre}
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              {p.escuelas_cercanas ?? 0} esc · {p.clinicas_cercanas ?? 0} clín ·{" "}
+                              {p.tendencia}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <NivelBadge nivel={p.nivel} size="sm" short irv={p.irv} />
+                          <button
+                            type="button"
+                            onClick={() => onVerEnMapa(p.id, "colonia")}
+                            className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#0E5A6B] hover:bg-[#0E5A6B]/5 whitespace-nowrap"
+                          >
+                            {t("tablero.verEnMapa")}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            {/* Optimizador de rutas */}
+            <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Route className="w-4 h-4 text-[#0E5A6B]" />
+                    {t("tablero.rutasTitulo")}
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+                    {t("tablero.recorridoTotal", {
+                      km: rutaOptimizada.distanciaTotalKm,
+                      paradas: rutaOptimizada.paradas.length,
+                    })}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={rutaOptimizada.paradas.length === 0}
+                  onClick={() =>
+                    exportarRutaBrigadaPdf(
+                      rutaOptimizada,
+                      meta?.generado_en ?? new Date().toISOString()
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  {t("tablero.exportarRutaPdf")}
+                </button>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  {t("tablero.puntoSalida")}
+                </label>
+                <select
+                  value={salidaId}
+                  onChange={(e) => setSalidaId(e.target.value)}
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
+                >
+                  {PUNTOS_SALIDA_MERIDA.map((pt) => (
+                    <option key={pt.id} value={pt.id}>
+                      {pt.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div
+                ref={routeMapRef}
+                className="w-full h-64 rounded-xl overflow-hidden border border-slate-200 bg-slate-100"
+              />
+
+              {/* Paradas ordenadas */}
+              <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                {rutaOptimizada.paradas.map((parada) => (
+                  <div
+                    key={parada.zona.id}
+                    className="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-100"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-5 h-5 rounded-full bg-[#0E5A6B] text-white font-bold flex items-center justify-center shrink-0">
+                        {parada.orden}
+                      </span>
+                      <span className="font-semibold text-slate-900 truncate">
+                        {parada.zona.nombre}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 font-mono text-slate-500 shrink-0 tabular-nums">
+                      <span>IRV {parada.zona.irv}</span>
+                      <span>·</span>
+                      <span>+{parada.distanciaDesdeAnteriorKm} km</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Enlaces Google Maps en tramos de hasta 9 paradas */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {rutaOptimizada.enlacesGoogleMaps.map((tramo) => {
+                  const inicio = (tramo.tramo - 1) * 9 + 1;
+                  const fin = inicio + tramo.etiquetas.length - 1;
+                  return (
+                    <a
+                      key={tramo.tramo}
+                      href={tramo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
+                      title={tramo.etiquetas.join(" → ")}
+                    >
+                      <Navigation className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        {t("tablero.tramoParadas", {
+                          tramo: tramo.tramo,
+                          inicio,
+                          fin,
+                        })}{" "}
+                        · Google Maps
+                      </span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: BANDEJA DE REPORTES CIUDADANOS */}
+        {tab === "bandeja" && (
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-base font-bold text-slate-900">
+                {t("tablero.bandejaTitulo")}
+              </h2>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    "todos",
+                    "pendiente",
+                    "validado_ia",
+                    "dudoso",
+                    "rechazado_ia",
+                    "atendido",
+                  ] as const
+                ).map((est) => (
+                  <button
+                    key={est}
+                    type="button"
+                    onClick={() => setFiltroEstado(est)}
+                    className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition-colors ${
+                      filtroEstado === est
+                        ? "bg-[#0E5A6B] text-white border-[#0E5A6B]"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    {est === "todos"
+                      ? t("tablero.todosEstados")
+                      : t(`tablero.estados.${est}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {errorBandeja && (
+              <div className="rounded-xl bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2">
+                <span>{errorBandeja}</span>
+                <button
+                  type="button"
+                  onClick={() => setErrorBandeja(null)}
+                  className="p-1 text-rose-700 hover:text-rose-900"
+                  aria-label={t("app.cerrar")}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {reportesFiltrados.length === 0 ? (
+              <div className="py-12 text-center text-sm text-slate-500">
+                {t("tablero.sinReportes")}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {reportesFiltrados.map((rep) => {
+                  const guardandoEste = actualizandoReporteId === rep.id;
+                  const bloqueadoPorAtendido =
+                    rep.estado === "atendido" && !authState.esAdmin;
+                  const fotoDisponible = Boolean(rep.foto_url) && !imagenesRotas[rep.id];
+
+                  return (
+                    <div
+                      key={rep.id}
+                      className="rounded-2xl border border-slate-200 p-4 flex flex-col gap-3 bg-slate-50/50"
+                    >
+                      <div className="flex gap-3">
+                        <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-slate-200 shrink-0 flex items-center justify-center group">
+                          {fotoDisponible ? (
+                            <>
+                              <img
+                                src={rep.foto_url}
+                                alt={`Reporte ${rep.tipo}`}
+                                referrerPolicy="no-referrer"
+                                onError={() =>
+                                  setImagenesRotas((prev) => ({ ...prev, [rep.id]: true }))
+                                }
+                                className="w-full h-full object-cover"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setFotoAmpliada({
+                                    url: rep.foto_url,
+                                    titulo: `${rep.colonia_nombre ?? rep.colonia_id} · ${t(
+                                      `reportar.tipos.${rep.tipo}`
+                                    )}`,
+                                  })
+                                }
+                                className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                                aria-label="Ampliar fotografía"
+                              >
+                                <ZoomIn className="w-5 h-5" />
+                              </button>
+                            </>
+                          ) : (
+                            <MapPin className="w-6 h-6 text-slate-400" />
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-slate-900 truncate">
+                              {rep.colonia_nombre ?? rep.colonia_id}
+                            </span>
+                            <span
+                              className={`text-[11px] font-semibold px-2 py-0.5 rounded-md border whitespace-nowrap ${
+                                rep.estado === "atendido"
+                                  ? "bg-[#EAF7EF] border-[#2E9E5B]/40 text-[#165730]"
+                                  : rep.estado === "rechazado_ia"
+                                    ? "bg-rose-50 border-rose-200 text-rose-800"
+                                    : "bg-white border-slate-200 text-slate-700"
+                              }`}
+                            >
+                              {t(`tablero.estados.${rep.estado}`)}
+                            </span>
+                          </div>
+
+                          <div className="text-xs text-slate-600">
+                            {t(`reportar.tipos.${rep.tipo}`)} ·{" "}
+                            <span className="font-mono text-[11px] tabular-nums">
+                              {rep.lat.toFixed(5)}, {rep.lng.toFixed(5)}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 font-mono">
+                            {formatearFechaMerida(rep.creado_en, idioma)}
+                          </div>
+                          {rep.comentario && (
+                            <p className="text-xs text-slate-700 line-clamp-2">
+                              “{rep.comentario}”
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Resultado de IA */}
+                      <div className="rounded-xl bg-white border border-slate-200 p-2.5 text-xs space-y-0.5">
+                        <div className="flex items-center justify-between text-[#0E5A6B] font-semibold">
+                          <span className="flex items-center gap-1">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            {rep.ia.tipo_detectado || "Evaluación IA"}
+                          </span>
+                          <span className="font-mono tabular-nums">
+                            {Math.round(rep.ia.confianza * 100)}%
+                          </span>
+                        </div>
+                        <p className="text-slate-600">{rep.ia.explicacion}</p>
+                      </div>
+
+                      {/* Acciones */}
+                      <div className="grid grid-cols-3 gap-2">
+                        <button
+                          type="button"
+                          disabled={
+                            guardandoEste ||
+                            bloqueadoPorAtendido ||
+                            rep.estado === "validado_ia"
+                          }
+                          onClick={() => void cambiarEstado(rep.id, "validado_ia")}
+                          className={`min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
+                            rep.estado === "validado_ia"
+                              ? "border-[#2E9E5B] bg-[#EAF7EF] text-[#165730]"
+                              : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                          }`}
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2E9E5B]" />
+                          {t("tablero.validar")}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={
+                            guardandoEste ||
+                            bloqueadoPorAtendido ||
+                            rep.estado === "rechazado_ia"
+                          }
+                          onClick={() => void cambiarEstado(rep.id, "rechazado_ia")}
+                          className={`min-h-[40px] px-2 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ${
+                            rep.estado === "rechazado_ia"
+                              ? "border-rose-300 bg-rose-50 text-rose-800"
+                              : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                          }`}
+                        >
+                          <XCircle className="w-3.5 h-3.5 text-[#D7263D]" />
+                          {t("tablero.rechazar")}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={guardandoEste || rep.estado === "atendido"}
+                          onClick={() => void cambiarEstado(rep.id, "atendido")}
+                          className="min-h-[40px] px-2 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] disabled:opacity-50"
+                        >
+                          {t("tablero.marcarAtendido")}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 3: CARGA DE DATOS DE BRIGADAS (CSV / XLSX) */}
+        {tab === "brigadas" && (
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  {t("tablero.brigadasTitulo")}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5 font-mono">
+                  fecha, municipio_id, colonia, lat, lng, tipo_registro, huevos, indice_casa, indice_breteau, brigada
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={descargarPlantilla}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                >
+                  <FileSpreadsheet className="w-4 h-4 text-[#0E5A6B]" />
+                  {t("tablero.descargarPlantilla")}
+                </button>
+                <button
+                  type="button"
+                  onClick={descargarPlantillaCsv}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                >
+                  <Download className="w-4 h-4 text-[#0E5A6B]" />
+                  {t("tablero.descargarPlantillaCsv")}
+                </button>
+                <label className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856] cursor-pointer">
+                  <Upload className="w-4 h-4" />
+                  <span>{t("tablero.subirArchivo")}</span>
+                  <input
+                    type="file"
+                    accept=".csv,.xlsx,.xls"
+                    onChange={(e) => void manejarArchivoBrigadas(e)}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
+            {mensajeBrigadas && (
+              <div
+                className={`rounded-xl border px-4 py-3 text-xs font-semibold ${
+                  mensajeBrigadas.tipo === "error"
+                    ? "bg-rose-50 border-rose-200 text-rose-800"
+                    : "bg-[#EAF7EF] border-[#2E9E5B]/40 text-[#165730]"
+                }`}
+              >
+                {mensajeBrigadas.texto}
+              </div>
+            )}
+
+            {filasValidadas.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-800">
+                    {t("tablero.vistaPrevia", {
+                      validas: filasValidas.length,
+                      errores: filasConError.length,
+                    })}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={guardandoBrigadas || filasValidas.length === 0}
+                    onClick={() => void confirmarGuardarBrigadas()}
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#2E9E5B] text-white text-xs font-bold hover:bg-[#238249] disabled:opacity-50"
+                  >
+                    {t("tablero.confirmarCarga")}
+                  </button>
+                </div>
+
+                {filasConError.length > 0 && filasValidas.length > 0 && (
+                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
+                    {t("tablero.avisoSoloValidas", { validas: filasValidas.length })}
+                  </p>
+                )}
+
+                <div className="overflow-x-auto border border-slate-200 rounded-xl max-h-80">
+                  <table className="min-w-full text-xs">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <tr>
+                        <th className="px-3 py-2 text-left">Fila</th>
+                        <th className="px-3 py-2 text-left">Fecha</th>
+                        <th className="px-3 py-2 text-left">Mun.</th>
+                        <th className="px-3 py-2 text-left">Colonia</th>
+                        <th className="px-3 py-2 text-left">Coords</th>
+                        <th className="px-3 py-2 text-left">Tipo</th>
+                        <th className="px-3 py-2 text-right">Huevos</th>
+                        <th className="px-3 py-2 text-right">I. Casa</th>
+                        <th className="px-3 py-2 text-right">I. Breteau</th>
+                        <th className="px-3 py-2 text-left">Brigada</th>
+                        <th className="px-3 py-2 text-left">Validación</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {filasValidadas.map((f) => {
+                        const tieneErr = f.errores.length > 0;
+                        return (
+                          <tr
+                            key={f.filaNumero}
+                            className={tieneErr ? "bg-rose-50" : "bg-white"}
+                          >
+                            <td className="px-3 py-2 font-mono">{f.filaNumero}</td>
+                            <td className="px-3 py-2 font-mono whitespace-nowrap">
+                              {f.registro.fecha || "—"}
+                            </td>
+                            <td className="px-3 py-2 font-mono">
+                              {f.registro.municipio_id || "—"}
+                            </td>
+                            <td className="px-3 py-2 font-medium">
+                              {f.registro.colonia || "—"}
+                            </td>
+                            <td className="px-3 py-2 font-mono whitespace-nowrap tabular-nums">
+                              {f.registro.lat.toFixed(4)}, {f.registro.lng.toFixed(4)}
+                            </td>
+                            <td className="px-3 py-2">{f.registro.tipo_registro}</td>
+                            <td className="px-3 py-2 text-right font-mono tabular-nums">
+                              {f.registro.huevos}
+                            </td>
+                            <td className="px-3 py-2 text-right font-mono tabular-nums">
+                              {f.registro.indice_casa}
+                            </td>
+                            <td className="px-3 py-2 text-right font-mono tabular-nums">
+                              {f.registro.indice_breteau}
+                            </td>
+                            <td className="px-3 py-2">{f.registro.brigada || "—"}</td>
+                            <td className="px-3 py-2">
+                              {tieneErr ? (
+                                <span className="text-rose-700 font-semibold">
+                                  {f.errores.join(", ")}
+                                </span>
+                              ) : (
+                                <span className="text-[#165730] font-semibold">OK</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {cargasRecientes.length > 0 && (
+              <div className="pt-2 border-t border-slate-100 space-y-2">
+                <h3 className="text-xs font-bold text-slate-700">
+                  {t("tablero.historialCargas")}
+                </h3>
+                <div className="space-y-1.5">
+                  {cargasRecientes.slice(0, 5).map((c) => (
+                    <div
+                      key={c.id}
+                      className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-100"
+                    >
+                      <span className="font-semibold text-slate-800 truncate">
+                        {c.archivo_nombre}
+                      </span>
+                      <span className="font-mono text-slate-500 shrink-0 tabular-nums">
+                        {c.total_registros} reg · {formatearFechaMerida(c.creado_en, idioma)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: GESTIÓN DE ROLES (ADMIN) */}
+        {tab === "equipo" && authState.esAdmin && (
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Shield className="w-4 h-4 text-[#0E5A6B]" />
+              {t("tablero.rolesTitulo")}
+            </h2>
+            <div className="divide-y divide-slate-100">
+              {usuarios.map((u) => (
+                <div
+                  key={u.uid}
+                  className="py-3 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-slate-900">
+                      {u.nombre}
+                    </div>
+                    <div className="text-xs text-slate-500 font-mono">{u.email}</div>
+                  </div>
+                  <select
+                    value={u.rol}
+                    onChange={(e) => void cambiarRol(u.uid, e.target.value as RolUsuario)}
+                    className="min-h-[40px] px-3 rounded-xl border border-slate-200 text-xs font-semibold bg-white"
+                  >
+                    <option value="ciudadano">ciudadano</option>
+                    <option value="municipio">municipio</option>
+                    <option value="admin">admin</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Modal de vista previa ampliada de foto ciudadana */}
+      {fotoAmpliada && (
+        <div
+          role="dialog"
+          aria-label={fotoAmpliada.titulo}
+          className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4"
+          onClick={() => setFotoAmpliada(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-slate-900 truncate">
+                {fotoAmpliada.titulo}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFotoAmpliada(null)}
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+                aria-label={t("tablero.cerrarFoto")}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="bg-slate-900 max-h-[75vh] flex items-center justify-center">
+              <img
+                src={fotoAmpliada.url}
+                alt={fotoAmpliada.titulo}
+                referrerPolicy="no-referrer"
+                className="max-h-[75vh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </AuthGate>
+  );
+};

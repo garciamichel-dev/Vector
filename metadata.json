@@ -1,0 +1,6 @@
+{
+  "name": "VigiVector Web",
+  "description": "Aplicación web progresiva de vigilancia epidemiológica y monitoreo de riesgo vectorial (dengue, zika y chikungunya) para Mérida y Yucatán.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Bloquear cualquier ruta no especificada por defecto
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Fotografías de reportes ciudadanos (máx. 5 MB, solo imágenes)
+    match /reportes/{reporteId}/{fileName} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true;
+      allow create: if request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)') &&
+        reporteId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        fileName.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+  }
+}

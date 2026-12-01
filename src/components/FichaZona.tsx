@@ -1,0 +1,379 @@
+import {
+  Activity,
+  Calendar,
+  Camera,
+  Hospital,
+  Info,
+  Minus,
+  School,
+  TrendingDown,
+  TrendingUp,
+  Users,
+  X,
+} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { SEMAFORO } from "../config/semaforo";
+import { dataProvider } from "../data/DataProvider";
+import type { RiskProps, SeriePunto } from "../data/types";
+import { useI18n } from "../i18n";
+import { NivelBadge, NivelIcon } from "./NivelBadge";
+
+interface FichaZonaProps {
+  zona: RiskProps;
+  centroZona: [number, number];
+  fechaActivaLabel?: string;
+  esPronosticoActivo?: boolean;
+  onClose: () => void;
+  onReportarAqui: (zona: RiskProps, centro: [number, number]) => void;
+}
+
+export const FichaZona: React.FC<FichaZonaProps> = ({
+  zona,
+  centroZona,
+  fechaActivaLabel,
+  esPronosticoActivo = false,
+  onClose,
+  onReportarAqui,
+}) => {
+  const { t } = useI18n();
+  const [serie, setSerie] = useState<SeriePunto[]>([]);
+  const [cargandoSerie, setCargandoSerie] = useState(true);
+
+  useEffect(() => {
+    let activo = true;
+    setCargandoSerie(true);
+    dataProvider
+      .getSerie(zona.id)
+      .then((pts) => {
+        if (activo) setSerie(pts);
+      })
+      .catch(() => {
+        if (activo) setSerie([]);
+      })
+      .finally(() => {
+        if (activo) setCargandoSerie(false);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [zona.id]);
+
+  const cfg = SEMAFORO[zona.nivel];
+
+  const renderTendencia = () => {
+    if (zona.tendencia === "sube") {
+      return (
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D7263D]">
+          <TrendingUp className="w-4 h-4" aria-hidden="true" />
+          {t("ficha.tendenciaSube")}
+        </span>
+      );
+    }
+    if (zona.tendencia === "baja") {
+      return (
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E9E5B]">
+          <TrendingDown className="w-4 h-4" aria-hidden="true" />
+          {t("ficha.tendenciaBaja")}
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600">
+        <Minus className="w-4 h-4" aria-hidden="true" />
+        {t("ficha.tendenciaEstable")}
+      </span>
+    );
+  };
+
+  // Preparamos dos series separadas para distinguir línea sólida (historia) vs punteada (pronóstico)
+  const ultimoHistoriaIdx = serie.reduce(
+    (acc, p, idx) => (!p.es_pronostico ? idx : acc),
+    -1
+  );
+  const chartData = serie.map((p, idx) => ({
+    fecha: p.fecha.slice(5),
+    historia: !p.es_pronostico ? p.irv : null,
+    pronostico:
+      p.es_pronostico || idx === ultimoHistoriaIdx ? p.irv : null,
+  }));
+
+  const fechaHoyLabel =
+    ultimoHistoriaIdx >= 0 ? serie[ultimoHistoriaIdx]?.fecha.slice(5) : undefined;
+
+  const componentes = [
+    { key: "clima", label: t("ficha.clima"), value: zona.componentes.clima },
+    { key: "casos", label: t("ficha.casos"), value: zona.componentes.casos },
+    { key: "estructura", label: t("ficha.estructura"), value: zona.componentes.estructura },
+    { key: "reportes", label: t("ficha.reportes"), value: zona.componentes.reportes },
+  ];
+
+  const tieneCasosSemana =
+    zona.tipo === "municipio" && typeof zona.casos_semana === "number";
+
+  return (
+    <aside
+      aria-label={zona.nombre}
+      className="fixed inset-x-0 bottom-16 md:bottom-4 md:top-20 md:left-auto md:right-4 md:w-[404px] z-30 max-h-[74vh] md:max-h-[calc(100vh-6rem)] bg-white rounded-t-3xl md:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+    >
+      {/* Barra de arrastre visual en móvil */}
+      <div className="md:hidden pt-2.5 pb-1 flex justify-center shrink-0">
+        <div className="w-10 h-1.5 rounded-full bg-slate-300" />
+      </div>
+
+      {/* Cabecera */}
+      <div className="px-5 pt-2 md:pt-5 pb-4 border-b border-slate-100 shrink-0">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="text-xs text-slate-500 font-medium">
+              {zona.tipo === "colonia" ? "Mérida · Colonia" : "Yucatán · Municipio"}{" "}
+              <span className="font-mono">({zona.id})</span>
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 truncate mt-0.5">
+              {zona.nombre}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            aria-label={t("app.cerrar")}
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <NivelBadge nivel={zona.nivel} size="lg" irv={zona.irv} />
+          {renderTendencia()}
+        </div>
+
+        {fechaActivaLabel && (
+          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600">
+            <Calendar className="w-3.5 h-3.5 text-[#0E5A6B] shrink-0" aria-hidden="true" />
+            <span>{t("ficha.corteFecha", { fecha: fechaActivaLabel })}</span>
+            {esPronosticoActivo && (
+              <span className="ml-1 px-1.5 py-0.5 rounded-md border border-dashed border-amber-400 bg-amber-50 text-[10px] font-bold text-amber-900">
+                {t("ficha.pronostico")}
+              </span>
+            )}
+          </div>
+        )}
+
+        {zona.es_estimacion && (
+          <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-600">
+            <Info className="w-3.5 h-3.5 text-[#0E5A6B] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{t("ficha.notaEstimacion")}</span>
+          </p>
+        )}
+      </div>
+
+      {/* Contenido desplazable */}
+      <div className="p-5 space-y-5 overflow-y-auto flex-1">
+        {/* Métricas de contexto */}
+        <div
+          className={`grid ${
+            tieneCasosSemana ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
+          } gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-100`}
+        >
+          <div>
+            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
+              <Users className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t("ficha.poblacion")}</span>
+            </div>
+            <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
+              {(zona.poblacion ?? 0).toLocaleString("es-MX")}
+            </div>
+          </div>
+          {tieneCasosSemana && (
+            <div>
+              <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
+                <Activity className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t("ficha.casosSemana")}</span>
+              </div>
+              <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
+                {zona.casos_semana}
+              </div>
+            </div>
+          )}
+          <div>
+            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
+              <School className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t("ficha.escuelas")}</span>
+            </div>
+            <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
+              {zona.escuelas_cercanas ?? 0}
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500">
+              <Hospital className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t("ficha.clinicas")}</span>
+            </div>
+            <div className="mt-0.5 text-sm font-bold font-mono tabular-nums text-slate-900">
+              {zona.clinicas_cercanas ?? 0}
+            </div>
+          </div>
+        </div>
+
+        {/* ¿Por qué este nivel? */}
+        <div>
+          <h3 className="text-sm font-bold text-slate-900 mb-3">
+            {t("ficha.porqueNivel")}
+          </h3>
+          <div className="space-y-2.5">
+            {componentes.map((comp) => (
+              <div key={comp.key}>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="text-slate-700 font-medium">{comp.label}</span>
+                  <span className="font-mono font-semibold tabular-nums text-slate-900">
+                    {comp.value}/100
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${comp.value}%`,
+                      backgroundColor: cfg.color,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mini gráfica historia + pronóstico y resumen +7/+14/+21 días */}
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <h3 className="text-sm font-bold text-slate-900">
+              {t("ficha.serieTitulo")}
+            </h3>
+            <div className="flex items-center gap-3 text-[11px] text-slate-500">
+              <span className="flex items-center gap-1">
+                <span className="w-3 h-0.5 bg-[#0E5A6B] inline-block" />
+                {t("ficha.historia")}
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-3 h-0.5 border-t-2 border-dashed border-[#F07C1E] inline-block" />
+                {t("ficha.pronostico")}
+              </span>
+            </div>
+          </div>
+          {cargandoSerie ? (
+            <div className="h-36 rounded-xl bg-slate-100 animate-pulse" />
+          ) : (
+            <div className="h-36 w-full bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 6, right: 8, left: -24, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="fecha" tick={{ fontSize: 10, fill: "#64748b" }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#64748b" }} />
+                  <Tooltip
+                    contentStyle={{
+                      borderRadius: "10px",
+                      borderColor: "#e2e8f0",
+                      fontSize: "12px",
+                    }}
+                  />
+                  {fechaHoyLabel && (
+                    <ReferenceLine x={fechaHoyLabel} stroke="#94a3b8" strokeDasharray="2 2" />
+                  )}
+                  <Line
+                    type="monotone"
+                    dataKey="historia"
+                    name={t("ficha.historia")}
+                    stroke="#0E5A6B"
+                    strokeWidth={2.5}
+                    dot={{ r: 2.5 }}
+                    connectNulls={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="pronostico"
+                    name={t("ficha.pronostico")}
+                    stroke="#F07C1E"
+                    strokeWidth={2.5}
+                    strokeDasharray="5 4"
+                    dot={{ r: 3 }}
+                    connectNulls={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+
+          {zona.pronostico.length > 0 && (
+            <div className="mt-2.5">
+              <div className="text-[11px] font-semibold text-slate-600 mb-1.5">
+                {t("ficha.pronosticoProximo")}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {zona.pronostico.map((p) => {
+                  const pCfg = SEMAFORO[p.nivel];
+                  return (
+                    <div
+                      key={p.horizonte_dias}
+                      className="rounded-xl border border-dashed px-2 py-1.5 text-center"
+                      style={{
+                        backgroundColor: pCfg.bgSoft,
+                        borderColor: pCfg.borderColor,
+                        color: pCfg.textColor,
+                      }}
+                    >
+                      <div className="text-[10px] font-bold font-mono">
+                        +{p.horizonte_dias}d
+                      </div>
+                      <div className="mt-0.5 inline-flex items-center justify-center gap-1 text-[11px] font-bold">
+                        <NivelIcon nivel={p.nivel} className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{t(pCfg.shortLabelKey)}</span>
+                      </div>
+                      <div className="text-[10px] font-mono tabular-nums opacity-85">
+                        IRV {p.irv}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Recomendaciones Lava, Tapa, Voltea y Tira */}
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <h3 className="text-sm font-bold text-slate-900 mb-2">
+            {t("ficha.recomendacionesTitulo")}
+          </h3>
+          <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+            <li>{t("ficha.lava")}</li>
+            <li>{t("ficha.tapa")}</li>
+            <li>{t("ficha.voltea")}</li>
+            <li>{t("ficha.tira")}</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Acción principal */}
+      <div className="p-4 border-t border-slate-100 bg-white shrink-0">
+        <button
+          type="button"
+          onClick={() => onReportarAqui(zona, centroZona)}
+          className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0E5A6B] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#0b4856] transition-colors shadow-sm"
+        >
+          <Camera className="w-4 h-4" aria-hidden="true" />
+          <span>{t("ficha.reportarAqui")}</span>
+        </button>
+      </div>
+    </aside>
+  );
+};

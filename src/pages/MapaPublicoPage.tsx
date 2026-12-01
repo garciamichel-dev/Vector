@@ -1,0 +1,1342 @@
+import {
+  Crosshair,
+  Layers,
+  MapPin,
+  Pause,
+  Play,
+  Search,
+  Sparkles,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
+import * as maplibregl from "maplibre-gl";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { FichaZona } from "../components/FichaZona";
+import { NivelBadge, NivelIcon } from "../components/NivelBadge";
+import {
+  buildNasaGibsRainUrl,
+  CAPAS_CONFIG,
+  MAPA_CONFIG,
+  type CapaId,
+} from "../config/capas";
+import { NIVELES_LEYENDA, SEMAFORO } from "../config/semaforo";
+import { dataProvider } from "../data/DataProvider";
+import { PUNTOS_INFRAESTRUCTURA } from "../data/mockGeoData";
+import type {
+  FeatureCollection,
+  GeoFeature,
+  Nivel,
+  ReportePublico,
+  RiskProps,
+} from "../data/types";
+import { useI18n } from "../i18n";
+import {
+  construirPasosLineaTiempo,
+  formatearFechaMerida,
+  formatearTiempoRelativo,
+} from "../utils/fechas";
+import {
+  calcularBounds,
+  encontrarZonaPorCoordenada,
+  getCentroidePoligono,
+} from "../utils/geo";
+import { APP_VERSION } from "../version";
+
+interface MapaPublicoPageProps {
+  reportesPublicos: ReportePublico[];
+  nuevoReporteToast: ReportePublico | null;
+  focusZona?: { id: string; tipo: "municipio" | "colonia" } | null;
+  onClearFocus?: () => void;
+  onReportarEnZona: (zona: RiskProps, centro: [number, number]) => void;
+}
+
+export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
+  reportesPublicos,
+  nuevoReporteToast,
+  focusZona,
+  onClearFocus,
+  onReportarEnZona,
+}) => {
+  const { idioma, t } = useI18n();
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const userMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const popupRef = useRef<maplibregl.Popup | null>(null);
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const layersBoxRef = useRef<HTMLDivElement | null>(null);
+  const timelineBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const isColoniasRef = useRef<boolean>(
+    MAPA_CONFIG.zoomInicial >= MAPA_CONFIG.zoomCambioColonias
+  );
+
+  const [mapReady, setMapReady] = useState(false);
+
+  const pasos = useMemo(
+    () => construirPasosLineaTiempo(idioma, t("mapa.hoy")),
+    [idioma, t]
+  );
+  const [pasoIdx, setPasoIdx] = useState(8); // "Hoy" es índice 8
+  const [reproduciendo, setReproduciendo] = useState(false);
+
+  const [zoomActual, setZoomActual] = useState<number>(MAPA_CONFIG.zoomInicial);
+  const [municipios, setMunicipios] = useState<FeatureCollection<RiskProps> | null>(null);
+  const [colonias, setColonias] = useState<FeatureCollection<RiskProps> | null>(null);
+  const [cargandoDatos, setCargandoDatos] = useState(true);
+  const [errorDatos, setErrorDatos] = useState<string | null>(null);
+
+  const [zonaSeleccionada, setZonaSeleccionada] = useState<{
+    props: RiskProps;
+    centro: [number, number];
+  } | null>(null);
+  const [nivelFoco, setNivelFoco] = useState<Nivel | null>(null);
+  const [avisoNivel, setAvisoNivel] = useState<string | null>(null);
+
+  const [busqueda, setBusqueda] = useState("");
+  const [busquedaAbierta, setBusquedaAbierta] = useState(false);
+  const [capasAbiertas, setCapasAbiertas] = useState(false);
+  const [leyendaMovilAbierta, setLeyendaMovilAbierta] = useState(false);
+  const [capasActivas, setCapasActivas] = useState<Record<CapaId, boolean>>({
+    riesgo: true,
+    reportes: true,
+    infraestructura: false,
+    lluvia: false,
+  });
+
+  const [miUbicacionMsg, setMiUbicacionMsg] = useState<{
+    texto: string;
+    nivel?: Nivel;
+    irv?: number;
+  } | null>(null);
+
+  // Refs para etiquetas traducidas usadas dentro de popups de MapLibre
+  const i18nPopupRef = useRef({ t, idioma });
+  useEffect(() => {
+    i18nPopupRef.current = { t, idioma };
+  }, [t, idioma]);
+
+  const pasoActual = pasos[pasoIdx] ?? pasos[8];
+  const mostrandoColonias = zoomActual >= MAPA_CONFIG.zoomCambioColonias;
+
+  const pasosHistoricos = useMemo(
+    () => pasos.filter((p) => !p.esPronostico),
+    [pasos]
+  );
+  const pasosPronostico = useMemo(
+    () => pasos.filter((p) => p.esPronostico),
+    [pasos]
+  );
+
+  // 1. Cargar municipios y colonias desde DataProvider para la fecha seleccionada
+  useEffect(() => {
+    let activo = true;
+    setCargandoDatos(true);
+    setErrorDatos(null);
+
+    Promise.all([
+      dataProvider.getMunicipios(pasoActual.fechaIso),
+      dataProvider.getColonias(MAPA_CONFIG.municipioPilotoId, pasoActual.fechaIso),
+    ])
+      .then(([munData, colData]) => {
+        if (!activo) return;
+        setMunicipios(munData);
+        setColonias(colData);
+        // Actualizar ficha si ya hay una zona abierta
+        setZonaSeleccionada((prev) => {
+          if (!prev) return null;
+          const pool =
+            prev.props.tipo === "colonia" ? colData.features : munData.features;
+          const actualizada = pool.find((f) => f.properties.id === prev.props.id);
+          return actualizada
+            ? {
+                props: actualizada.properties,
+                centro: getCentroidePoligono(actualizada.geometry.coordinates),
+              }
+            : prev;
+        });
+      })
+      .catch((err) => {
+        if (!activo) return;
+        setErrorDatos(err instanceof Error ? err.message : t("app.errorGenerico"));
+      })
+      .finally(() => {
+        if (activo) setCargandoDatos(false);
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [pasoActual.fechaIso, t]);
+
+  // 2. Animación automática de la línea de tiempo y desplazamiento suave al botón activo
+  useEffect(() => {
+    if (!reproduciendo) return;
+    const timer = window.setInterval(() => {
+      setPasoIdx((prev) => (prev >= pasos.length - 1 ? 0 : prev + 1));
+    }, 1150);
+    return () => window.clearInterval(timer);
+  }, [reproduciendo, pasos.length]);
+
+  useEffect(() => {
+    const btn = timelineBtnRefs.current[pasoIdx];
+    if (btn) {
+      btn.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [pasoIdx]);
+
+  // Cerrar menús flotantes al hacer clic fuera o presionar Escape
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (searchBoxRef.current && !searchBoxRef.current.contains(target)) {
+        setBusquedaAbierta(false);
+      }
+      if (layersBoxRef.current && !layersBoxRef.current.contains(target)) {
+        setCapasAbiertas(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setBusquedaAbierta(false);
+        setCapasAbiertas(false);
+        setLeyendaMovilAbierta(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  // 3. Inicializar MapLibre GL JS (OpenFreeMap Liberty)
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    if (!container || mapRef.current) return;
+
+    const map = new maplibregl.Map({
+      container,
+      style: MAPA_CONFIG.baseStyleUrl,
+      center: MAPA_CONFIG.centroMerida,
+      zoom: MAPA_CONFIG.zoomInicial,
+      attributionControl: false,
+      canvasContextAttributes: { preserveDrawingBuffer: true },
+    });
+
+    map.addControl(
+      new maplibregl.AttributionControl({
+        compact: true,
+        customAttribution: MAPA_CONFIG.atribucion,
+      }),
+      "bottom-right"
+    );
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+    // Cambio inmediato al cruzar zoom >= 12 durante el desplazamiento, sin esperar a zoomend
+    map.on("zoom", () => {
+      const z = map.getZoom();
+      const esCol = z >= MAPA_CONFIG.zoomCambioColonias;
+      if (esCol !== isColoniasRef.current) {
+        isColoniasRef.current = esCol;
+        setZoomActual(z);
+      }
+    });
+
+    map.on("zoomend", () => {
+      const z = map.getZoom();
+      isColoniasRef.current = z >= MAPA_CONFIG.zoomCambioColonias;
+      setZoomActual(z);
+    });
+
+    map.on("load", () => {
+      // Fuente de lluvia satelital NASA GIBS (opcional)
+      map.addSource("nasa-rain-source", {
+        type: "raster",
+        tiles: [buildNasaGibsRainUrl(pasoActual.fechaIso)],
+        tileSize: 256,
+        maxzoom: 6,
+      });
+      map.addLayer({
+        id: "nasa-rain-layer",
+        type: "raster",
+        source: "nasa-rain-source",
+        layout: { visibility: "none" },
+        paint: { "raster-opacity": 0.52 },
+      });
+
+      // Fuente de polígonos de riesgo
+      map.addSource("riesgo-source", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+
+      map.addLayer({
+        id: "riesgo-fill",
+        type: "fill",
+        source: "riesgo-source",
+        paint: {
+          "fill-color": [
+            "match",
+            ["get", "nivel"],
+            "verde",
+            SEMAFORO.verde.color,
+            "amarillo",
+            SEMAFORO.amarillo.color,
+            "naranja",
+            SEMAFORO.naranja.color,
+            "rojo",
+            SEMAFORO.rojo.color,
+            "#94a3b8",
+          ],
+          "fill-opacity": 0.55,
+          "fill-opacity-transition": { duration: 300 },
+        },
+      });
+
+      // Capa adicional con pulso suave únicamente para zonas en alerta roja
+      map.addLayer({
+        id: "riesgo-rojo-pulse",
+        type: "fill",
+        source: "riesgo-source",
+        filter: ["==", ["get", "nivel"], "rojo"],
+        paint: {
+          "fill-color": SEMAFORO.rojo.color,
+          "fill-opacity": 0.16,
+        },
+      });
+
+      // Brillo suave exterior en zonas rojas
+      map.addLayer({
+        id: "riesgo-rojo-glow",
+        type: "line",
+        source: "riesgo-source",
+        filter: ["==", ["get", "nivel"], "rojo"],
+        paint: {
+          "line-color": SEMAFORO.rojo.color,
+          "line-width": 6,
+          "line-blur": 4,
+          "line-opacity": 0.42,
+        },
+      });
+
+      map.addLayer({
+        id: "riesgo-line",
+        type: "line",
+        source: "riesgo-source",
+        paint: {
+          "line-color": [
+            "match",
+            ["get", "nivel"],
+            "verde",
+            SEMAFORO.verde.borderColor,
+            "amarillo",
+            SEMAFORO.amarillo.borderColor,
+            "naranja",
+            SEMAFORO.naranja.borderColor,
+            "rojo",
+            SEMAFORO.rojo.borderColor,
+            "#475569",
+          ],
+          "line-width": [
+            "case",
+            ["==", ["get", "nivel"], "rojo"],
+            2.4,
+            1.6,
+          ],
+          "line-opacity-transition": { duration: 300 },
+        },
+      });
+
+      // Resaltado de contorno para la zona seleccionada
+      map.addLayer({
+        id: "riesgo-selected-line",
+        type: "line",
+        source: "riesgo-source",
+        filter: ["==", ["get", "id"], ""],
+        paint: {
+          "line-color": "#0E5A6B",
+          "line-width": 3.4,
+          "line-opacity": 0.95,
+        },
+      });
+
+      map.addLayer({
+        id: "riesgo-labels",
+        type: "symbol",
+        source: "riesgo-source",
+        layout: {
+          "text-field": ["get", "nombre"],
+          "text-size": 11,
+          "text-font": ["Noto Sans Regular"],
+          "text-allow-overlap": false,
+        },
+        paint: {
+          "text-color": "#0f172a",
+          "text-halo-color": "#ffffff",
+          "text-halo-width": 1.6,
+        },
+      });
+
+      // Capa de reportes ciudadanos (ubicación aproximada ~100 m)
+      map.addSource("reportes-source", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+
+      map.addLayer({
+        id: "reportes-halo",
+        type: "circle",
+        source: "reportes-source",
+        filter: ["==", ["get", "es_nuevo"], true],
+        paint: {
+          "circle-radius": 18,
+          "circle-color": "#0E5A6B",
+          "circle-opacity": 0.28,
+        },
+      });
+
+      map.addLayer({
+        id: "reportes-dots",
+        type: "circle",
+        source: "reportes-source",
+        paint: {
+          "circle-radius": 7,
+          "circle-color": [
+            "match",
+            ["get", "estado"],
+            "atendido",
+            SEMAFORO.verde.color,
+            "rechazado_ia",
+            "#94a3b8",
+            "#0E5A6B",
+          ],
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#FFFFFF",
+        },
+      });
+
+      // Capa de escuelas y clínicas
+      map.addSource("infra-source", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: PUNTOS_INFRAESTRUCTURA.map((pt) => ({
+            type: "Feature",
+            properties: {
+              id: pt.id,
+              nombre: pt.nombre,
+              tipo: pt.tipo,
+              coloniaNombre: pt.coloniaNombre,
+            },
+            geometry: { type: "Point", coordinates: [pt.lng, pt.lat] },
+          })),
+        },
+      });
+
+      map.addLayer({
+        id: "infra-dots",
+        type: "circle",
+        source: "infra-source",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": 6.5,
+          "circle-color": [
+            "match",
+            ["get", "tipo"],
+            "clinica",
+            "#0284c7",
+            "#7c3aed",
+          ],
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#FFFFFF",
+        },
+      });
+
+      // Cursores interactivos
+      for (const layerId of ["riesgo-fill", "reportes-dots", "infra-dots"]) {
+        map.on("mouseenter", layerId, () => {
+          map.getCanvas().style.cursor = "pointer";
+        });
+        map.on("mouseleave", layerId, () => {
+          map.getCanvas().style.cursor = "";
+        });
+      }
+
+      // Clic en puntos de reportes ciudadanos (~100 m)
+      map.on("click", "reportes-dots", (e: maplibregl.MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== "Point") return;
+        const coords = feat.geometry.coordinates as [number, number];
+        const props = feat.properties as Record<string, unknown>;
+        const tipo = String(props.tipo ?? "otro");
+        const estado = String(props.estado ?? "pendiente");
+        const creadoEn = String(props.creado_en ?? "");
+        const { t: translate, idioma: lang } = i18nPopupRef.current;
+
+        const box = document.createElement("div");
+        box.className = "p-1 text-xs text-slate-800 space-y-1 max-w-[220px]";
+
+        const title = document.createElement("div");
+        title.className = "font-bold text-slate-900";
+        title.textContent = translate(`reportar.tipos.${tipo}`);
+        box.appendChild(title);
+
+        const statusEl = document.createElement("div");
+        statusEl.className = "text-[11px] font-semibold text-[#0E5A6B]";
+        statusEl.textContent = translate(`tablero.estados.${estado}`);
+        box.appendChild(statusEl);
+
+        if (creadoEn) {
+          const dateEl = document.createElement("div");
+          dateEl.className = "text-[11px] text-slate-500 font-mono";
+          dateEl.textContent = `${formatearFechaMerida(creadoEn, lang)} · ${formatearTiempoRelativo(creadoEn, lang)}`;
+          box.appendChild(dateEl);
+        }
+
+        const privEl = document.createElement("div");
+        privEl.className = "text-[10px] text-slate-500 border-t border-slate-100 pt-1";
+        privEl.textContent = translate("mapa.reporteAprox");
+        box.appendChild(privEl);
+
+        popupRef.current?.remove();
+        popupRef.current = new maplibregl.Popup({ offset: 10, closeButton: true })
+          .setLngLat(coords)
+          .setDOMContent(box)
+          .addTo(map);
+      });
+
+      // Clic en escuelas y clínicas
+      map.on("click", "infra-dots", (e: maplibregl.MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== "Point") return;
+        const coords = feat.geometry.coordinates as [number, number];
+        const props = feat.properties as Record<string, unknown>;
+        const nombre = String(props.nombre ?? "");
+        const tipo = String(props.tipo ?? "escuela");
+        const colonia = String(props.coloniaNombre ?? "");
+        const { t: translate } = i18nPopupRef.current;
+
+        const box = document.createElement("div");
+        box.className = "p-1 text-xs text-slate-800 space-y-0.5 max-w-[220px]";
+
+        const badge = document.createElement("div");
+        badge.className =
+          tipo === "clinica"
+            ? "text-[10px] font-bold uppercase tracking-wide text-sky-700"
+            : "text-[10px] font-bold uppercase tracking-wide text-violet-700";
+        badge.textContent =
+          tipo === "clinica" ? translate("mapa.clinica") : translate("mapa.escuela");
+        box.appendChild(badge);
+
+        const title = document.createElement("div");
+        title.className = "font-bold text-slate-900";
+        title.textContent = nombre;
+        box.appendChild(title);
+
+        if (colonia) {
+          const colEl = document.createElement("div");
+          colEl.className = "text-[11px] text-slate-500";
+          colEl.textContent = colonia;
+          box.appendChild(colEl);
+        }
+
+        popupRef.current?.remove();
+        popupRef.current = new maplibregl.Popup({ offset: 10, closeButton: true })
+          .setLngLat(coords)
+          .setDOMContent(box)
+          .addTo(map);
+      });
+
+      // Clic en polígonos de riesgo (ignorar si se clicó un marcador encima)
+      map.on("click", "riesgo-fill", (e: maplibregl.MapLayerMouseEvent) => {
+        const hitOverlay = map.queryRenderedFeatures(e.point, {
+          layers: ["reportes-dots", "infra-dots"].filter((l) => Boolean(map.getLayer(l))),
+        });
+        if (hitOverlay.length > 0) return;
+
+        const feature = e.features?.[0];
+        if (!feature) return;
+        const propsRaw = feature.properties as Record<string, unknown>;
+        const id = String(propsRaw.id ?? "");
+        const geom = feature.geometry as unknown as GeoFeature["geometry"];
+        const centro =
+          geom?.type === "Polygon"
+            ? getCentroidePoligono(geom.coordinates)
+            : ([e.lngLat.lng, e.lngLat.lat] as [number, number]);
+
+        window.dispatchEvent(
+          new CustomEvent("vigivector-select-zone", {
+            detail: { id, centro },
+          })
+        );
+      });
+
+      setMapReady(true);
+    });
+
+    mapRef.current = map;
+
+    return () => {
+      popupRef.current?.remove();
+      map.remove();
+      mapRef.current = null;
+      setMapReady(false);
+    };
+  }, []);
+
+  // Escuchar selección de zona desde el clic en MapLibre usando estado fresco
+  useEffect(() => {
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ id: string; centro: [number, number] }>).detail;
+      if (!detail) return;
+      const pool = [
+        ...(colonias?.features ?? []),
+        ...(municipios?.features ?? []),
+      ];
+      const found = pool.find((f) => f.properties.id === detail.id);
+      if (found) {
+        setZonaSeleccionada({
+          props: found.properties,
+          centro: detail.centro,
+        });
+      }
+    };
+    window.addEventListener("vigivector-select-zone", handler);
+    return () => window.removeEventListener("vigivector-select-zone", handler);
+  }, [colonias, municipios]);
+
+  // Resaltar borde de zona seleccionada en el mapa
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    const map = mapRef.current;
+    if (map.getLayer("riesgo-selected-line")) {
+      map.setFilter("riesgo-selected-line", [
+        "==",
+        ["get", "id"],
+        zonaSeleccionada?.props.id ?? "",
+      ]);
+    }
+  }, [mapReady, zonaSeleccionada?.props.id]);
+
+  // Pulso sutil para las zonas rojas respetando prefers-reduced-motion
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    let animId = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const map = mapRef.current;
+      if (map && map.getLayer("riesgo-rojo-pulse")) {
+        const wave = (Math.sin(((now - start) / 1000) * 2.4) + 1) / 2;
+        map.setPaintProperty("riesgo-rojo-pulse", "fill-opacity", 0.05 + wave * 0.22);
+      }
+      if (map && map.getLayer("riesgo-rojo-glow")) {
+        const wave = (Math.sin(((now - start) / 1000) * 2.4) + 1) / 2;
+        map.setPaintProperty("riesgo-rojo-glow", "line-opacity", 0.22 + wave * 0.35);
+      }
+      animId = requestAnimationFrame(tick);
+    };
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, [mapReady]);
+
+  // Sincronizar polígonos activos (municipios o colonias según zoom)
+  const coleccionActiva = mostrandoColonias ? colonias : municipios;
+
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || !coleccionActiva) return;
+    const src = mapRef.current.getSource("riesgo-source") as maplibregl.GeoJSONSource | undefined;
+    if (src) {
+      src.setData(coleccionActiva as unknown as Parameters<maplibregl.GeoJSONSource["setData"]>[0]);
+    }
+  }, [mapReady, coleccionActiva]);
+
+  // Sincronizar reportes públicos en tiempo real
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    const src = mapRef.current.getSource("reportes-source") as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    if (!src) return;
+    const features = reportesPublicos.map((r) => ({
+      type: "Feature" as const,
+      properties: {
+        id: r.id,
+        tipo: r.tipo,
+        estado: r.estado,
+        creado_en: r.creado_en,
+        es_nuevo: Boolean(r.es_nuevo),
+      },
+      geometry: {
+        type: "Point" as const,
+        coordinates: [r.lng_publica, r.lat_publica],
+      },
+    }));
+    src.setData({ type: "FeatureCollection", features });
+  }, [mapReady, reportesPublicos]);
+
+  // Visibilidad de capas
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    const map = mapRef.current;
+    const vis = (activo: boolean) => (activo ? "visible" : "none");
+    if (map.getLayer("riesgo-fill")) {
+      map.setLayoutProperty("riesgo-fill", "visibility", vis(capasActivas.riesgo));
+      map.setLayoutProperty("riesgo-rojo-pulse", "visibility", vis(capasActivas.riesgo));
+      map.setLayoutProperty("riesgo-rojo-glow", "visibility", vis(capasActivas.riesgo));
+      map.setLayoutProperty("riesgo-line", "visibility", vis(capasActivas.riesgo));
+      map.setLayoutProperty("riesgo-selected-line", "visibility", vis(capasActivas.riesgo));
+      map.setLayoutProperty("riesgo-labels", "visibility", vis(capasActivas.riesgo));
+    }
+    if (map.getLayer("reportes-dots")) {
+      map.setLayoutProperty("reportes-dots", "visibility", vis(capasActivas.reportes));
+      map.setLayoutProperty("reportes-halo", "visibility", vis(capasActivas.reportes));
+    }
+    if (map.getLayer("infra-dots")) {
+      map.setLayoutProperty("infra-dots", "visibility", vis(capasActivas.infraestructura));
+    }
+    if (map.getLayer("nasa-rain-layer")) {
+      map.setLayoutProperty("nasa-rain-layer", "visibility", vis(capasActivas.lluvia));
+    }
+  }, [mapReady, capasActivas]);
+
+  // Actualizar tiles de lluvia NASA GIBS cuando cambia la fecha en la línea de tiempo
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || !capasActivas.lluvia) return;
+    const map = mapRef.current;
+    const nextUrl = buildNasaGibsRainUrl(pasoActual.fechaIso);
+    const src = map.getSource("nasa-rain-source") as
+      | (maplibregl.RasterTileSource & { setTiles?: (tiles: string[]) => void })
+      | undefined;
+    if (src && typeof src.setTiles === "function") {
+      src.setTiles([nextUrl]);
+    }
+  }, [mapReady, capasActivas.lluvia, pasoActual.fechaIso]);
+
+  // Enfocar zona si viene desde "Ver en mapa" del Tablero Municipal
+  useEffect(() => {
+    if (!focusZona || !mapReady || !mapRef.current) return;
+    const pool =
+      focusZona.tipo === "colonia" ? colonias?.features : municipios?.features;
+    const target = pool?.find((f) => f.properties.id === focusZona.id);
+    if (!target) return;
+    const centro = getCentroidePoligono(target.geometry.coordinates);
+    mapRef.current.flyTo({
+      center: centro,
+      zoom: focusZona.tipo === "colonia" ? MAPA_CONFIG.zoomColonia : 10.6,
+      duration: 900,
+    });
+    setZonaSeleccionada({ props: target.properties, centro });
+    onClearFocus?.();
+  }, [focusZona, mapReady, colonias, municipios, onClearFocus]);
+
+  // Contadores de resumen superior (municipios o colonias según escala visible)
+  const resumen = useMemo(() => {
+    const feats = coleccionActiva?.features ?? [];
+    return {
+      rojo: feats.filter((f) => f.properties.nivel === "rojo").length,
+      naranja: feats.filter((f) => f.properties.nivel === "naranja").length,
+      amarillo: feats.filter((f) => f.properties.nivel === "amarillo").length,
+      tipoLabel: mostrandoColonias ? t("mapa.tipoColonias") : t("mapa.tipoMunicipios"),
+    };
+  }, [coleccionActiva, mostrandoColonias, t]);
+
+  const enfocarNivel = (nivel: Nivel) => {
+    setNivelFoco(nivel);
+    setAvisoNivel(null);
+    const feats = (coleccionActiva?.features ?? []).filter(
+      (f) => f.properties.nivel === nivel
+    );
+    if (feats.length === 0 || !mapRef.current) {
+      setAvisoNivel(
+        t("mapa.sinZonasNivel", { nivel: t(SEMAFORO[nivel].shortLabelKey).toLowerCase() })
+      );
+      window.setTimeout(() => setAvisoNivel(null), 3200);
+      return;
+    }
+    if (feats.length === 1) {
+      const centro = getCentroidePoligono(feats[0].geometry.coordinates);
+      mapRef.current.flyTo({
+        center: centro,
+        zoom: feats[0].properties.tipo === "colonia" ? MAPA_CONFIG.zoomColonia : 10.5,
+        duration: 750,
+      });
+      setZonaSeleccionada({ props: feats[0].properties, centro });
+      return;
+    }
+    const bounds = calcularBounds(feats);
+    if (bounds) {
+      // Mantener la escala actual (si estamos en municipios, no rebasar zoom 12 al encuadrar)
+      mapRef.current.fitBounds(bounds, {
+        padding: 80,
+        maxZoom: mostrandoColonias ? 13.5 : 10.6,
+        duration: 750,
+      });
+    }
+  };
+
+  // Alternar manualmente entre vista de municipios y vista detallada de colonias de Mérida
+  const alternarEscala = () => {
+    if (!mapRef.current) return;
+    setNivelFoco(null);
+    if (mostrandoColonias) {
+      mapRef.current.flyTo({
+        center: MAPA_CONFIG.centroMerida,
+        zoom: MAPA_CONFIG.zoomInicial,
+        duration: 850,
+      });
+    } else {
+      mapRef.current.flyTo({
+        center: MAPA_CONFIG.centroMerida,
+        zoom: 12.6,
+        duration: 850,
+      });
+    }
+  };
+
+  // Buscador de colonias y municipios
+  const resultadosBusqueda = useMemo(() => {
+    const q = busqueda.trim().toLowerCase();
+    if (!q) return [];
+    const todos = [
+      ...(colonias?.features ?? []),
+      ...(municipios?.features ?? []),
+    ];
+    return todos
+      .filter((f) => f.properties.nombre.toLowerCase().includes(q))
+      .slice(0, 8);
+  }, [busqueda, colonias, municipios]);
+
+  const seleccionarResultado = (feat: GeoFeature<RiskProps>) => {
+    const centro = getCentroidePoligono(feat.geometry.coordinates);
+    mapRef.current?.flyTo({
+      center: centro,
+      zoom: feat.properties.tipo === "colonia" ? MAPA_CONFIG.zoomColonia : 10.6,
+      duration: 850,
+    });
+    setZonaSeleccionada({ props: feat.properties, centro });
+    setBusqueda("");
+    setBusquedaAbierta(false);
+  };
+
+  // Botón Mi ubicación
+  const manejarMiUbicacion = () => {
+    if (!navigator.geolocation) {
+      setMiUbicacionMsg({ texto: t("mapa.miUbicacionError") });
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        if (mapRef.current) {
+          if (userMarkerRef.current) {
+            userMarkerRef.current.setLngLat([longitude, latitude]);
+          } else {
+            userMarkerRef.current = new maplibregl.Marker({ color: "#0E5A6B" })
+              .setLngLat([longitude, latitude])
+              .addTo(mapRef.current);
+          }
+          mapRef.current.flyTo({ center: [longitude, latitude], zoom: 13.2, duration: 900 });
+        }
+
+        const enColonia = colonias
+          ? encontrarZonaPorCoordenada(latitude, longitude, colonias)
+          : null;
+        const enMunicipio = municipios
+          ? encontrarZonaPorCoordenada(latitude, longitude, municipios)
+          : null;
+        const encontrada = enColonia ?? enMunicipio;
+
+        if (encontrada) {
+          const centro = getCentroidePoligono(encontrada.geometry.coordinates);
+          setZonaSeleccionada({ props: encontrada.properties, centro });
+          setMiUbicacionMsg({
+            texto: `${encontrada.properties.nombre}`,
+            nivel: encontrada.properties.nivel,
+            irv: encontrada.properties.irv,
+          });
+        } else {
+          setMiUbicacionMsg({ texto: t("mapa.miUbicacionFuera") });
+        }
+      },
+      () => {
+        setMiUbicacionMsg({ texto: t("mapa.miUbicacionError") });
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  const toggleCapa = (id: CapaId) => {
+    setCapasActivas((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  return (
+    <div className="relative w-full h-[calc(100vh-6rem)] md:h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-100">
+      {/* Contenedor MapLibre */}
+      <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
+
+      {/* Controles flotantes superiores */}
+      <div className="absolute top-3 left-3 right-3 z-20 flex flex-col gap-2 pointer-events-none">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Buscador */}
+          <div ref={searchBoxRef} className="relative pointer-events-auto w-full sm:w-72">
+            <div className="flex items-center bg-white rounded-xl border border-slate-200 shadow-md px-3 min-h-[44px]">
+              <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+              <input
+                type="text"
+                value={busqueda}
+                onFocus={() => setBusquedaAbierta(true)}
+                onChange={(e) => {
+                  setBusqueda(e.target.value);
+                  setBusquedaAbierta(true);
+                }}
+                placeholder={t("mapa.buscarPlaceholder")}
+                className="w-full px-2.5 py-2 text-sm bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              />
+              {busqueda && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBusqueda("");
+                    setBusquedaAbierta(false);
+                  }}
+                  className="p-1 text-slate-400 hover:text-slate-700"
+                  aria-label={t("app.cerrar")}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            {busquedaAbierta && busqueda.trim().length > 0 && (
+              <div className="mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden max-h-64 overflow-y-auto">
+                {resultadosBusqueda.length === 0 ? (
+                  <div className="px-4 py-3 text-xs text-slate-500">
+                    {t("mapa.sinResultados")}
+                  </div>
+                ) : (
+                  resultadosBusqueda.map((feat) => (
+                    <button
+                      key={feat.properties.id}
+                      type="button"
+                      onClick={() => seleccionarResultado(feat)}
+                      className="w-full min-h-[44px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-slate-50 border-b border-slate-100 last:border-0"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-slate-900 truncate">
+                          {feat.properties.nombre}
+                        </div>
+                        <div className="text-[11px] text-slate-500">
+                          {feat.properties.tipo === "colonia" ? "Colonia · Mérida" : "Municipio"}
+                        </div>
+                      </div>
+                      <NivelBadge
+                        nivel={feat.properties.nivel}
+                        size="sm"
+                        short
+                        irv={feat.properties.irv}
+                      />
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Botón Mi ubicación */}
+          <button
+            type="button"
+            onClick={manejarMiUbicacion}
+            className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
+          >
+            <Crosshair className="w-4 h-4" aria-hidden="true" />
+            <span>{t("mapa.miUbicacion")}</span>
+          </button>
+
+          {/* Selector de capas */}
+          <div ref={layersBoxRef} className="relative pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => setCapasAbiertas((v) => !v)}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-md text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+              aria-expanded={capasAbiertas}
+            >
+              <Layers className="w-4 h-4 text-[#0E5A6B]" aria-hidden="true" />
+              <span>{t("mapa.capas")}</span>
+            </button>
+
+            {capasAbiertas && (
+              <div className="absolute left-0 sm:left-auto sm:right-0 top-12 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-30 space-y-2">
+                {CAPAS_CONFIG.map((capa) => (
+                  <label
+                    key={capa.id}
+                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={capasActivas[capa.id]}
+                      onChange={() => toggleCapa(capa.id)}
+                      className="mt-1 h-4 w-4 accent-[#0E5A6B] rounded"
+                    />
+                    <div className="text-xs">
+                      <div className="font-semibold text-slate-900">{t(capa.labelKey)}</div>
+                      <div className="text-slate-500 leading-snug">{t(capa.descKey)}</div>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Chips interactivos de resumen de alerta / precaución / vigilancia + conmutador de escala */}
+        <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+          <button
+            type="button"
+            onClick={() => enfocarNivel("rojo")}
+            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#8E1222] hover:bg-[#FDECEF] transition-all ${
+              nivelFoco === "rojo"
+                ? "border-[#D7263D] ring-2 ring-[#D7263D]/30"
+                : "border-[#D7263D]/40"
+            }`}
+          >
+            <NivelIcon nivel="rojo" className="w-3.5 h-3.5 text-[#D7263D]" />
+            <span className="tabular-nums">
+              {t("mapa.resumenAlerta", {
+                count: resumen.rojo,
+                tipo: resumen.tipoLabel,
+              })}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => enfocarNivel("naranja")}
+            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#8C3F04] hover:bg-[#FFF1E6] transition-all ${
+              nivelFoco === "naranja"
+                ? "border-[#F07C1E] ring-2 ring-[#F07C1E]/30"
+                : "border-[#F07C1E]/40"
+            }`}
+          >
+            <NivelIcon nivel="naranja" className="w-3.5 h-3.5 text-[#F07C1E]" />
+            <span className="tabular-nums">
+              {t("mapa.resumenPrecaucion", { count: resumen.naranja })}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => enfocarNivel("amarillo")}
+            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#785A04] hover:bg-[#FEF9E3] transition-all ${
+              nivelFoco === "amarillo"
+                ? "border-[#F2C230] ring-2 ring-[#F2C230]/35"
+                : "border-[#F2C230]/50"
+            }`}
+          >
+            <NivelIcon nivel="amarillo" className="w-3.5 h-3.5 text-[#A67F0A]" />
+            <span className="tabular-nums">
+              {t("mapa.resumenVigilancia", { count: resumen.amarillo })}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={alternarEscala}
+            className="inline-flex items-center gap-1.5 min-h-[36px] text-[11px] font-semibold text-[#0E5A6B] bg-white/95 hover:bg-slate-50 px-2.5 py-1 rounded-xl border border-slate-200 shadow-2xs transition-colors"
+            title={
+              mostrandoColonias
+                ? t("mapa.cambiarAMunicipios")
+                : t("mapa.cambiarAColonias")
+            }
+          >
+            {mostrandoColonias ? (
+              <ZoomOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <ZoomIn className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">
+              {mostrandoColonias ? t("mapa.vistaColonias") : t("mapa.vistaMunicipios")}
+            </span>
+            <span className="sm:hidden">
+              {mostrandoColonias ? t("mapa.cambiarAMunicipios") : t("mapa.cambiarAColonias")}
+            </span>
+          </button>
+        </div>
+
+        {/* Aviso si no hay zonas en el nivel clicado */}
+        {avisoNivel && (
+          <div className="pointer-events-auto self-start bg-white rounded-xl border border-slate-200 shadow-md px-3 py-1.5 text-xs font-medium text-slate-700">
+            {avisoNivel}
+          </div>
+        )}
+
+        {/* Banner de resultado Mi ubicación */}
+        {miUbicacionMsg && (
+          <div className="pointer-events-auto self-start bg-white rounded-xl border border-slate-200 shadow-lg px-3.5 py-2.5 flex items-center gap-3 max-w-sm">
+            <MapPin className="w-4 h-4 text-[#0E5A6B] shrink-0" aria-hidden="true" />
+            <div className="text-xs min-w-0">
+              <div className="font-semibold text-slate-900">{t("mapa.miUbicacionTitulo")}</div>
+              <div className="text-slate-600 mt-0.5">{miUbicacionMsg.texto}</div>
+              {miUbicacionMsg.nivel && (
+                <div className="mt-1">
+                  <NivelBadge nivel={miUbicacionMsg.nivel} size="sm" irv={miUbicacionMsg.irv} />
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMiUbicacionMsg(null)}
+              className="p-1 text-slate-400 hover:text-slate-700"
+              aria-label={t("app.cerrar")}
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Toast breve al recibir reporte ciudadano en tiempo real */}
+        {nuevoReporteToast && (
+          <div className="pointer-events-auto self-start bg-[#0E5A6B] text-white rounded-xl shadow-lg px-3.5 py-2 flex items-center gap-2 text-xs font-semibold animate-bounce">
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{t("mapa.reporteNuevo")}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Esqueleto discreto mientras se cargan polígonos */}
+      {cargandoDatos && (
+        <div className="absolute top-32 left-3 z-20 bg-white/90 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
+          {t("app.cargando")}
+        </div>
+      )}
+
+      {errorDatos && (
+        <div className="absolute top-32 left-3 z-20 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-3.5 py-2 text-xs font-medium shadow-sm">
+          {errorDatos}
+        </div>
+      )}
+
+      {/* Leyenda fija y compacta (escritorio siempre expandida; móvil compacta con expansión opcional) */}
+      <div className="hidden sm:block absolute left-3 bottom-32 z-20 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-md p-2.5">
+        <div className="text-[11px] font-bold text-slate-700 mb-1.5">
+          {t("semaforo.leyendaTitulo")}
+        </div>
+        <div className="space-y-1">
+          {NIVELES_LEYENDA.map((nivel) => {
+            const cfg = SEMAFORO[nivel];
+            return (
+              <div key={nivel} className="flex items-center gap-2 text-[11px] text-slate-700">
+                <span
+                  className="w-3.5 h-3.5 rounded-sm border shrink-0"
+                  style={{
+                    backgroundColor: `${cfg.color}8C`,
+                    borderColor: cfg.borderColor,
+                  }}
+                />
+                <NivelIcon nivel={nivel} className="w-3 h-3 shrink-0" />
+                <span className="font-medium whitespace-nowrap">{t(cfg.shortLabelKey)}</span>
+                <span className="font-mono text-[10px] text-slate-500 ml-auto pl-2 tabular-nums">
+                  {cfg.min}–{cfg.max}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Leyenda compacta fija en móvil */}
+      <div className="sm:hidden absolute left-2 bottom-[118px] z-20">
+        {leyendaMovilAbierta ? (
+          <div className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-md p-2.5 w-52">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[11px] font-bold text-slate-700">
+                {t("semaforo.leyendaTitulo")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLeyendaMovilAbierta(false)}
+                className="p-0.5 text-slate-400 hover:text-slate-700"
+                aria-label={t("app.cerrar")}
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="space-y-1">
+              {NIVELES_LEYENDA.map((nivel) => {
+                const cfg = SEMAFORO[nivel];
+                return (
+                  <div key={nivel} className="flex items-center gap-1.5 text-[11px] text-slate-700">
+                    <span
+                      className="w-3 h-3 rounded-sm border shrink-0"
+                      style={{
+                        backgroundColor: `${cfg.color}8C`,
+                        borderColor: cfg.borderColor,
+                      }}
+                    />
+                    <NivelIcon nivel={nivel} className="w-3 h-3 shrink-0" />
+                    <span className="font-medium truncate">{t(cfg.shortLabelKey)}</span>
+                    <span className="font-mono text-[10px] text-slate-500 ml-auto tabular-nums">
+                      {cfg.min}–{cfg.max}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setLeyendaMovilAbierta(true)}
+            className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 shadow-sm px-2.5 py-1.5 flex items-center gap-1.5 text-[10px] font-bold text-slate-700"
+            aria-label={t("semaforo.leyendaTitulo")}
+          >
+            {NIVELES_LEYENDA.map((nivel) => (
+              <span
+                key={nivel}
+                className="w-2.5 h-2.5 rounded-xs border shrink-0"
+                style={{
+                  backgroundColor: `${SEMAFORO[nivel].color}B3`,
+                  borderColor: SEMAFORO[nivel].borderColor,
+                }}
+              />
+            ))}
+            <span>{t("semaforo.leyendaTitulo")}</span>
+          </button>
+        )}
+      </div>
+
+      {/* Línea de tiempo inferior: 8 semanas pasadas, Hoy, +7, +14, +21 días */}
+      <div className="absolute bottom-2 left-2 right-2 sm:left-3 sm:right-3 md:right-[424px] z-20 pointer-events-none flex flex-col gap-1.5">
+        <div className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-2 flex flex-col gap-1.5">
+          {/* Barra superior de estado del corte temporal */}
+          <div className="flex items-center justify-between gap-2 px-1 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="font-bold text-slate-800 truncate">
+                {pasoActual.etiquetaCompleta}
+              </span>
+              {pasoActual.esPronostico ? (
+                <span className="px-1.5 py-0.5 rounded-md border border-dashed border-amber-400 bg-amber-50 text-[10px] font-bold text-amber-900 shrink-0">
+                  {t("mapa.pronostico")}
+                </span>
+              ) : pasoActual.esHoy ? (
+                <span className="px-1.5 py-0.5 rounded-md bg-[#0E5A6B]/10 text-[10px] font-bold text-[#0E5A6B] shrink-0">
+                  {t("mapa.hoy")}
+                </span>
+              ) : (
+                <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-medium text-slate-600 shrink-0">
+                  {t("mapa.historico")}
+                </span>
+              )}
+            </div>
+            <span className="hidden sm:inline text-[10px] font-mono text-slate-500 shrink-0 tabular-nums">
+              {pasoActual.fechaIso}
+            </span>
+          </div>
+
+          {/* Controles de reproducción + pasos históricos y bloque tramado de pronóstico */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setReproduciendo((v) => !v)}
+              className="min-w-[40px] min-h-[40px] rounded-xl bg-[#0E5A6B] text-white flex items-center justify-center hover:bg-[#0b4856] transition-colors shrink-0"
+              aria-label={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
+              title={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
+            >
+              {reproduciendo ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            </button>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
+              {pasosHistoricos.map((paso) => {
+                const activo = paso.indice === pasoIdx;
+                return (
+                  <button
+                    key={paso.fechaIso}
+                    ref={(el) => {
+                      timelineBtnRefs.current[paso.indice] = el;
+                    }}
+                    type="button"
+                    onClick={() => {
+                      setReproduciendo(false);
+                      setPasoIdx(paso.indice);
+                    }}
+                    className={`min-h-[38px] px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
+                      activo
+                        ? "bg-[#0E5A6B] text-white border-[#0E5A6B] shadow-xs"
+                        : paso.esHoy
+                          ? "bg-[#0E5A6B]/10 text-[#0E5A6B] border-[#0E5A6B]/30 hover:bg-[#0E5A6B]/15"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    {paso.etiquetaCorta}
+                  </button>
+                );
+              })}
+
+              {/* Bloque visualmente distinguido para el pronóstico (+7, +14, +21 días) */}
+              <div
+                className="flex items-center gap-1 pl-2 pr-1.5 py-0.5 rounded-xl border border-dashed border-amber-400 shrink-0"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(-45deg, rgba(242, 194, 48, 0.14), rgba(242, 194, 48, 0.14) 6px, rgba(255, 255, 255, 0.75) 6px, rgba(255, 255, 255, 0.75) 12px)",
+                }}
+                aria-label={t("mapa.pronostico")}
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wide text-amber-900 px-1 select-none">
+                  {t("mapa.pronostico")}
+                </span>
+                {pasosPronostico.map((paso) => {
+                  const activo = paso.indice === pasoIdx;
+                  return (
+                    <button
+                      key={paso.fechaIso}
+                      ref={(el) => {
+                        timelineBtnRefs.current[paso.indice] = el;
+                      }}
+                      type="button"
+                      onClick={() => {
+                        setReproduciendo(false);
+                        setPasoIdx(paso.indice);
+                      }}
+                      className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors border ${
+                        activo
+                          ? "bg-[#F07C1E] text-white border-[#A84E06] shadow-xs"
+                          : "bg-white/90 text-amber-950 border-dashed border-amber-400 hover:bg-amber-50"
+                      }`}
+                    >
+                      {paso.etiquetaCorta}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Pie legal compacto visible en móvil y escritorio */}
+        <div className="md:hidden pointer-events-auto bg-white/90 rounded-xl border border-slate-200 px-3 py-1 flex items-center justify-between gap-2 text-[10px] text-slate-600">
+          <span className="truncate">{t("app.avisoLegal")}</span>
+          <span className="font-mono shrink-0">{t("app.version", { version: APP_VERSION })}</span>
+        </div>
+      </div>
+
+      {/* Ficha de zona */}
+      {zonaSeleccionada && (
+        <FichaZona
+          zona={zonaSeleccionada.props}
+          centroZona={zonaSeleccionada.centro}
+          fechaActivaLabel={pasoActual.etiquetaCompleta}
+          esPronosticoActivo={pasoActual.esPronostico}
+          onClose={() => setZonaSeleccionada(null)}
+          onReportarAqui={onReportarEnZona}
+        />
+      )}
+    </div>
+  );
+};
