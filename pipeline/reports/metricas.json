@@ -1,101 +1,408 @@
 {
-  "generado_en": "2026-12-02T21:49:55",
+  "generado_en": "2026-12-02T23:37:08",
   "municipios": 130,
   "prueba": {
     "anio": 2025,
     "horizontes": {
       "0": {
         "dias": 0,
-        "rojo_sensibilidad": 0.35,
-        "rojo_precision": 0.222,
-        "filas": 5850,
+        "rojo_sensibilidad": 0.408,
+        "rojo_precision": 0.29,
+        "filas": 5888,
         "semanas_brote": 120,
-        "auc": 0.899,
-        "sensibilidad": 0.617,
-        "especificidad": 0.936,
-        "precision": 0.167,
-        "base_sensibilidad": 0.142,
+        "auc": 0.919,
+        "sensibilidad": 0.683,
+        "especificidad": 0.94,
+        "precision": 0.191,
+        "vpn": 0.993,
+        "f1": 0.298,
+        "mcc": 0.338,
+        "vp": 82,
+        "fp": 348,
+        "fn": 38,
+        "vn": 5420,
+        "brier": 0.0169,
+        "brier_referencia": 0.025,
+        "brier_skill": 0.323,
+        "confiabilidad": [
+          {
+            "p_media": 0.0,
+            "observado": 0.0004,
+            "n": 2305
+          },
+          {
+            "p_media": 0.0013,
+            "observado": 0.0049,
+            "n": 409
+          },
+          {
+            "p_media": 0.0014,
+            "observado": 0.0032,
+            "n": 622
+          },
+          {
+            "p_media": 0.0056,
+            "observado": 0.0055,
+            "n": 1097
+          },
+          {
+            "p_media": 0.0279,
+            "observado": 0.0227,
+            "n": 706
+          },
+          {
+            "p_media": 0.1556,
+            "observado": 0.1242,
+            "n": 749
+          }
+        ],
+        "base_sensibilidad": 0.15,
         "base_especificidad": 0.995,
-        "base_precision": 0.386,
+        "base_precision": 0.409,
+        "canal_sensibilidad": 0.392,
+        "canal_precision": 0.108,
+        "canal_especificidad": 0.933,
+        "canal_f1": 0.17,
+        "canal_mcc": 0.176,
         "r2_log_casos": 0.776,
-        "r2_casos_merida": 0.351
+        "r2_casos_merida": 0.212,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.529,
+            0.797
+          ],
+          "precision": [
+            0.099,
+            0.285
+          ],
+          "especificidad": [
+            0.919,
+            0.958
+          ],
+          "f1": [
+            0.168,
+            0.412
+          ],
+          "mcc": [
+            0.218,
+            0.441
+          ],
+          "auc": [
+            0.864,
+            0.954
+          ],
+          "brier_skill": [
+            0.236,
+            0.424
+          ]
+        }
       },
       "1": {
         "dias": 7,
-        "rojo_sensibilidad": 0.34,
-        "rojo_precision": 0.189,
-        "filas": 5980,
-        "semanas_brote": 100,
-        "auc": 0.923,
-        "sensibilidad": 0.7,
-        "especificidad": 0.93,
-        "precision": 0.146,
-        "base_sensibilidad": 0.22,
+        "rojo_sensibilidad": 0.396,
+        "rojo_precision": 0.237,
+        "filas": 6016,
+        "semanas_brote": 101,
+        "auc": 0.93,
+        "sensibilidad": 0.733,
+        "especificidad": 0.942,
+        "precision": 0.178,
+        "vpn": 0.995,
+        "f1": 0.286,
+        "mcc": 0.342,
+        "vp": 74,
+        "fp": 342,
+        "fn": 27,
+        "vn": 5573,
+        "brier": 0.0136,
+        "brier_referencia": 0.0208,
+        "brier_skill": 0.346,
+        "confiabilidad": [
+          {
+            "p_media": 0.0,
+            "observado": 0.0011,
+            "n": 3522
+          },
+          {
+            "p_media": 0.0024,
+            "observado": 0.0041,
+            "n": 486
+          },
+          {
+            "p_media": 0.006,
+            "observado": 0.0038,
+            "n": 790
+          },
+          {
+            "p_media": 0.0331,
+            "observado": 0.0106,
+            "n": 568
+          },
+          {
+            "p_media": 0.1705,
+            "observado": 0.1323,
+            "n": 650
+          }
+        ],
+        "base_sensibilidad": 0.228,
         "base_especificidad": 0.996,
-        "base_precision": 0.478,
-        "r2_log_casos": 0.769,
-        "r2_casos_merida": 0.13
+        "base_precision": 0.511,
+        "canal_sensibilidad": 0.475,
+        "canal_precision": 0.109,
+        "canal_especificidad": 0.934,
+        "canal_f1": 0.178,
+        "canal_mcc": 0.202,
+        "r2_log_casos": 0.756,
+        "r2_casos_merida": -0.334,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.565,
+            0.855
+          ],
+          "precision": [
+            0.097,
+            0.262
+          ],
+          "especificidad": [
+            0.922,
+            0.961
+          ],
+          "f1": [
+            0.169,
+            0.394
+          ],
+          "mcc": [
+            0.228,
+            0.442
+          ],
+          "auc": [
+            0.87,
+            0.966
+          ],
+          "brier_skill": [
+            0.252,
+            0.467
+          ]
+        }
       },
       "2": {
         "dias": 14,
-        "rojo_sensibilidad": 0.396,
-        "rojo_precision": 0.183,
-        "filas": 5980,
+        "rojo_sensibilidad": 0.406,
+        "rojo_precision": 0.202,
+        "filas": 6016,
         "semanas_brote": 101,
-        "auc": 0.898,
-        "sensibilidad": 0.673,
-        "especificidad": 0.917,
-        "precision": 0.122,
+        "auc": 0.916,
+        "sensibilidad": 0.723,
+        "especificidad": 0.927,
+        "precision": 0.145,
+        "vpn": 0.995,
+        "f1": 0.241,
+        "mcc": 0.301,
+        "vp": 73,
+        "fp": 432,
+        "fn": 28,
+        "vn": 5483,
+        "brier": 0.0143,
+        "brier_referencia": 0.0208,
+        "brier_skill": 0.312,
+        "confiabilidad": [
+          {
+            "p_media": 0.0002,
+            "observado": 0.0007,
+            "n": 3001
+          },
+          {
+            "p_media": 0.0019,
+            "observado": 0.0088,
+            "n": 455
+          },
+          {
+            "p_media": 0.0071,
+            "observado": 0.0032,
+            "n": 634
+          },
+          {
+            "p_media": 0.0141,
+            "observado": 0.005,
+            "n": 596
+          },
+          {
+            "p_media": 0.0466,
+            "observado": 0.0183,
+            "n": 712
+          },
+          {
+            "p_media": 0.1697,
+            "observado": 0.1246,
+            "n": 618
+          }
+        ],
         "base_sensibilidad": 0.158,
-        "base_especificidad": 0.994,
-        "base_precision": 0.327,
-        "r2_log_casos": 0.745,
-        "r2_casos_merida": -0.169
+        "base_especificidad": 0.995,
+        "base_precision": 0.356,
+        "canal_sensibilidad": 0.396,
+        "canal_precision": 0.092,
+        "canal_especificidad": 0.933,
+        "canal_f1": 0.149,
+        "canal_mcc": 0.163,
+        "r2_log_casos": 0.723,
+        "r2_casos_merida": -0.89,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.556,
+            0.839
+          ],
+          "precision": [
+            0.074,
+            0.218
+          ],
+          "especificidad": [
+            0.903,
+            0.948
+          ],
+          "f1": [
+            0.132,
+            0.339
+          ],
+          "mcc": [
+            0.194,
+            0.393
+          ],
+          "auc": [
+            0.855,
+            0.955
+          ],
+          "brier_skill": [
+            0.218,
+            0.424
+          ]
+        }
       },
       "3": {
         "dias": 21,
-        "rojo_sensibilidad": 0.485,
-        "rojo_precision": 0.164,
-        "filas": 5980,
+        "rojo_sensibilidad": 0.505,
+        "rojo_precision": 0.192,
+        "filas": 6016,
         "semanas_brote": 101,
-        "auc": 0.889,
-        "sensibilidad": 0.693,
-        "especificidad": 0.91,
-        "precision": 0.116,
-        "base_sensibilidad": 0.109,
-        "base_especificidad": 0.993,
-        "base_precision": 0.22,
-        "r2_log_casos": 0.719,
-        "r2_casos_merida": -0.346
+        "auc": 0.901,
+        "sensibilidad": 0.743,
+        "especificidad": 0.913,
+        "precision": 0.127,
+        "vpn": 0.995,
+        "f1": 0.217,
+        "mcc": 0.283,
+        "vp": 75,
+        "fp": 515,
+        "fn": 26,
+        "vn": 5400,
+        "brier": 0.015,
+        "brier_referencia": 0.0209,
+        "brier_skill": 0.283,
+        "confiabilidad": [
+          {
+            "p_media": 0.0007,
+            "observado": 0.001,
+            "n": 2911
+          },
+          {
+            "p_media": 0.0114,
+            "observado": 0.0055,
+            "n": 181
+          },
+          {
+            "p_media": 0.0115,
+            "observado": 0.0026,
+            "n": 771
+          },
+          {
+            "p_media": 0.0131,
+            "observado": 0.0084,
+            "n": 595
+          },
+          {
+            "p_media": 0.0535,
+            "observado": 0.0175,
+            "n": 915
+          },
+          {
+            "p_media": 0.1512,
+            "observado": 0.1151,
+            "n": 643
+          }
+        ],
+        "base_sensibilidad": 0.129,
+        "base_especificidad": 0.995,
+        "base_precision": 0.295,
+        "canal_sensibilidad": 0.356,
+        "canal_precision": 0.083,
+        "canal_especificidad": 0.933,
+        "canal_f1": 0.134,
+        "canal_mcc": 0.143,
+        "r2_log_casos": 0.69,
+        "r2_casos_merida": -1.296,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.544,
+            0.87
+          ],
+          "precision": [
+            0.06,
+            0.197
+          ],
+          "especificidad": [
+            0.888,
+            0.936
+          ],
+          "f1": [
+            0.108,
+            0.318
+          ],
+          "mcc": [
+            0.168,
+            0.38
+          ],
+          "auc": [
+            0.821,
+            0.95
+          ],
+          "brier_skill": [
+            0.205,
+            0.378
+          ]
+        }
       }
     },
     "brotes": {
       "inicios": 22,
-      "anticipados_14_21_dias": 16,
-      "porcentaje_anticipado": 72.7,
+      "anticipados_14_21_dias": 17,
+      "porcentaje_anticipado": 77.3,
       "adelanto_mediano_dias": 21.0
     }
   },
   "importancia": {
     "0": {
-      "casos": 78.2,
-      "clima": 14.4,
-      "estructura": 7.4
+      "casos": 79.6,
+      "clima": 13.5,
+      "estructura": 6.9
     },
     "1": {
-      "casos": 84.6,
-      "clima": 9.8,
-      "estructura": 5.6
+      "casos": 85.1,
+      "clima": 9.7,
+      "estructura": 5.2
     },
     "2": {
-      "casos": 81.4,
-      "clima": 12.3,
+      "casos": 81.8,
+      "clima": 12.0,
       "estructura": 6.2
     },
     "3": {
-      "casos": 76.1,
-      "clima": 16.2,
-      "estructura": 7.6
+      "casos": 78.9,
+      "clima": 14.6,
+      "estructura": 6.5
     }
   },
   "en_vivo": {
@@ -103,73 +410,370 @@
     "horizontes": {
       "0": {
         "dias": 0,
-        "rojo_sensibilidad": 0.412,
-        "rojo_precision": 0.241,
-        "filas": 5330,
+        "rojo_sensibilidad": 0.375,
+        "rojo_precision": 0.227,
+        "filas": 5248,
         "semanas_brote": 80,
-        "auc": 0.916,
-        "sensibilidad": 0.55,
-        "especificidad": 0.94,
-        "precision": 0.122,
-        "base_sensibilidad": 0.125,
-        "base_especificidad": 0.999,
-        "base_precision": 0.588,
-        "r2_log_casos": 0.807,
-        "r2_casos_merida": 0.169
+        "auc": 0.923,
+        "sensibilidad": 0.512,
+        "especificidad": 0.939,
+        "precision": 0.115,
+        "vpn": 0.992,
+        "f1": 0.188,
+        "mcc": 0.22,
+        "vp": 41,
+        "fp": 315,
+        "fn": 39,
+        "vn": 4853,
+        "brier": 0.0141,
+        "brier_referencia": 0.0207,
+        "brier_skill": 0.322,
+        "confiabilidad": [
+          {
+            "p_media": 0.0,
+            "observado": 0.0,
+            "n": 2454
+          },
+          {
+            "p_media": 0.0013,
+            "observado": 0.003,
+            "n": 332
+          },
+          {
+            "p_media": 0.0015,
+            "observado": 0.0,
+            "n": 498
+          },
+          {
+            "p_media": 0.0055,
+            "observado": 0.0064,
+            "n": 785
+          },
+          {
+            "p_media": 0.0281,
+            "observado": 0.0296,
+            "n": 540
+          },
+          {
+            "p_media": 0.1426,
+            "observado": 0.0908,
+            "n": 639
+          }
+        ],
+        "base_sensibilidad": 0.075,
+        "base_especificidad": 0.998,
+        "base_precision": 0.333,
+        "canal_sensibilidad": 0.3,
+        "canal_precision": 0.102,
+        "canal_especificidad": 0.959,
+        "canal_f1": 0.152,
+        "canal_mcc": 0.154,
+        "r2_log_casos": 0.798,
+        "r2_casos_merida": 0.091,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.31,
+            0.644
+          ],
+          "precision": [
+            0.034,
+            0.209
+          ],
+          "especificidad": [
+            0.921,
+            0.956
+          ],
+          "f1": [
+            0.062,
+            0.307
+          ],
+          "mcc": [
+            0.091,
+            0.322
+          ],
+          "auc": [
+            0.888,
+            0.954
+          ],
+          "brier_skill": [
+            0.233,
+            0.491
+          ]
+        }
       },
       "1": {
         "dias": 7,
         "rojo_sensibilidad": 0.393,
-        "rojo_precision": 0.19,
-        "filas": 5330,
+        "rojo_precision": 0.18,
+        "filas": 5248,
         "semanas_brote": 56,
-        "auc": 0.943,
-        "sensibilidad": 0.679,
-        "especificidad": 0.947,
-        "precision": 0.119,
-        "base_sensibilidad": 0.107,
+        "auc": 0.951,
+        "sensibilidad": 0.661,
+        "especificidad": 0.948,
+        "precision": 0.12,
+        "vpn": 0.996,
+        "f1": 0.203,
+        "mcc": 0.266,
+        "vp": 37,
+        "fp": 271,
+        "fn": 19,
+        "vn": 4921,
+        "brier": 0.0099,
+        "brier_referencia": 0.0157,
+        "brier_skill": 0.367,
+        "confiabilidad": [
+          {
+            "p_media": 0.0,
+            "observado": 0.0,
+            "n": 3459
+          },
+          {
+            "p_media": 0.0032,
+            "observado": 0.0038,
+            "n": 529
+          },
+          {
+            "p_media": 0.0156,
+            "observado": 0.0072,
+            "n": 695
+          },
+          {
+            "p_media": 0.1403,
+            "observado": 0.0867,
+            "n": 565
+          }
+        ],
+        "base_sensibilidad": 0.125,
         "base_especificidad": 0.998,
-        "base_precision": 0.353,
-        "r2_log_casos": 0.794,
-        "r2_casos_merida": 0.186
+        "base_precision": 0.389,
+        "canal_sensibilidad": 0.286,
+        "canal_precision": 0.068,
+        "canal_especificidad": 0.958,
+        "canal_f1": 0.11,
+        "canal_mcc": 0.121,
+        "r2_log_casos": 0.779,
+        "r2_casos_merida": 0.076,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.522,
+            0.741
+          ],
+          "precision": [
+            0.041,
+            0.207
+          ],
+          "especificidad": [
+            0.931,
+            0.963
+          ],
+          "f1": [
+            0.076,
+            0.317
+          ],
+          "mcc": [
+            0.141,
+            0.36
+          ],
+          "auc": [
+            0.925,
+            0.97
+          ],
+          "brier_skill": [
+            0.277,
+            0.537
+          ]
+        }
       },
       "2": {
         "dias": 14,
-        "rojo_sensibilidad": 0.443,
-        "rojo_precision": 0.168,
-        "filas": 5460,
+        "rojo_sensibilidad": 0.393,
+        "rojo_precision": 0.154,
+        "filas": 5376,
         "semanas_brote": 61,
         "auc": 0.934,
-        "sensibilidad": 0.656,
-        "especificidad": 0.925,
-        "precision": 0.09,
-        "base_sensibilidad": 0.115,
+        "sensibilidad": 0.607,
+        "especificidad": 0.927,
+        "precision": 0.087,
+        "vpn": 0.995,
+        "f1": 0.153,
+        "mcc": 0.21,
+        "vp": 37,
+        "fp": 386,
+        "fn": 24,
+        "vn": 4929,
+        "brier": 0.011,
+        "brier_referencia": 0.0163,
+        "brier_skill": 0.324,
+        "confiabilidad": [
+          {
+            "p_media": 0.0,
+            "observado": 0.0,
+            "n": 2563
+          },
+          {
+            "p_media": 0.0013,
+            "observado": 0.0,
+            "n": 488
+          },
+          {
+            "p_media": 0.0035,
+            "observado": 0.0,
+            "n": 652
+          },
+          {
+            "p_media": 0.0131,
+            "observado": 0.0051,
+            "n": 592
+          },
+          {
+            "p_media": 0.0435,
+            "observado": 0.0253,
+            "n": 475
+          },
+          {
+            "p_media": 0.1397,
+            "observado": 0.0759,
+            "n": 606
+          }
+        ],
+        "base_sensibilidad": 0.082,
         "base_especificidad": 0.998,
-        "base_precision": 0.412,
-        "r2_log_casos": 0.773,
-        "r2_casos_merida": -0.106
+        "base_precision": 0.278,
+        "canal_sensibilidad": 0.295,
+        "canal_precision": 0.075,
+        "canal_especificidad": 0.958,
+        "canal_f1": 0.12,
+        "canal_mcc": 0.13,
+        "r2_log_casos": 0.759,
+        "r2_casos_merida": -0.411,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.419,
+            0.745
+          ],
+          "precision": [
+            0.029,
+            0.155
+          ],
+          "especificidad": [
+            0.908,
+            0.946
+          ],
+          "f1": [
+            0.055,
+            0.251
+          ],
+          "mcc": [
+            0.106,
+            0.296
+          ],
+          "auc": [
+            0.908,
+            0.956
+          ],
+          "brier_skill": [
+            0.237,
+            0.492
+          ]
+        }
       },
       "3": {
         "dias": 21,
-        "rojo_sensibilidad": 0.471,
-        "rojo_precision": 0.139,
-        "filas": 5590,
+        "rojo_sensibilidad": 0.441,
+        "rojo_precision": 0.147,
+        "filas": 5504,
         "semanas_brote": 68,
-        "auc": 0.914,
-        "sensibilidad": 0.647,
-        "especificidad": 0.921,
-        "precision": 0.091,
-        "base_sensibilidad": 0.118,
-        "base_especificidad": 0.998,
-        "base_precision": 0.471,
-        "r2_log_casos": 0.751,
-        "r2_casos_merida": -0.296
+        "auc": 0.913,
+        "sensibilidad": 0.632,
+        "especificidad": 0.912,
+        "precision": 0.083,
+        "vpn": 0.995,
+        "f1": 0.147,
+        "mcc": 0.206,
+        "vp": 43,
+        "fp": 476,
+        "fn": 25,
+        "vn": 4960,
+        "brier": 0.0119,
+        "brier_referencia": 0.0172,
+        "brier_skill": 0.307,
+        "confiabilidad": [
+          {
+            "p_media": 0.001,
+            "observado": 0.0003,
+            "n": 3205
+          },
+          {
+            "p_media": 0.0115,
+            "observado": 0.0033,
+            "n": 612
+          },
+          {
+            "p_media": 0.0131,
+            "observado": 0.0073,
+            "n": 410
+          },
+          {
+            "p_media": 0.0557,
+            "observado": 0.0235,
+            "n": 722
+          },
+          {
+            "p_media": 0.139,
+            "observado": 0.0811,
+            "n": 555
+          }
+        ],
+        "base_sensibilidad": 0.059,
+        "base_especificidad": 0.997,
+        "base_precision": 0.222,
+        "canal_sensibilidad": 0.265,
+        "canal_precision": 0.075,
+        "canal_especificidad": 0.959,
+        "canal_f1": 0.117,
+        "canal_mcc": 0.121,
+        "r2_log_casos": 0.737,
+        "r2_casos_merida": -0.777,
+        "casos_en_tiempo_real": 1.0,
+        "ic95": {
+          "sensibilidad": [
+            0.458,
+            0.787
+          ],
+          "precision": [
+            0.029,
+            0.143
+          ],
+          "especificidad": [
+            0.89,
+            0.934
+          ],
+          "f1": [
+            0.056,
+            0.237
+          ],
+          "mcc": [
+            0.108,
+            0.291
+          ],
+          "auc": [
+            0.874,
+            0.951
+          ],
+          "brier_skill": [
+            0.222,
+            0.467
+          ]
+        }
       }
     },
     "brotes": {
       "inicios": 15,
-      "anticipados_14_21_dias": 10,
-      "porcentaje_anticipado": 66.7,
+      "anticipados_14_21_dias": 9,
+      "porcentaje_anticipado": 60.0,
       "adelanto_mediano_dias": 21.0
     }
   },

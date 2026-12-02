@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Si usa VigiVector, cítelo con estos metadatos."
 title: "VigiVector: sistema abierto de alerta temprana de dengue para la Península de Yucatán"
-version: "0.1.10"
+version: "0.2.0"
 date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/garciamichel-dev/Vector"
