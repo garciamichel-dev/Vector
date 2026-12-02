@@ -121,7 +121,7 @@ def ejecutar(hoy: dt.date | None = None) -> None:
                 continue
             d = {k: v for k, v in json.loads(ruta.read_text()).items() if not k.startswith("_") and v is not None}
             if d:
-                series[var] = pd.Series(d, index=pd.to_datetime(list(d))).sort_index()
+                series[var] = pd.Series(list(d.values()), index=pd.to_datetime(list(d.keys())), dtype=float).sort_index()
         if not series:
             continue
         semanas = pd.date_range(f"{config.ANIO_INICIO}-01-05", hoy, freq="7D")
@@ -131,7 +131,8 @@ def ejecutar(hoy: dt.date | None = None) -> None:
             dias = 16 if var == "ndvi" else 8
             disponible = serie.copy()
             disponible.index = disponible.index + pd.Timedelta(days=dias)
-            df[var] = disponible.reindex(df.index.union(disponible.index)).sort_index().ffill().reindex(df.index)
+            # Se arrastra el último compuesto como máximo 4 semanas (si el servicio deja de publicar, queda vacío)
+            df[var] = disponible.reindex(df.index.union(disponible.index)).sort_index().ffill(limit=4).reindex(df.index)
         if "lst_noche" in df:
             df["lst_noche_c"] = df.pop("lst_noche") - 273.15
         for p in ps:
@@ -140,7 +141,9 @@ def ejecutar(hoy: dt.date | None = None) -> None:
             filas.append(x.rename_axis("semana").reset_index())
     if filas:
         out = pd.concat(filas, ignore_index=True)
-        out = out[["municipio_id", "semana"] + [c for c in ("ndvi", "lst_noche_c") if c in out]].round(4)
+        cols = [c for c in ("ndvi", "lst_noche_c") if c in out]
+        out = out[["municipio_id", "semana"] + cols]
+        out[cols] = out[cols].round(4)
         out.to_csv(config.PROCESADOS / "modis_semanal.csv", index=False)
         log.info("modis_semanal.csv: %d filas; cobertura %s", len(out),
                  {c: round(float(out[c].notna().mean()), 3) for c in ("ndvi", "lst_noche_c") if c in out})
