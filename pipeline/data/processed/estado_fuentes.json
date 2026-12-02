@@ -1,7 +1,7 @@
 {
   "inegi": {
-    "ultimo_intento": "2026-12-01T19:45:14-06:00",
-    "ultima_actualizacion": "2026-12-01T19:45:14-06:00",
+    "ultimo_intento": "2026-12-01T19:52:21-06:00",
+    "ultima_actualizacion": "2026-12-01T19:52:21-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -36,8 +36,8 @@
     "detalle": ""
   },
   "predecir": {
-    "ultimo_intento": "2026-12-01T19:46:19-06:00",
-    "ultima_actualizacion": "2026-12-01T19:46:19-06:00",
+    "ultimo_intento": "2026-12-01T19:52:30-06:00",
+    "ultima_actualizacion": "2026-12-01T19:52:30-06:00",
     "ok": true,
     "detalle": ""
   }
