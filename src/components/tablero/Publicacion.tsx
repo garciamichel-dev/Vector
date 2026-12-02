@@ -79,12 +79,12 @@ export const EditorPublicacion: React.FC = () => {
               <input className={campo} value={a.titulo ?? ""} maxLength={20} onChange={(e) => cambiar(i, "titulo", e.target.value)} placeholder="Dr." /></label>
             <label className="sm:col-span-3 text-[11px] font-semibold text-slate-600">{tx("Nombre(s)", "Given names")}
               <input className={campo} value={a.nombres} onChange={(e) => cambiar(i, "nombres", e.target.value)} /></label>
-            <label className="sm:col-span-3 text-[11px] font-semibold text-slate-600">{tx("Apellidos", "Family names")}
+            <label className="sm:col-span-2 text-[11px] font-semibold text-slate-600">{tx("Apellidos", "Family names")}
               <input className={campo} value={a.apellidos} onChange={(e) => cambiar(i, "apellidos", e.target.value)} /></label>
             <label className="sm:col-span-3 text-[11px] font-semibold text-slate-600">{tx("Institución", "Affiliation")}
               <input className={campo} value={a.institucion ?? ""} onChange={(e) => cambiar(i, "institucion", e.target.value)} /></label>
-            <label className="sm:col-span-2 text-[11px] font-semibold text-slate-600">ORCID
-              <input className={`${campo} ${a.orcid && !ORCID.test(a.orcid.trim()) ? "border-rose-500" : ""}`} value={a.orcid ?? ""}
+            <label className="sm:col-span-3 text-[11px] font-semibold text-slate-600">ORCID
+              <input className={`${campo} font-mono text-xs ${a.orcid && !ORCID.test(a.orcid.trim()) ? "border-rose-500" : ""}`} value={a.orcid ?? ""}
                 placeholder="0000-0000-0000-0000" onChange={(e) => cambiar(i, "orcid", e.target.value)} /></label>
             <div className="sm:col-span-12 flex gap-1 justify-end">
               <button type="button" onClick={() => mover(i, -1)} aria-label={tx("Subir", "Move up")} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100"><ArrowUp className="w-4 h-4" /></button>
