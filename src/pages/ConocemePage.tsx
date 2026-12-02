@@ -14,6 +14,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { SEMAFORO } from "../config/semaforo";
 import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
+import { baseDatos } from "../config/datos";
 import { formatearFechaMerida } from "../utils/fechas";
 import { APP_VERSION } from "../version";
 
@@ -24,8 +25,6 @@ import { APP_VERSION } from "../version";
  * /data/v1/metodologia/, que el pipeline regenera cada día.
  */
 
-const BASE = (import.meta.env.VITE_DATOS_URL ?? "/data/v1").trim().replace(/\/+$/, "");
-const MET = `${BASE}/metodologia`;
 
 type L = "es" | "en";
 type Txt = Record<L, string>;
@@ -393,6 +392,11 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
   const l: L = idioma === "en" ? "en" : "es";
   const [metricas, setMetricas] = useState<Metricas | null>(null);
   const [modelo, setModelo] = useState<ModeloInfo | null>(null);
+  const [MET, setMET] = useState("/data/v1/metodologia");
+
+  useEffect(() => {
+    baseDatos().then((b) => setMET(`${b}/metodologia`));
+  }, []);
 
   useEffect(() => {
     const leer = <X,>(ruta: string) =>
@@ -401,7 +405,7 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
         .catch(() => null);
     leer<Metricas>("metricas.json").then(setMetricas);
     leer<ModeloInfo>("modelo.json").then(setModelo);
-  }, []);
+  }, [MET]);
 
   const horizonteLabel = (dias: number) =>
     dias === 0 ? (l === "es" ? "Hoy (próximo mes)" : "Today (next month)") : `+${dias} ${l === "es" ? "días" : "days"}`;

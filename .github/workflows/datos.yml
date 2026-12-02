@@ -76,3 +76,35 @@ jobs:
               sleep 5
             done
           fi
+
+  # Publica los datos en GitHub Pages (CDN) para que el sitio los lea sin sincronizar AI Studio.
+  # Requiere Settings → Pages → Source: "GitHub Actions". Si Pages no está activado, este paso falla
+  # sin afectar al pipeline y la app usa raw.githubusercontent.com.
+  pages:
+    needs: pipeline
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Preparar sitio de datos
+        run: |
+          mkdir -p _site/data
+          cp -r public/data/v1 _site/data/v1
+          touch _site/.nojekyll
+          echo "VigiVector — datos abiertos. Ver /data/v1/" > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

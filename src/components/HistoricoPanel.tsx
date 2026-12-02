@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { baseDatos } from "../config/datos";
 import { useI18n } from "../i18n";
 import {
   type Agregacion,
@@ -30,7 +31,6 @@ import {
  * con lo que realmente ocurrió según la Secretaría de Salud. Datos: public/data/v1/historico/.
  */
 
-const BASE = `${(import.meta.env.VITE_DATOS_URL ?? "/data/v1").trim().replace(/\/+$/, "")}/historico`;
 
 interface IndiceHistorico {
   generado_en: string;
@@ -81,6 +81,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
   const l: L = idioma === "en" ? "en" : "es";
   const tx = (es: string, en: string) => (l === "es" ? es : en);
 
+  const [BASE, setBASE] = useState<string | null>(null);
   const [indice, setIndice] = useState<IndiceHistorico | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [anios, setAnios] = useState<number[]>([]);
@@ -98,6 +99,11 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
   useEffect(() => setMunicipioGrafica(municipioInicial), [municipioInicial]);
 
   useEffect(() => {
+    baseDatos().then((b) => setBASE(`${b}/historico`));
+  }, []);
+
+  useEffect(() => {
+    if (!BASE) return;
     fetch(`${BASE}/index.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((ix: IndiceHistorico) => {
@@ -108,10 +114,10 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       })
       .catch(() => setError(tx("El histórico aún no está publicado.", "The history has not been published yet.")));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [BASE]);
 
   useEffect(() => {
-    if (!indice) return;
+    if (!indice || !BASE) return;
     const faltan = anios.filter((a) => !datos[a]);
     if (!faltan.length) return;
     setCargando(true);
@@ -126,7 +132,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       .then((res) => setDatos((prev) => ({ ...prev, ...Object.fromEntries(res) })))
       .catch(() => setError(tx("No se pudo cargar el histórico.", "Could not load the history.")))
       .finally(() => setCargando(false));
-  }, [indice, anios, datos, l]);
+  }, [indice, anios, datos, l, BASE]);
 
   const nombreMun = useMemo(
     () => new Map((indice?.municipios ?? []).map((m) => [m.id, m.nombre])),

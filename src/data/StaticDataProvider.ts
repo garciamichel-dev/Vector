@@ -1,3 +1,4 @@
+import { baseDatos, CANDIDATAS_DATOS } from "../config/datos";
 import { irvANivel } from "../config/semaforo";
 import { getHoyMeridaIso } from "../utils/fechas";
 import type { DataProvider } from "./DataProvider";
@@ -34,6 +35,7 @@ type ValoresRiesgo = Record<string, RiskProps>;
 type GeoProps = { id: string; nombre: string; municipio_id?: string };
 
 const DIA_MS = 24 * 60 * 60 * 1000;
+const LOCAL = CANDIDATAS_DATOS[CANDIDATAS_DATOS.length - 1];
 const MUNICIPIO_PREDETERMINADO = "31050"; // Mérida
 
 function diasEntre(a: string, b: string): number {
@@ -41,22 +43,41 @@ function diasEntre(a: string, b: string): number {
 }
 
 export class StaticDataProvider implements DataProvider {
-  private readonly base: string;
+  /** Ubicación fija (VITE_DATOS_URL); si no hay, se usa la que resuelva baseDatos(). */
+  private readonly baseFija: string | null;
   private readonly cache = new Map<string, Promise<unknown>>();
   private readonly respaldo = new MockDataProvider();
   /** true si no se encontraron los datos reales y se está usando el respaldo de demostración. */
   enRespaldo = false;
 
-  constructor(base: string) {
-    this.base = base.replace(/\/+$/, "");
+  constructor(base?: string) {
+    this.baseFija = base ? base.replace(/\/+$/, "") : null;
+  }
+
+  private async leer<T>(base: string, ruta: string): Promise<T> {
+    const r = await fetch(`${base}/${ruta}`);
+    if (!r.ok) throw new Error(`No se encontró ${ruta} en ${base} (${r.status})`);
+    return (await r.json()) as T;
   }
 
   private json<T>(ruta: string): Promise<T> {
     if (!this.cache.has(ruta)) {
-      const p = fetch(`${this.base}/${ruta}`).then((r) => {
-        if (!r.ok) throw new Error(`No se encontró ${ruta} (${r.status})`);
-        return r.json();
-      });
+      const p = (async () => {
+        const base = this.baseFija ?? (await baseDatos());
+        try {
+          return await this.leer<T>(base, ruta);
+        } catch (e) {
+          // Falla puntual del repositorio remoto (p. ej. límite de solicitudes): usar la copia del sitio
+          if (base !== LOCAL) {
+            try {
+              return await this.leer<T>(LOCAL, ruta);
+            } catch {
+              /* sin copia local: se reporta el error original */
+            }
+          }
+          throw e;
+        }
+      })();
       p.catch(() => this.cache.delete(ruta));
       this.cache.set(ruta, p);
     }

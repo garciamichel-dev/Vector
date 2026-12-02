@@ -33,10 +33,10 @@ const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").trim();
  * Datos reales en archivos estáticos generados por el pipeline (public/data/v1).
  * VITE_DATOS_URL permite apuntar a otra ubicación; "demo" fuerza los datos de demostración.
  */
-const datosUrl = (import.meta.env.VITE_DATOS_URL ?? "/data/v1").trim();
+const datosUrl = (import.meta.env.VITE_DATOS_URL ?? "").trim();
 
 const staticProvider =
-  !apiBaseUrl && datosUrl !== "demo" ? new StaticDataProvider(datosUrl) : null;
+  !apiBaseUrl && datosUrl !== "demo" ? new StaticDataProvider(datosUrl || undefined) : null;
 
 /** Indica si la aplicación está operando con datos de demostración locales. */
 export function isMockDataMode(): boolean {
