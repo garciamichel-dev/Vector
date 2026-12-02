@@ -1,24 +1,28 @@
 # VigiVector — Backtesting 2025
 
-Generado: 2026-12-01T23:57:47. Región de entrenamiento: Península de Yucatán (130 municipios).
+Generado: 2026-12-02T01:02:22. Región de entrenamiento: Península de Yucatán (130 municipios).
 Entrenamiento: semanas de 2020 a 2023; calibración: 2024; prueba: 2025 (datos que el modelo nunca vio).
 
-**Brote** = semana en que un municipio alcanza al menos max(3, percentil 90 de sus casos semanales históricos). **Alerta** = IRV ≥ 50. Las variables de casos usan rezago de 2 semanas para simular el retraso real de notificación.
+**Brote** = semana en que un municipio alcanza al menos max(3, percentil 90 de sus casos semanales históricos). **Alerta** = IRV ≥ 50 (naranja); **roja** = IRV ≥ 70. Sin casos en las 4 semanas con datos más recientes no se emite alerta (máximo amarillo). Las variables de casos usan rezago de 2 semanas para simular el retraso real de notificación.
 
-| Horizonte | Sensibilidad | Especificidad | Precisión | AUC | R² log(casos) | Línea base: sensibilidad / precisión |
-|---|---|---|---|---|---|---|
-| hoy | 81% | 93% | 8% | 0.96 | 0.741 | 38% / 38% |
-| +7 días | 74% | 91% | 6% | 0.915 | 0.707 | 29% / 28% |
-| +14 días | 78% | 88% | 5% | 0.915 | 0.626 | 14% / 14% |
-| +21 días | 80% | 82% | 3% | 0.895 | 0.64 | 14% / 13% |
+**Qué cuenta como acierto:** *hoy* = brote en algún momento del próximo mes (7 a 28 días); *+7, +14 y +21 días* = brote en esa semana con tolerancia de ±7 días.
 
-**Anticipación:** de 22 inicios de brote en 2025, el modelo emitió alerta 14–21 días antes en 19 (86.4%).
+| Horizonte | Brotes detectados (naranja) | Alertas naranja que aciertan | Brotes detectados (roja) | Alertas rojas que aciertan | Especificidad | AUC | Línea base: detecta / acierta |
+|---|---|---|---|---|---|---|---|
+| hoy (próximo mes) | 64% | 16% | 41% | 26% | 93% | 0.902 | 14% / 39% |
+| +7 días | 68% | 14% | 41% | 22% | 93% | 0.92 | 22% / 48% |
+| +14 días | 67% | 12% | 42% | 17% | 92% | 0.899 | 16% / 33% |
+| +21 días | 72% | 12% | 50% | 17% | 90% | 0.891 | 11% / 22% |
+
+**Anticipación:** de 22 inicios de brote en 2025, el modelo emitió alerta 14–21 días antes en 17 (77.3%).
+
+**Pronóstico de casos:** R² de log(casos) a +14 días = 0.73; en Mérida, R² = -0.552. El modelo de casos pronostica el cambio respecto al nivel de las últimas 4 semanas con datos completos, para no repetir la magnitud de la epidemia de 2023.
 
 La *línea base* supone que habrá brote si la última semana con datos completos ya era de brote; sirve para medir cuánto aporta el modelo frente a una regla simple.
 
-**Peso de cada grupo de variables (ganancia, horizonte +14 días):** casos 84.1%, clima 11.0%, estructura 5.0%
+**Peso de cada grupo de variables (ganancia, horizonte +14 días):** casos 80.3%, clima 13.1%, estructura 6.6%
 
-**2026 en vivo (+14 días, preliminar):** sensibilidad 79%, precisión 4%, AUC 0.926. Las últimas semanas aún pueden cambiar por notificación tardía.
+**2026 en vivo (+14 días, preliminar):** sensibilidad 66%, precisión 10%, AUC 0.925. Las últimas semanas aún pueden cambiar por notificación tardía.
 
 ![Mérida](backtesting_merida.png)
 
