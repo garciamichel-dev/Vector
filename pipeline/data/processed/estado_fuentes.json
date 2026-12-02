@@ -1,49 +1,49 @@
 {
   "inegi": {
-    "ultimo_intento": "2026-12-01T19:54:58-06:00",
-    "ultima_actualizacion": "2026-12-01T19:54:58-06:00",
+    "ultimo_intento": "2026-12-02T15:06:02-06:00",
+    "ultima_actualizacion": "2026-12-02T15:06:02-06:00",
     "ok": true,
     "detalle": ""
   },
   "osm": {
-    "ultimo_intento": "2026-12-01T19:46:01-06:00",
-    "ultima_actualizacion": "2026-12-01T19:46:01-06:00",
+    "ultimo_intento": "2026-12-02T15:06:56-06:00",
+    "ultima_actualizacion": "2026-12-02T15:06:56-06:00",
     "ok": true,
     "detalle": ""
   },
   "dge": {
-    "ultimo_intento": "2026-12-01T17:03:58-06:00",
-    "ultima_actualizacion": "2026-12-01T17:03:58-06:00",
+    "ultimo_intento": "2026-12-02T15:07:00-06:00",
+    "ultima_actualizacion": "2026-12-02T15:07:00-06:00",
     "ok": true,
     "detalle": ""
   },
   "power": {
-    "ultimo_intento": "2026-12-01T16:57:55-06:00",
-    "ultima_actualizacion": "2026-12-01T16:57:55-06:00",
+    "ultimo_intento": "2026-12-02T15:07:16-06:00",
+    "ultima_actualizacion": "2026-12-02T15:07:16-06:00",
     "ok": true,
     "detalle": ""
   },
   "imerg": {
-    "ultimo_intento": "2026-12-01T17:52:31-06:00",
-    "ultima_actualizacion": "2026-12-01T17:52:31-06:00",
+    "ultimo_intento": "2026-12-02T15:35:58-06:00",
+    "ultima_actualizacion": "2026-12-02T15:35:58-06:00",
     "ok": true,
     "detalle": ""
   },
   "modelo": {
-    "ultimo_intento": "2026-12-01T20:43:04-06:00",
-    "ultima_actualizacion": "2026-12-01T20:43:04-06:00",
+    "ultimo_intento": "2026-12-02T15:36:06-06:00",
+    "ultima_actualizacion": "2026-12-02T15:36:06-06:00",
     "ok": true,
     "detalle": ""
   },
   "predecir": {
-    "ultimo_intento": "2026-12-02T11:39:50-06:00",
-    "ultima_actualizacion": "2026-12-02T11:39:50-06:00",
+    "ultimo_intento": "2026-12-02T15:36:16-06:00",
+    "ultima_actualizacion": "2026-12-02T15:36:16-06:00",
     "ok": true,
     "detalle": ""
   },
   "historico": {
-    "ultimo_intento": "2026-12-02T14:49:33-06:00",
-    "ultima_actualizacion": "2026-12-02T14:49:33-06:00",
+    "ultimo_intento": "2026-12-02T15:36:20-06:00",
+    "ultima_actualizacion": "2026-12-02T15:36:20-06:00",
     "ok": true,
     "detalle": ""
   }
