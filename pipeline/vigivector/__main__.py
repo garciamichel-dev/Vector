@@ -70,6 +70,9 @@ def main(etapas: list[str]) -> int:
         elif e == "historico":
             from . import historico
             ok = _correr(e, historico.ejecutar)
+        elif e == "diagnostico":
+            from . import diagnostico
+            ok = _correr(e, diagnostico.ejecutar)
         elif e == "retrospectivo":
             from . import historico
             ok = _correr(e, lambda: historico.generar_retrospectivo(forzar=True))
