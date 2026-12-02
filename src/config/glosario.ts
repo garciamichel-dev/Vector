@@ -389,6 +389,87 @@ export const GLOSARIO = {
       en: "Currently 0: reports are shown on the map but do not yet enter the IRV calculation.",
     },
   },
+  canalEndemico: {
+    titulo: { es: "Canal endémico", en: "Endemic channel" },
+    que: {
+      es: "Lo que es «normal» para cada semana del año en un municipio: los cuartiles 1, 2 (mediana) y 3 de sus casos en esa misma semana durante los 5 años anteriores (semanas vecinas incluidas). Es el método que usa la vigilancia epidemiológica en México.",
+      en: "What is «normal» for each week of the year in a municipality: the 1st, 2nd (median) and 3rd quartiles of its cases in that same week over the previous 5 years (neighboring weeks included). It is the method used by epidemiological surveillance in Mexico.",
+    },
+    formula: { es: "Zona de éxito < Q1 ≤ seguridad < Q2 ≤ alarma < Q3 ≤ epidemia", en: "Success < Q1 ≤ safety < Q2 ≤ alarm < Q3 ≤ epidemic" },
+    lectura: {
+      es: "Como método de alerta («avisar si la última semana conocida supera Q3») sirve de comparación: el modelo debe detectar más brotes y con más anticipación que el canal endémico.",
+      en: "As an alert rule («warn if the last known week exceeds Q3») it is a benchmark: the model should detect more outbreaks, earlier, than the endemic channel.",
+    },
+  },
+  brier: {
+    titulo: { es: "Puntuación de Brier", en: "Brier score" },
+    que: {
+      es: "Error cuadrático medio de las probabilidades de brote: compara la probabilidad pronosticada (0 a 1) con lo que pasó (1 hubo brote, 0 no).",
+      en: "Mean squared error of the outbreak probabilities: compares the forecast probability (0 to 1) with what happened (1 outbreak, 0 none).",
+    },
+    formula: { es: "Brier = promedio( (probabilidad − resultado)² )", en: "Brier = mean( (probability − outcome)² )" },
+    lectura: {
+      es: "Más bajo es mejor (0 = perfecto). Evalúa a la vez si el modelo distingue los brotes y si sus probabilidades son realistas.",
+      en: "Lower is better (0 = perfect). It assesses both whether the model separates outbreaks and whether its probabilities are realistic.",
+    },
+  },
+  brierSkill: {
+    titulo: { es: "Habilidad de Brier (BSS)", en: "Brier skill score (BSS)" },
+    que: {
+      es: "Cuánto mejora el modelo frente a pronosticar siempre la proporción histórica de brotes (climatología).",
+      en: "How much the model improves over always forecasting the historical outbreak rate (climatology).",
+    },
+    formula: { es: "BSS = 1 − Brier_modelo / Brier_climatología", en: "BSS = 1 − Brier_model / Brier_climatology" },
+    lectura: {
+      es: "Mayor que 0 = el modelo aporta información; 0 = igual que la climatología; negativo = peor. Valores de 0.2–0.4 son buenos en pronóstico epidemiológico.",
+      en: "Above 0 = the model adds information; 0 = same as climatology; negative = worse. Values of 0.2–0.4 are good in epidemic forecasting.",
+    },
+  },
+  ic95: {
+    titulo: { es: "Intervalo de confianza del 95 %", en: "95% confidence interval" },
+    que: {
+      es: "Rango donde probablemente está el valor real de la métrica, considerando que se evaluó con una muestra finita. Se calcula por bootstrap: se remuestrean municipios completos (porque las semanas de un municipio están relacionadas) cientos de veces.",
+      en: "Range that probably contains the true value of the metric, given a finite evaluation sample. Computed by bootstrap: whole municipalities are resampled (because a municipality's weeks are related) hundreds of times.",
+    },
+    lectura: {
+      es: "Un intervalo ancho indica incertidumbre (pocos brotes o pocos municipios). Dos variantes cuyos intervalos se traslapan mucho no son claramente distintas.",
+      en: "A wide interval means uncertainty (few outbreaks or municipalities). Two variants whose intervals overlap heavily are not clearly different.",
+    },
+  },
+  curvaConfiabilidad: {
+    titulo: { es: "Curva de confiabilidad", en: "Reliability curve" },
+    que: {
+      es: "Agrupa los pronósticos en 10 grupos según su probabilidad y compara la probabilidad promedio con la frecuencia real de brotes de cada grupo.",
+      en: "Groups forecasts into 10 bins by probability and compares the average probability with the actual outbreak frequency in each bin.",
+    },
+    lectura: {
+      es: "Si los puntos caen sobre la diagonal, las probabilidades son confiables (de los días con 20 %, hubo brote en ~20 %). Por encima: el modelo subestima; por debajo: sobreestima.",
+      en: "Points on the diagonal mean reliable probabilities (of the days at 20%, ~20% had an outbreak). Above: the model underestimates; below: it overestimates.",
+    },
+  },
+  tiempoReal: {
+    titulo: { es: "Datos en tiempo real y nowcasting", en: "Real-time data and nowcasting" },
+    que: {
+      es: "Los casos de las semanas recientes siguen llegando durante semanas. El modelo usa lo que la Secretaría de Salud había publicado ese día y lo corrige dividiendo entre la fracción que normalmente ya está registrada (curva de retraso, estimada con años anteriores).",
+      en: "Cases for recent weeks keep arriving for weeks. The model uses what the Ministry of Health had published that day and corrects it by dividing by the fraction usually already reported (delay curve, estimated from previous years).",
+    },
+    formula: { es: "casos corregidos = casos publicados ÷ fracción registrada(retraso)", en: "corrected cases = published cases ÷ reported fraction(delay)" },
+    lectura: {
+      es: "Permite usar la semana anterior (antes se descartaba) y evaluar el modelo con datos tan incompletos como los reales, sin ventajas.",
+      en: "Allows using last week (previously discarded) and evaluating the model with data as incomplete as in reality, without advantages.",
+    },
+  },
+  fpAccion: {
+    titulo: { es: "Falsas alarmas con acción de brigada", en: "False alarms with crew action" },
+    que: {
+      es: "Alertas que no terminaron en brote pero en las que se registró alguna acción de brigada (descacharrización, nebulización…) durante la ventana del pronóstico.",
+      en: "Alerts that did not become outbreaks but where a crew action (container removal, fogging…) was recorded during the forecast window.",
+    },
+    lectura: {
+      es: "Algunas pueden ser brotes evitados por la intervención; los datos no permiten saberlo con certeza, pero conviene reportarlas aparte.",
+      en: "Some may be outbreaks prevented by the intervention; the data cannot tell for sure, but they should be reported separately.",
+    },
+  },
 } satisfies Record<string, EntradaGlosario>;
 
 export type ClaveGlosario = keyof typeof GLOSARIO;

@@ -44,6 +44,14 @@ interface MetricaHorizonte {
   base_precision: number;
   r2_log_casos: number;
   r2_casos_merida: number | null;
+  f1?: number | null;
+  mcc?: number | null;
+  brier_skill?: number | null;
+  canal_sensibilidad?: number | null;
+  canal_precision?: number | null;
+  canal_mcc?: number | null;
+  casos_en_tiempo_real?: number;
+  ic95?: Record<string, [number, number]>;
 }
 interface Evaluacion {
   anio: number;
@@ -67,9 +75,35 @@ interface ModeloInfo {
   xgboost_casos: Record<string, unknown>;
   anclas_probabilidad: Record<string, number[]>;
   sensibilidad_por_ancla_irv: Record<string, number>;
+  opciones?: string[];
+  modo_casos?: string;
+}
+interface Experimentos {
+  generado_en: string;
+  regla: string;
+  anios_seleccion: number[];
+  elegido: string;
+  variantes: Record<string, {
+    opciones: string[];
+    modo_casos: string;
+    puntaje_seleccion: number;
+    prueba_2025?: Record<string, { auc?: number | null; sensibilidad?: number | null; precision?: number | null; mcc?: number | null; brier_skill?: number | null }>;
+  }>;
+}
+interface Cita {
+  titulo: string;
+  autores: { titulo?: string; nombres: string; apellidos: string; institucion?: string; orcid?: string }[];
+  licencia_codigo: string;
+  licencia_datos: string;
+  doi?: string;
+  repositorio: string;
+  version: string;
+  cita: string;
 }
 
 const pct = (x: number | null | undefined) => (x == null ? "—" : `${Math.round(x * 100)} %`);
+const ic = (r?: [number, number], fmt: (x: number) => string = (x) => `${Math.round(x * 100)}`) =>
+  r ? ` (${fmt(r[0])}–${fmt(r[1])})` : "";
 
 // ---------------------------------------------------------------- Contenido
 
@@ -164,7 +198,10 @@ const FUENTES: { nombre: string; url: string; aporta: Txt; resolucion: Txt; frec
       en: "One record per case: municipality of residence, symptom onset date, status (probable, confirmed, discarded).",
     },
     resolucion: { es: "Municipio × día", en: "Municipality × day" },
-    frecuencia: { es: "Semanal; se usa la última base de cada año (2020 en adelante)", en: "Weekly; the last release of each year is used (2020 onward)" },
+    frecuencia: {
+      es: "Semanal. Se usan la última base de cada año (2020 en adelante) y además cada corte semanal publicado: con ellos se mide el retraso de notificación y se reconstruye lo que se sabía cada semana. RESULTADO_PCR indica el serotipo (1–4 = DENV-1 a DENV-4; 5 = sin resultado, según la distribución de valores).",
+      en: "Weekly. The last release of each year (2020 onward) is used, plus every weekly release: they measure the reporting delay and reconstruct what was known each week. RESULTADO_PCR gives the serotype (1–4 = DENV-1 to DENV-4; 5 = no result, per the value distribution).",
+    },
     acceso: { es: "Abierto, sin clave", en: "Open, no key" },
   },
   {
@@ -240,12 +277,45 @@ const FUENTES: { nombre: string; url: string; aporta: Txt; resolucion: Txt; frec
     nombre: "Reportes ciudadanos (VigiVector) + Gemini",
     url: "#",
     aporta: {
-      es: "Criaderos reportados con foto y ubicación (pública redondeada a ~100 m). Se muestran en el mapa; aún no entran al modelo (componente 'reportes' = 0).",
-      en: "Breeding sites reported with photo and location (public location rounded to ~100 m). Shown on the map; not yet used by the model ('reports' component = 0).",
+      es: "Criaderos reportados con foto y ubicación (pública redondeada a ~100 m). Los confirmados (por la IA o por el municipio) suman al IRV con una regla experta: 1 punto por cada 2 reportes por 10 000 habitantes en 2 semanas (máximo 5).",
+      en: "Breeding sites reported with photo and location (public location rounded to ~100 m). Confirmed ones (by AI or the municipality) add to the IRV via an expert rule: 1 point per 2 reports per 10,000 inhabitants over 2 weeks (max 5).",
     },
     resolucion: { es: "Punto", en: "Point" },
-    frecuencia: { es: "Tiempo real", en: "Real time" },
+    frecuencia: { es: "Tiempo real (el modelo los lee cada día)", en: "Real time (read by the model daily)" },
     acceso: { es: "Datos propios", en: "Own data" },
+  },
+  {
+    nombre: "Brigadas municipales (VigiVector)",
+    url: "#",
+    aporta: {
+      es: "Ovitrampas y encuestas larvarias (índice de casa, índice de Breteau) cargadas por los municipios, y registro de acciones de campo. Las ovitrampas con huevos (> 50 %) suman 5 puntos al IRV y el índice de casa ≥ 5 % / ≥ 10 % suma 5 / 10 (umbrales provisionales). Las acciones se usan para analizar las falsas alarmas.",
+      en: "Ovitraps and larval surveys (house index, Breteau index) uploaded by municipalities, plus a field action log. Ovitraps with eggs (> 50%) add 5 IRV points and a house index ≥ 5% / ≥ 10% adds 5 / 10 (provisional thresholds). Actions are used to analyze false alarms.",
+    },
+    resolucion: { es: "Municipio y colonia", en: "Municipality and neighborhood" },
+    frecuencia: { es: "Cuando se cargan", en: "When uploaded" },
+    acceso: { es: "Datos propios (solo agregados se publican)", en: "Own data (only aggregates are published)" },
+  },
+  {
+    nombre: "NASA MODIS vía ORNL DAAC — MOD13Q1 (NDVI) y MOD11A2 (temperatura nocturna de superficie)",
+    url: "https://modis.ornl.gov/data/modis_webservice.html",
+    aporta: {
+      es: "Vegetación y temperatura nocturna de la superficie, en una ventana de 11 × 11 km por celda de ~0.5°.",
+      en: "Vegetation and night-time land surface temperature, in an 11 × 11 km window per ~0.5° cell.",
+    },
+    resolucion: { es: "250 m (NDVI) y 1 km (LST), compuestos de 16 y 8 días", en: "250 m (NDVI) and 1 km (LST), 16- and 8-day composites" },
+    frecuencia: { es: "Cada 8–16 días", en: "Every 8–16 days" },
+    acceso: { es: "Abierto, sin clave", en: "Open, no key" },
+  },
+  {
+    nombre: "OpenStreetMap — hospedajes (indicador de turismo)",
+    url: "https://www.openstreetmap.org/copyright",
+    aporta: {
+      es: "Hoteles, hostales y casas de huéspedes por cada 1 000 habitantes: indicador fijo de población flotante. La ocupación hotelera mensual de SECTUR/DataTur no permite descarga automática.",
+      en: "Hotels, hostels and guesthouses per 1,000 inhabitants: a fixed indicator of floating population. SECTUR/DataTur monthly hotel occupancy cannot be downloaded automatically.",
+    },
+    resolucion: { es: "Municipio", en: "Municipality" },
+    frecuencia: { es: "Diaria", en: "Daily" },
+    acceso: { es: "Abierto (licencia ODbL)", en: "Open (ODbL license)" },
   },
 ];
 
@@ -280,10 +350,18 @@ const DEFINICIONES: { termino: Txt; def: Txt; formula?: string }[] = [
     formula: "B(m,t) = 1  si  casos(m,t) ≥ U(m);   0 en otro caso",
   },
   {
-    termino: { es: "Retraso de notificación", en: "Reporting delay" },
+    termino: { es: "Retraso de notificación y nowcasting", en: "Reporting delay and nowcasting" },
     def: {
-      es: "Los casos de las 2 semanas más recientes aún no están completos cuando se decide; por eso las variables de casos usan rezagos ≥ 2 semanas. Las 2 semanas previas a cada corte anual de la base no se usan como objetivo.",
-      en: "Cases from the 2 most recent weeks are still incomplete when decisions are made, so case variables use lags ≥ 2 weeks. The 2 weeks before each annual data cutoff are not used as targets.",
+      es: "Los casos de las semanas recientes siguen llegando durante semanas. Con los cortes semanales de la DGE se estima, por estado, qué fracción de los casos finales ya está registrada d semanas después (solo con años anteriores al pronosticado). Para cada semana de referencia se usan los casos que había publicado el corte de ese momento, divididos entre esa fracción. Así el modelo usa también la semana t−1 y se evalúa con datos tan incompletos como los reales.",
+      en: "Cases for recent weeks keep arriving for weeks. Using the DGE weekly releases, the fraction of final cases already reported d weeks later is estimated per state (only from years before the forecast year). For each reference week, the cases published in the release available at that time are divided by that fraction. The model can thus also use week t−1 and is evaluated with data as incomplete as in reality.",
+    },
+    formula: "casos_corregidos(w) = casos_publicados(w, corte) / F_entidad(d),   d = semanas entre w y el corte",
+  },
+  {
+    termino: { es: "Municipios combinados", en: "Combined municipalities" },
+    def: {
+      es: "Seybaplaya y Dzitbalché no tienen casos propios en la base de la DGE: se registran en Champotón y Calkiní, de los que se separaron. Su riesgo se calcula con los casos del par sobre la población sumada, y los casos mostrados se reparten por población (marcados como estimación). Si la DGE empieza a registrarlos por separado, la combinación se desactiva sola.",
+      en: "Seybaplaya and Dzitbalché have no cases of their own in the DGE data: they are recorded under Champotón and Calkiní, from which they split. Their risk uses the pair's cases over the combined population, and displayed cases are split by population (marked as estimates). If the DGE starts recording them separately, the combination turns off automatically.",
     },
   },
 ];
@@ -324,6 +402,39 @@ const VARIABLES: Record<string, { nombre: Txt; items: [string, Txt][] }> = {
   },
 };
 
+const VARIABLES_OPCIONALES: Record<string, { nombre: Txt; items: [string, Txt][] }> = {
+  tiempo_real: {
+    nombre: { es: "Casos en tiempo real (nowcasting)", en: "Real-time cases (nowcasting)" },
+    items: [
+      ["nc_inc_l1", { es: "Incidencia corregida por retraso de la semana t−1", en: "Delay-corrected incidence of week t−1" }],
+      ["nc_razon_l1", { es: "Casos corregidos de t−1 entre el umbral de brote", en: "Corrected t−1 cases over the outbreak threshold" }],
+    ],
+  },
+  serotipo: {
+    nombre: { es: "Virus (serotipos, por estado)", en: "Virus (serotypes, by state)" },
+    items: [
+      ["pcr_positivos_8s_log", { es: "log(1 + PCR positivos de las últimas 8 semanas)", en: "log(1 + positive PCRs over the last 8 weeks)" }],
+      ["serotipo_nuevo", { es: "Fracción de PCR positivos de serotipos que casi no circularon el año previo (< 15 %)", en: "Share of positive PCRs from serotypes that barely circulated the previous year (< 15%)" }],
+    ],
+  },
+  entorno: {
+    nombre: { es: "Entorno (satélite y turismo)", en: "Environment (satellite and tourism)" },
+    items: [
+      ["ndvi", { es: "Índice de vegetación MODIS más reciente", en: "Latest MODIS vegetation index" }],
+      ["lst_noche_4s", { es: "Temperatura nocturna de la superficie, promedio de 4 semanas", en: "Night land surface temperature, 4-week mean" }],
+      ["log_hospedajes_1000hab", { es: "Hospedajes por 1 000 habitantes (OpenStreetMap)", en: "Lodgings per 1,000 inhabitants (OpenStreetMap)" }],
+    ],
+  },
+  entidad: {
+    nombre: { es: "Estado", en: "State" },
+    items: [["ent_campeche, ent_quintana_roo", { es: "Indicadores del estado (Yucatán es la referencia)", en: "State indicators (Yucatán is the reference)" }]],
+  },
+  anclas_entidad: {
+    nombre: { es: "Colores del IRV calibrados por estado", en: "IRV colors calibrated by state" },
+    items: [["anclas", { es: "Los cortes de amarillo, naranja y rojo se calibran con los brotes de cada estado", en: "Yellow, orange and red cut-offs are calibrated with each state's outbreaks" }]],
+  },
+};
+
 const LIMITACIONES: Txt[] = [
   {
     es: "Los casos oficiales tienen subregistro y retraso; las últimas semanas pueden cambiar cuando llegan notificaciones tardías.",
@@ -342,20 +453,33 @@ const LIMITACIONES: Txt[] = [
     en: "The 2023 epidemic dominates the training data; case forecasts are computed as change relative to recent levels to avoid repeating its magnitude, but lag behind sudden jumps.",
   },
   {
-    es: "No se modelan serotipos, inmunidad de la población, movilidad ni acciones de control (fumigación, descacharrización), que influyen en los brotes.",
-    en: "Serotypes, population immunity, mobility and control actions (fumigation, clean-up) are not modeled, although they influence outbreaks.",
+    es: "El serotipo solo se conoce por estado y para una fracción de los casos (los que tienen PCR); no se modelan la inmunidad de la población ni la movilidad diaria. Las acciones de control se registran, pero no entran al pronóstico: sirven para analizar las falsas alarmas.",
+    en: "Serotype is only known by state and for a fraction of cases (those with PCR); population immunity and daily mobility are not modeled. Control actions are recorded but not used in forecasting: they are used to analyze false alarms.",
+  },
+  {
+    es: "Desde el 1-oct-2025 la lluvia satelital es IMERG Late (sin ajuste con pluviómetros), porque NASA cerró el registro Final V07; se cambiará al Final V08 cuando se publique.",
+    en: "Since 1 Oct 2025 satellite rainfall is IMERG Late (not gauge-adjusted), because NASA closed the Final V07 record; it will switch to Final V08 once released.",
+  },
+  {
+    es: "El turismo se representa con un indicador fijo (hospedajes en OpenStreetMap), no con la ocupación mensual.",
+    en: "Tourism is represented by a fixed indicator (OpenStreetMap lodgings), not monthly occupancy.",
   },
   {
     es: "El clima de NASA POWER tiene resolución gruesa (~50 km); varios municipios comparten la misma celda.",
     en: "NASA POWER weather is coarse (~50 km); several municipalities share the same cell.",
   },
   {
-    es: "Los reportes ciudadanos y los datos de brigadas todavía no alimentan el modelo.",
-    en: "Citizen reports and field-team data do not yet feed the model.",
+    es: "Los reportes ciudadanos y los datos entomológicos ajustan el IRV con una regla experta (no entrenada) porque aún no hay historia suficiente para aprenderla; su efecto se evaluará de forma prospectiva.",
+    en: "Citizen reports and entomological data adjust the IRV through an expert (untrained) rule because there is not yet enough history to learn it; its effect will be evaluated prospectively.",
   },
 ];
 
 const DESCARGAS: { archivo: string; desc: Txt }[] = [
+  { archivo: "experimentos.json", desc: { es: "Selección pre-registrada de variables: resultados de cada variante", en: "Pre-registered variable selection: results for each variant" } },
+  { archivo: "datos/retraso_dge.csv", desc: { es: "Curva de retraso de notificación por estado (fracción registrada por semana)", en: "Reporting delay curve by state (fraction reported by week)" } },
+  { archivo: "datos/serotipos_semanales.csv", desc: { es: "PCR positivos por serotipo, estado y semana", en: "Positive PCRs by serotype, state and week" } },
+  { archivo: "datos/modis_semanal.csv", desc: { es: "Vegetación y temperatura nocturna (MODIS) por municipio y semana", en: "Vegetation and night temperature (MODIS) by municipality and week" } },
+  { archivo: "datos/hospedaje_osm.csv", desc: { es: "Hospedajes por municipio (OpenStreetMap)", en: "Lodgings by municipality (OpenStreetMap)" } },
   { archivo: "datos/casos_semanales.csv", desc: { es: "Casos de dengue por municipio y semana (Península, desde 2020)", en: "Dengue cases by municipality and week (Peninsula, since 2020)" } },
   { archivo: "datos/clima_semanal.csv", desc: { es: "Clima semanal por municipio (NASA POWER)", en: "Weekly weather by municipality (NASA POWER)" } },
   { archivo: "datos/lluvia_semanal.csv", desc: { es: "Lluvia semanal por municipio (NASA GPM IMERG)", en: "Weekly rainfall by municipality (NASA GPM IMERG)" } },
@@ -396,6 +520,8 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
   const l: L = idioma === "en" ? "en" : "es";
   const [metricas, setMetricas] = useState<Metricas | null>(null);
   const [modelo, setModelo] = useState<ModeloInfo | null>(null);
+  const [experimentos, setExperimentos] = useState<Experimentos | null>(null);
+  const [cita, setCita] = useState<Cita | null>(null);
   const [MET, setMET] = useState("/data/v1/metodologia");
 
   useEffect(() => {
@@ -409,6 +535,11 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
         .catch(() => null);
     leer<Metricas>("metricas.json").then(setMetricas);
     leer<ModeloInfo>("modelo.json").then(setModelo);
+    leer<Experimentos>("experimentos.json").then(setExperimentos);
+    fetch(`${MET.replace(/\/metodologia$/, "")}/cita.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then(setCita)
+      .catch(() => setCita(null));
   }, [MET]);
 
   const horizonteLabel = (dias: number) =>
@@ -558,6 +689,24 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
             </ul>
           </div>
         ))}
+        <h3 className="font-bold text-slate-900 mt-3">{l === "es" ? "Variables opcionales" : "Optional variables"}</h3>
+        <p className="text-xs">
+          {l === "es"
+            ? "Se incorporan solo si la selección pre-registrada (sección Modelo) muestra que mejoran el pronóstico en años anteriores al de prueba. En uso actualmente: "
+            : "They are included only if the pre-registered selection (Model section) shows they improve forecasts in years before the test year. Currently in use: "}
+          <strong>{modelo?.opciones?.length ? modelo.opciones.join(", ") : l === "es" ? "ninguna" : "none"}</strong>
+          {modelo?.modo_casos === "tiempo_real" ? (l === "es" ? " · casos en tiempo real" : " · real-time cases") : ""}.
+        </p>
+        {Object.entries(VARIABLES_OPCIONALES).map(([clave, g]) => (
+          <div key={clave} className={modelo?.opciones?.includes(clave) ? "" : "opacity-60"}>
+            <h4 className="font-semibold text-slate-900 text-sm mt-1">{g.nombre[l]}</h4>
+            <ul className="mt-1 space-y-1">
+              {g.items.map(([v, d]) => (
+                <li key={v} className="text-xs"><code className="font-mono text-[#0E5A6B]">{v}</code> — {d[l]}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
         {metricas?.importancia?.["2"] && (
           <p className="text-xs">
             {l === "es" ? "Peso de cada grupo en el modelo a +14 días (ganancia): " : "Weight of each group in the +14-day model (gain): "}
@@ -697,7 +846,9 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                     <th className="py-2 pr-2"><Termino id="precision">{l === "es" ? "Alertas rojas que aciertan" : "Red alerts correct"}</Termino></th>
                     <th className="py-2 pr-2"><Termino id="especificidad">{l === "es" ? "Especificidad" : "Specificity"}</Termino></th>
                     <th className="py-2 pr-2"><Termino id="auc">AUC</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="brierSkill">{l === "es" ? "Habilidad de Brier" : "Brier skill"}</Termino></th>
                     <th className="py-2 pr-2"><Termino id="lineaBase">{l === "es" ? "Línea base: detecta / acierta" : "Baseline: detects / correct"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="canalEndemico">{l === "es" ? "Canal endémico: detecta / acierta" : "Endemic channel: detects / correct"}</Termino></th>
                     <th className="py-2"><Termino id="r2log">R² log(casos)</Termino></th>
                   </tr>
                 </thead>
@@ -705,14 +856,18 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                   {Object.values(metricas.prueba.horizontes).map((h) => (
                     <tr key={h.dias} className="border-b border-slate-100">
                       <td className="py-2 pr-2 font-semibold text-slate-900">{horizonteLabel(h.dias)}</td>
-                      <td className="py-2 pr-2">{pct(h.sensibilidad)}</td>
-                      <td className="py-2 pr-2">{pct(h.precision)}</td>
+                      <td className="py-2 pr-2">{pct(h.sensibilidad)}<span className="text-slate-500">{ic(h.ic95?.sensibilidad)}</span></td>
+                      <td className="py-2 pr-2">{pct(h.precision)}<span className="text-slate-500">{ic(h.ic95?.precision)}</span></td>
                       <td className="py-2 pr-2">{pct(h.rojo_sensibilidad)}</td>
                       <td className="py-2 pr-2">{pct(h.rojo_precision)}</td>
                       <td className="py-2 pr-2">{pct(h.especificidad)}</td>
-                      <td className="py-2 pr-2">{h.auc ?? "—"}</td>
+                      <td className="py-2 pr-2">{h.auc ?? "—"}<span className="text-slate-500">{ic(h.ic95?.auc, (x) => x.toFixed(2))}</span></td>
+                      <td className="py-2 pr-2">{h.brier_skill ?? "—"}</td>
                       <td className="py-2 pr-2">
                         {pct(h.base_sensibilidad)} / {pct(h.base_precision)}
+                      </td>
+                      <td className="py-2 pr-2">
+                        {pct(h.canal_sensibilidad)} / {pct(h.canal_precision)}
                       </td>
                       <td className="py-2">{h.r2_log_casos}</td>
                     </tr>
@@ -720,6 +875,16 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                 </tbody>
               </table>
             </div>
+            <p className="text-xs text-slate-600">
+              {l === "es"
+                ? "Entre paréntesis: intervalo de confianza del 95 % (bootstrap por municipio). "
+                : "In parentheses: 95% confidence interval (bootstrap by municipality). "}
+              {metricas.prueba.horizontes["0"]?.casos_en_tiempo_real
+                ? l === "es"
+                  ? `El ${Math.round((metricas.prueba.horizontes["0"].casos_en_tiempo_real ?? 0) * 100)} % de las semanas de prueba se calificó con los casos tal como se conocían entonces (corregidos por retraso).`
+                  : `${Math.round((metricas.prueba.horizontes["0"].casos_en_tiempo_real ?? 0) * 100)}% of test weeks were scored with cases as known at the time (delay-corrected).`
+                : ""}
+            </p>
             <p>
               <strong><Termino id="anticipacion">{l === "es" ? "Anticipación" : "Lead time"}</Termino>: </strong>
               {l === "es"
@@ -734,6 +899,48 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
               {l === "es" ? "Métricas generadas: " : "Metrics generated: "}
               {metricas.generado_en}
             </p>
+            {experimentos && (
+              <div className="space-y-2">
+                <h3 className="font-bold text-slate-900">{l === "es" ? "Selección pre-registrada de variables" : "Pre-registered variable selection"}</h3>
+                <p className="text-xs">
+                  {l === "es"
+                    ? `Cada variante se calificó en ${experimentos.anios_seleccion.join(", ")} con origen móvil y datos de casos tal como se conocían; se eligió por la regla fijada antes de ver ${metricas.prueba.anio}: promedio de (AUC + MCC)/2 en los 4 horizontes; ante diferencias menores a 0.005 gana la más simple. Elegida: `
+                    : `Each variant was scored on ${experimentos.anios_seleccion.join(", ")} with a rolling origin and cases as known at the time; chosen by the rule fixed before looking at ${metricas.prueba.anio}: mean of (AUC + MCC)/2 over the 4 horizons; differences under 0.005 favor the simpler one. Chosen: `}
+                  <strong>{experimentos.elegido}</strong>.
+                </p>
+                <div className="overflow-x-auto -mx-1">
+                  <table className="w-full min-w-[620px] text-xs border-collapse">
+                    <thead>
+                      <tr className="text-left text-slate-600 border-b border-slate-200">
+                        <th className="py-2 pr-2">{l === "es" ? "Variante" : "Variant"}</th>
+                        <th className="py-2 pr-2">{l === "es" ? `Puntaje ${experimentos.anios_seleccion[0]}–${experimentos.anios_seleccion.at(-1)}` : "Selection score"}</th>
+                        <th className="py-2 pr-2">AUC {metricas.prueba.anio}</th>
+                        <th className="py-2 pr-2">{l === "es" ? "Detecta" : "Detects"}</th>
+                        <th className="py-2 pr-2">{l === "es" ? "Acierta" : "Correct"}</th>
+                        <th className="py-2 pr-2">MCC</th>
+                        <th className="py-2">{l === "es" ? "Habilidad de Brier" : "Brier skill"}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(experimentos.variantes).map(([n, v]) => {
+                        const h0 = v.prueba_2025?.["0"];
+                        return (
+                          <tr key={n} className={`border-b border-slate-100 ${n === experimentos.elegido ? "bg-[#0E5A6B]/5 font-semibold" : ""}`}>
+                            <td className="py-1.5 pr-2">{n}</td>
+                            <td className="py-1.5 pr-2">{v.puntaje_seleccion}</td>
+                            <td className="py-1.5 pr-2">{h0?.auc ?? "—"}</td>
+                            <td className="py-1.5 pr-2">{pct(h0?.sensibilidad)}</td>
+                            <td className="py-1.5 pr-2">{pct(h0?.precision)}</td>
+                            <td className="py-1.5 pr-2">{h0?.mcc ?? "—"}</td>
+                            <td className="py-1.5">{h0?.brier_skill ?? "—"}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
             <div className="grid grid-cols-1 gap-3">
               {["backtesting_merida.png", "backtesting_peninsula.png"].map((img) => (
                 <img
@@ -784,13 +991,49 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
             </li>
           ))}
         </ul>
-        <p className="text-xs text-slate-500">
-          {l === "es" ? "Cómo citar: " : "How to cite: "}VigiVector Web (v{APP_VERSION}).{" "}
-          {l === "es"
-            ? "Pronóstico de riesgo de dengue para la Península de Yucatán con datos abiertos de la Secretaría de Salud, NASA e INEGI."
-            : "Dengue risk forecasting for the Yucatán Peninsula using open data from Mexico's Ministry of Health, NASA and INEGI."}{" "}
-          {modelo ? `${l === "es" ? "Modelo del" : "Model of"} ${modelo.generado_en.slice(0, 10)}.` : ""}
-        </p>
+        <h3 className="font-bold text-slate-900 mt-3">{l === "es" ? "Cómo citar" : "How to cite"}</h3>
+        {cita ? (
+          <div className="space-y-2 text-xs">
+            <p className="rounded-xl bg-slate-50 border border-slate-200 p-3 font-medium text-slate-800 select-all">{cita.cita}</p>
+            <ul className="space-y-0.5">
+              {cita.autores.map((a) => (
+                <li key={`${a.nombres}-${a.apellidos}`}>
+                  {[a.titulo, a.nombres, a.apellidos].filter(Boolean).join(" ")}
+                  {a.institucion ? ` — ${a.institucion}` : ""}
+                  {a.orcid && (
+                    <>
+                      {" · "}
+                      <a className="text-[#0E5A6B] underline" href={`https://orcid.org/${a.orcid}`} target="_blank" rel="noopener noreferrer">ORCID {a.orcid}</a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p>
+              {l === "es" ? "Licencias: código " : "Licenses: code "}<strong>{cita.licencia_codigo}</strong>
+              {l === "es" ? ", datos " : ", data "}<strong>{cita.licencia_datos}</strong>.{" "}
+              {cita.doi ? (
+                <a className="text-[#0E5A6B] underline" href={`https://doi.org/${cita.doi}`} target="_blank" rel="noopener noreferrer">DOI {cita.doi}</a>
+              ) : (
+                <span className="text-slate-500">{l === "es" ? "DOI en trámite (Zenodo)." : "DOI pending (Zenodo)."}</span>
+              )}{" "}
+              <a className="text-[#0E5A6B] underline" href={`${cita.repositorio}/blob/main/docs/MODEL_CARD.md`} target="_blank" rel="noopener noreferrer">
+                {l === "es" ? "Ficha del modelo" : "Model card"}
+              </a>{" · "}
+              <a className="text-[#0E5A6B] underline" href={`${cita.repositorio}/blob/main/docs/TRIPOD_AI.md`} target="_blank" rel="noopener noreferrer">
+                TRIPOD-AI
+              </a>
+            </p>
+          </div>
+        ) : (
+          <p className="text-xs text-slate-500">
+            VigiVector Web (v{APP_VERSION}).{" "}
+            {l === "es"
+              ? "Pronóstico de riesgo de dengue para la Península de Yucatán con datos abiertos de la Secretaría de Salud, NASA e INEGI."
+              : "Dengue risk forecasting for the Yucatán Peninsula using open data from Mexico's Ministry of Health, NASA and INEGI."}{" "}
+            {modelo ? `${l === "es" ? "Modelo del" : "Model of"} ${modelo.generado_en.slice(0, 10)}.` : ""}
+          </p>
+        )}
       </Seccion>
     </div>
   );

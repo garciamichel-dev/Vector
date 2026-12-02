@@ -34,14 +34,35 @@ async function responde(base: string): Promise<boolean> {
 }
 
 /** Ubicación base de los datos (se resuelve una vez por sesión). */
+const CLAVE_ULTIMA = "vv_base_datos";
+
+function ultimaUsada(): string | null {
+  try {
+    const v = localStorage.getItem(CLAVE_ULTIMA);
+    return v && CANDIDATAS_DATOS.includes(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export function baseDatos(): Promise<string> {
   if (fija) return Promise.resolve(fija);
   if (!resuelta) {
     resuelta = (async () => {
+      // Sin conexión: la misma ubicación de la última vez (sus archivos están en la caché del navegador)
+      const previa = ultimaUsada();
+      if (typeof navigator !== "undefined" && !navigator.onLine && previa) return previa;
       for (const c of CANDIDATAS_DATOS) {
-        if (await responde(c)) return c;
+        if (await responde(c)) {
+          try {
+            localStorage.setItem(CLAVE_ULTIMA, c);
+          } catch {
+            /* almacenamiento no disponible */
+          }
+          return c;
+        }
       }
-      return CANDIDATAS_DATOS[CANDIDATAS_DATOS.length - 1];
+      return previa ?? CANDIDATAS_DATOS[CANDIDATAS_DATOS.length - 1];
     })();
   }
   return resuelta;

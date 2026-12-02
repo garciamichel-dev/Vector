@@ -45,6 +45,12 @@ import {
 import { formatearFechaMerida, getHoyMeridaIso } from "../utils/fechas";
 import { getCentroidePoligono } from "../utils/geo";
 import { HistoricoPanel } from "../components/HistoricoPanel";
+import { AccionesBrigada } from "../components/tablero/AccionesBrigada";
+import { CompararMunicipios } from "../components/tablero/CompararMunicipios";
+import { ListaBoletines, MisAvisos } from "../components/tablero/MisAvisos";
+import { AsignarMunicipios, EditorPublicacion } from "../components/tablero/Publicacion";
+import { asignarMunicipios } from "../services/gestion";
+import { escucharPushEnPrimerPlano } from "../services/push";
 import { exportarRutaBrigadaPdf } from "../utils/pdf";
 import {
   optimizarRutaBrigadas,
@@ -60,7 +66,8 @@ interface TableroPageProps {
   onVerEnMapa: (id: string, tipo: "municipio" | "colonia") => void;
 }
 
-type TabTablero = "rutas" | "bandeja" | "brigadas" | "historico" | "equipo";
+type TabTablero = "rutas" | "bandeja" | "brigadas" | "comparar" | "historico" | "boletines" | "avisos" | "equipo" | "publicacion";
+const TABS_VALIDAS: TabTablero[] = ["rutas", "bandeja", "brigadas", "comparar", "historico", "boletines", "avisos", "equipo", "publicacion"];
 
 interface FilaValidada {
   filaNumero: number;
@@ -120,7 +127,18 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   onVerEnMapa,
 }) => {
   const { idioma, t } = useI18n();
-  const [tab, setTab] = useState<TabTablero>("rutas");
+  // Los avisos por correo enlazan a /tablero?municipio=31050&tab=historico
+  const parametros = new URLSearchParams(window.location.search);
+  const [tab, setTabEstado] = useState<TabTablero>(() => {
+    const t0 = parametros.get("tab") as TabTablero | null;
+    return t0 && TABS_VALIDAS.includes(t0) ? t0 : "rutas";
+  });
+  const setTab = (t1: TabTablero) => {
+    setTabEstado(t1);
+    const u = new URL(window.location.href);
+    u.searchParams.set("tab", t1);
+    window.history.replaceState(window.history.state, "", u.toString());
+  };
   const [colonias, setColonias] = useState<GeoFeature<RiskProps>[]>([]);
   const [cargandoColonias, setCargandoColonias] = useState(true);
   const [reportes, setReportes] = useState<ReporteCiudadano[]>([]);
@@ -140,7 +158,20 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   const [salidaId, setSalidaId] = useState(PUNTOS_SALIDA_MERIDA[0].id);
 
   // Municipio en operación (cualquier municipio de la Península; Mérida por defecto)
-  const [municipioSel, setMunicipioSel] = useState<string>(MAPA_CONFIG.municipioPilotoId);
+  const [municipioSel, setMunicipioSelEstado] = useState<string>(() => {
+    const m = parametros.get("municipio");
+    return m && /^\d{5}$/.test(m) ? m : MAPA_CONFIG.municipioPilotoId;
+  });
+  const setMunicipioSel = (m: string) => {
+    setMunicipioSelEstado(m);
+    const u = new URL(window.location.href);
+    u.searchParams.set("municipio", m);
+    window.history.replaceState(window.history.state, "", u.toString());
+  };
+
+  useEffect(() => {
+    void escucharPushEnPrimerPlano().catch(() => {});
+  }, []);
   const [listaMunicipios, setListaMunicipios] = useState<GeoFeature<RiskProps>[]>([]);
   const routeMapRef = useRef<HTMLDivElement | null>(null);
   const routeMapInstanceRef = useRef<maplibregl.Map | null>(null);
@@ -605,9 +636,15 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 { id: "rutas", label: t("tablero.tabs.rutas") },
                 { id: "bandeja", label: t("tablero.tabs.bandeja") },
                 { id: "brigadas", label: t("tablero.tabs.brigadas") },
+                { id: "comparar", label: t("tablero.tabs.comparar") },
                 { id: "historico", label: t("tablero.tabs.historico") },
+                { id: "boletines", label: t("tablero.tabs.boletines") },
+                { id: "avisos", label: t("tablero.tabs.avisos") },
                 ...(authState.esAdmin
-                  ? [{ id: "equipo" as const, label: t("tablero.tabs.equipo") }]
+                  ? [
+                      { id: "equipo" as const, label: t("tablero.tabs.equipo") },
+                      { id: "publicacion" as const, label: t("tablero.tabs.publicacion") },
+                    ]
                   : []),
               ] as { id: TabTablero; label: string }[]
             ).map((item) => (
@@ -1228,8 +1265,24 @@ export const TableroPage: React.FC<TableroPageProps> = ({
           </div>
         )}
 
-        {/* TAB 4: GESTIÓN DE ROLES (ADMIN) */}
+        {tab === "brigadas" && <AccionesBrigada municipioId={municipioSel} colonias={colonias} />}
+
+        {tab === "comparar" && <CompararMunicipios municipios={listaMunicipios} inicial={municipioSel} />}
+
         {tab === "historico" && <HistoricoPanel municipioInicial={municipioSel} />}
+
+        {tab === "boletines" && <ListaBoletines />}
+
+        {tab === "avisos" && authState.perfil && (
+          <MisAvisos
+            perfil={authState.perfil}
+            nombresMunicipios={new Map(listaMunicipios.map((m) => [m.properties.id, m.properties.nombre]))}
+          />
+        )}
+
+        {tab === "publicacion" && authState.esAdmin && <EditorPublicacion />}
+
+        {/* GESTIÓN DE ROLES Y MUNICIPIOS ASIGNADOS (ADMIN) */}
 
         {tab === "equipo" && authState.esAdmin && (
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
@@ -1262,6 +1315,16 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                       </div>
                       <div className="text-xs text-slate-600 font-mono">{u.email}</div>
                     </div>
+                    {u.rol === "municipio" && (
+                      <AsignarMunicipios
+                        valor={u.municipios ?? []}
+                        opciones={listaMunicipios.map((m) => ({ id: m.properties.id, nombre: m.properties.nombre }))}
+                        onGuardar={async (ids) => {
+                          await asignarMunicipios(u.uid, ids);
+                          setUsuarios((prev) => prev.map((x) => (x.uid === u.uid ? { ...x, municipios: ids } : x)));
+                        }}
+                      />
+                    )}
                     <select
                       aria-label={u.nombre}
                       value={u.rol}

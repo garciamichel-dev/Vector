@@ -20,8 +20,11 @@ import {
   type Agregacion,
   type ArchivoEvaluacion,
   type FilaHistorico,
+  type IntervalosConfianza,
   aCsv,
+  bootstrapIC,
   calcularMetricas,
+  confiabilidad,
   clavePeriodo,
   desempacar,
   iniciosDeBrote,
@@ -160,6 +163,21 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
     [base, h, ag]
   );
   const global = useMemo(() => calcularMetricas(filas, umbral), [filas, umbral]);
+  const curvaConf = useMemo(() => confiabilidad(filas), [filas]);
+
+  // Intervalos de confianza (bootstrap por municipio): se calculan en segundo plano para no trabar la vista
+  const [ic, setIc] = useState<IntervalosConfianza | null>(null);
+  useEffect(() => {
+    setIc(null);
+    if (!filas.length) return;
+    const id = window.setTimeout(() => setIc(bootstrapIC(filas, umbral, 200)), 50);
+    return () => window.clearTimeout(id);
+  }, [filas, umbral]);
+  const conIc = (clave: keyof IntervalosConfianza, fmt: (x: number) => string) => {
+    if (ic === null) return tx("IC 95 %: calculando…", "95% CI: computing…");
+    const r = ic[clave];
+    return r ? `IC 95 %: ${fmt(r[0])} – ${fmt(r[1])}` : "";
+  };
 
   const porHorizonte = useMemo(
     () =>
@@ -379,13 +397,16 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <Kpi termino="n" etiqueta={tx("Pronósticos evaluados", "Forecasts scored")} valor={global.n.toLocaleString("es-MX")} />
         <Kpi termino="brotes" etiqueta={tx("Brotes reales", "Actual outbreaks")} valor={global.brotes.toLocaleString("es-MX")} ayuda={<Termino id="prevalencia">{tx(`Prevalencia ${pct(global.prevalencia)}`, `Prevalence ${pct(global.prevalencia)}`)}</Termino>} />
-        <Kpi termino="sensibilidad" etiqueta={tx("Detecta (sensibilidad)", "Detects (sensitivity)")} valor={pct(global.sensibilidad)} ayuda={tx("Brotes que tuvieron alerta", "Outbreaks that had an alert")} />
-        <Kpi termino="precision" etiqueta={tx("Acierta (precisión)", "Correct (precision)")} valor={pct(global.precision)} ayuda={tx("Alertas que terminaron en brote", "Alerts that became outbreaks")} />
-        <Kpi termino="especificidad" etiqueta={tx("Especificidad", "Specificity")} valor={pct(global.especificidad)} ayuda={tx("Sin brote y sin alerta", "No outbreak, no alert")} />
-        <Kpi termino="auc" etiqueta="AUC" valor={num(global.auc)} ayuda={tx("1 = perfecto, 0.5 = azar", "1 = perfect, 0.5 = chance")} />
+        <Kpi termino="sensibilidad" etiqueta={tx("Detecta (sensibilidad)", "Detects (sensitivity)")} valor={pct(global.sensibilidad)} ayuda={conIc("sensibilidad", (x) => pct(x))} />
+        <Kpi termino="precision" etiqueta={tx("Acierta (precisión)", "Correct (precision)")} valor={pct(global.precision)} ayuda={conIc("precision", (x) => pct(x))} />
+        <Kpi termino="especificidad" etiqueta={tx("Especificidad", "Specificity")} valor={pct(global.especificidad)} ayuda={conIc("especificidad", (x) => pct(x))} />
+        <Kpi termino="auc" etiqueta="AUC" valor={num(global.auc)} ayuda={conIc("auc", (x) => num(x))} />
         <Kpi termino="vpn" etiqueta={tx("Valor predictivo negativo", "Negative predictive value")} valor={pct(global.vpn)} />
-        <Kpi termino="f1" etiqueta="F1" valor={num(global.f1)} />
-        <Kpi termino="mcc" etiqueta={tx("MCC (Matthews)", "MCC (Matthews)")} valor={num(global.mcc)} ayuda={tx("−1 a 1; 0 = azar", "−1 to 1; 0 = chance")} />
+        <Kpi termino="f1" etiqueta="F1" valor={num(global.f1)} ayuda={conIc("f1", (x) => num(x))} />
+        <Kpi termino="mcc" etiqueta={tx("MCC (Matthews)", "MCC (Matthews)")} valor={num(global.mcc)} ayuda={conIc("mcc", (x) => num(x))} />
+        <Kpi termino="brier" etiqueta="Brier" valor={num(global.brier, 4)} ayuda={tx("0 = perfecto", "0 = perfect")} />
+        <Kpi termino="brierSkill" etiqueta={tx("Habilidad de Brier", "Brier skill")} valor={num(global.brierSkill)} ayuda={tx("> 0 = mejor que la climatología", "> 0 = better than climatology")} />
+        <Kpi termino="fpAccion" etiqueta={tx("Falsas alarmas con acción", "False alarms with action")} valor={global.fp ? `${global.fpConAccion} / ${global.fp}` : "—"} ayuda={tx("Posibles brotes evitados", "Possible prevented outbreaks")} />
         <Kpi termino="exactitud" etiqueta={tx("Exactitud", "Accuracy")} valor={pct(global.exactitud)} />
         <Kpi termino="mae" etiqueta={tx("Error medio de casos", "Mean case error")} valor={global.mae === null ? "—" : global.mae.toFixed(1)} ayuda={tx("Casos por semana (MAE)", "Cases per week (MAE)")} />
         <Kpi
@@ -529,6 +550,31 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           </tbody>
         </table>
       </div>
+
+      {/* Curva de confiabilidad de las probabilidades */}
+      {curvaConf.length > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <h3 className="text-sm font-bold text-slate-900 mb-1"><Termino id="curvaConfiabilidad">{tx("Curva de confiabilidad", "Reliability curve")}</Termino></h3>
+          <p className="text-xs text-slate-600 mb-2">
+            {tx("Cada punto es un decil de pronósticos: probabilidad promedio pronosticada contra frecuencia real de brotes. La diagonal es la calibración perfecta.",
+                "Each point is a forecast decile: average forecast probability versus actual outbreak frequency. The diagonal is perfect calibration.")}
+          </p>
+          <div className="h-64 max-w-xl">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={curvaConf.map((c) => ({ p: Math.round(c.p * 1000) / 10, obs: Math.round(c.obs * 1000) / 10, ideal: Math.round(c.p * 1000) / 10, n: c.n }))}
+                margin={{ top: 8, right: 8, left: -12, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="p" type="number" domain={[0, "dataMax"]} tick={{ fontSize: 10 }} unit=" %" name={tx("Pronosticado", "Forecast")} />
+                <YAxis type="number" domain={[0, "dataMax"]} tick={{ fontSize: 10 }} unit=" %" />
+                <Tooltip contentStyle={{ fontSize: 12 }} formatter={(v, k) => [`${v} %`, String(k)]} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Line dataKey="ideal" name={tx("Calibración perfecta", "Perfect calibration")} stroke="#94a3b8" strokeDasharray="4 4" dot={false} />
+                <Line dataKey="obs" name={tx("Frecuencia observada", "Observed frequency")} stroke="#0E5A6B" strokeWidth={2} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
 
       {/* Tabla por periodo */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4">

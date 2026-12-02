@@ -306,6 +306,7 @@ export async function listarUsuarios(): Promise<UsuarioPerfil[]> {
         nombre: String(data.nombre ?? ""),
         rol: (data.rol as RolUsuario) ?? "ciudadano",
         creado_en: timestampAFechaIso(data.creado_en),
+        municipios: Array.isArray(data.municipios) ? (data.municipios as string[]) : [],
       };
     });
   } catch (error) {

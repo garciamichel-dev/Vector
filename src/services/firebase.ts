@@ -155,6 +155,10 @@ export async function ensureUsuarioPerfil(user: User): Promise<UsuarioPerfil> {
           typeof (data.creado_en as { toDate?: () => Date })?.toDate === "function"
             ? (data.creado_en as { toDate: () => Date }).toDate().toISOString()
             : String(data.creado_en ?? new Date().toISOString()),
+        municipios: Array.isArray(data.municipios) ? (data.municipios as string[]) : [],
+        avisos: (data.avisos as UsuarioPerfil["avisos"]) ?? undefined,
+        tokens_push: Array.isArray(data.tokens_push) ? (data.tokens_push as string[]) : [],
+        telefono: typeof data.telefono === "string" ? data.telefono : "",
       };
     }
 

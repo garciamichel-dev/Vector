@@ -73,10 +73,15 @@ const AppContent: React.FC = () => {
     centro: [number, number];
   } | null>(null);
 
+  // Enlace compartido: /?zona=31050 (municipio) o /?zona=<AGEB> abre el mapa enfocado en esa zona
   const [focusZonaMapa, setFocusZonaMapa] = useState<{
     id: string;
     tipo: "municipio" | "colonia";
-  } | null>(null);
+  } | null>(() => {
+    const z = new URLSearchParams(window.location.search).get("zona");
+    if (!z || !/^[0-9A-Z]{5,13}$/i.test(z)) return null;
+    return { id: z.toUpperCase(), tipo: z.length === 5 ? "municipio" : "colonia" };
+  });
 
   const cargarMeta = useCallback(() => {
     setMetaError(false);

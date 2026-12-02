@@ -70,7 +70,11 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
     );
   }
 
-  const hayRetraso = meta.fuentes.some((f) => f.estado !== "al_dia");
+  // Ámbar: alguna fuente atrasada. Rojo: el proceso automático no actualiza desde hace más de 30 h.
+  const hayRetraso = meta.fuentes.some((f) => f.estado === "retrasada");
+  const horasSinActualizar = (Date.now() - new Date(meta.generado_en).getTime()) / 3_600_000;
+  const datosViejos = horasSinActualizar > 30;
+  const colorPunto = datosViejos ? "bg-[#D7263D]" : hayRetraso ? "bg-amber-600" : "bg-[#2E9E5B]";
   const fechaFormateada = formatearFechaMerida(meta.generado_en, idioma);
   const relativo = formatearTiempoRelativo(meta.generado_en, idioma);
 
@@ -115,7 +119,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
           aria-label={`${t("actualizacion.actualizado", { fecha: fechaFormateada })} · ${relativo}. ${t("actualizacion.verFuentes")}`}
         >
           <span
-            className={`w-2 h-2 rounded-full shrink-0 ${hayRetraso ? "bg-amber-600" : "bg-[#2E9E5B]"}`}
+            className={`w-2 h-2 rounded-full shrink-0 ${colorPunto}`}
             aria-hidden="true"
           />
           <span className="flex flex-col leading-tight">
@@ -133,9 +137,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
       >
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-              hayRetraso ? "bg-amber-600" : "bg-[#2E9E5B]"
-            }`}
+            className={`w-2.5 h-2.5 rounded-full shrink-0 ${colorPunto}`}
             aria-hidden="true"
           />
           <span className="hidden sm:inline text-xs text-slate-800 font-semibold truncate">
@@ -180,6 +182,13 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
               </button>
             </div>
 
+            {datosViejos && (
+              <p role="alert" className="mt-2 text-xs font-semibold text-rose-900 bg-rose-50 border border-rose-200 rounded-lg p-2">
+                {idioma === "en"
+                  ? `The automatic update has not run for ${Math.floor(horasSinActualizar)} hours. The risk shown may be out of date.`
+                  : `El proceso automático no se ha actualizado en ${Math.floor(horasSinActualizar)} horas. El riesgo mostrado puede estar desactualizado.`}
+              </p>
+            )}
             <p className="mt-2 text-xs text-slate-700 leading-relaxed">
               {t("actualizacion.fuentesResumen")}
             </p>

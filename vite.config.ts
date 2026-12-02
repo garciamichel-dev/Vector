@@ -52,6 +52,10 @@ export default defineConfig(() => {
           skipWaiting: true,
           cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
+          // Notificaciones push (Firebase Cloud Messaging) en el mismo service worker
+          importScripts: ['/sw-push.js'],
+          // Las rutas de la app (/tablero, /conoceme...) abren la app aunque no haya conexión
+          navigateFallbackDenylist: [/^\/api\//, /^\/uploads\//, /^\/data\//],
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
           runtimeCaching: [
             {
@@ -79,13 +83,28 @@ export default defineConfig(() => {
               },
             },
             {
+              // Datos del pronóstico (GitHub Pages, GitHub raw o copia local): red primero, caché sin conexión
+              urlPattern: ({url}) =>
+                /\/data\/v1\//.test(url.pathname) &&
+                (url.origin === self.location.origin ||
+                  url.hostname === 'raw.githubusercontent.com' ||
+                  url.hostname.endsWith('.github.io')),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'vigivector-datos',
+                networkTimeoutSeconds: 8,
+                expiration: {maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 21},
+                cacheableResponse: {statuses: [0, 200]},
+              },
+            },
+            {
               urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'openfreemap-tiles-cache',
                 expiration: {
-                  maxEntries: 150,
-                  maxAgeSeconds: 60 * 60 * 24 * 7,
+                  maxEntries: 1500,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {statuses: [0, 200]},
               },

@@ -6,6 +6,7 @@ import {
   Info,
   Minus,
   School,
+  Share2,
   TrendingDown,
   TrendingUp,
   Users,
@@ -49,8 +50,28 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
   onClose,
   onReportarAqui,
 }) => {
-  const { t } = useI18n();
+  const { t, idioma } = useI18n();
+  const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const [serie, setSerie] = useState<SeriePunto[]>([]);
+  const [copiado, setCopiado] = useState(false);
+
+  /** Enlace directo a esta zona en el mapa (se abre con la ficha). */
+  const compartir = async () => {
+    const url = new URL(window.location.origin + "/");
+    url.searchParams.set("zona", zona.id);
+    const texto = `${zona.nombre}: ${tx("riesgo", "risk")} ${zona.nivel.toUpperCase()} (IRV ${zona.irv}/100) · VigiVector`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "VigiVector", text: texto, url: url.toString() });
+        return;
+      }
+      await navigator.clipboard.writeText(`${texto}\n${url.toString()}`);
+      setCopiado(true);
+      window.setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      /* el usuario canceló */
+    }
+  };
   const [cargandoSerie, setCargandoSerie] = useState(true);
 
   useEffect(() => {
@@ -148,14 +169,25 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
               {zona.nombre}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-            aria-label={t("app.cerrar")}
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center -mr-2 -mt-2">
+            <button
+              type="button"
+              onClick={() => void compartir()}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              aria-label={tx("Compartir enlace a esta zona", "Share a link to this area")}
+              title={copiado ? tx("Enlace copiado", "Link copied") : tx("Compartir", "Share")}
+            >
+              <Share2 className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              aria-label={t("app.cerrar")}
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -179,10 +211,25 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
           {esPronosticoActivo ? t("ficha.significadoHorizonte") : t("ficha.significadoMes")}
         </p>
 
+        {copiado && (
+          <p role="status" className="mt-2 text-xs font-semibold text-emerald-800">{tx("Enlace copiado al portapapeles.", "Link copied to clipboard.")}</p>
+        )}
         {zona.es_estimacion && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-600">
             <Info className="w-3.5 h-3.5 text-[#0E5A6B] shrink-0 mt-0.5" aria-hidden="true" />
-            <span>{t("ficha.notaEstimacion")}</span>
+            <span>
+              {zona.tipo === "municipio"
+                ? tx("La Secretaría de Salud registra los casos de este municipio junto con su municipio de origen; los casos mostrados se repartieron por población.",
+                     "The Ministry of Health records this municipality's cases together with its municipality of origin; the cases shown were split by population.")
+                : t("ficha.notaEstimacion")}
+            </span>
+          </p>
+        )}
+        {zona.estructura_imputada && (
+          <p className="mt-1.5 flex items-start gap-1.5 text-xs text-slate-600">
+            <Info className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{tx("Esta AGEB no tiene datos del Censo 2020; su vulnerabilidad se estimó con las AGEB vecinas.",
+                      "This AGEB has no 2020 Census data; its vulnerability was estimated from neighboring AGEBs.")}</span>
           </p>
         )}
       </div>
