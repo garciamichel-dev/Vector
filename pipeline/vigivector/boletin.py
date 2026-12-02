@@ -113,7 +113,8 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
                 "municipio supere su umbral de brote en el próximo mes, calculada con casos de la Secretaría de "
                 "Salud (corregidos por retraso de notificación), clima y lluvia satelital de la NASA, vulnerabilidad "
                 "del Censo 2020 y, cuando existen, reportes ciudadanos y datos entomológicos. Sin casos recientes el "
-                "IRV no pasa de amarillo. Metodología, validación y datos abiertos: " + config_url("/conoceme"))
+                "IRV no pasa de amarillo." + (f" Metodología, validación y datos abiertos: {config_url('/conoceme')}"
+                                              if MOSTRAR_SITIO else ""))
         import textwrap
         for linea in textwrap.wrap(nota, 105):
             fig.text(0.06, y, linea, fontsize=8.8, color="#0f172a")
@@ -126,6 +127,11 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
             y -= 0.017
         pdf.savefig(fig)
         plt.close(fig)
+
+
+# El boletín no menciona ni enlaza el sitio web mientras no esté en su dirección definitiva.
+# Para incluirlo: variable VV_BOLETIN_CON_SITIO=1 (y VV_URL_APP con la dirección final).
+MOSTRAR_SITIO = os.environ.get("VV_BOLETIN_CON_SITIO") == "1"
 
 
 def config_url(ruta: str) -> str:
@@ -162,11 +168,12 @@ def ejecutar(forzar: bool = False) -> None:
         from .avisos import _usuarios, enviar_correo
         dest = [u["email"] for u in _usuarios() if u.get("rol") in ("municipio", "admin")
                 and (u.get("avisos") or {}).get("boletin", True)]
-        url = config_url(f"/data/v1/boletines/{vigente}.pdf")
+        enlace_html = (f"<p>También en la app: <a href=\"{config_url('/tablero')}\">Tablero → Boletines</a>.</p>"
+                       if MOSTRAR_SITIO else "")
+        enlace_txt = f" Tablero: {config_url('/tablero')}" if MOSTRAR_SITIO else ""
         n = enviar_correo(dest, f"VigiVector · Boletín semanal ({vigente})",
                           f"<p>Adjuntamos el boletín semanal de riesgo de dengue de la Península de Yucatán "
-                          f"(semana del {vigente}).</p><p>También en la app: <a href=\"{config_url('/tablero')}\">"
-                          f"Tablero → Boletines</a>.</p>",
-                          f"Boletín semanal VigiVector ({vigente}). Tablero: {config_url('/tablero')}",
+                          f"(semana del {vigente}).</p>{enlace_html}",
+                          f"Boletín semanal VigiVector ({vigente}).{enlace_txt}",
                           adjuntos=[(destino.name, destino.read_bytes(), "application/pdf")])
-        log.info("Boletín enviado a %d destinatarios (%s)", n, url)
+        log.info("Boletín enviado a %d destinatarios", n)
