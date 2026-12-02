@@ -82,10 +82,8 @@
     "sinZonasNivel": "Mina'an kúuchil ich {{nivel}} te' k'iinila'.",
     "tipoColonias": "coloniao'ob",
     "tipoMunicipios": "municipioo'ob",
-    "subtipoColonia": "Colonia · Jo' (Mérida)",
     "subtipoMunicipio": "Municipio · Yucatán",
     "vistaMunicipios": "U yila'al municipioo'ob · Nats'abáa utia'al coloniao'ob",
-    "vistaColonias": "U yila'al u coloniailo'ob Jo' (Mérida)",
     "cambiarAColonias": "Il coloniao'ob",
     "cambiarAMunicipios": "Il municipioo'ob",
     "capas": "Capas",
@@ -111,7 +109,6 @@
     "lluviaDesc": "U k'áaxal ja' IMERG"
   },
   "ficha": {
-    "subtituloColonia": "Jo' (Mérida) · Colonia",
     "subtituloMunicipio": "{{estado}} · Municipio",
     "tendenciaSube": "Táan u na'akal",
     "tendenciaEstable": "Junp'éelili' yanik",
@@ -205,7 +202,6 @@
   },
   "tablero": {
     "titulo": "Tablero Municipal",
-    "subtitulo": "Jo' (Mérida) yéetel Yucatán · Meyaj epidemiológico",
     "kpiAlerta": "Coloniao'ob ich alerta",
     "kpiPrecaucion": "Coloniao'ob ich kanáantabáa",
     "kpiReportes24h": "Túumben t'aano'ob (24 h)",

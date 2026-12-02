@@ -20,7 +20,18 @@ export interface RiskProps {
   escuelas_cercanas?: number;
   clinicas_cercanas?: number;
   es_estimacion: boolean; // true para colonias
+  /** Solo colonias: diferencia de IRV respecto a su municipio (sirve para derivar su serie). */
+  ajuste_irv?: number;
   pronostico: { horizonte_dias: 7 | 14 | 21; irv: number; nivel: Nivel }[];
+}
+
+/** Entrada del índice de búsqueda de colonias (AGEB) de toda la región. */
+export interface IndiceZona {
+  id: string;
+  nombre: string;
+  municipio_id: string;
+  lng: number;
+  lat: number;
 }
 
 export interface FuenteMeta {

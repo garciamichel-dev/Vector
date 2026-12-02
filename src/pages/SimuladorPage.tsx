@@ -27,6 +27,9 @@ import { useI18n } from "../i18n";
 import { suscribirReportesCompletos } from "../services/reportes";
 import { getHoyMeridaIso } from "../utils/fechas";
 import { generarReporteMensualPdf } from "../utils/pdf";
+import { calcularBounds } from "../utils/geo";
+
+const ESTADOS_SIM: Record<string, string> = { "04": "Campeche", "23": "Quintana Roo", "31": "Yucatán" };
 
 interface SimuladorPageProps {
   authState: AuthState;
@@ -40,6 +43,8 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
   const [mapReady, setMapReady] = useState(false);
 
   const [colonias, setColonias] = useState<GeoFeature<RiskProps>[]>([]);
+  const [municipioSel, setMunicipioSel] = useState<string>(MAPA_CONFIG.municipioPilotoId);
+  const [listaMunicipios, setListaMunicipios] = useState<GeoFeature<RiskProps>[]>([]);
   const [cargandoColonias, setCargandoColonias] = useState(true);
   const [simulando, setSimulando] = useState(false);
   const [seleccionadas, setSeleccionadas] = useState<string[]>([]);
@@ -50,10 +55,23 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
   const [generandoPdf, setGenerandoPdf] = useState(false);
 
   useEffect(() => {
+    dataProvider
+      .getMunicipios(getHoyMeridaIso())
+      .then((m) =>
+        setListaMunicipios(
+          [...m.features].sort((a, b) => a.properties.nombre.localeCompare(b.properties.nombre, "es"))
+        )
+      )
+      .catch(() => setListaMunicipios([]));
+  }, []);
+
+  useEffect(() => {
+    let activo = true;
     setCargandoColonias(true);
     dataProvider
-      .getColonias(MAPA_CONFIG.municipioPilotoId, getHoyMeridaIso())
+      .getColonias(municipioSel, getHoyMeridaIso())
       .then((col) => {
+        if (!activo) return;
         setColonias(col.features);
         const top10 = [...col.features]
           .sort((a, b) => b.properties.irv - a.properties.irv)
@@ -61,8 +79,19 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
           .map((f) => f.properties.id);
         setSeleccionadas(top10);
       })
-      .finally(() => setCargandoColonias(false));
-  }, []);
+      .catch(() => {
+        if (activo) setColonias([]);
+      })
+      .finally(() => {
+        if (activo) setCargandoColonias(false);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [municipioSel]);
+
+  const nombreMunicipio =
+    listaMunicipios.find((m) => m.properties.id === municipioSel)?.properties.nombre ?? "Mérida";
 
   useEffect(() => {
     if (!authState.esMunicipalOAdmin) return;
@@ -209,6 +238,13 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
     } as unknown as Parameters<maplibregl.GeoJSONSource["setData"]>[0]);
   }, [mapReady, colonias, seleccionadas]);
 
+  // Encuadrar el mapa al municipio elegido
+  useEffect(() => {
+    if (!mapReady || !mapRef.current || colonias.length === 0) return;
+    const bounds = calcularBounds(colonias);
+    if (bounds) mapRef.current.fitBounds(bounds, { padding: 24, maxZoom: 13.5, duration: 600 });
+  }, [mapReady, colonias]);
+
   const elegir10MasCriticas = () => {
     const top10 = [...colonias]
       .sort((a, b) => b.properties.irv - a.properties.irv)
@@ -227,7 +263,8 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
       await generarReporteMensualPdf({
         meta,
         colonias: colonias.map((c) => c.properties),
-        reportes,
+        reportes: reportes.filter((r) => !r.municipio_id || r.municipio_id === municipioSel),
+        municipioNombre: `${nombreMunicipio}, ${ESTADOS_SIM[municipioSel.slice(0, 2)] ?? ""}`,
         mapContainer: mapContainerRef.current,
         esDemo: isMockDataMode(),
       });
@@ -243,6 +280,22 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
           <div>
             <h1 className="text-2xl font-bold text-slate-900">{t("simulador.titulo")}</h1>
             <p className="text-sm text-slate-600">{t("simulador.subtitulo")}</p>
+            <label htmlFor="simulador-municipio" className="sr-only">
+              {t("tablero.municipio")}
+            </label>
+            <select
+              id="simulador-municipio"
+              value={municipioSel}
+              onChange={(e) => setMunicipioSel(e.target.value)}
+              className="mt-2 min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
+            >
+              {listaMunicipios.length === 0 && <option value={municipioSel}>Mérida (Yucatán)</option>}
+              {listaMunicipios.map((m) => (
+                <option key={m.properties.id} value={m.properties.id}>
+                  {m.properties.nombre} ({ESTADOS_SIM[m.properties.id.slice(0, 2)] ?? ""})
+                </option>
+              ))}
+            </select>
           </div>
           {resultado?.es_ilustrativa && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">

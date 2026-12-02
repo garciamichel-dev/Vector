@@ -1,6 +1,7 @@
 import type { DataProvider } from "./DataProvider";
 import type {
   FeatureCollection,
+  PuntoInfraestructura,
   Meta,
   RiskProps,
   SeriePunto,
@@ -46,6 +47,10 @@ export class ApiDataProvider implements DataProvider {
     const m = encodeURIComponent(municipioId);
     const f = encodeURIComponent(fecha);
     return this.fetchJson<FeatureCollection<RiskProps>>(`/colonias?municipio=${m}&fecha=${f}`);
+  }
+
+  getInfraestructura(): Promise<PuntoInfraestructura[]> {
+    return this.fetchJson<PuntoInfraestructura[]>("/infraestructura");
   }
 
   getSerie(id: string): Promise<SeriePunto[]> {

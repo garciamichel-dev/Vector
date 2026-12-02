@@ -179,7 +179,7 @@ export function suscribirReportesPublicos(
           tipo: (data.tipo as TipoCriadero) ?? "otro",
           estado: (data.estado as EstadoReporte) ?? "pendiente",
           municipio_id: String(data.municipio_id ?? "31050"),
-          colonia_id: String(data.colonia_id ?? "31050-001"),
+          colonia_id: String(data.colonia_id ?? "31050-000"),
         };
       });
       onData(lista);
@@ -220,7 +220,7 @@ export function suscribirReportesCompletos(
             explicacion: String(iaRaw.explicacion ?? ""),
           },
           municipio_id: String(data.municipio_id ?? "31050"),
-          colonia_id: String(data.colonia_id ?? "31050-001"),
+          colonia_id: String(data.colonia_id ?? "31050-000"),
           colonia_nombre: typeof data.colonia_nombre === "string" ? data.colonia_nombre : undefined,
         };
       });

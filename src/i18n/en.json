@@ -83,10 +83,10 @@
     "sinZonasNivel": "No zones at {{nivel}} level on the selected date.",
     "tipoColonias": "neighborhoods",
     "tipoMunicipios": "municipalities",
-    "subtipoColonia": "Neighborhood · Mérida",
+    "subtipoColonia": "Neighborhood",
     "subtipoMunicipio": "Municipality · Yucatán",
     "vistaMunicipios": "State view by municipality · Zoom in for neighborhoods",
-    "vistaColonias": "Detailed view by Mérida neighborhoods",
+    "vistaColonias": "Detailed view by neighborhood (AGEB)",
     "cambiarAColonias": "Zoom to neighborhoods",
     "cambiarAMunicipios": "View municipalities",
     "capas": "Layers",
@@ -112,7 +112,7 @@
     "lluviaDesc": "IMERG precipitation rate"
   },
   "ficha": {
-    "subtituloColonia": "Mérida metropolitan area · Neighborhood",
+    "subtituloColonia": "Neighborhood / AGEB",
     "subtituloMunicipio": "{{estado}} · Municipality",
     "tendenciaSube": "Rising trend",
     "tendenciaEstable": "Stable trend",
@@ -208,7 +208,7 @@
   },
   "tablero": {
     "titulo": "Municipal Dashboard",
-    "subtitulo": "Mérida & Yucatán · Epidemiological operations",
+    "subtitulo": "Yucatán Peninsula · Epidemiological operations",
     "kpiAlerta": "Neighborhoods on alert",
     "kpiPrecaucion": "Neighborhoods on caution",
     "kpiReportes24h": "New reports (24h)",
@@ -294,7 +294,9 @@
       "ic": "indice_casa (0-100)",
       "ib": "indice_breteau >= 0",
       "brigada": "brigade required"
-    }
+    },
+    "municipio": "Municipality",
+    "salidaCabecera": "Municipal seat center"
   },
   "simulador": {
     "titulo": "\"What if…?\" Simulator & Monthly PDF",

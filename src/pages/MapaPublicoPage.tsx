@@ -22,11 +22,12 @@ import {
 } from "../config/capas";
 import { NIVELES_LEYENDA, SEMAFORO } from "../config/semaforo";
 import { dataProvider } from "../data/DataProvider";
-import { PUNTOS_INFRAESTRUCTURA } from "../data/mockGeoData";
 import type {
   FeatureCollection,
   GeoFeature,
+  IndiceZona,
   Nivel,
+  PuntoInfraestructura,
   ReportePublico,
   RiskProps,
 } from "../data/types";
@@ -82,6 +83,12 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   const [zoomActual, setZoomActual] = useState<number>(MAPA_CONFIG.zoomInicial);
   const [municipios, setMunicipios] = useState<FeatureCollection<RiskProps> | null>(null);
   const [colonias, setColonias] = useState<FeatureCollection<RiskProps> | null>(null);
+  /** Municipios cuyas colonias (AGEB) están cargadas: los que se ven en pantalla al acercar. */
+  const [munsColonias, setMunsColonias] = useState<string[]>([MAPA_CONFIG.municipioPilotoId]);
+  /** Colonia por seleccionar en cuanto se carguen las colonias de su municipio. */
+  const [pendiente, setPendiente] = useState<string | null>(null);
+  const [indiceColonias, setIndiceColonias] = useState<IndiceZona[]>([]);
+  const [infraestructura, setInfraestructura] = useState<PuntoInfraestructura[]>([]);
   const [cargandoDatos, setCargandoDatos] = useState(true);
   const [errorDatos, setErrorDatos] = useState<string | null>(null);
 
@@ -128,26 +135,20 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
     [pasos]
   );
 
-  // 1. Cargar municipios y colonias desde DataProvider para la fecha seleccionada
+  // 1. Cargar municipios para la fecha seleccionada
   useEffect(() => {
     let activo = true;
     setCargandoDatos(true);
     setErrorDatos(null);
 
-    Promise.all([
-      dataProvider.getMunicipios(pasoActual.fechaIso),
-      dataProvider.getColonias(MAPA_CONFIG.municipioPilotoId, pasoActual.fechaIso),
-    ])
-      .then(([munData, colData]) => {
+    dataProvider
+      .getMunicipios(pasoActual.fechaIso)
+      .then((munData) => {
         if (!activo) return;
         setMunicipios(munData);
-        setColonias(colData);
-        // Actualizar ficha si ya hay una zona abierta
         setZonaSeleccionada((prev) => {
-          if (!prev) return null;
-          const pool =
-            prev.props.tipo === "colonia" ? colData.features : munData.features;
-          const actualizada = pool.find((f) => f.properties.id === prev.props.id);
+          if (!prev || prev.props.tipo === "colonia") return prev;
+          const actualizada = munData.features.find((f) => f.properties.id === prev.props.id);
           return actualizada
             ? {
                 props: actualizada.properties,
@@ -168,6 +169,96 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       activo = false;
     };
   }, [pasoActual.fechaIso, reloadNonce, t]);
+
+  // 1b. Cargar colonias (AGEB urbanas y rurales) de los municipios visibles
+  const clavesMunsColonias = munsColonias.join(",");
+  useEffect(() => {
+    let activo = true;
+    const ids = clavesMunsColonias ? clavesMunsColonias.split(",") : [];
+    Promise.all(ids.map((id) => dataProvider.getColonias(id, pasoActual.fechaIso).catch(() => null)))
+      .then((resultados) => {
+        if (!activo) return;
+        const features = resultados.flatMap((r) => r?.features ?? []);
+        const colData: FeatureCollection<RiskProps> = { type: "FeatureCollection", features };
+        setColonias(colData);
+        setZonaSeleccionada((prev) => {
+          if (!prev || prev.props.tipo !== "colonia") return prev;
+          const actualizada = features.find((f) => f.properties.id === prev.props.id);
+          return actualizada
+            ? {
+                props: actualizada.properties,
+                centro: getCentroidePoligono(actualizada.geometry.coordinates),
+              }
+            : prev;
+        });
+      });
+    return () => {
+      activo = false;
+    };
+  }, [clavesMunsColonias, pasoActual.fechaIso, reloadNonce]);
+
+  // 1c. Escuelas/clínicas e índice del buscador (una sola vez)
+  useEffect(() => {
+    dataProvider.getInfraestructura().then(setInfraestructura).catch(() => setInfraestructura([]));
+    dataProvider.getIndiceColonias?.().then(setIndiceColonias).catch(() => setIndiceColonias([]));
+  }, []);
+
+  /** Agrega un municipio a los que tienen colonias cargadas (sin duplicar; máximo 16). */
+  const asegurarColoniasDe = (municipioId: string) => {
+    setMunsColonias((prev) =>
+      prev.includes(municipioId) ? prev : [municipioId, ...prev].slice(0, 16)
+    );
+  };
+
+  // Seleccionar la colonia pendiente en cuanto llegan sus datos
+  useEffect(() => {
+    if (!pendiente || !colonias) return;
+    const feat = colonias.features.find((f) => f.properties.id === pendiente);
+    if (feat) {
+      setZonaSeleccionada({
+        props: feat.properties,
+        centro: getCentroidePoligono(feat.geometry.coordinates),
+      });
+      setPendiente(null);
+    }
+  }, [pendiente, colonias]);
+
+  // Cajas envolventes de cada municipio para saber cuáles se ven en pantalla
+  const cajasMunicipios = useMemo(() => {
+    return (municipios?.features ?? []).map((f) => {
+      let w = 180, s2 = 90, e = -180, n = -90;
+      for (const [x, y] of f.geometry.coordinates[0] ?? []) {
+        if (x < w) w = x;
+        if (x > e) e = x;
+        if (y < s2) s2 = y;
+        if (y > n) n = y;
+      }
+      return { id: f.properties.id, w, s: s2, e, n };
+    });
+  }, [municipios]);
+
+  // Al acercar el mapa, cargar las colonias de los municipios visibles (los más cercanos al centro)
+  useEffect(() => {
+    const handler = (ev: Event) => {
+      const d = (ev as CustomEvent<{ w: number; s: number; e: number; n: number; zoom: number }>).detail;
+      if (!d || d.zoom < MAPA_CONFIG.zoomCambioColonias - 0.5) return;
+      const cx = (d.w + d.e) / 2;
+      const cy = (d.s + d.n) / 2;
+      const visibles = cajasMunicipios
+        .filter((b) => b.e >= d.w && b.w <= d.e && b.n >= d.s && b.s <= d.n)
+        .map((b) => ({ id: b.id, dist: Math.hypot((b.w + b.e) / 2 - cx, (b.s + b.n) / 2 - cy) }))
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 12)
+        .map((b) => b.id);
+      if (!visibles.length) return;
+      setMunsColonias((prev) => {
+        const nuevos = [...visibles, ...prev.filter((id) => !visibles.includes(id))].slice(0, 16);
+        return nuevos.join(",") === prev.join(",") ? prev : nuevos;
+      });
+    };
+    window.addEventListener("vigivector-vista", handler);
+    return () => window.removeEventListener("vigivector-vista", handler);
+  }, [cajasMunicipios]);
 
   // 2. Animación automática de la línea de tiempo y desplazamiento suave al botón activo
   useEffect(() => {
@@ -259,6 +350,16 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       const z = map.getZoom();
       isColoniasRef.current = z >= MAPA_CONFIG.zoomCambioColonias;
       setZoomActual(z);
+    });
+
+    // Avisar qué parte del mapa se ve (para cargar las colonias de esos municipios)
+    map.on("moveend", () => {
+      const b = map.getBounds();
+      window.dispatchEvent(
+        new CustomEvent("vigivector-vista", {
+          detail: { w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth(), zoom: map.getZoom() },
+        })
+      );
     });
 
     map.on("load", () => {
@@ -431,19 +532,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       // Capa de escuelas y clínicas
       map.addSource("infra-source", {
         type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: PUNTOS_INFRAESTRUCTURA.map((pt) => ({
-            type: "Feature",
-            properties: {
-              id: pt.id,
-              nombre: pt.nombre,
-              tipo: pt.tipo,
-              coloniaNombre: pt.coloniaNombre,
-            },
-            geometry: { type: "Point", coordinates: [pt.lng, pt.lat] },
-          })),
-        },
+        data: { type: "FeatureCollection", features: [] },
       });
 
       map.addLayer({
@@ -655,6 +744,20 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
     return () => cancelAnimationFrame(animId);
   }, [mapReady]);
 
+  // Escuelas y clínicas reales (OpenStreetMap) en su capa
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    const src = mapRef.current.getSource("infra-source") as maplibregl.GeoJSONSource | undefined;
+    src?.setData({
+      type: "FeatureCollection",
+      features: infraestructura.map((pt) => ({
+        type: "Feature",
+        properties: { id: pt.id, nombre: pt.nombre, tipo: pt.tipo, coloniaNombre: pt.coloniaNombre },
+        geometry: { type: "Point", coordinates: [pt.lng, pt.lat] },
+      })),
+    } as unknown as Parameters<maplibregl.GeoJSONSource["setData"]>[0]);
+  }, [mapReady, infraestructura]);
+
   // Sincronizar polígonos activos (municipios o colonias según zoom)
   const coleccionActiva = mostrandoColonias ? colonias : municipios;
 
@@ -734,7 +837,11 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
     const pool =
       focusZona.tipo === "colonia" ? colonias?.features : municipios?.features;
     const target = pool?.find((f) => f.properties.id === focusZona.id);
-    if (!target) return;
+    if (!target) {
+      // Colonia de otro municipio: cargar sus colonias y reintentar cuando lleguen
+      if (focusZona.tipo === "colonia") asegurarColoniasDe(focusZona.id.slice(0, 5));
+      return;
+    }
     const centro = getCentroidePoligono(target.geometry.coordinates);
     mapRef.current.flyTo({
       center: centro,
@@ -794,15 +901,14 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   const alternarEscala = () => {
     if (!mapRef.current) return;
     setNivelFoco(null);
+    const centroActual = mapRef.current.getCenter();
+    const centro: [number, number] = [centroActual.lng, centroActual.lat];
     if (mostrandoColonias) {
-      mapRef.current.flyTo({
-        center: MAPA_CONFIG.centroMerida,
-        zoom: MAPA_CONFIG.zoomInicial,
-        duration: 850,
-      });
+      mapRef.current.flyTo({ center: centro, zoom: MAPA_CONFIG.zoomInicial, duration: 850 });
     } else {
+      // Acercar a la zona en pantalla (o a la zona seleccionada, si hay una)
       mapRef.current.flyTo({
-        center: MAPA_CONFIG.centroMerida,
+        center: zonaSeleccionada?.centro ?? centro,
         zoom: 12.6,
         duration: 850,
       });
@@ -810,17 +916,38 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   };
 
   // Buscador de colonias y municipios
+  const normalizar = (txt: string) =>
+    txt.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
   const resultadosBusqueda = useMemo(() => {
-    const q = busqueda.trim().toLowerCase();
+    const q = normalizar(busqueda.trim());
     if (!q) return [];
     const todos = [
-      ...(colonias?.features ?? []),
       ...(municipios?.features ?? []),
+      ...(colonias?.features ?? []),
     ];
-    return todos
-      .filter((f) => f.properties.nombre.toLowerCase().includes(q))
-      .slice(0, 8);
+    return todos.filter((f) => normalizar(f.properties.nombre).includes(q)).slice(0, 8);
   }, [busqueda, colonias, municipios]);
+
+  /** Colonias de toda la región que coinciden con la búsqueda pero aún no están cargadas. */
+  const resultadosIndice = useMemo(() => {
+    const q = normalizar(busqueda.trim());
+    if (q.length < 3) return [];
+    const cargadas = new Set((colonias?.features ?? []).map((f) => f.properties.id));
+    const nombreMun = new Map((municipios?.features ?? []).map((f) => [f.properties.id, f.properties.nombre]));
+    return indiceColonias
+      .filter((z) => !cargadas.has(z.id) && normalizar(z.nombre).includes(q))
+      .slice(0, Math.max(0, 8 - resultadosBusqueda.length))
+      .map((z) => ({ ...z, municipioNombre: nombreMun.get(z.municipio_id) ?? "" }));
+  }, [busqueda, indiceColonias, colonias, municipios, resultadosBusqueda.length]);
+
+  const seleccionarDelIndice = (z: IndiceZona) => {
+    asegurarColoniasDe(z.municipio_id);
+    setPendiente(z.id);
+    mapRef.current?.flyTo({ center: [z.lng, z.lat], zoom: MAPA_CONFIG.zoomColonia, duration: 850 });
+    setBusqueda("");
+    setBusquedaAbierta(false);
+  };
 
   const seleccionarResultado = (feat: GeoFeature<RiskProps>) => {
     const centro = getCentroidePoligono(feat.geometry.coordinates);
@@ -860,6 +987,8 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
         const enMunicipio = municipios
           ? encontrarZonaPorCoordenada(latitude, longitude, municipios)
           : null;
+        // Si las colonias de ese municipio aún no están cargadas, se cargan y se selecciona después
+        if (!enColonia && enMunicipio) asegurarColoniasDe(enMunicipio.properties.id);
         const encontrada = enColonia ?? enMunicipio;
 
         if (encontrada) {
@@ -926,7 +1055,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
             {busquedaAbierta && busqueda.trim().length > 0 && (
               <div className="mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden max-h-64 overflow-y-auto">
-                {resultadosBusqueda.length === 0 ? (
+                {resultadosBusqueda.length === 0 && resultadosIndice.length === 0 ? (
                   <div className="px-4 py-3 text-xs font-medium text-slate-600">
                     {t("mapa.sinResultados")}
                   </div>
@@ -957,6 +1086,22 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                     </button>
                   ))
                 )}
+                {resultadosIndice.map((z) => (
+                  <button
+                    key={z.id}
+                    type="button"
+                    onClick={() => seleccionarDelIndice(z)}
+                    className="w-full min-h-[48px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-slate-50 border-b border-slate-100 last:border-0"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-slate-900 truncate">{z.nombre}</div>
+                      <div className="text-xs text-slate-600">
+                        {t("mapa.subtipoColonia")}
+                        {z.municipioNombre ? ` · ${z.municipioNombre}` : ""}
+                      </div>
+                    </div>
+                  </button>
+                ))}
               </div>
             )}
           </div>

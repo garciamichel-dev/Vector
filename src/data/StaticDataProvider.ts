@@ -5,7 +5,9 @@ import { MockDataProvider } from "./MockDataProvider";
 import type {
   FeatureCollection,
   GeoFeature,
+  IndiceZona,
   Meta,
+  PuntoInfraestructura,
   RiskProps,
   SeriePunto,
   SimulacionParams,
@@ -15,8 +17,9 @@ import type {
 /**
  * Proveedor de datos reales generados por el pipeline de Python (carpeta pipeline/).
  * GitHub Actions publica archivos JSON estáticos en public/data/v1/ cada día:
- *   meta.json · geo/municipios.json · geo/colonias.json · riesgo/index.json ·
- *   riesgo/AAAA-MM-DD.json · series/<id>.json
+ *   meta.json · geo/municipios.json · geo/colonias/<mun>.json · geo/indice.json ·
+ *   riesgo/index.json · riesgo/AAAA-MM-DD/municipios.json · riesgo/AAAA-MM-DD/colonias/<mun>.json ·
+ *   series/<municipio>.json (la serie de una colonia = serie municipal + ajuste_irv)
  * Si los archivos no están disponibles, cae a MockDataProvider y la app vuelve a mostrar
  * la etiqueta "DATOS DE DEMOSTRACIÓN".
  */
@@ -26,15 +29,12 @@ interface IndiceRiesgo {
   fechas: string[];
 }
 
-interface ArchivoRiesgo {
-  fecha: string;
-  municipios: Record<string, RiskProps>;
-  colonias: Record<string, RiskProps & { municipio_id?: string }>;
-}
+type ValoresRiesgo = Record<string, RiskProps>;
 
 type GeoProps = { id: string; nombre: string; municipio_id?: string };
 
 const DIA_MS = 24 * 60 * 60 * 1000;
+const MUNICIPIO_PREDETERMINADO = "31050"; // Mérida
 
 function diasEntre(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / DIA_MS);
@@ -75,17 +75,31 @@ export class StaticDataProvider implements DataProvider {
     }
   }
 
-  /** Archivo de riesgo para una fecha de la línea de tiempo y, si es futura, el horizonte a usar. */
-  private async resolverFecha(fecha: string): Promise<{ archivo: ArchivoRiesgo; horizonte: number }> {
+  /** Semana registrada que corresponde a una fecha de la línea de tiempo y, si es futura, el horizonte. */
+  private async resolverFecha(fecha: string): Promise<{ semana: string; horizonte: number }> {
     const indice = await this.json<IndiceRiesgo>("riesgo/index.json");
     const diff = diasEntre(getHoyMeridaIso(), fecha);
     if (diff > 0) {
       const horizonte = [7, 14, 21].reduce((m, h) => (Math.abs(h - diff) < Math.abs(m - diff) ? h : m), 7);
-      return { archivo: await this.json<ArchivoRiesgo>(`riesgo/${indice.vigente}.json`), horizonte };
+      return { semana: indice.vigente, horizonte };
     }
-    const candidatas = indice.fechas.filter((f) => f <= fecha);
-    const elegida = candidatas.length ? candidatas[candidatas.length - 1] : indice.fechas[0];
-    return { archivo: await this.json<ArchivoRiesgo>(`riesgo/${elegida}.json`), horizonte: 0 };
+    const candidatas = indice.fechas.filter((f) => f <= fecha && f <= indice.vigente);
+    const semana = candidatas.length ? candidatas[candidatas.length - 1] : indice.fechas[0];
+    return { semana, horizonte: 0 };
+  }
+
+  /** Colonias de un municipio en una semana; si el municipio no tiene archivo, colección vacía. */
+  private async coloniasDe(municipioId: string, semana: string): Promise<{ geo: FeatureCollection<GeoProps>; valores: ValoresRiesgo }> {
+    const vacio = { geo: { type: "FeatureCollection" as const, features: [] }, valores: {} };
+    try {
+      const [geo, valores] = await Promise.all([
+        this.json<FeatureCollection<GeoProps>>(`geo/colonias/${municipioId}.json`),
+        this.json<ValoresRiesgo>(`riesgo/${semana}/colonias/${municipioId}.json`),
+      ]);
+      return { geo, valores };
+    } catch {
+      return vacio;
+    }
   }
 
   private aplicarHorizonte(p: RiskProps, horizonte: number): RiskProps {
@@ -117,11 +131,12 @@ export class StaticDataProvider implements DataProvider {
   getMunicipios(fecha: string): Promise<FeatureCollection<RiskProps>> {
     return this.conRespaldo(
       async () => {
-        const [geo, { archivo, horizonte }] = await Promise.all([
+        const [geo, { semana, horizonte }] = await Promise.all([
           this.json<FeatureCollection<GeoProps>>("geo/municipios.json"),
           this.resolverFecha(fecha),
         ]);
-        return this.unir(geo, archivo.municipios, horizonte);
+        const valores = await this.json<ValoresRiesgo>(`riesgo/${semana}/municipios.json`);
+        return this.unir(geo, valores, horizonte);
       },
       () => this.respaldo.getMunicipios(fecha)
     );
@@ -130,13 +145,9 @@ export class StaticDataProvider implements DataProvider {
   getColonias(municipioId: string, fecha: string): Promise<FeatureCollection<RiskProps>> {
     return this.conRespaldo(
       async () => {
-        const [geo, { archivo, horizonte }] = await Promise.all([
-          this.json<FeatureCollection<GeoProps>>("geo/colonias.json"),
-          this.resolverFecha(fecha),
-        ]);
-        // Para el municipio piloto se muestran todas las colonias de la zona metropolitana
-        const todas = municipioId === "31050";
-        return this.unir(geo, archivo.colonias, horizonte, (p) => todas || p.municipio_id === municipioId);
+        const { semana, horizonte } = await this.resolverFecha(fecha);
+        const { geo, valores } = await this.coloniasDe(municipioId, semana);
+        return this.unir(geo, valores, horizonte);
       },
       () => this.respaldo.getColonias(municipioId, fecha)
     );
@@ -144,9 +155,48 @@ export class StaticDataProvider implements DataProvider {
 
   getSerie(id: string): Promise<SeriePunto[]> {
     return this.conRespaldo(
-      () => this.json<SeriePunto[]>(`series/${encodeURIComponent(id)}.json`),
+      async () => {
+        const municipioId = id.slice(0, 5); // la clave de toda AGEB inicia con la del municipio
+        const serie = await this.json<SeriePunto[]>(`series/${municipioId}.json`);
+        if (id.length <= 5) return serie;
+        const indice = await this.json<IndiceRiesgo>("riesgo/index.json");
+        const { valores } = await this.coloniasDe(municipioId, indice.vigente);
+        const ajuste = valores[id]?.ajuste_irv ?? 0;
+        return serie.map((p) => ({
+          ...p,
+          irv: Math.max(0, Math.min(100, Math.round(p.irv + ajuste))),
+          casos: undefined,
+        }));
+      },
       () => this.respaldo.getSerie(id)
     );
+  }
+
+  getInfraestructura(): Promise<PuntoInfraestructura[]> {
+    return this.conRespaldo(
+      async () => {
+        const filas = await this.json<[string, string, number, number, string][]>("geo/infraestructura.json");
+        return filas.map(([tipo, nombre, lng, lat, municipio], i) => ({
+          id: `osm-${i}`,
+          nombre: nombre || (tipo === "escuela" ? "Escuela" : "Clínica"),
+          tipo: tipo === "escuela" ? "escuela" : "clinica",
+          lat,
+          lng,
+          coloniaNombre: municipio,
+        }));
+      },
+      () => this.respaldo.getInfraestructura()
+    );
+  }
+
+  async getIndiceColonias(): Promise<IndiceZona[]> {
+    if (this.enRespaldo) return [];
+    try {
+      const filas = await this.json<[string, string, string, number, number][]>("geo/indice.json");
+      return filas.map(([id, nombre, municipio_id, lng, lat]) => ({ id, nombre, municipio_id, lng, lat }));
+    } catch {
+      return [];
+    }
   }
 
   /**
@@ -157,11 +207,16 @@ export class StaticDataProvider implements DataProvider {
     return this.conRespaldo(
       async () => {
         const indice = await this.json<IndiceRiesgo>("riesgo/index.json");
-        const archivo = await this.json<ArchivoRiesgo>(`riesgo/${indice.vigente}.json`);
-        const todas = { ...archivo.municipios, ...archivo.colonias };
+        const municipios = await this.json<ValoresRiesgo>(`riesgo/${indice.vigente}/municipios.json`);
+        const munIds = [...new Set(params.zonaIds.map((id) => id.slice(0, 5)))];
+        const colonias: ValoresRiesgo = {};
+        for (const m of munIds.length ? munIds : [MUNICIPIO_PREDETERMINADO]) {
+          Object.assign(colonias, (await this.coloniasDe(m, indice.vigente)).valores);
+        }
+        const todas = { ...municipios, ...colonias };
         let zonas = params.zonaIds.map((id) => todas[id]).filter(Boolean) as RiskProps[];
         if (!zonas.length) {
-          zonas = Object.values(archivo.colonias).sort((a, b) => b.irv - a.irv).slice(0, 10);
+          zonas = Object.values(colonias).sort((a, b) => b.irv - a.irv).slice(0, 10);
         }
         const hoy = getHoyMeridaIso();
         const factor = Math.max(0, Math.min(1, params.porcentajeEliminacion / 100));

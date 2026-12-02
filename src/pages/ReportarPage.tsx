@@ -16,7 +16,7 @@ import {
   Trees,
 } from "lucide-react";
 import * as maplibregl from "maplibre-gl";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { MAPA_CONFIG } from "../config/capas";
 import { dataProvider } from "../data/DataProvider";
 import type {
@@ -48,6 +48,17 @@ const TIPOS_CRIADERO: { id: TipoCriadero; icon: React.ReactNode }[] = [
   { id: "florero_panteon", icon: <Flower2 className="w-7 h-7" /> },
   { id: "otro", icon: <Package className="w-7 h-7" /> },
 ];
+
+/** Zona inicial del reporte según la zona desde la que se abrió (o Mérida por defecto). */
+function zonaDesdeInicial(zona?: RiskProps): { municipio_id: string; colonia_id: string; nombre: string } {
+  if (zona?.tipo === "colonia") {
+    return { municipio_id: zona.id.slice(0, 5), colonia_id: zona.id, nombre: zona.nombre };
+  }
+  if (zona?.tipo === "municipio") {
+    return { municipio_id: zona.id, colonia_id: `${zona.id}-000`, nombre: zona.nombre };
+  }
+  return { municipio_id: MAPA_CONFIG.municipioPilotoId, colonia_id: `${MAPA_CONFIG.municipioPilotoId}-000`, nombre: "Mérida" };
+}
 
 export const ReportarPage: React.FC<ReportarPageProps> = ({
   isOnline,
@@ -82,13 +93,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
     colonia_id: string;
     nombre: string;
   }>({
-    municipio_id:
-      zonaInicial?.zona.tipo === "municipio"
-        ? zonaInicial.zona.id
-        : MAPA_CONFIG.municipioPilotoId,
-    colonia_id:
-      zonaInicial?.zona.tipo === "colonia" ? zonaInicial.zona.id : "31050-001",
-    nombre: zonaInicial?.zona.nombre ?? "Mérida",
+    ...zonaDesdeInicial(zonaInicial?.zona),
   });
   const [gpsEstado, setGpsEstado] = useState<string | null>(null);
 
@@ -112,32 +117,41 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
   useEffect(() => {
     if (!zonaInicial) return;
     setCoords({ lat: zonaInicial.centro[1], lng: zonaInicial.centro[0] });
-    setZonaDetectada({
-      municipio_id:
-        zonaInicial.zona.tipo === "municipio"
-          ? zonaInicial.zona.id
-          : MAPA_CONFIG.municipioPilotoId,
-      colonia_id:
-        zonaInicial.zona.tipo === "colonia" ? zonaInicial.zona.id : "31050-001",
-      nombre: zonaInicial.zona.nombre,
-    });
+    setZonaDetectada(zonaDesdeInicial(zonaInicial.zona));
   }, [zonaInicial]);
 
-  // Cargar polígonos de referencia para identificar municipio y colonia
+  // Cargar municipios de referencia para identificar dónde está el reporte
   useEffect(() => {
-    const hoy = getHoyMeridaIso();
-    Promise.all([
-      dataProvider.getMunicipios(hoy),
-      dataProvider.getColonias(MAPA_CONFIG.municipioPilotoId, hoy),
-    ])
-      .then(([muns, cols]) => {
-        setMunicipiosCache(muns);
-        setColoniasCache(cols);
-      })
+    dataProvider
+      .getMunicipios(getHoyMeridaIso())
+      .then(setMunicipiosCache)
       .catch(() => {
-        // Usar respaldo por defecto si no hay caché
+        // Sin municipios: se conserva la zona por defecto
       });
   }, []);
+
+  // Municipio del punto y, con sus colonias cargadas, la colonia (AGEB) del punto
+  const municipioDelPunto = useMemo(
+    () => (municipiosCache ? encontrarZonaPorCoordenada(coords.lat, coords.lng, municipiosCache) : null),
+    [coords, municipiosCache]
+  );
+  const idMunicipioDelPunto = municipioDelPunto?.properties.id ?? null;
+
+  useEffect(() => {
+    if (!idMunicipioDelPunto) return;
+    let activo = true;
+    dataProvider
+      .getColonias(idMunicipioDelPunto, getHoyMeridaIso())
+      .then((cols) => {
+        if (activo) setColoniasCache(cols);
+      })
+      .catch(() => {
+        if (activo) setColoniasCache(null);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [idMunicipioDelPunto]);
 
   // Actualizar zona detectada cuando cambian las coordenadas
   useEffect(() => {
@@ -146,23 +160,20 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
       : null;
     if (col) {
       setZonaDetectada({
-        municipio_id: MAPA_CONFIG.municipioPilotoId,
+        municipio_id: col.properties.id.slice(0, 5),
         colonia_id: col.properties.id,
         nombre: col.properties.nombre,
       });
       return;
     }
-    const mun = municipiosCache
-      ? encontrarZonaPorCoordenada(coords.lat, coords.lng, municipiosCache)
-      : null;
-    if (mun) {
+    if (municipioDelPunto) {
       setZonaDetectada({
-        municipio_id: mun.properties.id,
-        colonia_id: `${mun.properties.id}-000`,
-        nombre: mun.properties.nombre,
+        municipio_id: municipioDelPunto.properties.id,
+        colonia_id: `${municipioDelPunto.properties.id}-000`,
+        nombre: municipioDelPunto.properties.nombre,
       });
     }
-  }, [coords, coloniasCache, municipiosCache]);
+  }, [coords, coloniasCache, municipioDelPunto]);
 
   // Inicializar mini mapa interactivo al llegar al paso 2
   useEffect(() => {

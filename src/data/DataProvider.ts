@@ -3,6 +3,8 @@ import { MockDataProvider } from "./MockDataProvider";
 import { StaticDataProvider } from "./StaticDataProvider";
 import type {
   FeatureCollection,
+  IndiceZona,
+  PuntoInfraestructura,
   Meta,
   RiskProps,
   SeriePunto,
@@ -18,6 +20,10 @@ export interface DataProvider {
   getMeta(): Promise<Meta>;
   getMunicipios(fecha: string): Promise<FeatureCollection<RiskProps>>;
   getColonias(municipioId: string, fecha: string): Promise<FeatureCollection<RiskProps>>;
+  /** Índice de todas las colonias para el buscador (opcional: solo datos reales). */
+  getIndiceColonias?(): Promise<IndiceZona[]>;
+  /** Escuelas y clínicas para la capa de infraestructura del mapa. */
+  getInfraestructura(): Promise<PuntoInfraestructura[]>;
   getSerie(id: string): Promise<SeriePunto[]>;
   simular(params: SimulacionParams): Promise<SimulacionResultado>;
 }
