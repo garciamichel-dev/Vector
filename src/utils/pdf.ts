@@ -98,8 +98,11 @@ export async function generarReporteMensualPdf(params: {
   reportes: ReporteCiudadano[];
   mapContainer: HTMLElement | null;
   esDemo: boolean;
+  /** Municipio del reporte, p. ej. "Mérida, Yucatán". */
+  municipioNombre?: string;
 }): Promise<void> {
   const { meta, colonias, reportes, mapContainer, esDemo } = params;
+  const lugar = params.municipioNombre ?? "Península de Yucatán";
   const doc = new jsPDF({ unit: "mm", format: "letter" });
   const fechaCorte = meta
     ? `${formatearFechaMerida(meta.generado_en, "es")} (hora de Mérida)`
@@ -117,7 +120,7 @@ export async function generarReporteMensualPdf(params: {
   doc.setFont("helvetica", "normal");
   doc.text("Reporte Mensual de Vigilancia Epidemiológica", 18, 38);
   doc.setFontSize(10);
-  doc.text("Mérida, Yucatán · Dengue, Zika y Chikungunya", 18, 47);
+  doc.text(`${lugar} · Dengue, Zika y Chikungunya`, 18, 47);
   doc.text(`Fecha/hora de datos: ${fechaCorte}`, 18, 56);
   if (esDemo) {
     doc.text("MODO: DATOS DE DEMOSTRACIÓN", 18, 63);
@@ -183,7 +186,7 @@ export async function generarReporteMensualPdf(params: {
         doc.setTextColor(15, 23, 42);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(12);
-        doc.text("Mapa Territorial de Riesgo (Mérida)", 18, 146);
+        doc.text(`Mapa Territorial de Riesgo (${lugar})`, 18, 146);
         doc.addImage(imgData, "PNG", 18, 150, 180, 95);
       }
     } catch {

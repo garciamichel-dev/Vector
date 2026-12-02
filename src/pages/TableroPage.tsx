@@ -43,11 +43,15 @@ import {
   suscribirReportesCompletos,
 } from "../services/reportes";
 import { formatearFechaMerida, getHoyMeridaIso } from "../utils/fechas";
+import { getCentroidePoligono } from "../utils/geo";
 import { exportarRutaBrigadaPdf } from "../utils/pdf";
 import {
   optimizarRutaBrigadas,
   PUNTOS_SALIDA_MERIDA,
+  type PuntoSalidaBrigada,
 } from "../utils/rutas";
+
+const ESTADOS_TABLERO: Record<string, string> = { "04": "Campeche", "23": "Quintana Roo", "31": "Yucatán" };
 
 interface TableroPageProps {
   authState: AuthState;
@@ -133,6 +137,10 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
   // Optimizador de rutas
   const [salidaId, setSalidaId] = useState(PUNTOS_SALIDA_MERIDA[0].id);
+
+  // Municipio en operación (cualquier municipio de la Península; Mérida por defecto)
+  const [municipioSel, setMunicipioSel] = useState<string>(MAPA_CONFIG.municipioPilotoId);
+  const [listaMunicipios, setListaMunicipios] = useState<GeoFeature<RiskProps>[]>([]);
   const routeMapRef = useRef<HTMLDivElement | null>(null);
   const routeMapInstanceRef = useRef<maplibregl.Map | null>(null);
 
@@ -151,12 +159,63 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   const [errorRoles, setErrorRoles] = useState<string | null>(null);
 
   useEffect(() => {
+    dataProvider
+      .getMunicipios(getHoyMeridaIso())
+      .then((m) =>
+        setListaMunicipios(
+          [...m.features].sort((a, b) => a.properties.nombre.localeCompare(b.properties.nombre, "es"))
+        )
+      )
+      .catch(() => setListaMunicipios([]));
+  }, []);
+
+  useEffect(() => {
+    let activo = true;
     setCargandoColonias(true);
     dataProvider
-      .getColonias(MAPA_CONFIG.municipioPilotoId, getHoyMeridaIso())
-      .then((col) => setColonias(col.features))
-      .finally(() => setCargandoColonias(false));
-  }, []);
+      .getColonias(municipioSel, getHoyMeridaIso())
+      .then((col) => {
+        if (activo) setColonias(col.features);
+      })
+      .catch(() => {
+        if (activo) setColonias([]);
+      })
+      .finally(() => {
+        if (activo) setCargandoColonias(false);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [municipioSel]);
+
+  /** Puntos de salida: bases de Mérida o, en otros municipios, el centro de su cabecera. */
+  const puntosSalida = useMemo<PuntoSalidaBrigada[]>(() => {
+    if (municipioSel === "31050") return PUNTOS_SALIDA_MERIDA;
+    const urbanas = colonias.filter((c) => c.properties.id.length > 9);
+    const base = [...(urbanas.length ? urbanas : colonias)].sort(
+      (a, b) => (b.properties.poblacion ?? 0) - (a.properties.poblacion ?? 0)
+    )[0];
+    const muni = listaMunicipios.find((m) => m.properties.id === municipioSel);
+    const geom = base?.geometry ?? muni?.geometry;
+    if (!geom) return PUNTOS_SALIDA_MERIDA;
+    const [lng, lat] = getCentroidePoligono(geom.coordinates);
+    return [{ id: "cabecera", nombre: t("tablero.salidaCabecera"), lat, lng }];
+  }, [municipioSel, colonias, listaMunicipios, t]);
+
+  useEffect(() => {
+    setSalidaId(puntosSalida[0].id);
+  }, [puntosSalida]);
+
+  /** Las brigadas recorren zonas urbanas: la ruta usa AGEB urbanas si el municipio las tiene. */
+  const coloniasRuta = useMemo(() => {
+    const urbanas = colonias.filter((c) => c.properties.id.length > 9);
+    return urbanas.length ? urbanas : colonias;
+  }, [colonias]);
+
+  const reportesMunicipio = useMemo(
+    () => reportes.filter((r) => !r.municipio_id || r.municipio_id === municipioSel),
+    [reportes, municipioSel]
+  );
 
   useEffect(() => {
     if (!authState.esMunicipalOAdmin) return;
@@ -181,12 +240,11 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     return () => window.removeEventListener("keydown", onKey);
   }, [fotoAmpliada]);
 
-  const salidaActual =
-    PUNTOS_SALIDA_MERIDA.find((p) => p.id === salidaId) ?? PUNTOS_SALIDA_MERIDA[0];
+  const salidaActual = puntosSalida.find((p) => p.id === salidaId) ?? puntosSalida[0];
 
   const rutaOptimizada = useMemo(
-    () => optimizarRutaBrigadas(colonias, salidaActual),
-    [colonias, salidaActual]
+    () => optimizarRutaBrigadas(coloniasRuta, salidaActual),
+    [coloniasRuta, salidaActual]
   );
 
   // Dibujar ruta optimizada en mapa integrado y ajustar encuadre completo
@@ -275,10 +333,10 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     const alerta = colonias.filter((c) => c.properties.nivel === "rojo");
     const precaucion = colonias.filter((c) => c.properties.nivel === "naranja");
     const hace24h = Date.now() - 24 * 60 * 60 * 1000;
-    const nuevos24h = reportes.filter(
+    const nuevos24h = reportesMunicipio.filter(
       (r) => new Date(r.creado_en).getTime() >= hace24h
     ).length;
-    const atendidos = reportes.filter((r) => r.estado === "atendido").length;
+    const atendidos = reportesMunicipio.filter((r) => r.estado === "atendido").length;
     const poblacionRoja = alerta.reduce(
       (acc, c) => acc + (c.properties.poblacion ?? 0),
       0
@@ -290,7 +348,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
       atendidos,
       poblacionRoja,
     };
-  }, [colonias, reportes]);
+  }, [colonias, reportesMunicipio]);
 
   const coloniasOrdenadas = useMemo(() => {
     return [...colonias].sort((a, b) =>
@@ -301,14 +359,14 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   }, [colonias, ordenDesc]);
 
   const reportesFiltrados = useMemo(() => {
-    if (filtroEstado === "todos") return reportes;
-    return reportes.filter((r) => r.estado === filtroEstado);
-  }, [reportes, filtroEstado]);
+    if (filtroEstado === "todos") return reportesMunicipio;
+    return reportesMunicipio.filter((r) => r.estado === filtroEstado);
+  }, [reportesMunicipio, filtroEstado]);
 
   const filasEjemploPlantilla = () => [
     {
       fecha: getHoyMeridaIso(),
-      municipio_id: "31050",
+      municipio_id: municipioSel,
       colonia: "Emiliano Zapata Sur",
       lat: 20.9225,
       lng: -89.6225,
@@ -320,7 +378,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     },
     {
       fecha: getHoyMeridaIso(),
-      municipio_id: "31050",
+      municipio_id: municipioSel,
       colonia: "Pacabtún",
       lat: 20.9712,
       lng: -89.5675,
@@ -523,6 +581,22 @@ export const TableroPage: React.FC<TableroPageProps> = ({
           <div>
             <h1 className="text-2xl font-bold text-slate-900">{t("tablero.titulo")}</h1>
             <p className="text-sm text-slate-600">{t("tablero.subtitulo")}</p>
+            <label htmlFor="tablero-municipio" className="sr-only">
+              {t("tablero.municipio")}
+            </label>
+            <select
+              id="tablero-municipio"
+              value={municipioSel}
+              onChange={(e) => setMunicipioSel(e.target.value)}
+              className="mt-2 min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
+            >
+              {listaMunicipios.length === 0 && <option value={municipioSel}>Mérida (Yucatán)</option>}
+              {listaMunicipios.map((m) => (
+                <option key={m.properties.id} value={m.properties.id}>
+                  {m.properties.nombre} ({ESTADOS_TABLERO[m.properties.id.slice(0, 2)] ?? ""})
+                </option>
+              ))}
+            </select>
           </div>
           <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
             {(
@@ -691,7 +765,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                   onChange={(e) => setSalidaId(e.target.value)}
                   className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
                 >
-                  {PUNTOS_SALIDA_MERIDA.map((pt) => (
+                  {puntosSalida.map((pt) => (
                     <option key={pt.id} value={pt.id}>
                       {pt.nombre}
                     </option>

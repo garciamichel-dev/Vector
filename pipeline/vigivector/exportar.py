@@ -2,17 +2,25 @@
 
 Estructura:
   meta.json                       Meta (fecha/hora de actualización y estado de cada fuente)
-  geo/municipios.json             FeatureCollection de municipios (solo id y nombre)
-  geo/colonias.json               FeatureCollection de AGEB urbanas de la zona de Mérida
-  riesgo/index.json               lista de fechas disponibles (domingos) y la vigente
-  riesgo/AAAA-MM-DD.json          {municipios: {id: RiskProps sin geometría}, colonias: {...}}
-  series/<id>.json                SeriePunto[] (historia + pronóstico)
+  geo/municipios.json                      FeatureCollection de municipios (id, nombre)
+  geo/colonias/<municipio>.json            AGEB urbanas y rurales del municipio (id, nombre, municipio_id)
+  geo/indice.json                          [[id, nombre, municipio_id, lon, lat], ...] para el buscador
+  riesgo/index.json                        fechas disponibles (domingos) y la vigente
+  riesgo/AAAA-MM-DD/municipios.json        {id: RiskProps sin geometría}
+  riesgo/AAAA-MM-DD/colonias/<mun>.json    {id: RiskProps} de las AGEB del municipio
+  series/<municipio>.json                  SeriePunto[] (historia + pronóstico); la de cada colonia se
+                                           obtiene sumando su "ajuste_irv" a la serie del municipio
+
+Historial congelado: una semana se reescribe solo mientras es la vigente; las semanas pasadas
+conservan lo que el modelo pronosticó en su momento (registro auditable). Para regenerarlas:
+VV_RECALCULAR_HISTORIAL=1.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
 import logging
+import os
 import shutil
 from zoneinfo import ZoneInfo
 
@@ -45,63 +53,85 @@ def _z(s: pd.Series) -> pd.Series:
     return ((s - s.mean()) / (s.std() or 1)).fillna(0)
 
 
-def _colonias_base() -> pd.DataFrame:
-    """AGEB con vulnerabilidad estructural relativa, nombre de colonia y escuelas/clínicas cercanas."""
+def _z_por_municipio(df: pd.DataFrame, col: str) -> pd.Series:
+    g = df.groupby("municipio_id")[col]
+    return ((df[col] - g.transform("mean")) / g.transform("std").replace(0, np.nan)).fillna(0)
+
+
+def _colonias_base(nombres_mun: dict[str, str]) -> pd.DataFrame:
+    """AGEB (urbanas y rurales) con vulnerabilidad estructural relativa a su municipio, nombre y
+    escuelas/clínicas cercanas."""
     feats = json.loads((config.PROCESADOS / "agebs.geojson").read_text())["features"]
     ag = pd.DataFrame([f["properties"] for f in feats])
     geoms = [shape(f["geometry"]) for f in feats]
     censo = pd.read_csv(config.PROCESADOS / "censo_agebs.csv", dtype={"id": str})
-    ag = ag.merge(censo, on="id", how="left")
-    dens = np.log10((ag["poblacion"] / ag["area_km2"].clip(lower=0.01)).clip(lower=1))
-    ag["vuln"] = (_z(ag["pct_sin_agua_dentro"]) + _z(ag["pct_sin_drenaje"]) + _z(ag["pct_piso_tierra"])
-                  - _z(ag["escolaridad"]) + 0.5 * _z(dens)) / 4.5
-    arbol = STRtree(geoms)
+    ag = ag.merge(censo.drop_duplicates("id"), on="id", how="left")
+    ag["densidad_log"] = np.log10((ag["poblacion"] / ag["area_km2"].clip(lower=0.01)).clip(lower=1))
+    ag["vuln"] = (_z_por_municipio(ag, "pct_sin_agua_dentro") + _z_por_municipio(ag, "pct_sin_drenaje")
+                  + _z_por_municipio(ag, "pct_piso_tierra") - _z_por_municipio(ag, "escolaridad")
+                  + 0.5 * _z_por_municipio(ag, "densidad_log")) / 4.5
 
-    # Nombre: colonia de OSM dentro del AGEB (o la más cercana a 400 m)
-    ag["nombre"] = "AGEB " + ag["ageb"].astype(str)
+    # Nombres: colonia de OpenStreetMap (urbanas), si no, la localidad del INEGI
+    osm: dict[int, str] = {}
     ruta_col = config.PROCESADOS / "colonias_osm.csv"
+    urbanas = ag.index[ag["tipo_ageb"] == "urbana"]
     if ruta_col.exists():
         col = pd.read_csv(ruta_col)
-        asignados: dict[int, str] = {}
+        arbol = STRtree([geoms[i] for i in urbanas])
         for _, c in col.iterrows():
-            pt = Point(c["lon"], c["lat"])
-            for i in arbol.query(pt, predicate="intersects"):
-                asignados.setdefault(int(i), c["nombre"])
-        for i, g in enumerate(geoms):
-            if i not in asignados and ruta_col.exists() and len(col):
-                d = ((col["lon"] - g.centroid.x) ** 2 + (col["lat"] - g.centroid.y) ** 2) ** 0.5
-                if d.min() < 0.012:  # ~1.2 km
-                    asignados[i] = col.loc[d.idxmin(), "nombre"]
-        for i, n in asignados.items():
-            ag.loc[i, "nombre"] = f"{n} (AGEB {ag.loc[i, 'ageb']})"
+            for k in arbol.query(Point(c["lon"], c["lat"]), predicate="intersects"):
+                osm.setdefault(int(urbanas[k]), c["nombre"])
+        if len(col):
+            clon, clat = col["lon"].values, col["lat"].values
+            for i in urbanas:
+                if i not in osm:
+                    cx, cy = geoms[i].centroid.x, geoms[i].centroid.y
+                    d = np.hypot(clon - cx, clat - cy)
+                    if d.min() < 0.012:  # ~1.2 km
+                        osm[i] = col["nombre"].iloc[int(d.argmin())]
+    nombres = []
+    for i, r in ag.iterrows():
+        loc = r.get("localidad") if isinstance(r.get("localidad"), str) and r.get("localidad") else None
+        if r["tipo_ageb"] == "rural":
+            base = f"Zona rural · {loc}" if loc else f"Zona rural de {nombres_mun.get(r['municipio_id'], '')}".strip()
+        else:
+            base = osm.get(i) or (loc.title() if loc and loc.isupper() else loc) or nombres_mun.get(r["municipio_id"], "")
+        if base and base.isupper():  # algunos nombres de OSM vienen en mayúsculas
+            base = base.title()
+        nombres.append(f"{base} (AGEB {r['ageb']})" if base else f"AGEB {r['ageb']}")
+    ag["nombre"] = nombres
 
     ag["escuelas_cercanas"], ag["clinicas_cercanas"] = 0, 0
     ruta_inf = config.PROCESADOS / "infraestructura.csv"
     if ruta_inf.exists():
         inf = pd.read_csv(ruta_inf)
         amplios = STRtree([g.buffer(0.002) for g in geoms])  # ~200 m alrededor del AGEB
-        for _, r in inf.iterrows():
-            col_nombre = "escuelas_cercanas" if r["tipo"] == "escuela" else "clinicas_cercanas"
-            for i in amplios.query(Point(r["lon"], r["lat"]), predicate="intersects"):
-                ag.loc[int(i), col_nombre] += 1
+        esc = np.zeros(len(ag), dtype=int)
+        cli = np.zeros(len(ag), dtype=int)
+        for lon, lat, tipo in zip(inf["lon"], inf["lat"], inf["tipo"]):
+            for i in amplios.query(Point(lon, lat), predicate="intersects"):
+                if tipo == "escuela":
+                    esc[i] += 1
+                else:
+                    cli[i] += 1
+        ag["escuelas_cercanas"], ag["clinicas_cercanas"] = esc, cli
     return ag
 
 
 def _infra_municipios() -> dict[str, dict[str, int]]:
-    """Escuelas y clínicas (OSM) dentro de cada municipio; solo donde se descargó OSM (zona de Mérida)."""
+    """Escuelas y clínicas (OpenStreetMap) dentro de cada municipio."""
     ruta = config.PROCESADOS / "infraestructura.csv"
     if not ruta.exists():
         return {}
     feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
-    ids = set(config.MUNICIPIOS_COLONIAS)
-    geoms = {f["properties"]["id"]: shape(f["geometry"]) for f in feats if f["properties"]["id"] in ids}
-    out = {m: {"escuelas_cercanas": 0, "clinicas_cercanas": 0} for m in geoms}
-    for _, r in pd.read_csv(ruta).iterrows():
-        pt = Point(r["lon"], r["lat"])
-        for m, g in geoms.items():
-            if g.contains(pt):
-                out[m]["escuelas_cercanas" if r["tipo"] == "escuela" else "clinicas_cercanas"] += 1
-                break
+    ids = [f["properties"]["id"] for f in feats]
+    arbol = STRtree([shape(f["geometry"]) for f in feats])
+    out = {m: {"escuelas_cercanas": 0, "clinicas_cercanas": 0} for m in ids}
+    inf = pd.read_csv(ruta)
+    for lon, lat, tipo in zip(inf["lon"], inf["lat"], inf["tipo"]):
+        hits = arbol.query(Point(lon, lat), predicate="intersects")
+        if len(hits):
+            out[ids[int(hits[0])]]["escuelas_cercanas" if tipo == "escuela" else "clinicas_cercanas"] += 1
     return out
 
 
@@ -124,10 +154,15 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
     }
 
 
+def _ajuste(c) -> float:
+    return 15 * float(np.clip(c["vuln"], -2, 2))   # ±30 puntos máximo por vulnerabilidad estructural
+
+
 def _props_colonia(c, mun: dict) -> dict:
-    ajuste = 15 * float(np.clip(c["vuln"], -2, 2))   # ±30 puntos máximo por vulnerabilidad estructural
+    ajuste = _ajuste(c)
     irv0 = float(np.clip(mun["irv"] + ajuste, 0, 100))
     return {
+        "ajuste_irv": round(ajuste, 1),
         "id": c["id"],
         "nombre": c["nombre"],
         "tipo": "colonia",
@@ -210,13 +245,29 @@ def ejecutar() -> None:
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
     ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill()
 
-    colonias = _colonias_base()
+    gm = json.loads((config.PROCESADOS / "municipios.geojson").read_text())
+    nombres_mun = {f["properties"]["id"]: f["properties"]["nombre"] for f in gm["features"]}
+    colonias = _colonias_base(nombres_mun)
     infra = _infra_municipios()
     salida = config.SALIDA_WEB
-    for sub in ("riesgo", "series"):
-        shutil.rmtree(salida / sub, ignore_errors=True)
+    recalcular = os.environ.get("VV_RECALCULAR_HISTORIAL") == "1"
 
+    # Migración desde el formato anterior (un archivo por fecha, colonias de Mérida)
+    for viejo in list((salida / "riesgo").glob("*.json")) if (salida / "riesgo").exists() else []:
+        if viejo.name != "index.json":
+            viejo.unlink()
+    for viejo in (salida / "geo" / "colonias.json",):
+        if viejo.exists():
+            viejo.unlink()
+    if recalcular:
+        shutil.rmtree(salida / "riesgo", ignore_errors=True)
+
+    escritas = 0
     for f in fechas:
+        carpeta = salida / "riesgo" / str(f.date())
+        if f != vigente and (carpeta / "municipios.json").exists():
+            continue  # semana pasada ya registrada: se conserva lo que se pronosticó entonces
+        shutil.rmtree(carpeta, ignore_errors=True)
         d = ventana[ventana["semana"] == f]
         previa = ventana[ventana["semana"] == f - pd.Timedelta(weeks=1)].set_index("municipio_id")["irv_h0"]
         munis = {}
@@ -224,37 +275,68 @@ def ejecutar() -> None:
             irv = {h: r[f"irv_h{h}"] for h in HORIZONTES}
             munis[r["municipio_id"]] = _props_municipio(r, irv, r, previa.get(r["municipio_id"], np.nan),
                                                         infra.get(r["municipio_id"]))
-        cols = {c["id"]: _props_colonia(c, munis[c["municipio_id"]])
-                for _, c in colonias.iterrows() if c["municipio_id"] in munis}
-        _escribir(salida / "riesgo" / f"{f.date()}.json",
-                  {"fecha": str(f.date()), "municipios": munis, "colonias": cols})
-    _escribir(salida / "riesgo" / "index.json",
-              {"vigente": str(vigente.date()), "fechas": [str(f.date()) for f in fechas]})
+        _escribir(carpeta / "municipios.json", munis)
+        for mid, grupo in colonias.groupby("municipio_id"):
+            if mid in munis:
+                _escribir(carpeta / "colonias" / f"{mid}.json",
+                          {c["id"]: _props_colonia(c, munis[mid]) for _, c in grupo.iterrows()})
+        escritas += 1
+    # Fechas disponibles: todas las semanas registradas (las más recientes alimentan la línea de tiempo)
+    disponibles = sorted(d.name for d in (salida / "riesgo").iterdir() if (d / "municipios.json").exists())
+    _escribir(salida / "riesgo" / "index.json", {"vigente": str(vigente.date()), "fechas": disponibles})
 
-    # Series: historia de IRV (nowcast) y casos + 3 puntos de pronóstico
+    # Series por municipio: IRV registrado en cada semana congelada; antes de eso, el del modelo vigente
+    registrado: dict[str, dict[str, int]] = {}
+    for fecha in disponibles:
+        datos = json.loads((salida / "riesgo" / fecha / "municipios.json").read_text())
+        for mid, props in datos.items():
+            registrado.setdefault(mid, {})[fecha] = props["irv"]
+    shutil.rmtree(salida / "series", ignore_errors=True)
     for mid, d in ventana[ventana["semana"] >= vigente - pd.Timedelta(weeks=SEMANAS_SERIE)].groupby("municipio_id"):
         d = d.sort_values("semana")
-        serie = [{"fecha": str(r["semana"].date()), "irv": int(round(r["irv_h0"])),
-                  "casos": None if pd.isna(r["casos"]) else int(r["casos"]), "es_pronostico": False}
-                 for _, r in d.iterrows()]
+        serie = []
+        for _, r in d.iterrows():
+            fecha = str(r["semana"].date())
+            serie.append({"fecha": fecha, "irv": int(registrado.get(mid, {}).get(fecha, round(r["irv_h0"]))),
+                          "casos": None if pd.isna(r["casos"]) else int(r["casos"]), "es_pronostico": False})
         u = d.iloc[-1]
         serie += [{"fecha": str((u["semana"] + pd.Timedelta(weeks=h)).date()), "irv": int(round(u[f"irv_h{h}"])),
                    "casos": int(round(modelos[h].casos(d.iloc[[-1]])[0])), "es_pronostico": True} for h in (1, 2, 3)]
         _escribir(salida / "series" / f"{mid}.json", serie)
-        for _, c in colonias[colonias["municipio_id"] == mid].iterrows():
-            aj = 15 * float(np.clip(c["vuln"], -2, 2))
-            _escribir(salida / "series" / f"{c['id']}.json",
-                      [{**s, "irv": int(np.clip(s["irv"] + aj, 0, 100)), "casos": None} for s in serie])
 
-    # Geometrías (cambian rara vez)
-    gm = json.loads((config.PROCESADOS / "municipios.geojson").read_text())
+    # Geometrías (cambian rara vez) e índice del buscador
     for f in gm["features"]:
         f["properties"] = {"id": f["properties"]["id"], "nombre": f["properties"]["nombre"]}
     _escribir(salida / "geo" / "municipios.json", gm)
-    ga = json.loads((config.PROCESADOS / "agebs.geojson").read_text())
-    for f, (_, c) in zip(ga["features"], colonias.iterrows()):
-        f["properties"] = {"id": c["id"], "nombre": c["nombre"], "municipio_id": c["municipio_id"]}
-    _escribir(salida / "geo" / "colonias.json", ga)
+    ga = json.loads((config.PROCESADOS / "agebs.geojson").read_text())["features"]
+    nombre_por_id = dict(zip(colonias["id"], colonias["nombre"]))
+    shutil.rmtree(salida / "geo" / "colonias", ignore_errors=True)
+    por_mun: dict[str, list] = {}
+    indice = []
+    for f in ga:
+        pr = f["properties"]
+        nombre = nombre_por_id.get(pr["id"], f"AGEB {pr['ageb']}")
+        por_mun.setdefault(pr["municipio_id"], []).append({
+            "type": "Feature", "geometry": f["geometry"],
+            "properties": {"id": pr["id"], "nombre": nombre, "municipio_id": pr["municipio_id"]},
+        })
+        indice.append([pr["id"], nombre, pr["municipio_id"], pr["lon"], pr["lat"]])
+    for mid, feats in por_mun.items():
+        _escribir(salida / "geo" / "colonias" / f"{mid}.json", {"type": "FeatureCollection", "features": feats})
+    _escribir(salida / "geo" / "indice.json", indice)
+    # Escuelas y clínicas (OpenStreetMap) para la capa del mapa: [tipo, nombre, lon, lat, municipio]
+    ruta_inf = config.PROCESADOS / "infraestructura.csv"
+    if ruta_inf.exists():
+        inf = pd.read_csv(ruta_inf).fillna({"nombre": ""})
+        ids_m = [f["properties"]["id"] for f in gm["features"]]
+        arbol_m = STRtree([shape(f["geometry"]) for f in json.loads(
+            (config.PROCESADOS / "municipios.geojson").read_text())["features"]])
+        puntos = []
+        for tipo, nombre, lon, lat in zip(inf["tipo"], inf["nombre"], inf["lon"], inf["lat"]):
+            hits = arbol_m.query(Point(lon, lat), predicate="intersects")
+            puntos.append([tipo, nombre, round(lon, 5), round(lat, 5),
+                           nombres_mun.get(ids_m[int(hits[0])], "") if len(hits) else ""])
+        _escribir(salida / "geo" / "infraestructura.json", puntos)
     _escribir(salida / "meta.json", _meta(p))
-    log.info("Exportado: %d fechas, %d municipios, %d colonias (vigente %s)", len(fechas),
-              ventana["municipio_id"].nunique(), len(colonias), vigente.date())
+    log.info("Exportado: %d semanas escritas (%d registradas), %d municipios, %d AGEB (vigente %s)", escritas,
+             len(disponibles), ventana["municipio_id"].nunique(), len(colonias), vigente.date())

@@ -83,10 +83,10 @@
     "sinZonasNivel": "No hay zonas en nivel {{nivel}} en la fecha seleccionada.",
     "tipoColonias": "colonias",
     "tipoMunicipios": "municipios",
-    "subtipoColonia": "Colonia · Mérida",
+    "subtipoColonia": "Colonia",
     "subtipoMunicipio": "Municipio · Yucatán",
     "vistaMunicipios": "Vista estatal por municipios · Acerca para ver colonias",
-    "vistaColonias": "Vista detallada por colonias de Mérida",
+    "vistaColonias": "Vista detallada por colonias (AGEB)",
     "cambiarAColonias": "Acercar a colonias",
     "cambiarAMunicipios": "Ver municipios",
     "capas": "Capas",
@@ -112,7 +112,7 @@
     "lluviaDesc": "Tasa de precipitación IMERG"
   },
   "ficha": {
-    "subtituloColonia": "Zona metropolitana de Mérida · Colonia",
+    "subtituloColonia": "Colonia / AGEB",
     "subtituloMunicipio": "{{estado}} · Municipio",
     "tendenciaSube": "Tendencia al alza",
     "tendenciaEstable": "Tendencia estable",
@@ -208,7 +208,7 @@
   },
   "tablero": {
     "titulo": "Tablero Municipal",
-    "subtitulo": "Mérida y Yucatán · Operación epidemiológica",
+    "subtitulo": "Península de Yucatán · Operación epidemiológica",
     "kpiAlerta": "Colonias en alerta",
     "kpiPrecaucion": "Colonias en precaución",
     "kpiReportes24h": "Reportes nuevos (24 h)",
@@ -294,7 +294,9 @@
       "ic": "indice_casa (0-100)",
       "ib": "indice_breteau >= 0",
       "brigada": "brigada requerida"
-    }
+    },
+    "municipio": "Municipio",
+    "salidaCabecera": "Centro de la cabecera municipal"
   },
   "simulador": {
     "titulo": "Simulador \"¿Qué pasa si…?\" y Reporte Mensual",

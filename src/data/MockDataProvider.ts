@@ -1,10 +1,11 @@
 import { irvANivel } from "../config/semaforo";
 import { getHoyMeridaIso } from "../utils/fechas";
 import type { DataProvider } from "./DataProvider";
-import { COLONIAS_MERIDA_SEED, MUNICIPIOS_SEED, type ZonaSeed } from "./mockGeoData";
+import { COLONIAS_MERIDA_SEED, MUNICIPIOS_SEED, PUNTOS_INFRAESTRUCTURA, type ZonaSeed } from "./mockGeoData";
 import type {
   FeatureCollection,
   Meta,
+  PuntoInfraestructura,
   RiskProps,
   SeriePunto,
   SimulacionParams,
@@ -206,6 +207,10 @@ export class MockDataProvider implements DataProvider {
         es_pronostico: dias > 0,
       };
     });
+  }
+
+  async getInfraestructura(): Promise<PuntoInfraestructura[]> {
+    return PUNTOS_INFRAESTRUCTURA;
   }
 
   async simular(params: SimulacionParams): Promise<SimulacionResultado> {

@@ -1,21 +1,57 @@
 tipo,nombre,lat,lon
+clinica,Centro Medico Cozumel,20.502485,-86.940139
+escuela,,19.74535,-89.843996
+clinica,Hospital de Hopelchen,19.745333,-89.844351
 escuela,CUAHTEMOC,20.953431,-89.639567
 clinica,Clínica de Merida,20.986428,-89.638427
+clinica,Playa International Clinic,20.632865,-87.069095
+clinica,Walk in Clinic,20.63029,-87.069209
+escuela,,20.00442,-89.747687
+escuela,Colegio Abugaber,21.155148,-86.839096
+escuela,,20.003162,-89.739897
+escuela,Escuela Secundaria Técnica 21 Agustin Franco Villanueva,21.098086,-89.300752
+escuela,CBTIS 80,21.09731,-89.295924
+clinica,Centro de Salud IMSS,21.09724,-89.300876
+escuela,Escuela Primaria Edesio Palma y Palma,21.09719,-89.292373
 escuela,Universidad de Chapingo,21.064964,-89.595209
 escuela,Escuela preescolar Antonio Mediz Bolio,21.067552,-89.569105
+escuela,Escuela,21.050781,-89.494851
 escuela,Escuela,21.067001,-89.706942
+escuela,Escuela,21.033037,-89.480668
 escuela,Rochavi School,21.026366,-89.57829
 escuela,UNID,21.009524,-89.586496
+clinica,Blue Creek Clinic,17.89942,-88.901303
 clinica,Cruz Roja (Oriente),20.95954,-89.580249
 escuela,Escuela,20.99716,-89.813903
 escuela,,20.972246,-89.729146
+escuela,Escuela,21.18099,-88.859163
+escuela,"Escuela Primaria ""Ricardo Flores Magón""",21.008871,-89.423676
+escuela,Escuela,21.023674,-89.435223
 escuela,,20.973842,-89.575318
 escuela,Unidad Administrativa Ingeniero Álvaro Mimenza Cuevas (UADY),20.970383,-89.589281
 escuela,CETIS 112,20.968813,-89.589963
 clinica,Unidad Médica Familiar #59 (IMSS),20.969485,-89.58828
 escuela,Centro de Estudios Superiores CTM Justo Sierra O'Reilly,20.966033,-89.588778
+escuela,Colegio del Caribe,21.163192,-86.85498
+escuela,Escuela,21.03295,-89.332123
+escuela,Escuela,20.389241,-88.475476
+escuela,Escuela,20.389017,-88.475975
+escuela,Escuela,20.447279,-88.45655
+clinica,Centro de Salud,20.666489,-88.939782
+escuela,"Escuela secundaria ""José León Bojórquez García""",21.012547,-89.867175
+escuela,"Escuela preparatoria ""Hunucmá""",21.015076,-89.877714
 escuela,CIDECO,21.083134,-89.529049
+escuela,"Escuela primaria ""Aquiles Serdán""",21.003539,-89.395145
+escuela,Primaria,21.005052,-89.39574
+clinica,Unidad de Medicina Familiar #49 (IMSS),21.001436,-89.385846
+escuela,CBTA,21.004098,-89.394134
+clinica,Medica San Miguel,20.512226,-86.946594
 escuela,Primaria Felipe Carrilo Puerto,21.021867,-89.631599
+clinica,Centro de Salud,20.857997,-87.669129
+clinica,Centro de Salud,20.993514,-87.561272
+clinica,Centro Unidad,21.197874,-87.719217
+escuela,"TBCEY Moctezuma (Telebachillerato Comunitario de Moctezuma), Yucatán",21.410087,-87.70572
+clinica,Centro de Salud,20.991531,-87.787074
 escuela,"Escuela Secundaria Técnica No. 1 ""Dr. Silvio Zavala Vallado""",20.977482,-89.602421
 escuela,"Escuela Secundaria ""Agustin Vadillo Cicero""",20.979004,-89.605468
 escuela,"Escuela Primaria ""Hidalgo""",20.979505,-89.620587
@@ -23,10 +59,28 @@ escuela,"Escuela Primaria ""Albino J. Lope""",20.986092,-89.606076
 escuela,"Escuela Primaria ""Evolución Social""",21.011328,-89.611301
 escuela,"Escuela Secundaria General No. 1 ""Santiago Burgos Brito""",20.990369,-89.609075
 escuela,"Escuela Primaria ""Ignacio Zaragoza""",20.989678,-89.609375
+escuela,"Escuela primaria ""Niños Héroes""",19.984925,-88.886193
 escuela,Facultad de Ingeniería (UADY),21.04859,-89.641968
 escuela,Facultad de Veterinaria y Zootecnia (UADY),20.866666,-89.623924
+clinica,Centro de Salud,21.52136,-87.376855
+escuela,"Escuela primaria ""Miguel Hisalgo y Costilla""",21.131633,-89.357425
 escuela,CINVESTAV,21.021872,-89.62685
 escuela,EST,21.022909,-89.626609
+escuela,,20.993334,-89.375185
+clinica,Centro de Salud,20.195202,-89.345486
+clinica,Centro de Salud,20.227954,-89.46775
+escuela,,20.820203,-89.487972
+escuela,,20.997282,-89.436644
+escuela,"Escuela primaria rural ""5 de Mayo""",21.144273,-89.452454
+escuela,"Escuela Primaria Estatal ""Mauro López Sosa""",21.233514,-89.116206
+clinica,Unidad Básica de Rehabilitación,21.234169,-89.116708
+escuela,"Jardín de Niños ""Vasco de Quiroga""",21.280144,-88.929521
+escuela,"Escuela primaria ""Venustiano Carranza""",21.393098,-88.891052
+escuela,Telesecundaria de Abalá 2,20.647696,-89.689602
+escuela,Telesecundaria de Abalá 1,20.648065,-89.683068
+escuela,"Escuela Primaria Estatal ""Rodolfo Menéndez de la Peña""",21.225293,-89.184569
+escuela,"Escuela Secundaria General ""Herlinda Cetina Gómez""",21.248506,-89.031434
+escuela,Escuela Normal de Dzidzantún,21.249871,-89.031246
 escuela,Centro de Atención Múltiple USAER No. 6,20.974398,-89.586919
 escuela,"Jardín de Niños ""Enrique C. Rebsamen""",20.97552,-89.587139
 escuela,"Escuela Primaria ""Benito Juárez García""",20.964921,-89.596392
@@ -34,6 +88,8 @@ escuela,"Escuela Secundaria ""Ermilo Abreu Gómez""/USAER No. 8",20.966784,-89.5
 escuela,"Escuela ""Motolinía""",20.973356,-89.598302
 escuela,"Escuela ""Josefina"" /""María de Monstserrat""",20.970561,-89.605013
 escuela,"Jardín de Niños ""Florinda Batista Espínola""",20.982916,-89.62066
+clinica,Clínica IMSS,21.225592,-89.183316
+escuela,"Escuela primaria ""Justo Sierra Méndez""",21.028778,-89.344328
 escuela,"Escuela primaria ""Redención""",21.143874,-89.584725
 escuela,"Jardín de niños ""Arco Iris""",21.141988,-89.584631
 escuela,"Escuela telesucundaria ""Romulo Rozo""",20.867705,-89.655106
@@ -51,14 +107,136 @@ escuela,Prepa México,20.96618,-89.590634
 escuela,"Escuela Primaria ""Adolfo López Mateos""/USAER No. 4",20.937119,-89.562093
 escuela,"Escuela primaria ""Presidente Miguel Alemán""/USAER No. 7",20.934724,-89.558164
 clinica,IMSS,20.932646,-89.552762
+escuela,,21.110883,-89.259998
+escuela,"Escuela Primaria ""Guillermo Prieto""",21.011641,-89.105001
+escuela,"Escuela Primaria ""Gabriel Navarrete Pereira""",21.007234,-89.178667
+escuela,"Escuela Primaria ""Ignacio Allende""/USAER No. 29",20.982666,-89.225676
+escuela,Preescolar comunitario,20.925711,-89.334217
+escuela,"Escuela primaria ""Ignacio Zaragoza""",20.92619,-89.334289
+clinica,UMF Izamal (ISSSTE),20.935977,-89.019634
+escuela,Escuela Secundaria #7 Tiburcio Mena,20.926039,-89.014996
+escuela,Colegio Guadalupe Victoria,20.934111,-89.018772
+clinica,IMSS,20.927968,-89.015178
+escuela,Colegio Joaquin Clausell,18.660024,-91.776228
+escuela,"Escuela Primaria ""Felipe Carrilo Puerto""/USAER No. 21",20.796876,-89.036237
+escuela,COBAY #17 Yaxcabá,20.559248,-88.825018
+escuela,"Jardín de niños ""Cecilio Chi""",20.711096,-89.327006
+escuela,,20.693912,-89.391797
+escuela,"Escuela primaria ""Miguel Hidalgo y Costilla""",20.693509,-89.746465
+escuela,"Escuela primaria ""Silvestre Chi""",20.690037,-89.652169
+escuela,"Escuela preescolar ""Hernán Cortez""",20.689188,-89.652277
+escuela,"Preescolar ""Cuautémoc""",20.693903,-89.681875
 escuela,Escuela secundaria técnica #61,20.821468,-89.657764
 escuela,"Preescolar comunitario ""Mis Primeras Letras""",21.129114,-89.694108
+escuela,"Escuela primaria ""Hermenegildo Galeana""/Escuela primaria ""Ignacio Zaragoza""",20.506995,-90.109467
+escuela,"Preescolar comunitario ""Benito Juárez""",20.813906,-88.779556
+escuela,"Escuela primaria ""Francisco I. Madero""",20.800023,-88.816471
+escuela,"Escuela primaria bilingüe ""Emiliano Zapata""",20.815876,-88.779004
+escuela,"Escuela preescolar ""Francisco Villa""",20.200215,-89.329842
+escuela,"Escuela primaria ""Jaime Torres Bodet""",20.54885,-90.167207
+escuela,"Escuela primaria ""Ignacio Allende""",20.590814,-90.213585
+escuela,"Telesecundaria ""Plutarco Elías Calles""",20.599321,-90.114153
+escuela,"Escuela preeescolar ""Vicente Guerrero""",20.643621,-90.212826
+escuela,"Escuela primaria matutina ""José María Morelos y Pavón""/Escuela primaria vespertina ""El Pípila""",20.620091,-90.158948
+escuela,,20.661612,-90.169288
+escuela,Escuela telesecundaria #47,20.706796,-90.15677
+escuela,"Escuela primaria ""Francisco Sarabia""",20.676475,-90.117591
+escuela,"Escuela primaria ""Constitución de 1917""",20.649522,-90.066417
+escuela,CONAFE,20.18038,-89.338301
+escuela,"Ecuela primaria ""Cuautémoc""",20.595201,-88.651001
+clinica,Centro de salud de Yaxcabá,20.549555,-88.82742
+clinica,IMSS Unidad Médica Rural #130,20.509099,-88.711313
+escuela,"Jardín de ninños ""Kukulkán""",20.50982,-88.711686
+escuela,Centro de atención múltiple,20.547159,-88.81903
+escuela,"Escuela primaria ""1º de Mayo""",20.09288,-89.045323
+escuela,"Escuela primaria ""Benito Juárez García""",20.077771,-89.14806
+escuela,"Escuela primaria estatal #257 ""Manuel Alcalá Martín""",20.071004,-89.049996
+escuela,"Jardín de niños ""José María Medina Ayora""",20.399984,-89.535975
+clinica,Casa de salud,20.344798,-88.48617
+escuela,"Escuela primaria ""Ramiro Carrillo Solís""",20.345761,-88.485771
+clinica,Centro de Salud de Chikindzonot,20.333833,-88.486728
+escuela,Colegio de Bachilleres del Estado de Yucatán Plantel Chikindzonot,20.341599,-88.4862
+escuela,Centro de educación inicial,20.330352,-88.401702
+escuela,"Telesecundaria ""Juana de Asbaje""",20.321151,-88.425078
+escuela,"Jardín de niños ""20 de Noviembre""",20.330724,-88.398934
+clinica,Centro de Salud de Mahas,20.310878,-88.332641
+escuela,,20.35799,-88.301628
+clinica,Centro de Salud de Carolina,20.358466,-88.3029
+clinica,Hospital Regional #63 Maxcanú,20.583942,-89.997417
+escuela,"Escuela primaria matituna ""Benito Juárez García""/Escuela primaria vespertina ""René Torres Castillo""",20.58358,-89.996655
+clinica,Gynecologist,20.210569,-87.467235
+clinica,Perfection,21.14277,-86.827012
+escuela,Preescolar comunitario CONAFE,21.14377,-89.452553
+escuela,Colegio De Bachilleres,18.714348,-87.709191
+clinica,Hospital Gral de Zona 1 IMSS,19.839822,-90.536843
+clinica,,19.840116,-90.535927
+escuela,,17.881062,-92.468169
+clinica,,17.881057,-92.468466
+escuela,,20.152781,-88.817291
+escuela,,20.289253,-90.055764
+escuela,Esculea Normal Justo Sierra Méndez,20.167287,-90.143851
+clinica,hospital rural IMSS hecelchakan,20.167393,-90.140546
+escuela,Colegio de Bachilleres,20.059884,-90.215369
+escuela,Escuela Primera Nicolas Bravo,20.364717,-90.219005
+escuela,,20.875638,-89.328898
+escuela,"Escuela primaria ""Carlos Casares Pérez""",20.876215,-89.328754
+escuela,"Centro de educación preescolar indígena ""Yam-Beh""",20.608674,-89.113037
+escuela,"Centro de educación inicial indígena ""María Montessori""",20.608642,-89.113257
 escuela,"Escuela Primaria ""Juan Crisostomo Cano y Cano""",20.989579,-89.601121
 escuela,"Primaria Federal ""Pedro Pablo Echeverría""",20.937434,-89.591803
+escuela,Guardería,20.689955,-88.180288
+escuela,"Primaria ""Adolfo G. Mendoza y Mendoza""",20.690824,-88.181926
+escuela,"Primaria ""Luis Donaldo Colosio""",20.511439,-88.521528
+clinica,Dispensario Médico,20.511528,-88.521452
+escuela,CBTA 14,21.148753,-88.121359
+escuela,,21.513382,-87.679116
+clinica,"Centro de Salud ""El Cuyo""",21.516862,-87.681005
+clinica,"Centro de Salud ""Sucopo""",21.161539,-88.048847
+clinica,Hospital General de Chemax,20.660564,-87.943553
+clinica,Consultorio Homeopatico,20.662401,-87.927585
+escuela,Escuela Primaria Juan Escutia,20.661318,-87.941481
+clinica,Hospital Integral de Kantunilkin,21.105815,-87.486281
+clinica,Unidad de Salud Urbano 1 Playa del Carmen,20.639465,-87.091558
+clinica,Hospital General de Cozumel,20.501544,-86.95361
+clinica,Clinica San Juan,20.684896,-88.200453
+clinica,Piste,20.699886,-88.590104
+escuela,Jardín de Niños Chichen Itza,20.704758,-88.583102
+escuela,"Escuela Primaria ""Jacinto Canek""",20.704694,-88.582554
+clinica,Centro de Salud Piste,20.697964,-88.588041
+clinica,Centro Comunitario de Desarrollo Humano Piste,20.692622,-88.582526
+escuela,,20.255929,-88.650502
 escuela,"Benemérita Y Centenaria Escuela Normal De Educación Primaria ""RodolfoMenéndez De La Peña""",21.041748,-89.627588
+escuela,COBAY Tixcancal (Colegio de Bachilleres del Estado de Yucatán),21.034787,-87.850478
+escuela,Escuela Secundaria Serapio Baqueiro Preve,21.037724,-87.947971
+clinica,ISSSTE Valladolid,20.693664,-88.215766
 escuela,Secundaria General No. 9 Edmundo Villalva Rodríguez,20.978494,-89.638637
+escuela,Primara Miguel Hidalgo y Costilla,20.877362,-89.859919
+escuela,COBAY Temozón.,20.814806,-88.197417
+escuela,"Escuela Primaria ""Josefa Ortiz de Domínguez""",20.679324,-88.157792
+clinica,Clinica Materno Infantil,20.689606,-88.205971
+escuela,Colegio de Bachilleres del Estado de Yucatán Plantel X-can,20.859468,-87.660698
+clinica,Unidad Médica Rural IMSS,20.852074,-88.090766
+escuela,"Escuela Primaria ""Juan Escutia""",20.277878,-88.070797
+escuela,"Escuela secundaria ""Artemio Alpizar Ruz""",20.544393,-88.269021
+escuela,"Escuela Primaria ""Nueva Creación"" Turno Vespertino",20.60756,-88.261085
+escuela,"Escuela Primaria ""Rodolfo Ménendez de la Peña"" Turno Matutino",20.607488,-88.261014
+escuela,"Escuela primaria ""Luis Alvarez Barret"" Turno Vespertino",20.633705,-88.217012
+escuela,Centro de Estudios Superiores Zaci,20.699252,-88.201679
+escuela,Instituto Tecnológico de Tizimin,21.15778,-88.17273
+escuela,Secundaria Técnica No. 4,21.149608,-88.114056
+escuela,"Escuela Primaria ""Fulgencio Alcocer Pérez""",20.697806,-88.184248
+escuela,Centro de Atención Multiple Turno Vespertino (CAM Tizimín),21.150277,-88.160688
+escuela,Escuela Primaria Benito Juárez García,21.150359,-88.161212
+escuela,"Jardín de Niños ""Ignacio Allende""",21.149814,-88.160573
+escuela,Francisco Cantón Rosado,20.692382,-88.192873
+escuela,,20.478438,-88.096191
+clinica,Casa de Salud de San Andrés Xbac,20.717641,-88.067255
+escuela,,20.493219,-88.096249
+escuela,,20.742339,-88.166507
+escuela,,20.5488,-87.9342
 clinica,Centro Anticanceroso,20.97284,-89.64143
 clinica,Hospital General O'Horan,20.974725,-89.641755
+escuela,Instituto Tecnológico Superior de Motul,21.109752,-89.272234
 escuela,"Escuela Primaria ""Francisco J. Mujica""",20.956011,-89.646402
 escuela,"Escuela Primaria ""Maura López Sosa""",20.951116,-89.649577
 escuela,"Escuela Primaria ""Rafaela Rodríguez""",20.960119,-89.64231
@@ -68,159 +246,1328 @@ escuela,"Escuela Primaria ""Joaquín Coello Coello""",20.956196,-89.655695
 escuela,"Escuela Primaria Vespertina ""Aretemio Alpizar Ruz""",20.963643,-89.648994
 escuela,"Jardín de Niños ""Sac Nicte""",20.956122,-89.653956
 escuela,"Jardín de Niños ""Tumben Lol""",20.958324,-89.649623
+clinica,Hospital Integral,18.678509,-88.388638
+clinica,Unidad de Medicina Familiar ISSSTE,18.675198,-88.392017
+clinica,Grupo Médico del Valle,20.802245,-88.20069
+clinica,Centro de Salud Ek Balam,20.892161,-88.14546
+escuela,Escuela Primaria Adolfo López Mateos,20.893978,-88.145279
+escuela,Escuela Preescolar Alfredo Marín Burgos,20.895152,-88.144034
+escuela,TBCEY Uspibil (Telebachillerato Comunitario de Uspibil),20.769684,-88.00856
+clinica,Centro de Salud de Dzitás,20.839622,-88.527597
+escuela,"Jardín de Niños ""Andrea Aguilar de Cuevas""",20.866226,-89.208474
+escuela,,20.895001,-89.399315
+clinica,,20.131814,-88.915334
 escuela,Escuela Primaria Ichcaanziho,21.004073,-89.585466
+escuela,Escuela de Fútbol Tigres Filial Valladolid,20.686184,-88.21758
+clinica,Clinica Santa Anita,20.685561,-88.200822
+escuela,"Escuela Secundaria Federal Turno Vespertino ""Antonio Médiz Bolio""",20.700106,-88.198787
+escuela,"Escuela Primaria Turno Vespertino ""Ramon Navarrete Rosado""",20.699168,-88.197268
+escuela,Instituto Educativo Barceló,20.689724,-88.188375
+clinica,Physical Therapy & Sports Medicine,18.390216,-88.388529
 escuela,"Escuela Preparatoria Estatal Número 7 ""Eligio Ancona""",20.99232,-89.591616
 escuela,"Escuela Secundaria ""Adolfo Cisneros Camara""",20.991355,-89.59141
+clinica,Hospital De Isla Mujeres,21.220379,-86.727177
+escuela,"Escuela Secundaria Nocturna ""Ramón Osorio y Osorio""",20.687937,-88.200798
 escuela,Escuela Secundaria Federal número 11,20.95172,-89.68905
 clinica,Unidad Médica de Atención Ambulatoria,20.996874,-89.65309
 clinica,IMSS La Ceiba (UMF 57),20.996008,-89.64541
+clinica,Médico Xpress,20.856384,-86.898099
+escuela,Escuela Normal Intercultural Bilingüe María Alicia Martínez Medrano,20.689537,-88.20506
+clinica,,20.504823,-87.220501
+escuela,Primaria Ko One Ex Kaanbal,20.65498,-87.946276
+clinica,Centro de Salud Tikuch,20.702387,-88.110561
+escuela,Parcela Escolar,20.483056,-86.916944
+escuela,"Escuela Primaria Bilingue ""Jacinto Uc de los Santos""",20.615778,-88.099733
+escuela,"Escuela Preescolar Indígena ""José María Iturralde""",20.616125,-88.099658
+escuela,"Escuela Primaria ""José María Iturralde Traconis""",20.616466,-88.09976
+escuela,Centro de Educación Preescolar Indígena Popol-Vuh,20.615504,-88.098261
+escuela,"Escuela de Educación Inicial ""Tuun Ben Kuxtal"" Clave 31DIN2005T4",20.615095,-88.098856
+clinica,"Clínica de Maternidad ""Guadalupe""",21.144928,-88.148501
+clinica,HGSZ / MF No.3 (IMSS).,21.107394,-89.282437
 clinica,Similares,20.959643,-89.676478
+clinica,Nuevo Hospital General,21.196206,-86.876101
 escuela,"Campus de Ciencias Sociales, Económico Administrativas y Humanidades UADY",21.026122,-89.558963
+clinica,Dr. Simi,21.158944,-86.825683
+clinica,"Clínica ""Santa María""",21.149349,-88.148472
 clinica,Centro de Especialidades Médicas del Sureste,20.985342,-89.620256
+escuela,,19.859762,-90.518433
+escuela,,20.829165,-89.015604
 clinica,Centro de Atención al pie Dr.Scholls,20.98483,-89.625176
+escuela,,20.632182,-88.54302
+escuela,,20.632606,-88.545024
+escuela,instituto tecnológico de conkal,21.08019,-89.49964
 clinica,Hospital siquiatría,20.973606,-89.656571
 clinica,Siquiatra,20.973679,-89.656617
 clinica,Oftalmérida,20.989293,-89.610878
 clinica,CEDIMMONT,21.035899,-89.644301
 escuela,ESAY Artes Musicales,20.990401,-89.619549
+escuela,"Escuela Preescolar Índigena ""Revolución""",20.303576,-88.267768
+clinica,San Gabriel,21.141027,-86.854662
+clinica,Especialidades Médicas del Suroeste,21.140037,-86.844103
+clinica,Doctor Gaspar Barrera Paz,20.692357,-88.209554
 clinica,Balance Total,20.986528,-89.624148
+escuela,Escuela Primaria Francisco I. Madero,18.147244,-91.027762
+clinica,Centro de Salud,18.147834,-91.027474
+clinica,Centro de Salud de Celtún,20.460041,-88.211986
+escuela,Primaria Benito Juárez,18.184926,-91.045594
+clinica,Laboratorio,20.395553,-89.532687
+escuela,Cecytey,20.72155,-88.196812
+escuela,"Secundaria Comunitaria ""Francisco de Montejo""",20.445766,-88.150261
+escuela,Cobay Tixcacalcupul,20.536746,-88.270455
+escuela,Escuela Secundaria,21.143718,-86.871129
+escuela,Instituto Francés Cancún,21.136426,-86.843391
+escuela,Cecite 1,21.176008,-86.853131
+escuela,CLASES DE RUSO,21.125035,-86.873974
+clinica,Holy Trinity Clínical Lab,18.093091,-88.562443
+clinica,Emergency Room,18.093694,-88.562606
+escuela,Escuela Primaria Bilingüe Manuela Avila Camacho,20.694473,-87.818018
+escuela,Secundaria Comunitaria Hoteoch,20.694225,-87.816611
+clinica,Ada Cuello Nutritional Services,18.082116,-88.559442
+clinica,Ceballo's Optical Eye Center,18.080852,-88.562664
+clinica,Dr. Juan Montalvo's Medical Clinic,18.079614,-88.561547
+clinica,Consultorio Médico,20.603984,-88.263237
+escuela,"Escuela Primaria ""Gabriel Ramos Millán""",20.590603,-88.456742
+escuela,Dr. Crescencio Carrillo Y Ancona,21.154654,-88.161594
+escuela,Preescolar Conafe,20.445736,-88.150268
 clinica,Central Pediátrica,20.969122,-89.618906
 escuela,Escuela Secundaria Número 40 Leandro Valle,21.005144,-89.652191
 escuela,Escuela Primaria Pablo Moreno y Triay,21.005036,-89.651584
+escuela,Escuela Primaria Niños Heróes (Matutino),20.540089,-88.268236
+clinica,Consultorio Médico Similares,20.689514,-88.199156
+escuela,Preescolar Cecilio Chi,20.53614,-88.268998
+escuela,CBTA 165,20.946284,-89.020108
+escuela,Escuela Primaria Tierra y Libertad,20.944369,-89.020125
+escuela,Jardín de Niños Ricardo López Méndez,20.944762,-89.020546
+escuela,San José Government School,18.196854,-88.569282
+clinica,Community Health Center,18.205941,-88.567872
+escuela,Universidad Tecnológica del Centro,20.937415,-89.041563
+escuela,"Albergue escolar indígena ""Cecilio Chi""",20.535542,-88.266886
+escuela,,21.16179,-86.832192
+escuela,Secundaria Comunitaria Alvaro Obregón,20.27906,-88.069588
+escuela,Secundaria Comunitaria Francisco I. Madero,20.590641,-88.456403
+clinica,Centro de intervención en terapia familiar y de pareja,20.69785,-88.218606
+clinica,,20.215664,-87.468094
+escuela,Secundaria Comunitaria Benito Juárez García,20.437738,-88.396352
+escuela,Secundaria Comunitaria Miguel Hidalgo y Costilla,20.704807,-87.999178
 escuela,Escuela,20.986082,-89.633667
 escuela,Jenaro Rodrigues Correa,20.987003,-89.633594
+escuela,Secundaria Comunitaria,20.747546,-88.12468
+escuela,Escuela Primaria Carlos Novelo Fernández,20.681697,-88.204389
+escuela,Escuela Secundaria General  Luis Humberto Monsreal Oxté Turno Vespertino,20.660978,-87.928654
+escuela,CECyTE Plantel Leona Vicario,20.98102,-87.221824
+escuela,Jardin de niños Gabriela Mistral,21.258606,-86.74895
+clinica,unidad de terapia hiperbatica,21.257569,-86.745983
+clinica,Análisis Clínicos Valladolid,20.688832,-88.203392
+clinica,,18.685574,-88.386211
 escuela,Preparatoria Miguel Ángel,21.006631,-89.597211
 escuela,Escuela Primaria Isolina Pérez Castillo,20.995697,-89.60129
 escuela,Escuela Secundaria Serapio Rendón,20.931793,-89.614856
+clinica,State run Medical Clinic,18.551321,-88.258752
+clinica,Gregg's Clinic,18.306626,-88.518407
 escuela,CRUPY - SCRU - Universidad Autónoma Chapingo,21.063311,-89.595251
+escuela,Educación Inicial Raquel Dzib Cicero,20.892235,-88.14558
+escuela,Escuela Secundaria Comunitaria José Vasconcelos,20.895304,-88.143706
+escuela,Estancia Infantil Dulce María,20.681435,-88.200696
+clinica,,18.681954,-88.389814
+escuela,"Primaria ""Jaime Nunó""",17.849086,-92.000198
+escuela,Preescolar Comunitario,20.437278,-88.395309
+clinica,Consultorio medico,20.267031,-89.351812
+escuela,,21.5963,-88.157656
+escuela,,21.595769,-88.155739
 escuela,,20.999209,-89.62859
+clinica,Spa Miile,21.146412,-86.78975
+clinica,Hospital general de Champoton,19.341154,-90.733247
+escuela,Escuela primaria,18.740236,-90.735024
+clinica,,20.209553,-87.467424
+escuela,Escuela Primaria Cecilio Chi,18.677589,-88.389091
+escuela,,18.678974,-88.392041
+escuela,TBCEY Yalcobá (Telebachillerato Comunitario de Yalcobá),20.789139,-88.04318
 escuela,,20.999875,-89.653549
 escuela,Escuela de Enfermería,20.996393,-89.652878
 clinica,Módulo Médico,20.999974,-89.658273
 escuela,,20.987896,-89.63153
 escuela,Calle 55,20.970647,-89.620481
+clinica,,21.174879,-86.865427
+escuela,Primaria armada de México,21.171886,-86.870665
+escuela,Escuela abierta ICAT,21.172584,-86.871942
+escuela,E.S.G.,19.753187,-89.839883
 escuela,David Alfaro Siqueiros,20.958025,-89.59831
 clinica,IMSS,20.963429,-89.614045
+escuela,Universidad del Sur,21.166882,-86.831412
+clinica,Centro Medico Utstal,21.521748,-87.377395
+escuela,"Esc. Prim. ""Enrique F. Canabal""",19.769608,-90.494822
+escuela,Escuela Primaria Lic. Benito Juárez,20.514982,-86.943973
 escuela,Jardín de Niños Nahil Paal,20.970911,-89.67432
+escuela,parque guanal,18.631638,-91.82967
 escuela,Escuela de Danza Marcando tus Pasos,20.961721,-89.593848
+escuela,,19.853719,-90.524788
+escuela,Preparatoria Instituto Campechano,19.850457,-90.529882
 escuela,Universidad del Sur,20.972142,-89.623404
+clinica,Hospital de Especialidades del Estado de Campeche,19.814887,-90.524273
+clinica,IMSS,20.500012,-86.950956
+escuela,CBTIS N. 28,20.512726,-86.93868
+clinica,Clínica Campeche,19.838077,-90.534878
+clinica,Dr. Manuel Campos,19.844748,-90.532223
+clinica,Clínica Hospital Dr. Patricio Trueba de Regil,19.825942,-90.564237
+escuela,Escuiela Primaria José Vasconcelos,19.824051,-90.519055
+escuela,Telesecundaria,18.551464,-88.467859
+escuela,Primaria,20.077722,-87.614786
+clinica,Clínica Campestre,18.509543,-88.315566
+clinica,Endo Médica,18.509398,-88.315442
+clinica,Felipe Carrillo,19.571261,-88.04526
+escuela,Little Álamos,21.113341,-86.890574
+escuela,Colegio Luis Pasteur,19.842564,-90.514227
+escuela,Esc. Prim. Melchor O Campo.,18.556107,-88.256353
+escuela,Nueva Esperanza School,19.58326,-89.997067
 clinica,ISSSTE Pensiones,20.99548,-89.640052
+escuela,COBACAM JUNCAL,18.043548,-91.864105
 escuela,escuela de español,20.964203,-89.630822
+escuela,Secundaria Comunitaria Andrés Quintana Roo,20.658153,-88.735678
+escuela,Escuela Primaria Rural Diego Rivera,20.658025,-88.735872
+escuela,"Jardín de Niños ""Nicolás Bravo""",21.393255,-88.888762
+escuela,"Escuela ""José Ma. Morelos y Pavón""",21.564323,-88.232517
+escuela,Escuela Primaria Nicasio Barrera Gamboa,20.875066,-89.253534
+escuela,TBCEY Xuilub (Valladolid),20.412986,-88.031847
+escuela,Centro Comunitario de Aprendizaje de Xuilub Valladolid,20.41835,-88.030008
+escuela,Centro de educación preescolar indígena Niños Héroes,20.418369,-88.029729
+escuela,Telesecundaria Citlahuac,20.356783,-88.142512
+escuela,Escuela Inicial 10 de Mayo,20.418403,-88.030109
+escuela,Telesecundaria Cecilio Chi,20.38441,-88.086349
+escuela,Escuela Conafe Chamul,20.37777,-88.065418
+escuela,Escuela Primaria Manuel Alcalá,20.599556,-88.163489
+escuela,TBCEY Xocén (Telebachillerato Comunitario de Xocén),20.59987,-88.16978
+clinica,,21.166378,-86.831624
+escuela,TBCEY Xuilub (Espita) (Telebachillerato Comunitario de Xuilub (Espita)),20.914614,-88.417481
+clinica,Centro de Salud de Espita,21.0119,-88.307043
+escuela,Técnica 118 - Lázaro Cárdenas,21.19378,-86.841734
+escuela,Cecyte,18.506069,-88.302001
 escuela,Ifly Universidad Aeronáutica,20.995976,-89.639234
+clinica,Dr. Simi,21.129593,-86.864478
+escuela,Secundaria Tecnica #6,19.463133,-89.724801
+escuela,Cobacam Dzibalchen,19.465009,-89.724765
+escuela,Preescolar Moch Cohuo,19.459434,-89.727567
 clinica,Centro de Endoscopía del Sureste,21.015274,-89.584832
 clinica,Centro de Fisioterapia y Rehabilitación Deportiva,21.002371,-89.575745
 clinica,Clínica Yucatán,20.965394,-89.627338
 clinica,IMSS Unidad de Medicina Familiar No. 52,20.969032,-89.625649
+escuela,Universidad Politécnica de Quintana Roo,21.180934,-86.906616
+escuela,inicial tumben sastal,19.457742,-89.727785
+escuela,Primaria Estatal,21.063379,-89.418626
+escuela,Primaria Federal,21.064281,-89.422208
+escuela,Colegio CEPALI,21.061742,-89.420492
+escuela,TBCEY Pixoy (Telebachillerato Comunitario de Pixoy),20.719753,-88.264246
+escuela,Secundaria Técnica #34,18.513252,-89.39556
+escuela,COBACH,18.512358,-89.395088
+clinica,Dr Roque A Sanchez Lanz,20.692046,-88.198861
+clinica,Salud Mental Cancun,21.148252,-86.850443
+clinica,Laboratorio De Analisis Clinicos,19.746353,-88.706518
+clinica,Holistico Maya Will,19.755829,-88.706248
+clinica,Hospital Integral José Maria Morelos,19.746281,-88.706003
+escuela,Secundaria Estatal Vicente guerrero,21.051326,-89.420676
+escuela,escuela de turismo isntituto campechano modulo hecelchakan,20.179483,-90.140804
+escuela,"escuela secundaria ""cabalan macari""",20.186327,-90.129613
+clinica,International Medical Center TCMS,21.091316,-86.770217
+clinica,International Medical Center TCMS,20.620641,-87.078414
+escuela,Primaria David Alfaro Siqueiros,20.854556,-86.900194
 escuela,Family & Kids,21.039292,-89.631396
+escuela,"Escuela Secundaria N° 5 ""Andres Quintana Roo""",19.74381,-88.711228
+escuela,COBAQROO,19.756491,-88.701877
+clinica,Hospital Azura,21.162218,-86.830298
+clinica,ISSTE,19.748166,-88.70694
+escuela,UIMQRoo,19.759194,-88.724254
+escuela,Na'atik school,19.573255,-88.040229
+escuela,,17.901975,-91.51165
 clinica,ISSSTE,21.013882,-89.584968
 clinica,Hospital Militar,20.970724,-89.643722
 clinica,Servicios Ópticos de Merica,20.972099,-89.617964
 escuela,,21.065882,-89.570353
+clinica,Hospital Vossan,19.787823,-90.619385
+escuela,Campus 6 UAC Investigación,19.801758,-90.505115
+escuela,Centro de estudios de Desarrollo Sustentable,19.80147,-90.504915
+escuela,EPOMEX,19.801418,-90.505738
 clinica,,21.082702,-89.657183
 clinica,,21.084846,-89.651955
+clinica,Hospital Costamed,20.621424,-87.090335
 clinica,,21.002166,-89.589698
+clinica,Costamed,21.145299,-86.829753
+clinica,Centro cobá,21.157635,-86.830796
 clinica,Alma,20.99892,-89.706365
+clinica,,20.436692,-89.301279
+clinica,,20.432547,-89.301725
+clinica,,20.429013,-89.303787
+escuela,Escuela Preescolar Bilingüe Chilam Balam,20.435025,-89.301987
+escuela,Escuela Primaria Est. Sebastian Diaz Marín,20.435688,-89.301364
+escuela,Escuela Sec. Juan José Hoil,20.438057,-89.30096
+escuela,Escuela Prim. Bilingüe Chilam Balam,20.427014,-89.306502
+escuela,Escuela Preescolar Chilam Balam,20.427089,-89.306749
+clinica,Caring Hands Clinic,17.917896,-87.964785
+clinica,FisioSport Regenerative,20.615175,-87.092838
+clinica,Unica Clinic,20.615102,-87.09287
+escuela,Escuela Eladio Novelo Gil,20.50038,-86.93345
 clinica,Medicentro,20.964598,-89.628878
 clinica,Cruz roja,20.964583,-89.628987
 escuela,Jardín de Niños Chichén Itzá,21.033644,-89.635878
+escuela,Instituto Tecnológico Superior de Felipe Carrillo Puerto,19.58352,-88.029827
 clinica,"Centro de Salud San José, Kanasín",20.918873,-89.54282
+clinica,Pcr,20.507543,-86.947314
 clinica,Salud Digna,20.968323,-89.625736
+clinica,Cozumel International Hospital,20.507756,-86.952818
+escuela,Escuela Primaria Miguel Hidalgo y Costilla,20.738861,-89.286689
+escuela,Escuela Secundaria Técnica #45,20.741284,-89.298033
+clinica,IMSS UMR Homún,20.740142,-89.293268
+escuela,Jardín de niños Kukulkán,20.737954,-89.287623
+clinica,Clínica Homún,20.738254,-89.289271
+escuela,Jardín de niños Hunab Kú,20.738047,-89.281828
+escuela,,20.932513,-89.016085
+clinica,,18.716048,-87.708375
+clinica,Costamed Puerto Morelos,20.852606,-86.898698
+clinica,San Pedro Urgent Care,17.947579,-87.943604
+escuela,Escuela Primaria Juan de la Barrera,20.416637,-87.726081
+escuela,"Escuela Primaria Urbana Federal ""Julio Ruelas""",20.207434,-87.465927
+clinica,Analisis Clinicos Dr. Simi,20.69093,-88.195739
+clinica,Hospital Costamed Tulum,20.215358,-87.450378
+escuela,EDIFICIO E.,18.523286,-88.269291
+escuela,EDIFICIO D,18.523289,-88.26965
+escuela,EDIFICIO L,18.523749,-88.269397
+escuela,EDIFICIO K,18.523677,-88.271441
+escuela,EDIFICIO C,18.522498,-88.269108
+escuela,EDIFICIO B,18.522782,-88.2695
+escuela,EDIFICIO J,18.522552,-88.270866
+escuela,A - EDIFICIO DE RECTORIA,18.522269,-88.269685
+escuela,EDIFICIO G,18.522244,-88.271099
+escuela,EDIFICIO I,18.521957,-88.271205
+escuela,EDIFICIO M,18.521769,-88.270776
+escuela,EDIFICIO N,18.521517,-88.270654
 escuela,797,21.070966,-89.63823
+escuela,Secundaria Técnica No. 13,19.902774,-88.806102
+clinica,CASA DE SALUD SAN JUAN DE DIOS,20.41689,-87.725412
+clinica,CASA DE SALUD HONDZONOT,20.366614,-87.970587
+clinica,CASA DE SALUD  CHANCHEN PALMAR,20.289461,-87.974547
+clinica,Casa de salud Chanchen Primero,20.399424,-87.968541
+clinica,CASA DE SALUD SAHCABMUCUY,20.412925,-87.976605
+clinica,"Casa de Salud ""FRANCISCO UHMAY""",20.36427,-87.590044
+clinica,CASA DE SALUD MANUEL ANTONIO AY,20.428031,-87.651
+clinica,CASA DE SALUD YAXCHE,20.340724,-87.947665
+clinica,CASA DE SALUD JAVIER ROJO GOMEZ,19.803285,-87.47799
+clinica,Chunox Polyclinic,18.297178,-88.357803
+clinica,Clínica Valla Med,20.698904,-88.201231
+clinica,Dr. Fernando Martínez,20.628676,-87.075146
 escuela,Colegio Maria Nelly Rosado,20.975195,-89.653373
 escuela,Universidad Mesoamericana de San Agustín,20.976306,-89.628012
+clinica,Dr. juan R. Basto A.,20.93331,-89.019601
+clinica,,20.931788,-89.019336
+clinica,Dr. Juan Carlos Gonzales Nolasco,20.935489,-89.017529
+clinica,Más y mejor salud,21.608757,-87.990462
+escuela,,21.241974,-86.736852
+escuela,,21.240894,-86.735998
+clinica,,21.237085,-86.736162
+escuela,Viva Idioma,20.639005,-87.079836
+escuela,,18.926528,-88.502009
+escuela,Escuela,18.833012,-88.34325
+escuela,Escuela,18.830813,-88.343922
 escuela,Yuckite,21.281425,-89.689456
+clinica,Hospital General Dziuche,19.901362,-88.810457
+clinica,BacalarMed,18.675144,-88.391403
+escuela,TBCEY Bolmay (Telebachillerato Comunitario de Bolmay),20.548893,-87.934495
+escuela,TBCEY Actuncoh (Telebachillerato Comunitario de Actuncoh),20.913081,-88.114397
+escuela,TBCEY Ebtún (Telebachillerato Comunitario de Ebtún),20.665005,-88.259266
+escuela,Telesecundaira Guillermo Prieto,20.664942,-88.259236
+escuela,TBCEY Kanxoc (Telebachillerato Comunitario de Kanxoc),20.614302,-88.09397
+escuela,Telesecundaria Moises Saenz Garza,20.913087,-88.114202
+escuela,TBCEY Nohsuytún (Telebachillerato Comunitario de Nohsuytún),20.43604,-88.092902
+escuela,Telesecundaria Juan De La Barrera,20.436047,-88.093036
+escuela,TBCEY Tixhualactún (Valladolid),20.646973,-88.143352
+escuela,TBCEY Tahmuy (Telebachillerato Comunitario de Tahmuy),20.75953,-88.144683
+escuela,TBCEY Tikuch (Telebachillerato Comunitario de Tikuch),20.700806,-88.105877
+escuela,TBCEY Santa Rosa y Anexas (Telebachillerato Comunitario de Santa Rosa y Anexas),21.31174,-87.747626
+escuela,Preescolar Comunitario,21.151867,-87.664099
+escuela,Primaria Santiago Herrera Castillo,21.152352,-87.662664
+escuela,TBCEY Santa Rosa Concepción (Telebachillerato Comunitario de Santa Rosa Concepción),21.152354,-87.662712
+escuela,TBCEY Sucopo (Telebachillerato Comunitario de Sucopo),21.161948,-88.041893
+escuela,Telesecundaria Heroe De Nacozari,21.161935,-88.041818
+escuela,TBCEY Yohactún de Hidalgo (Telebachillerato Comunitario de Yohactún de Hidalgo),21.417309,-88.022786
+escuela,Telesecundaria Raquel Dzib Cicero,21.417329,-88.022627
+escuela,Primaria Guadalupe Victoria,21.038714,-87.946681
+escuela,TBCEY Dzonot Mezo (Telebachillerato Comunitario de Dzonot Mezo),21.037706,-87.94816
+escuela,TBCEY San Hipolito Tizimín (Telebachillerato Comunitario de San Hipólito),21.183526,-87.652772
+escuela,TBCEY El Edén (Yaxic)  - Telebachillerato Comunitario El Edén (Yaxic),21.04054,-87.676454
+escuela,Telebachillerato Plantel Dzonot Aké (TBCEY Dzonot Aké),21.239288,-87.933453
+escuela,TBCEY El Cuyo (Telebachillerato Comunitario de El Cuyo),21.513782,-87.682593
+escuela,TBCEY Uayma (Telebachillerato Comunitario de Uayma),20.712275,-88.312232
+escuela,TBCEY Chan San Antonio (Telebachillerato Comunitario de Chan San Antonio),21.22339,-88.238229
+escuela,Telesecundaria Consuelo Zavala Castillo,21.223342,-88.238154
+escuela,TBCEY Chan Cenote (Telebachillerato Comunitario de Chan Cenote),20.994189,-87.792882
+escuela,TBCEY Santa María Aznar (Telebachillerato Comunitario de Santa María Aznar),20.825016,-88.318323
+escuela,TBCEY Xkalakdzonot (Telebachillerato Comunitario de Xkalakdzonot),20.447353,-88.563303
+escuela,Preescolar Índigena Felipe Alcocer Castillo,20.438875,-88.569836
+escuela,TBCEY Xkopteil (Telebachillerato Comunitario de Xkopteil),20.515845,-88.582468
+escuela,TBCEY Muchucuxcáh (Telebachillerato Comunitario de Muchucuxcáh),20.4741,-88.450285
+escuela,TBCEY Xanlá (Telebachillerato Comunitario de Xanlá),20.517837,-88.496253
+escuela,TBCEY Ichmul (Telebachillerato Comunitario de Ichmul),20.161167,-88.614203
+escuela,Telesecundaria Leona Vicario,20.161122,-88.61426
+escuela,TBCEY Dzitox (Telebachillerato Comunitario de Dzitox),20.384518,-88.08626
+escuela,TBCEY Tekom (Telebachillerato Comunitario de Tekom),20.602361,-88.265102
+escuela,TBCEY Chan X-Cail (Telebachillerato Comunitario de Chan X-Cail),20.356762,-88.14265
+escuela,TBCEY Chan-Chichimilá (Telebachillerato Comunitario de Chan-Chichimilá),20.388934,-88.474885
+escuela,TBCEY Xalau (X-Alau) (Telebachillerato Comunitario de Xalau (X-Alau)),20.671757,-88.008559
+escuela,Telesecundaria Luis Peniche Vallado,20.717355,-87.867817
+escuela,TBCEY X-Catzín (Catzín) (Telebachillerato Comunitario de X-Catzín (Catzín)),20.717252,-87.867731
+escuela,TBCEY Sisbichén (Telebachillerato Comunitario de Sisbichén),20.821654,-87.927264
+escuela,TBCEY San Juan Chen (Telebachillerato Comunitario de San Juan Chen),20.926439,-87.730084
+escuela,Primaria Comunitaria Índigena,20.497122,-87.868222
+escuela,TBCEY Felipe Carrillo Puerto (Telebachillerato Comunitario de Felipe Carrillo Puerto),20.497089,-87.868171
+escuela,TBCEY Kuxeb (Telebachillerato Comunitario de Kuxeb),20.853815,-87.868857
+escuela,TBCEY Mucel (Telebachillerato Comunitario de Mucel),20.891359,-87.843239
+escuela,TBCEY Lol-Be (Telebachillerato Comunitario de Lol-Be),20.501149,-87.92323
+escuela,Preescolar Comunitario Índigena,20.501211,-87.922854
+escuela,TBCEY Cocoyol (Telebachillerato Comunitario de Cocoyol),20.790318,-87.74891
+escuela,TBCEY Chulután (Telebachillerato Comunitario de Chulután),20.569122,-87.95966
+escuela,TBCEY Chechmil (Telebachillerato Comunitario de Chechmil),20.770509,-87.963797
+escuela,TBCEY Tixhualatún (Peto) (Telebachillerato Comunitario de Tixhualatún (Peto)),20.176562,-88.88999
+escuela,TBCEY Ekpedz (Telebachillerato Comunitario de Ekpedz),20.316172,-88.430478
+escuela,Escuela Telesecundaria Manuel Alcala Martin,20.176447,-88.889999
+escuela,TBCEY Progresito (Telebachillerato Comunitario de Progresito),20.093325,-88.851545
+escuela,TBCEY Noh-Bec (Telebachillerato Comunitario de Noh-Bec),19.870478,-89.03788
+escuela,TBCEY Papacal (Telebachillerato Comunitario de Papacal),20.154776,-88.818191
+escuela,TBCEY Dzonotchel (Telebachillerato Comunitario de Dzonotchel),20.108474,-88.762229
+escuela,TBCEY Kambul (Telebachillerato Comunitario de Kambul),19.987894,-88.885611
+escuela,TBCEY Catmís (Telebachillerato Comunitario de Catmís),19.954432,-88.943474
+escuela,TBCEY Santa Rita (Telebachillerato Comunitario de Santa Rita),20.866012,-88.148432
+escuela,TBCEY Tahcabo (Telebachillerato Comunitario de Tahcabo),21.055053,-88.08006
+escuela,TBCEY Yokdzonot Presentado (Telebachillerato Comunitario de Yokdzonot Presentado),20.94093,-87.858814
+escuela,Telesecundaria Ignacio Manuel Altamirano,19.80815,-89.005842
+escuela,TBCEY Corral (Telebachillerato Comunitario de Corral),19.808301,-89.005792
+escuela,TBCEY Nahbalam (Telebachillerato Comunitario de Nahbalam),20.93755,-88.011388
+escuela,TBCEY X-Uch (Telebachillerato Comunitario de X-Uch),20.805286,-88.135999
+escuela,TBCEY Pocoboch (Telebachillerato Comunitario de Pocoboch),20.975162,-88.11777
+escuela,Secundaria Modelo,20.691387,-88.173294
+escuela,TBCEY Cenote Yalsihón Buena Fe (Telebachillerato Comunitario de Cenote Yalsihón Buena Fe),21.410519,-88.503401
+escuela,TBCEY Las Coloradas (Telebachillerato Comunitario de Las Coloradas),21.608635,-87.990087
+escuela,TBCEY Loche (Telebachillerato Comunitario de Loche),21.385033,-88.146259
+escuela,TBCEY Tuzik (Telebachillerato Comunitario de Tuzik),21.115768,-88.471563
+escuela,"TBCEY Holcá (Espita) (Telebachillerato Comunitario de Holcá, Espita)",21.088207,-88.269188
+escuela,TBCEY Nacuché (Telebachillerato Comunitario de Nacuché),20.93228,-88.298039
+escuela,TBCEY Cuncunul (Telebachillerato Comunitario de Cuncunul),20.642022,-88.296313
+escuela,TBCEY Dzeal (Telebachillerato Comunitario de Dzeal),20.566242,-88.431518
+escuela,TBCEY Tixcacaltuyub (Telebachillerato Comunitario de Tixcacaltuyub),20.501727,-88.919618
+escuela,TBCEY Yokdzonot (Telebachillerato Comunitario de Yokdzonot),20.709042,-88.737644
+escuela,TBCEY Tahdzibichén (Telebachillerato Comunitario de Tahdzibichén),20.442726,-88.83405
+escuela,TBCEY Kancabdzonot (Telebachillerato Comunitario de Kancabdzonot),20.513083,-88.70806
+escuela,TBCEY Canakom (Telebachillerato Comunitario de Canakom),20.442544,-88.766812
+escuela,TBCEY San Antonio Chum (Telebachillerato Comunitario de San Antonio Chum),20.876499,-89.863209
 escuela,,20.84379,-89.711346
 escuela,TBCEY Tebec (Telebachillerato Comunitario de Tebec),20.843966,-89.711393
 escuela,TBCEY Xtepén (Telebachillerato Comunitario de Xtepén),20.823975,-89.745097
+escuela,TBCEY Yaxcopoil (Telebachillerato Comunitario de Yaxcopoil),20.74487,-89.726608
 escuela,TBCEY Oxholón (Telebachillerato Comunitario de Oxholón),20.873636,-89.807263
 escuela,TBCEY Poxilá (Telebachillerato Comunitario de Poxilá),20.818966,-89.807368
 escuela,TBCEY Molas (Telebachillerato Comunitario de Molas),20.815389,-89.63415
 escuela,TBCEY Oxcum (Telebachillerato Comunitario de Oxcum),20.945478,-89.764261
 escuela,TBCEY Dzibikak (Telebachillerato Comunitario de Dzibikak),20.899657,-89.79293
+escuela,TBCEY Bolón (Telebachillerato Comunitario de Bolón),20.844804,-89.831369
+escuela,Escuela Preparatoria Henbord,21.130542,-86.852173
 clinica,GRK Tiendas Médicas.,20.959727,-89.591203
 escuela,TBCEY Sierra Papacal (Telebachillerato Comunitario de Sierra Papacal),21.1225,-89.725118
+escuela,TBCEY San Antonio Tzacalá (Telebachillerato Comunitario de San Antonio Tzacalá),20.75223,-89.653193
 escuela,TBCEY Chablekal (Telebachillerato Comunitario de Chablekal),21.09982,-89.575107
 escuela,TBCEY Xcunyá (Telebachillerato Comunitario de Xcunyá),21.124659,-89.619544
+escuela,TBCEY Xocempich (Telebachillerato Comunitario de Xocempich),20.771201,-88.572205
+escuela,TBCEY San Francisco Grande (Telebachillerato Comunitario de San Francisco Grande),20.697428,-88.47111
+escuela,TBCEY X-Calakoop (Telebachillerato Comunitario de X-Calakoop),20.655121,-88.528655
 escuela,TBCEY Chuburná (Telebachillerato Comunitario de Chuburná),21.254947,-89.806198
 escuela,TBCEY San Ignacio (Telebachillerato Comunitario de San Ignacio),21.162901,-89.656377
 escuela,TBCEY Campestre Flamboyanes (Telebachillerato Comunitario de Campestre Flamboyanes),21.20755,-89.663742
+escuela,TBCEY Quintana Roo (Telebachillerato Comunitario de Quintana Roo),20.86695,-88.631352
+escuela,TBCEY Tixcuytún (Telebachillerato Comunitario de Tixcuytún),20.210858,-89.198078
+escuela,TBCEY Xaya (Telebachillerato Comunitario de Xaya),20.299147,-89.18984
+escuela,TBCEY Kinil (Telebachillerato Comunitario de Kinil),20.32722,-89.136902
+escuela,TBCEY Kancab (Telebachillerato Comunitario de Kancab),20.194594,-89.340952
+escuela,TBCEY Kantemó (Telebachillerato Comunitario de Kantemó),19.996408,-89.307348
+escuela,TBCEY Pencuyut (Telebachillerato Comunitario de Pencuyut),20.287681,-89.290945
+escuela,TBCEY Huntochac (Telebachillerato Comunitario de Huntochac),19.807065,-89.500501
+escuela,TBCEY Timul (Motul) (Telebachillerato Comunitario de Timul (Motul)),21.195183,-89.384963
+escuela,Esxuela Septimio Perez Palacios,19.833764,-90.495978
+escuela,TBCEY Tanyá (Telebachillerato Comunitario de Tanyá),21.110332,-89.246155
+escuela,TBCEY Mesatunich (Telebachillerato Comunitario de Mesatunich),21.088198,-89.204865
+escuela,TBCEY San Pedro Chacabal (Telebachillerato Comunitario de San Pedro Chacabal),21.135922,-89.19641
+escuela,TBCEY Kopté (Telebachillerato Comunitario de Kopté),21.052231,-89.230173
+clinica,Clínica de Diálisis y Hemodiálisis CAMER,20.69597,-88.205588
+escuela,TBCEY Yobaín (Telebachillerato Comunitario de Yobaín),21.228203,-89.114273
+escuela,TBCEY Chabihau (Telebachillerato Comunitario de Chabihau),21.355566,-89.128021
+escuela,TBCEY Uayalceh (Telebachillerato Comunitario de Uayalceh),20.688231,-89.596945
+escuela,TBCEY Dzidzibachí (Telebachillerato Comunitario de Dzidzibachí),20.57152,-90.126363
+escuela,TBCEY Cuch Holoch (Telebachillerato Comunitario de Cuch Holoch),20.441318,-90.100774
+escuela,TBCEY San Mateo (Telebachillerato Comunitario de San Mateo),20.595873,-90.214138
+escuela,TBCEY Santa María Acú (Telebachillerato Comunitario de Santa María Acú),20.543704,-90.165968
+escuela,TBCEY Sihó (Telebachillerato Comunitario de Sihó),20.483896,-90.16493
+escuela,"TBCEY Holcá (Kantunil) (Telebachillerato Comunitario de Holcá, Kantunil)",20.759873,-88.94019
 clinica,"AUDIOSFERA, Centro de Bienestar Auditivo.",20.995551,-89.644021
 escuela,TBCEY Ucú (Telebachillerato Comunitario de Ucú),21.033596,-89.752227
+escuela,TBCEY Kimbilá (Telebachillerato Comunitario de Kimbilá),20.292698,-89.086639
+escuela,TBCEY Sabacché (Telebachillerato Comunitario de Sabacché),20.310791,-89.028691
+escuela,TBCEY Euán (Telebachillerato Comunitario de Euán),20.999937,-89.340496
+escuela,TBCEY Sitilpech (Telebachillerato Comunitario de Sitilpech),20.94038,-88.960806
 escuela,TBCEY Teya (Telebachillerato Comunitario de Teya),20.936586,-89.51985
+clinica,Hospital Naval Campeche,19.843795,-90.492628
+clinica,Clinic Assist,21.282214,-86.819158
 clinica,Centro Médico Metropolitano,20.964307,-89.628874
+escuela,,21.079995,-86.838063
+clinica,Hair In Mexico,21.117729,-86.845908
 escuela,Primaria Emilio Portes Gil,20.9615,-89.58757
+escuela,,19.855445,-90.525944
+escuela,Instituto Tecnológico de Campeche,19.792336,-90.61686
 escuela,Escuela Secundaria Técnica Número 71,20.941112,-89.55533
 escuela,,21.042774,-89.644283
+clinica,,20.428871,-87.296246
+clinica,Centro de Salud,19.859329,-88.394446
 escuela,Escuela Vasco de Quiroga A.C.,20.937225,-89.628749
+escuela,CONALEP FELIPE CARRILLO PUERTO EDIFICIO VIVAH,19.588362,-88.064619
+escuela,Escuela Secundaría Mario Molina,20.864658,-86.901568
+escuela,Jardín de Niños Tereza de Jesús Magaña Herrera,20.866539,-86.900729
+escuela,"Jardín de Niños ""Aquiles Serdán""",20.862297,-86.905536
+escuela,"Unidad Académica de Sistemas Arrecifales, UNAM",20.868268,-86.868
+escuela,"Escuela Primaria Urbana Federal ""Ford 198""",20.207425,-87.460096
+escuela,Telesecundaria Emiliano Zapata,20.289705,-87.9745
+escuela,"Escuela Telesecundaria ""Ignacio Maria de 34 Allende""",20.360867,-87.585674
+escuela,CARIBBEAN COLLEGE,21.127338,-86.842209
+clinica,Methodist eye center and benevolent mission international,18.398671,-88.393466
+clinica,Corozal policlínica II,18.398589,-88.393814
+clinica,Infirmerie,21.035283,-86.778851
 clinica,Enfermería ENES-Mérida,20.988776,-89.73517
+escuela,Kinder Bicentenario,19.827816,-90.543206
+escuela,Edificio W,18.519023,-88.302903
+escuela,Edificio A,18.51892,-88.303226
+escuela,Edificio B,18.518787,-88.302714
+escuela,Edificio J,18.518533,-88.302851
+escuela,Edificio E,18.518393,-88.303103
+escuela,Edificio C,18.518658,-88.30357
+escuela,Edificio D,18.518414,-88.303602
+escuela,Edificio I,18.518172,-88.303556
+escuela,Edificio G,18.517979,-88.303288
+escuela,Edificio F,18.518101,-88.302996
+escuela,Edificio M,18.518444,-88.302449
+escuela,Edificio M´,18.518223,-88.302502
+escuela,Edificio K,18.517981,-88.30262
+escuela,Edificio P,18.517745,-88.302604
+escuela,Edificio Q,18.517572,-88.302658
+escuela,Edificio R,18.517531,-88.30218
+escuela,Edificio O,18.517905,-88.302282
+escuela,Edificio T,18.517691,-88.301963
+escuela,Edificio X,18.517472,-88.301853
+escuela,Edificio U,18.518152,-88.302095
+escuela,Edificio U´,18.518327,-88.302089
+escuela,Edificio N,18.518146,-88.301719
+escuela,Edificio V,18.517798,-88.301354
+escuela,Edificio AA,18.517478,-88.301429
+escuela,Edificio Y,18.5175,-88.301046
+escuela,Edificio AB,18.517813,-88.301003
+escuela,Edificio Z,18.518581,-88.301582
+escuela,Edificio Z´,18.51879,-88.301625
+escuela,Edificio L,18.518813,-88.302054
+escuela,Edificio AC,18.518945,-88.301145
+escuela,Edificio H,18.517724,-88.303768
+escuela,Edificio S,18.517706,-88.303457
+escuela,Edificio AF,18.517981,-88.302982
+clinica,Mavelsa Health & Care Cruz Roja Mexicana,20.207494,-87.450643
+clinica,Costamed,20.215448,-87.450422
 clinica,Clínica de mama IMSS bienestar,20.995891,-89.653546
+clinica,Orthotulum,20.208858,-87.471218
 clinica,Hospital MAC Mérida,21.012128,-89.582564
 escuela,Escuela De Enfermería Florence Nigtingale,20.980629,-89.607994
 escuela,Escuela Primaria Benjamín Carrillo,20.976293,-89.609852
+clinica,Centro de Salud de Holca,20.755712,-88.92602
 clinica,Casa del Corazón,21.015351,-89.585046
 clinica,Centro de Vacunación del Sureste,21.015384,-89.585087
+clinica,Pediatra Dr. Albar Alejandro Aguilar Alocer,20.691985,-88.205188
+clinica,Consultorio Médico Similares,20.681699,-88.20043
+escuela,Escuela Preparatoria Modelo Valladolid,20.691287,-88.174956
+clinica,Centro Médico Valladolid,20.688374,-88.195858
+clinica,Óptica Caribe - Dra Planas,20.512116,-86.946217
 clinica,Consultorio Médico Similares,21.039598,-89.628242
+clinica,Dr. Rolando H. Aviles G.,21.145185,-88.148529
 escuela,Instituto Educativo Las Américas,20.969859,-89.631061
 clinica,Grupo Médico San Rafael,20.958675,-89.609403
 clinica,Consultorio de Ortopedia,20.97776,-89.572416
+escuela,Escuela Preescolar Zazil Kaanbal,20.696141,-88.183888
+clinica,Grupo Médico Piste,20.694874,-88.58386
 clinica,Servicios y urgencias médicas,20.96146,-89.615285
+escuela,Preparatoria Xel Baalam,21.186064,-86.874679
 escuela,Escuela Primaria Julián Martín Alonzo,21.015313,-89.628373
 escuela,Escuela Primaria Altamirano,20.962185,-89.609733
 escuela,"Escuela Normal de Preescolar ""Profa. Nelly Rosa Montes de Oca y Sabido""",20.991846,-89.59268
+clinica,Consultorio Similares Fundación Best,20.695585,-88.216336
 escuela,31EPR0248G Esc. Prim. Vespertina Josefa Ortíz de Domínguez,20.887824,-89.743866
 escuela,Acuática Tritones,20.967573,-89.601283
+clinica,Consultorio Farmacias Similares,20.690831,-88.20443
+escuela,Escuela Primaria Indígena Lázaro Cárdenas,20.515504,-88.581627
+escuela,Escuela Primaria Luis Donaldo Colosio,20.570739,-88.566187
+clinica,IMSS UNIDAD MÉDICA DE ATENCIÓN AMBULATORIA # 14,19.821695,-90.526675
 escuela,,21.038292,-89.606672
+escuela,Escuela Inicial Lol Bej,20.512127,-88.581171
+escuela,Casa Danza,20.625661,-87.09247
+escuela,Dive48,20.626234,-87.087358
+clinica,Dr. Arturo Villegas Metelin,20.62851,-87.083456
+escuela,Talulah,20.641013,-87.08538
+escuela,La Sede,20.637709,-87.079107
+clinica,Médicos Similares,20.628508,-87.084915
+escuela,Senses World,20.634659,-87.075142
+escuela,Deepdivemexico,20.634925,-87.0818
+clinica,Centro de Salud de Ticimul,20.596984,-88.552736
+escuela,Zona Kids - Vips,20.619565,-87.095629
+escuela,Explayarte,20.619993,-87.095192
+escuela,Pura Vida Diving,20.62796,-87.07643
+escuela,Escuela Primaria Tenochtitlan T.M.,18.686285,-88.397181
+clinica,Clinica Dentista del Dr. Alfredo Schirp,20.68527,-88.200811
+clinica,Centro de salud de Santa María Aznar,20.82373,-88.319334
+escuela,,21.220823,-86.725527
+escuela,Escuela Preescolar Ixtaccihuatl,21.158432,-86.868238
+escuela,Escuela Preescolar Indígena Nicte Ha,20.552959,-88.828208
+escuela,Avenida Xel-Há,20.681322,-87.047519
+escuela,Escuela Primaria Indígena 15 de mayo,20.772476,-87.252704
+clinica,Fundación Best,20.645603,-87.064839
+clinica,Centro Comunitario de Salud Mental y Adicciones,20.652782,-87.058979
+clinica,Consultorio Médico,20.653533,-87.05917
+escuela,Sede PDC,20.635302,-87.096027
+clinica,Orientación Médica,20.635194,-87.095799
+clinica,Fundación Best,20.63404,-87.094006
+clinica,Quiropráctica Eden,20.631872,-87.091104
+escuela,Instituto Livier,20.626571,-87.082548
+clinica,Clínica Lázaro Cárdenas del Río,20.626028,-87.081368
+clinica,Consultorio Médico,20.625288,-87.079958
+clinica,Consultorio Médico,20.624686,-87.079011
+clinica,Orientación Médica,20.626942,-87.082069
+clinica,Módulo de Atención para Tarjetas de Salud y Control Venéreo,20.623487,-87.077371
+clinica,AmeriMed Hospital Playa del Carmen,20.63252,-87.080382
+escuela,UNID Campus PDC,20.630939,-87.080492
+escuela,CETEC,20.628096,-87.078147
+clinica,Consultorio Médico,20.626302,-87.089993
+escuela,Ekilibrio,20.623562,-87.097404
+escuela,Jacinto Pat,20.624602,-87.093788
+clinica,Consultorio Médico,20.629486,-87.094692
+clinica,Consultorio Médico,20.630903,-87.098649
+escuela,Ekbe,20.625212,-87.090543
+escuela,Kaalam Montesori,20.623019,-87.090894
+escuela,CEIC,20.633192,-87.080882
+escuela,Jardín de Ninos Riviera Maya,20.630986,-87.09441
+escuela,Colegio Americano,20.636701,-87.083567
+clinica,Consultorio Médico,20.634847,-87.101203
+clinica,CRIM,20.632172,-87.101159
+escuela,Maple Bear PDC,20.626906,-87.10142
+escuela,Green Village Pre-School,20.625471,-87.096522
+clinica,Clinic Care,20.62672,-87.097922
+clinica,Instituto Postural Playa,20.64166,-87.088972
+clinica,Rehabita,20.638896,-87.084402
+clinica,Consultorio Médico,20.641511,-87.087802
+clinica,Clínica Santa Fe,20.635622,-87.07919
+clinica,Orientación Médica,20.640484,-87.086079
+clinica,Orientación Médica,20.633425,-87.075583
+clinica,Medical Center,20.63106,-87.072021
+clinica,Xtabay,20.630794,-87.0709
+clinica,Déja Vu,20.629505,-87.083766
+clinica,Centro Professional 28,20.634036,-87.079223
+clinica,Unidad del Bienestar Playa del Carmen,20.634588,-87.077631
+clinica,Clínica Digestiva de la Rivera Maya,20.640661,-87.088081
+escuela,Universidad CFV,20.627246,-87.076779
+clinica,MD-Playa,20.620775,-87.078694
+clinica,Age Less,20.621461,-87.083413
+clinica,Pamilya,20.620437,-87.080617
+clinica,Timeless Beauty,20.616894,-87.093961
+clinica,Orientación Médica,20.619208,-87.092968
+clinica,HOSPITAL,18.64652,-91.820394
+clinica,CLINICA,18.65628,-91.829245
+escuela,UNIVERSIDAD,18.654842,-91.833475
+clinica,Clínica Médica Habana,20.650704,-87.072566
+escuela,Cool Kids,20.651771,-87.074896
+escuela,Estancia Educativa Arcoiris,20.651796,-87.074972
+escuela,Edugando,20.652086,-87.075521
+escuela,IKids Daycare & Academy,20.651333,-87.072886
+clinica,MediCal,20.652711,-87.072548
+clinica,Consultorio Médico,20.665808,-87.076367
+clinica,Dra. Esmeralda Camas Pérez,20.656078,-87.070965
+clinica,Dra. Diana Tecante Juárez,20.654242,-87.071115
+clinica,SMAC,20.654183,-87.074976
+clinica,Puro Bien,20.654432,-87.074735
+clinica,Dental Digital Dot,20.631381,-87.073362
 escuela,Instituto Universitario de Yucatán IUDY,20.993991,-89.63569
+clinica,Pediatría,20.654394,-87.067753
+escuela,Instituto JN,20.652898,-87.068848
+clinica,Equilibrium,20.65286,-87.068798
+clinica,Médica Toscana,20.651031,-87.066149
+clinica,CADIG,20.668783,-87.060642
+clinica,Consultorio Médico,20.66918,-87.060696
+clinica,Cirugía Plástica Reconstructiva,20.663606,-87.065425
+clinica,Clínica Quiropráctica de Playa del Carmen,20.663655,-87.065351
+clinica,,20.665646,-87.060897
+clinica,Consultorio Médico,20.647274,-87.096129
+clinica,Consultorio Médico,20.65371,-87.106399
+escuela,Estancia Infantil Luceritos,20.656657,-87.109108
+escuela,El Jardín de los Peques,20.665232,-87.117592
+clinica,Consultorio Médico,20.657828,-87.11301
+clinica,Consultorio Médico,20.654038,-87.101757
+escuela,GEOLOGIA,18.093196,-92.134939
+clinica,Clínica Ambar,20.638757,-87.081265
+escuela,Meninos del Mar,20.639104,-87.077968
+clinica,La Clinique Vertebrale,20.642786,-87.078281
+escuela,Mayabek,20.641437,-87.078127
+clinica,Quiropraxia Sasi,20.65838,-87.110377
+escuela,Acuarelas y Crayolas,20.656835,-87.104949
+clinica,Consultorio de Cirugía Playa,20.6684,-87.109722
+clinica,Consultorio Médico,20.669438,-87.109555
+clinica,Consultorio Médico,20.669518,-87.111047
+clinica,Consultorio Médico,20.65986,-87.103011
+clinica,Consultorio Médico,20.649121,-87.08259
 clinica,Unidad Médica García Gineres,20.984755,-89.629794
+clinica,Consultorio Médico,20.648233,-87.085163
+clinica,Orientation Médica,20.652378,-87.08541
+clinica,Consultorio Médico,20.670388,-87.112799
+clinica,Ginecología Villas del Sol,20.670483,-87.112645
+clinica,Médico 24/7,20.672313,-87.115048
+clinica,Consultorio Médico,20.671169,-87.113053
+escuela,Instituto Kinich,20.63292,-87.077094
+clinica,Consultorio Médico,20.632578,-87.074826
+clinica,Fundación de Ojos,20.631444,-87.075889
+clinica,Doctor,20.624226,-87.075154
+escuela,Secundaria General 15 de mayo,21.155385,-86.853885
+clinica,Habana Med,20.628394,-87.077387
+escuela,Universidad UCIEP,20.628312,-87.077435
+clinica,Consultorio Médico,20.630223,-87.071364
+clinica,Pediatra,20.674549,-87.114044
+clinica,Consultorio Médico,20.673666,-87.118462
+escuela,Colorcitos,20.672994,-87.115097
+clinica,Consultorio Médico,20.673934,-87.117347
+clinica,Consultorio Médico,20.672677,-87.119964
+clinica,Consultorio Médico,20.672008,-87.120256
+clinica,Centro de Atención Primaria Villas del Sol,20.672156,-87.121813
+clinica,Dirección de Servicios de Salud,20.629755,-87.078637
+escuela,Primaria Eleuterio Llanes Pasos,21.15287,-86.855204
+clinica,Consultorio Médico,20.67059,-87.116518
+clinica,Consultorio Médico,20.669333,-87.11442
+escuela,Laurea World School,20.691282,-87.046691
+clinica,Cancun Plastic Surgery,21.158204,-86.821929
+clinica,Consultorio Médico,20.636534,-87.071619
+clinica,Consultorio Médico,20.636701,-87.071368
+clinica,Consultorio Médico,20.637035,-87.071686
+clinica,Ginecología,20.636447,-87.070941
+clinica,MediCal,20.637948,-87.070647
+clinica,Pediatra & Neonatología,20.636494,-87.071015
+clinica,Skin Balance,20.632757,-87.06727
+clinica,Servicios de Salud de Yucatán (Clínica Yobain),21.23335,-89.120219
+clinica,Quantum Biohack,20.636781,-87.066328
+clinica,Dr. Sergio Mendoza,20.627922,-87.079354
+clinica,ProctoMed,20.637512,-87.072422
+clinica,IDEC 3D,20.63749,-87.072362
+clinica,Consultorio Médico,20.650509,-87.0612
+clinica,Consultorio Médico,20.651582,-87.060347
+clinica,Consulta Médica Dra. Erika Gabriela Rodríguez González,20.636778,-87.072094
+clinica,Colosio,20.652588,-87.05917
+clinica,Consultorio Médico,20.645712,-87.064854
+clinica,Consultorio Médico,20.64501,-87.065188
+clinica,Consultorio Médico,20.640877,-87.068952
+clinica,Unidad de Salud Urbano 2 Playa del Carmen,20.640732,-87.069985
+clinica,Doctor,20.602408,-87.093756
+clinica,Centro Médico,20.604785,-87.09345
+clinica,Medical Service,20.605896,-87.093264
+clinica,Medical Service,20.605699,-87.089541
+clinica,Medical Service,20.607036,-87.090498
+clinica,Enfermería,20.61049,-87.087337
+clinica,Servicio Médico,20.619927,-87.07678
 escuela,"Escuela Primaria Vespertina ""Guardia Nacional""",20.892485,-89.670932
+clinica,GMEC Grupo Médico,20.666176,-87.069049
+clinica,Orientación Médica,20.663864,-87.073727
+clinica,Consultorio Médico,20.662777,-87.072578
+clinica,Imaden,20.669864,-87.063601
+clinica,Consultorio Médico,20.654322,-87.07974
+clinica,Salud Primal,20.659907,-87.077816
+clinica,Centro ORL,20.651808,-87.07677
+clinica,Grupo Médico Ontológico,20.652085,-87.076555
+clinica,Medser,20.662134,-87.074964
+escuela,Kodomo,20.670769,-87.054293
+clinica,Consultorio Médico,20.6718,-87.050456
+clinica,Consultorio Médico,20.654935,-87.06238
+escuela,Lucy's Miniclub,20.758975,-86.960028
 escuela,Facultad de Matemáticas (UADY),21.048226,-89.644406
 escuela,Facultad de Ingeniería Química (UADY),21.04824,-89.645364
 escuela,Preparatoria No.2 - UADY,20.981297,-89.656184
+clinica,Dialisis de Belice,18.073948,-88.565474
+escuela,Montejo Godoy,19.85012,-90.531027
+escuela,Universidad del Caribe,21.200644,-86.823622
+escuela,Escuela Primaria,21.156526,-86.839052
+escuela,Escuela Primaria Federal Jesús Segundo Murillo,20.651038,-87.095774
+escuela,Colegio Mayaland,20.640476,-87.103513
+escuela,Colegio Joaquin Clausell,18.660156,-91.776172
+escuela,Colegio Continental,18.663132,-91.793327
+escuela,Nazarene Primary School,18.355296,-88.141586
 escuela,Escuela Primaria Tierra y Libertad,20.915741,-89.699303
+escuela,CECyTE Plantel Playa del Carmen I,20.642825,-87.088383
+escuela,Escuela Primaria José Fernández de Lizardi,20.643911,-87.087524
+escuela,Jardin de Niños (Kinder),20.643845,-87.087996
+escuela,Escuela Secundaria Técnica No. 23 Juan Rulfo,20.636999,-87.08599
+escuela,Escuela Primaria Maestro Mexicano,20.636242,-87.086233
+escuela,Jardín de niños: Alvaro Obregón,20.636474,-87.086621
+escuela,"Escuela Primaria ""Adolfo Cisneros Camara""",20.632249,-87.086213
+escuela,Jardín de niños,20.632478,-87.0866
+clinica,IMSS Unidad de Medicina Familiar 14,21.156777,-86.865604
+clinica,IMSS UMF 16,21.139999,-86.843751
+clinica,UNIDAD de Medicina Familar Novia del Mar,19.854273,-90.527302
+clinica,Hospital de Tulum,20.209932,-87.467714
+escuela,Corozal Junior College,18.395166,-88.404284
+escuela,Escuelita del Maestro César,21.192854,-86.867044
+escuela,Colegio de Bachilleres,18.247144,-88.652728
+clinica,Hosp Gral de Sabancuy,18.968361,-91.174738
+escuela,"Escuela Primaria ""Conquista Obrera""",19.820344,-90.527335
+escuela,"Jardin de niños ""Las Flores""",19.820396,-90.527959
+clinica,Hospiten Riviera Maya,20.616455,-87.094984
 escuela,Colegio Montejo A.C.,20.99342,-89.610238
+escuela,"Laboratorio De Ingeniería Y Procesos Costeros, Instituto De Ingeniería, UNAM",21.164582,-90.048333
+escuela,"Unidad Académica Yucatán, UNAM",21.163984,-90.047378
+escuela,,21.163874,-90.047979
+escuela,,21.1639,-90.047836
+escuela,,21.163889,-90.047229
+escuela,,21.163869,-90.047692
 escuela,Liborio Pérez Encalada,20.937975,-89.578637
+clinica,Hospital General de Zona #18 IMSS,20.668394,-87.061737
+clinica,Hospital General de Zona y Medicina Familiar No. 1 IMSS,18.506755,-88.310173
+escuela,Escuela Secundaria Técnica No. 25,20.706514,-88.585846
 escuela,Facultad de Ingeniería (UADY),21.048784,-89.642078
+escuela,CONALEP,18.517454,-88.325937
+escuela,,18.518432,-88.301081
+escuela,Primaria Miguel Hidalgo Y Costilla,19.459079,-89.730088
+clinica,"Centro Médico San Lucas (Otorrino, Pediatría)",20.700396,-88.222583
+clinica,Centro de Salud Urbano de Valladolid,20.694654,-88.214763
+escuela,Primaria Miguel Hidalgo y Costilla,20.877385,-89.859867
 escuela,Universidad Tecnológica Metropolitana UTM,20.939856,-89.615635
 clinica,Hospital Juárez,20.987944,-89.639917
 escuela,CECATI 030,20.94717,-89.609961
 escuela,Instituto Tecnológico de Mérida,21.012173,-89.621958
+escuela,"Escuela Secundaria Federal Turno Matutino ""Antonio Médiz Bolio""",20.700666,-88.19873
+clinica,"Centro de Salud ""La oaxaqueña""",20.684461,-88.189148
+escuela,Xiitil Tuukul,20.541636,-88.273916
+escuela,"Escuela Primaria ""Guillermo Prieto""",20.598122,-88.265366
+escuela,"Escuela Secundaria Estatal # 60 ""Joaquín Baranda""",20.59489,-88.266236
+escuela,Colegio de Bachilleres del Estado de Yucatán Plantel Chichimila,20.62364,-88.228797
+escuela,"Escuela primaria ""Guerra de castas""",20.626454,-88.223638
+escuela,"Escuela primaria ""Lázaro Cárdenas"" Turno Matutino",20.633853,-88.217075
+escuela,"Escuela secundaria ""Adolfo López Mateos""",20.628245,-88.210656
+escuela,"Preescolar ""Manuel Antonio Ay""",20.628497,-88.214682
+escuela,Preescolar Margarita Maza de Juárez,20.625001,-88.218978
+escuela,"Escuela Primaria ""Gregorio Torres Quintero""",20.311993,-88.333154
+escuela,"Jardín de niños ""5 de Mayo""",20.312518,-88.331014
+escuela,"Escuela Primaria ""Cresencio Carrillo Ancona""",20.747029,-88.125546
+escuela,Universidad Pedagógica Nacional Subsede Valladolid,20.699208,-88.184261
+escuela,"Escuela Primaria ""Delio Moreno Cantón""",20.697657,-88.183944
+clinica,"Centro de Salud ""Fernando Novelo""",20.70125,-88.189552
+escuela,"Escuela Primaria ""Marcelina Silva Alcocer""",20.701436,-88.189364
+escuela,Mildred Aguilar Bates,20.692512,-88.19285
+escuela,"Preescolar ""Zaci""",20.678436,-88.200779
+clinica,Centro de Salud de Popola,20.732668,-88.238463
+escuela,,20.596962,-88.162115
+escuela,Secundaria Tecnica Número 69,20.599838,-88.169595
+clinica,Centro de Salud,20.664903,-88.258883
+clinica,Centro de Salud de Pixoy,20.715447,-88.262416
+clinica,Casa de Salud de Yalcón,20.679552,-88.157525
+clinica,Centro de Salud Tahmuy,20.759476,-88.144287
+escuela,"Escuela Primaria ""Zamná""",20.759236,-88.143844
+escuela,"Escuela Telesecundaria ""Ernesto Novelo Torres""",20.759454,-88.144678
+escuela,,20.802995,-87.949925
+escuela,Esc. Sec. Tec. No. 6,20.663901,-88.209306
+escuela,Centro de Educación Inicial Índigena,20.652373,-88.52614
+escuela,Telesecundaria Enrique Pestalozzi,20.654996,-88.528846
 clinica,Hospital Regional Militar,20.970527,-89.643359
+escuela,Instituto Tecnológico Superior de Valladolid,20.722453,-88.19679
+clinica,Centro Integral de Salud Mental de Yucatan,20.698679,-88.186306
+clinica,Centro de Salud de Tesoco,20.723932,-88.153506
+clinica,Centro de Salud Temozón,20.810602,-88.202217
+escuela,"Preescolar Indígena ""María Montesco""",20.804316,-88.199432
+escuela,Centro de Atención Múltiple (CAM Temozón),20.806573,-88.207499
+escuela,Escuela Secundaria Técnica # 39,20.80561,-88.207477
+clinica,Unidad Médica Rural # 31,21.017867,-88.177304
+escuela,Telesecundaria Gilberto Hau Osalde,20.709182,-88.737489
+escuela,"Escuela Primaria Bilingüe ""Martires de Chicago""",20.767982,-88.003257
+escuela,"Escuela Secundaria ""Álvaro Obregón""",20.769848,-88.008339
+escuela,"Preescolar Indígena ""Leona Vicario""",20.769036,-88.004267
+clinica,Centro de Salud de Cenotillo,20.970695,-88.599222
+escuela,Colegio de Bachilleres del Estado de Yucatán,20.964598,-88.617439
+escuela,Escuela Secundaria Técnica # 16,20.965264,-88.620742
+escuela,"Jardín de Niños ""Francisco González Bocanegra""",20.973585,-88.603085
+clinica,Centro de Salud de Uayma,20.717902,-88.316471
+escuela,"Escuela Primaria ""Felipe Eloy Alcocer Coronado""",20.715478,-88.312722
+escuela,"Escuela Secundaria ""Juan García Ponce""",20.712296,-88.312022
+escuela,"Preescolar Indígena ""Felipe Carrillo Puerto""",20.717315,-88.316596
+clinica,Centro de Salud de Tinum,20.767702,-88.39112
+escuela,Escuela COBAY Tinum,20.76681,-88.391283
+escuela,"Escuela Primaria ""Felipe Carrillo Puerto""",20.767647,-88.392092
+escuela,Escuela Secundaria Ténica # 29,20.771399,-88.399494
+escuela,"Jardín de Niños ""Hans Christan Andersen """,20.767654,-88.392767
+escuela,"Jardín de Niños ""Niños Héroes""",20.767576,-88.391642
+clinica,Centro de Salud de Xocempich,20.770794,-88.572057
+escuela,"Escuela Primaria ""Lázaro Cárdenas del Río""",20.770325,-88.573202
+escuela,"Escuela Telesecundaria ""Federico Passler""",20.76762,-88.572087
+escuela,"Jardín de Niños ""Kukulcán""",20.769127,-88.573112
+clinica,Sanatorio Bethesda,20.772573,-88.571947
+escuela,Colegio de Bachilleres del Estado de Yucatán,20.841221,-88.538696
+escuela,"Escuela Secundaria Estatal ""Adolfo López Mateos""",20.84115,-88.536748
+escuela,"Escuela Primaria ""Francisco Javier Mina""",20.872964,-88.628742
+escuela,"Escuela Secundaria Estatal ""Manuel Alcala Martin""",20.866904,-88.631465
+clinica,IMSS Oportunidades,20.870424,-88.630044
+escuela,"Jardín de Niños ""El Petén""",20.869336,-88.634867
+escuela,"Escuela ""Felipe Carrillo Puerto""",20.902104,-88.746607
+escuela,Escuela CBTA # 284,20.913647,-88.739876
+escuela,"Escuela Primaria ""Francisco I. Madero""",20.907356,-88.750162
+escuela,"Escuela Primaria ""Lázaro Cárdenas del Río""",20.898009,-88.750751
+escuela,Escuela Secundaria Técnica # 37,20.911564,-88.741821
+clinica,Centro de Salud de Tunkás,20.902483,-88.750734
+escuela,"Centro de Atención Múltiple ""Rosario Castellanos""",20.940676,-88.957779
+clinica,Centro de Salud de Sitilpech,20.941052,-88.955979
+escuela,"Escuela Primaria ""Estado de Puebla""",20.942046,-88.960689
+escuela,"Escuela Primaria ""Niños Héroes""",20.946973,-88.955516
+escuela,"Escuela Secundaria ""Fray Diego de Landa""",20.940491,-88.96082
+escuela,"Jardín de Niños ""Kukulkan""",20.94063,-88.960256
+clinica,Centro de Salud de Libre Unión,20.707287,-88.804774
+escuela,"Escuela Primaria ""Nachi Cocom""",20.706662,-88.809714
+escuela,Escuela Secundaria Técnica # 60,20.690895,-88.811338
+escuela,"Jardín de Niños ""Cuauhtemoc""",20.704776,-88.812626
+escuela,"Jardín de Niños ""Simón Bolivar""",20.710704,-88.808741
+escuela,CECYTEY,20.873308,-89.198092
+escuela,"Escuela Primaria ""Felipe Carrillo Puerto""",20.861358,-89.19301
+escuela,"Escuela Primaria ""Miguel Hidalgo y Costilla""",20.866176,-89.206366
+clinica,Instituto Mexicano del Seguro Social UMR 81 Hoctún,20.863236,-89.207766
+escuela,"Jardín de Niños ""Guadalupe Victoria""",20.861831,-89.192952
+escuela,,20.888414,-89.439126
+escuela,,20.88871,-89.437946
+escuela,,20.888387,-89.4373
+escuela,CONALEP 105 Elvia Carrillo Puerto - Valladolid,20.689278,-88.180295
+escuela,Centro Universitario Valladolid,20.679127,-88.189215
+escuela,"Jardín de Niños ""Juan Ramón Jímenez""",20.690067,-88.180732
+escuela,Jardín de Niños Pablo Neruda,20.678758,-88.182074
+escuela,"Normal Básica ""Juan de Dios Rodríguez Heredia""",20.680154,-88.185032
+escuela,"Primaria ""5 de Febrero""",20.680245,-88.186099
+escuela,"Primaria ""Club de Leones n.º 2""",20.690659,-88.181681
+escuela,Universidad Modelo,20.690905,-88.173985
+escuela,Colegio de Bachilleres del Estado de Yucatán Plantel Peto,20.094158,-88.916045
+escuela,Escuela Secundaria Técnica # 14,20.098572,-88.917179
 escuela,Colegio De Bachilleres del Estado de Yucatán Plantel Caucel,21.021182,-89.71799
+escuela,COBAY,20.791654,-89.021851
+escuela,"Escuela Primaria ""Jose María Iturralde Traconis""",20.702249,-88.212782
+clinica,"Centro de Salud ""Emiliano Zapata""",20.694235,-88.222401
+escuela,"Escuela Bilingue Primaria ""Alfredo Barrera Vasquez""",20.694752,-88.22382
+escuela,COBAY Valladolid,20.697429,-88.194421
+escuela,Centro de Atención Múltiple,20.698315,-88.194312
+clinica,IMSS,20.689704,-88.211886
+clinica,,20.68978,-88.211852
+clinica,Clinica Sinaí,20.688294,-88.19847
+escuela,"JardÍn de Niños ""Consuelo Andrade""",20.688091,-88.197717
+escuela,"Escuela Primaria ""Antonio Medíz Bolio""",20.69091,-88.217452
+escuela,José Inés Novelo,20.692661,-88.191229
+escuela,"Escuela Primaria Particular ""Valladolid""",20.69945,-88.20223
+escuela,"Escuela Secundaria Particular ""Zací""",20.69965,-88.201722
+escuela,"Jardín de Niños ""Nazul""",20.701487,-88.201893
+escuela,Prepa Valladolid,20.69953,-88.20159
+escuela,"Escuela Primaria ""Francisco I. Madero""",20.697527,-88.201148
+clinica,Centro de Salud Colonia San Francisco,20.679006,-88.183206
+escuela,"Escuela Telesecundaria ""Nueva Creación""",20.687932,-88.200555
+clinica,Quiropractico,20.684095,-88.177732
+escuela,"Escuela Primaria ""Artemio Alpizar Ruz",20.686711,-88.208508
+escuela,Escuela Primaria Benito Juárez,20.684376,-88.201296
+escuela,Colegio Hipano Mexicano del Sureste,20.723795,-88.192336
+escuela,"Escuela Telesecundaria ""Panfilo Novelo Martin""",20.708692,-88.216393
+escuela,,18.067018,-88.570549
+escuela,Solomon's SDA School,18.067118,-88.570565
+clinica,Clínica General Familiar,18.066082,-88.560386
+escuela,Louisiana Government School,18.073444,-88.5621
+clinica,Orange Walk Clínical Laboratory,18.079122,-88.563163
+escuela,Technical High School,18.084621,-88.57317
+escuela,Chapel's Primary School,18.086429,-88.561218
+escuela,La Inmaculada Infants School,18.079429,-88.559313
+clinica,Orange Walk Private Medical Clinic,18.081705,-88.559125
+clinica,Osorio's Family Health Clinic,18.083963,-88.560038
+clinica,Clínica Medica,18.090618,-88.561096
+clinica,Jean Physical Therapy Clinic,18.102804,-88.56135
+escuela,Escuela Secundaria Técnica México,18.303491,-88.508943
+escuela,Centro Escolar Mexico Junior College,18.304808,-88.509128
+escuela,Cornerstone Presbyterian High School,18.320657,-88.491762
+escuela,San Joaquin Roman Catholic School,18.348656,-88.442485
+escuela,Calcutta S. D. A. Primary School,18.362557,-88.438408
+escuela,CBTA Valladolid,20.654161,-88.213655
+escuela,"Escuela Primaria Turno Matutino ""Club de Leones"" No. 5",20.699365,-88.197331
+escuela,St. Francis Xavier Primary School,18.391042,-88.3857
+escuela,Corozal Methodist Primary School,18.391619,-88.384862
+clinica,Five Rivers Medical Centre,18.387671,-88.390528
+escuela,IntegriComp I.T. Training Center,18.388127,-88.39064
+clinica,Dr. Lerida Rodriguez Medical Services,17.913259,-87.968527
+clinica,Red Cross Corozal Branch,18.400794,-88.393626
+escuela,The Island Academy,17.914188,-87.966977
+escuela,San Pedro Roman Catholic Primary School,17.917725,-87.963671
+escuela,New Horizon Seventh Day Adventist School,17.903187,-87.978564
+clinica,Chiropractic Acupuncture,18.395059,-88.389505
+clinica,Maranatha Clinic,18.392252,-88.385742
+clinica,William's and Ceballo's Optical Clinic,18.395955,-88.383661
+escuela,"Escuela Primaria ""Josefa Centeno Rosado""",20.699421,-88.211298
+escuela,"JardÍn de Niños ""General Manuel Cepeda Peraza""",20.698789,-88.211078
+escuela,"Jardín de Niños ""Marcelina Silva de Arceo""",20.699966,-88.212242
+clinica,Dr. Rayo Medical Office and Pharmacy,17.923763,-87.960122
+escuela,San Pedro High School,17.924766,-87.959292
+clinica,San Carlos Medical Center,17.921013,-87.961637
+clinica,Northern Medical Specialty Plaza,18.391983,-88.396648
+escuela,Corozal Church of Christ Primary School,18.392038,-88.397818
+escuela,Mary Hill R.C. Primary School,18.389674,-88.402219
+escuela,San Pedro Prim,17.920449,-87.963076
+escuela,,17.919941,-87.962526
+clinica,Haven Chiropractic & Acupuncture,17.910699,-87.972082
+escuela,"Preescolar Índigena ""Benito Juárez García""",20.673061,-88.199854
+escuela,"Primaria Índigena ""Santiago Burgos Brito""",20.672584,-88.199813
+clinica,SSS Hyperbaric Chamber,17.917633,-87.965324
+escuela,Brighter Tomorrow School,17.916977,-87.970564
+escuela,ABC Preschool,17.917586,-87.965488
+clinica,Daniel Gonzales,17.922952,-87.96059
+clinica,Corozal Community Hospital,18.398152,-88.393683
+escuela,"Jardín de Niños ""Demetrio Rivero Triay""",20.688905,-88.212236
 escuela,Universidad Marista de Mérida,21.051283,-89.624514
 escuela,"Escuela Primaria ""Felipe Carrillo Puerto""",21.191189,-89.64986
+escuela,"Colegio de Bachilleres ""Plantel Ignacio Zaragoza""",20.882005,-87.532977
+escuela,Escuela Telesecundaria Justo Sierra Méndez,18.496942,-88.388734
 clinica,Hospital de La Amistad Corea México,20.902474,-89.640244
 escuela,Escuela Secundaria Técnica No. 26,20.916776,-89.625149
 escuela,Escuela Modelo,20.987256,-89.615725
+escuela,Universidad de Oriente,20.710911,-88.187591
+clinica,Hospital General de Valladolid,20.70888,-88.189599
 escuela,Nidia Betancourt de Ayala,21.005158,-89.596254
+escuela,Telesecundaria Terencio Tah Quetzal,21.352007,-87.43023
+clinica,Centro de Salud,21.351999,-87.430006
+escuela,Escuela Primaria Emiliano Zapata,21.089058,-86.84624
+escuela,Telesecundaria Ramón Santa Ana Moguel,21.088844,-86.853055
+escuela,,21.091981,-86.853371
+escuela,,21.087866,-86.853494
+escuela,"Jardín de Niños ""Chilam Balam""",20.696329,-88.219741
+escuela,"Jardín de Niños ""José María Pino Suárez""",20.69805,-88.218319
+escuela,"Jardín de Niños ""Dalia de las Cuevas Rivero""",20.702816,-88.189004
+escuela,"Centro Pedagogico Infantil ""Susulkij Ché""",20.701745,-88.182413
+escuela,Cecyte 2,21.132033,-86.877723
+clinica,Clínica Nueva Esperanza,18.064908,-88.560646
+clinica,Rehabilitation Center,18.071701,-88.564128
+escuela,CECYTEY,21.008969,-88.298565
+escuela,Escuela Primaria Rafael Ramírez Castañeda,21.010849,-88.302543
+escuela,Escuela Secundaria Técnica Número 12,21.008244,-88.282772
+clinica,Dr. Correa's Medical Clinic,18.092853,-88.560874
+escuela,Escuela Preescolar Tum ben há,21.020586,-88.305194
+escuela,Escuela Primaria Estado de Michoacán,21.019162,-88.306041
+clinica,,21.011958,-88.307162
+escuela,Escuela de Educación Especial,21.012553,-88.301041
+escuela,Escuela Primaria Cecilio Chí,21.005221,-88.307151
+escuela,Escuela Preescolar Cecilio Chí,21.005714,-88.305655
+escuela,Escuela Preescolar Prudencio Patrón,21.010708,-88.305991
+escuela,Colegio Teresa de Ávila,21.142083,-88.131295
+escuela,COBAY,21.15686,-88.145495
+escuela,Universidad Autónoma de Yucatán Campus Tizimín,21.159676,-88.144412
+escuela,Escuela Secundaria David Alfaro Siqueiros,18.52718,-88.281597
 escuela,Miguel Hidalgo y Costilla,21.013443,-89.633406
 clinica,IMSS UMF N. 13 Chuburna,21.013566,-89.633773
 escuela,CBTis 120,21.019913,-89.627251
+clinica,,18.083576,-88.563576
+clinica,La Asuncion Radio-diagnostic Center & Medical Lab,18.078296,-88.564848
+clinica,Dr. Hugo Bonnebal Family Clinic,18.07969,-88.562484
+clinica,Dr. Fabro,18.08199,-88.563728
+escuela,Escuela Secundaria Ténica Número 43,21.04589,-88.171235
+escuela,COBAY Calotmul,21.030315,-88.173222
+escuela,"Escuela Primaria """"Andrés Quintana Roo""",21.014616,-88.177651
+escuela,San Francisco Primary School,18.082773,-88.566995
+escuela,Bishop Martin High School,18.097473,-88.57392
+escuela,ITVET Preparatory,18.098094,-88.575139
+escuela,Saint Peter's Primary School,18.082118,-88.561708
+escuela,San Jose Palmar R.C. School,18.060574,-88.566769
+escuela,COBAY Chemax,20.66327,-87.925626
+escuela,Preescolar Une 'Ek Saamal,20.65377,-87.945554
+escuela,Primaria Ermilo Abreu Gómez Turno Matutino,20.654906,-87.945878
+escuela,Primaria Justo Sierra Méndez,20.66105,-87.941868
+escuela,Secundaria Luis Rosado Vega,20.660731,-87.928338
+escuela,"Escuela Primaria ""18 de Marzo""",20.702752,-88.115008
+escuela,Preescolar Francisco I. Madero,20.702862,-88.110635
+escuela,Telesecundaria Delio Moreno Canton,20.700698,-88.106354
+escuela,Colegio de Bachilleres del Estado de Yucatán Plantel Piste (COBAY ),20.692906,-88.581119
+escuela,"Escuela Secundaria ""Manuel Cresencio Rejón""",20.614213,-88.093655
+escuela,,20.697607,-88.205001
+escuela,Conafe Tizimín,21.158712,-88.144296
 escuela,Escuela Técnica 8,21.27632,-89.709036
+escuela,CONALEP 164 Consuelo Zavala Castillo - Tizimín,21.151296,-88.173488
+escuela,Escuela Primaria Sebastian Molas,21.137869,-88.164639
+escuela,"Jardín de Niños ""Zazil Ha""",21.138045,-88.163339
+escuela,Instituto Tecnológico de Chetumal,18.518359,-88.302273
+escuela,Escuela Telesecundaria Yucatán Número 99,21.183511,-87.652504
+escuela,"Escuela Primaria ""Miguel Hidalgo Y Costilla""",20.698181,-88.588824
+escuela,"Primaria Indigena ""Ignacio Ramírez Calzada""",20.458867,-88.209562
+escuela,,20.022181,-87.67
+escuela,Eva Sámano de López Mateos,18.495274,-88.294582
+escuela,División de Ciencias de la Salud,18.523926,-88.312949
+escuela,City College,18.507978,-88.314486
+clinica,Unidad Médica Rural # 27,20.303591,-88.268452
+escuela,"Escuela Primaria Rural ""Jesús García""",20.305238,-88.267907
+escuela,Secundaria Comunitaria Victoriano Huerta,20.303116,-88.270739
+escuela,Universidad Partenon de Cozumel,20.491671,-86.941823
+escuela,Universidad de Quintana Roo (UQROO),18.523362,-88.270942
+escuela,Centro de Bachillerato Tecnológico Agropecuario No. 11,18.515432,-88.355184
+escuela,CBTIS. 214,18.52552,-88.275503
+escuela,INICISA,18.514938,-88.323903
+escuela,"Preescolar Indígena ""Vicente Guerrero""",20.458976,-88.209769
+escuela,"Secundaria Comunitaria ""Manuel Antonio Ay""",20.460192,-88.212216
+clinica,Hospital Municipal,18.185205,-91.037083
+escuela,Primaria y Preescolar Conafe Miguel Hidalgo y Costilla,20.446861,-88.197741
+escuela,Secundaria Comunitaria Jacinto Canek,20.395222,-88.682787
+escuela,Preescolar Comunitario,20.395086,-88.68245
+escuela,Escuela Primaria Indígena Benito Juárez García,20.394865,-88.681056
+escuela,San Pablo Community School,18.213238,-88.566448
+escuela,"Secundaria ""Jacinto Pat""",20.547215,-88.816953
+clinica,Hospital Galenia,21.136462,-86.827574
+escuela,Belize High School of Agriculture,18.030168,-88.672677
+escuela,New Life Presbyterian School,18.092701,-88.562537
+escuela,Trial Farm Government School,18.098661,-88.563286
+clinica,Northern Medical Speciality Plaza,18.091476,-88.566324
+clinica,BCVI Orange Walk,18.09349,-88.563682
+clinica,Dr. Otto Rodriguez San Pedro Polyclinic,17.915396,-87.966717
+escuela,Primaria Niños Héroes,18.512564,-88.326201
+escuela,"Escuela Secundaria Tecnica Numero 15 ""José Marrufo Hernández""",18.513749,-88.326203
+escuela,Escuela Primaria Guadalupe Victoria,18.519812,-88.335407
+escuela,Muffles Junior College,18.095739,-88.541467
+escuela,Escuela Primaria Kuch Kaabo',20.446493,-88.15098
+escuela,"Preescolar ""El Niño Maya""",20.598829,-88.266221
+escuela,Escuela Primaria Bilingüe Aquiles Serdán,20.447644,-88.265622
+escuela,Preescolar Comunitario Conafe Nuevo X-Habin,20.447678,-88.265832
 escuela,Cobay Chenkú,21.007429,-89.64964
+escuela,Escuela Primaria Luis Alfonso Arceo Silva (Vespertino),20.540244,-88.267958
+clinica,Hospital General Regional 17,21.135865,-86.855114
 escuela,Preparatoria estatal no.10,20.999715,-89.715805
+escuela,Escuela Primaria Francisco I. Madero,21.156746,-86.860035
 escuela,Preparatoria CROC,20.950016,-89.580533
 escuela,Escuela Preparatoria Serapio Rendón,20.931259,-89.614269
 escuela,Universidad Anáhuac Mayab,21.111018,-89.612384
 escuela,Instituto Tecnológico Superior de Progreso,21.278328,-89.652274
 escuela,Cobay Progreso,21.281012,-89.658956
+escuela,Centro Escolar Natkán,21.11976,-86.883861
+clinica,Cruz Roja Mexicana,21.1555,-86.829922
+escuela,Instituto Tecnológico de Cancún,21.138416,-86.835452
+clinica,IMSS,21.183418,-86.828439
+clinica,Hospital General,21.176652,-86.826272
+clinica,IMSS UMF 13,21.183418,-86.828439
+escuela,Héctor Pérez Martinez,18.183184,-91.041902
+escuela,Primaria Benito Juárez,18.184955,-91.045511
+escuela,Escuela Secundaria Técnica No. 10,18.187749,-91.038882
+escuela,COBACAM Plantel 02 Candelaria,18.18467,-91.040167
+escuela,Universidad Tecnológica de Candelaria,18.227328,-91.059384
 escuela,CBTIs 95,20.938894,-89.597503
+escuela,,21.171119,-86.82279
+escuela,,21.170394,-86.822744
+escuela,Primaria Ernesto Villanueva Martinez,21.181029,-86.843239
+escuela,Kinder Arcoiris,21.179638,-86.84231
+escuela,Escuela Secundaria Tecnica Moises Saenz Garza #11,21.170374,-86.82139
+escuela,Escuela Primaria,20.437257,-88.39433
+escuela,Escuela Primaria Naciones Unidas,21.176354,-86.81659
+escuela,,21.179372,-86.835964
+escuela,,21.17528,-86.83578
+escuela,Escuela Primaria Año Internacional del Niño,21.178149,-86.822767
+escuela,Secundaria Miguel Hidalgo y Costilla,21.177899,-86.828089
+escuela,,21.176493,-86.827532
+escuela,,21.169882,-86.824095
+escuela,,21.186923,-86.834888
+escuela,,21.171933,-86.823361
+escuela,Escuela Primaria Gonzalo Guerrero,21.18645,-86.835792
+escuela,,21.176453,-86.838183
+clinica,,21.196456,-86.87636
+escuela,,21.19225,-86.849381
+escuela,,21.19677,-86.860941
+escuela,,21.188622,-86.880189
+escuela,,21.191924,-86.84888
+escuela,,21.183594,-86.840645
+escuela,,21.191684,-86.849354
+escuela,,21.18919,-86.88047
+escuela,,21.172654,-86.840688
+escuela,,21.196046,-86.860435
+escuela,,21.18568,-86.842922
+escuela,,21.194326,-86.875316
+escuela,,21.172152,-86.828664
+escuela,,21.166971,-86.828887
+escuela,,21.194583,-86.874708
+escuela,,21.195962,-86.860978
+escuela,,21.186401,-86.841811
+escuela,,21.183419,-86.851907
 escuela,Escuela Secundaria Técnica 73,20.91727,-89.693626
+clinica,IMSS,21.157173,-86.827661
+escuela,,21.167577,-86.84396
+escuela,,21.17374,-86.843698
+escuela,,21.171983,-86.847917
+escuela,,21.173497,-86.845828
+escuela,Tecnica no. 20,21.174978,-86.86421
+escuela,,21.177871,-86.860017
+escuela,,21.173759,-86.846384
+escuela,,21.180194,-86.867538
+escuela,,21.179667,-86.855353
+escuela,,21.17972,-86.867256
+escuela,,21.159244,-86.866708
+escuela,,21.168698,-86.869259
+escuela,Secundaria Federal Juan de la Barrera,21.182193,-86.872964
+clinica,Hospital IMSS Ginecopedríatia,21.162959,-86.851509
+escuela,,21.193605,-86.820198
+escuela,,21.194802,-86.832286
+escuela,Escuela Secundaria General # 14 Los Corales,21.196328,-86.821148
+escuela,"Colegio de Bachilleres Plantel ""Cancún 2""",21.151879,-86.881041
+escuela,,21.152132,-86.882553
+clinica,,18.663726,-91.796818
+escuela,Jardín de Niños OMEP,18.658192,-91.778822
+escuela,Primaria Niño Artillero,18.634905,-91.817347
 escuela,Benito Juárez García,20.81747,-89.631109
+escuela,Escuela Secundaria Hector Victoria Aguilar,20.788762,-88.04337
 escuela,Instituto México,20.991234,-89.646694
 escuela,Colegio Regional de Mérida,20.946938,-89.696827
 escuela,Centro Universitario Montejo,21.02676,-89.627754
+escuela,Secundaria Comunitaria Sor Juana Inés de la Cruz,20.865242,-87.965783
+escuela,,18.267027,-88.323284
 escuela,Primaria Las Américas 3,21.080114,-89.662324
 clinica,,20.996826,-89.652983
+escuela,Telesecundaria Fernando Montes de Oca,20.697295,-88.471155
 escuela,Siglo XXI,20.992944,-89.654912
+escuela,,19.745192,-89.843901
+clinica,Casa de salud,20.657075,-88.735901
+escuela,Colegio de Estudios Científicos y Tecnológicos del Estado de Quintana Roo,20.213797,-87.465522
+escuela,Escuela Primaria Lic. Carlos Sansores Pérez,19.850725,-90.514387
+escuela,Esc. Adolfo Lopéz Mateos,19.842183,-90.541062
+escuela,Primaria Felipe Carrillo Puerto,19.855087,-90.519022
 escuela,"Unidad Académica Administrativa ""Elvia Carrillo Puerto"" UADY",21.003211,-89.62827
+escuela,,20.676501,-87.113445
+escuela,"Escuela Secundaria Técnica #36 ""Luz María Zaleta de Elsner""",20.672599,-87.121333
+escuela,"Escuela Primaria ""Antonia Diaz""",19.846585,-90.502141
+escuela,escuela superior de ciencias agropecuarias,18.600365,-90.745666
 escuela,,20.977624,-89.569542
 escuela,Primaria Comunitaria,20.977477,-89.574975
+clinica,Centro De Salud No.2,21.181001,-86.830419
+escuela,Jardín De Niños Chac Mool,21.1819,-86.828922
+escuela,,21.181782,-86.829495
+escuela,CECATI 149,21.182937,-86.829151
+escuela,Conalep (009),21.168747,-86.822671
+escuela,lol bek,18.610179,-90.733026
 escuela,Prepa México,20.966253,-89.590773
+escuela,,19.853679,-90.524791
+escuela,"Escuela Primaria ""Mateo Reyes""",20.37025,-90.052446
+escuela,ITESCAM,20.344177,-90.044828
+escuela,"Escuela Primaria ""Miguel Hidalgo y Costilla""",20.402092,-90.149097
 escuela,"Instituto Tecnológico de Mérida, Campus Poniente",21.012911,-89.667097
 escuela,Centro comunitario Salesiano Alborada,20.918042,-89.636158
 escuela,Facultad de Medicina Veterinaria y Zootecnia UADY,20.865975,-89.623371
 escuela,,21.005665,-89.709
+clinica,,17.919934,-91.168143
+clinica,,17.92701,-91.170854
+escuela,Jardín de Niños Jean Piaget,17.812903,-91.536236
+escuela,Primaria 16 de Septiembre,17.813213,-91.537574
+escuela,Centro de Bachillerato Tecnológico Agropecuario No. 82,17.82064,-91.526246
+escuela,Instituto Tecnológico Superior de los Ríos,17.829062,-91.5345
+escuela,Jardín de Niños Fanny Bolívar Sansores,17.81508,-91.527763
+escuela,Educación Siglo XXI,17.813634,-91.537931
+escuela,Secundaria Estatal General Quetzalcóatl,17.835926,-91.058559
+escuela,Primaria Zapata Vive,17.83103,-91.058716
+escuela,Jardín de Niños Quetzalcóatl,17.829196,-91.057052
+escuela,Centro de Bachillerato Tecnológico Agropecuario No. 265 Salomé Marín Virgilio,17.821642,-91.05626
+escuela,,17.981691,-91.389051
+escuela,Primaria 5 de Mayo de 1862,17.835943,-91.146901
+escuela,Primaria Josefina Rivera Calvo,17.81457,-91.526881
+escuela,,18.091866,-92.135968
+escuela,,18.090467,-92.136475
+clinica,Instituto Mexicano del Seguro Social No. 30,18.09235,-92.136744
+clinica,,18.1014,-92.128635
+escuela,Centro de Bachillerato Tecnológico Agropecuario No. 144,18.103009,-92.125676
+escuela,CECATI No. 40,19.823862,-90.528264
+escuela,Secundaria Cristóbal Colón,17.983518,-91.315095
 escuela,Universidad Politécnica de Yucatán UPY,20.988397,-89.737301
+clinica,Centro de Salud Villa Quetzalcóatl,17.828421,-91.057489
+clinica,Centro de Salud Villa el Triunfo,17.91994,-91.168126
+escuela,Secundaria Técnica No. 16,17.937171,-91.159148
+escuela,Telesecundaria 20 de Noviembre,17.917429,-91.01548
+escuela,,17.947288,-91.09371
+escuela,,17.948632,-91.091456
+clinica,Centro de Salud la Hulería,17.991338,-91.387879
+escuela,Secundaria Revolución Educativa,17.992757,-91.384766
+escuela,Jardín de Niños Ernesto Valenzeula Zetina,17.994379,-91.388734
+escuela,Primaria Maestro Rafael Ramírez,17.99341,-91.388418
+escuela,Primaria Hijos de Trabajadores,19.826315,-90.53527
+escuela,Instituto Campechano Escuela de Turismo y Gastronomía,19.817035,-90.536917
+escuela,Jardín de Niños María Montessori,17.92276,-91.166362
+escuela,Jardín de Niños,17.922174,-91.175142
+escuela,Primaria Justo Sierra,17.922792,-91.174982
+escuela,Primaria,17.922617,-91.167257
+escuela,Colegio de Bachilleres de Tabasco No. 23,17.922336,-91.162368
+escuela,ESC. PRIM. URB. VENUSTIANO CARRANZA,19.846466,-90.504977
+escuela,,17.98198,-91.389168
+escuela,,17.981799,-91.389309
+escuela,Centro de Educación Media Superior a Distancia No.08,17.982173,-91.389105
+clinica,Centro de Salud Missicab,17.833134,-91.380623
+escuela,Primaria José Narciso Rovirosa,17.835006,-91.382091
+clinica,,17.833137,-91.380606
+escuela,Jardín de Niños Justo Sierra,17.833886,-91.380089
+escuela,Secundaria Manuel Sánchez Marmol,17.832586,-91.381217
+escuela,,17.83328,-91.380091
+clinica,,17.923474,-91.167792
+escuela,,17.923664,-91.169194
+clinica,Unidad Básica de Rehabilitación,17.920373,-91.168019
+clinica,,17.920367,-91.168036
+clinica,Centro Médico Campeche,19.831088,-90.539134
+clinica,Clínica Campeche,19.838105,-90.534891
+escuela,"Escuela Primaria ""Guadalupe Chan Perera""",19.815261,-90.554979
+escuela,"Jardín de Niños ""Juan de Dios Peza""",19.818451,-90.554244
+escuela,"Universidad Interamericana para el Desarrollo, Campus Campeche",19.820658,-90.562911
+clinica,"Hospital ""Dr. Manuel Campos""",19.844804,-90.532212
+clinica,"Clínica Hospital ""Dr. Patricio Trueba de Regil""",19.826001,-90.564228
+escuela,Instituto Mendoza,19.847301,-90.517783
+escuela,Escuela Primaria Presidente Manuel Ávila Camacho,19.848046,-90.515828
+clinica,Centro de Salud de Samulá,19.815805,-90.54874
+escuela,Primaria,19.817022,-90.548392
+escuela,Escuela Fernando E. Angli Lara,19.825544,-90.531516
+escuela,Escuela Primaria Pedro Sainz de Baranda,19.817206,-90.533238
+escuela,CECyTEC Plantel Campeche,19.831098,-90.491221
+escuela,UAC Campus 5 Facultad de Ingeniería,19.846196,-90.477116
+escuela,Escuela Primera Margarita de Gortari de Salina,19.833934,-90.53218
+escuela,Jardín de Niños Josefa Ortiz de Domínguez,17.835939,-91.147421
+escuela,Secundaria José María Pino Suárez,17.832748,-91.146495
+clinica,Centro de Salud el Naranjito,17.834567,-91.147445
+clinica,,17.917643,-91.018347
+escuela,Primaria 16 de Septiembre,17.916762,-91.018673
+escuela,Jardín de Niños Carlos Peciller Cámara,17.917279,-91.018396
+clinica,Centro de Salud el Pichi,17.917662,-91.018255
+escuela,Secundaria Miguel Hidalgo y Costilla,17.878186,-91.128523
+escuela,Primaria Artículo Tercero Constitucional,17.878991,-91.128664
+escuela,Jardín de Niños Gabriela Mistral,17.878512,-91.129036
+clinica,Centro de Salud Ojo de Agua,17.877833,-91.128207
+escuela,Jardín de Niños Teresa Vera,18.154582,-91.578704
+clinica,Centro de Salud Constitución,18.1545,-91.578476
+clinica,,18.154527,-91.578471
+escuela,Primaria Revolución Campesina,18.154706,-91.577746
+escuela,Telesecundaria José María Lara Cabrera,18.150481,-91.576316
+escuela,Primaria Emiliano Zapata,17.984005,-91.316021
+escuela,Jardín de Niños Isabel Díaz de Bartlett,17.985408,-91.316014
+escuela,Secundaria José de los Reyes Martínez,17.960263,-91.599376
+clinica,Centro de Salud el Pípila,17.962081,-91.599868
+escuela,Jardín de Niños Josefina Rivera,17.962392,-91.599318
+escuela,Primaria Vicente Guerrero,17.962863,-91.598873
+escuela,Telesecundaria Carlos A. Madrazo Becerra,17.935601,-91.063089
+escuela,Primaria Miguel Hidalgo y Costilla,17.936787,-91.062203
+clinica,,17.935667,-91.061791
+clinica,Centro de Salud Francisco Villa,17.935668,-91.061782
+escuela,Jardín de Niños Agustín Melgar,17.937471,-91.06199
+escuela,Jardín de Niños Dolores Correa y Zapata,18.088346,-91.603579
+escuela,Primaria Margarita Maza de Juárez,18.087925,-91.60428
+clinica,Centro de Salud Santa Cruz,18.086555,-91.604278
+escuela,Telesecundaria Miguel Hidalgo y Costilla,18.085712,-91.602896
+escuela,,19.831631,-90.53785
+escuela,,19.835538,-90.536435
+escuela,,19.850612,-90.530114
+escuela,,19.84142,-90.54106
+escuela,Primaria Revolución Mexicana,17.817329,-91.248954
+escuela,Secundaria José del C. Rabanales Olivares,17.817338,-91.246022
+clinica,,17.815518,-91.248644
+clinica,,17.815497,-91.248708
+clinica,Centro de Salud la Cuchilla,17.815545,-91.2487
+escuela,Jardín de Niños Luz Alba Loria Pérez,17.81793,-91.248922
+escuela,Secundaria Adolfo López Mateos,17.883821,-91.24746
+escuela,Jardín de Niños Luz María Serradell Romero,17.882159,-91.242636
+clinica,,17.88271,-91.242598
+escuela,Primaria Gabriela Mistral,17.872896,-91.242052
+escuela,Jardín de Niños Centro Rural Infantil,17.873518,-91.242305
+clinica,Centro de Salud Presidente Adolfo López Mateos,17.882724,-91.242692
+escuela,Primaria General Lázaro Cárdenas,17.881391,-91.242573
 escuela,Instituto México,21.004959,-89.700909
 escuela,,21.068413,-89.663245
 escuela,,21.068353,-89.662422
@@ -232,47 +1579,218 @@ escuela,CONALEP,21.017093,-89.663656
 escuela,,21.063297,-89.646604
 escuela,,21.062873,-89.646634
 clinica,UMF 20,20.997691,-89.698416
+escuela,"Escuela Primaria ""Año Internacional de la Paz""",19.850452,-90.507474
+escuela,Preparatoria Fray Angélico,19.815322,-90.520356
+escuela,Primaria Maestros Campechanos,19.867489,-90.50335
+escuela,JARDIN DE NIÑOS CARMEN RAMOS del RIO,19.867436,-90.504309
+escuela,Secundaria General No. 3,19.860765,-90.515279
+escuela,Little Alamos,21.112795,-86.890288
 escuela,,20.972677,-89.561899
 escuela,Preparatoria CTM No.3,20.967195,-89.589077
 escuela,Centro de Estudios Superiores CTM Justo Sierra O'Reilly,20.966099,-89.589342
 clinica,Hospital Materno Infantil,20.962485,-89.617182
 escuela,CRUPY - SCRU - Universidad Autónoma Chapingo,21.063349,-89.595116
+escuela,Primaria Comunitaria,19.82416,-90.518913
+escuela,,21.158215,-88.172645
+escuela,Primaria Comunitaria,19.819651,-90.520086
+escuela,Escuela Primaria Miguel Hidalgo y Costilla,20.658575,-87.1033
+escuela,,20.512078,-87.235573
+escuela,,20.512226,-87.234674
+escuela,Escuela Secundaria Técnica No. 4,19.344726,-90.722684
+escuela,"Jardín de Niños ""Elvia Ma. Perez""",19.864476,-90.4971
+escuela,"ESCUELA PRIMARIA URBANA FEDERAL ""SEPTIMIO PÉREZ PALACIOS"" T.M.",19.864902,-90.497327
+escuela,Escuela Ko'oten Kaambal,20.660516,-87.052118
+escuela,"Escuela Secundaria Tecnica No 29 ""José González Zapata""",20.683069,-87.056534
+escuela,"Primaria ""Enrique F. Canabal""",19.76957,-90.49483
+escuela,Instituto Tecnológico de Chiná,19.770804,-90.50307
+escuela,Primaria Ignacio Zaragoza,19.83658,-90.550062
+escuela,Instituto Tecnologico de Lerma,19.791759,-90.622429
 escuela,,20.994133,-89.6945
 escuela,,20.933439,-89.566928
+escuela,,18.976824,-91.172795
 clinica,Clínica del Seguro Popular,21.029318,-89.708127
+escuela,Escuela Primaria Fidencio Pot,19.861248,-90.483727
 escuela,CBTa 13 Xmatkuil,20.858825,-89.622349
 escuela,Jardin de Niños  Estado de Yucatan,20.898839,-89.650635
 escuela,Escuela Secundaria Tecnica No. 56,20.991764,-89.575364
 clinica,Modulo Medico Emiliano Zapata Ote.,20.983303,-89.5812
+clinica,Dispensario Medico “José López Lira”,20.857043,-86.901065
+escuela,Secundaria Adolfo Cisneros Camara,20.654132,-88.244344
+escuela,Escuela Primaria Ignacio Allende,20.649919,-88.244537
+escuela,Preescolar 20 de noviembre,20.649356,-88.243991
+escuela,Escuela Preescolar Rosario Castellanos,21.012892,-88.305396
+escuela,Escuela Primaria Manuela Olivares,21.010197,-88.315518
+escuela,Escuela Secundaria Dr. Fabián Vallado Escalante,21.024917,-88.30647
 escuela,"Prepa3, UADY Unidad Académica Bachillerato con Interacción Comunitaria",20.897914,-89.655625
+clinica,Hospital comunitario Nunkiní,20.401034,-90.149338
 clinica,Hospital Regional de Alta Especialidad de Yucatán,21.0204,-89.582396
+clinica,Consultorio Médico Dr. Mario A. Pérez Quintal,18.512676,-88.318563
 escuela,Primaria de Chablekal,21.097673,-89.573987
+escuela,Universidad Uninova,18.548145,-88.296112
+escuela,Bachilleres No. 2,18.524484,-88.296286
+escuela,Instituto de Capacitación para el Trabajo,18.532524,-88.298419
+escuela,Escuela Secundaria Técnica Número 27,18.533688,-88.298048
+clinica,,20.758673,-89.368991
+escuela,Preescolar,20.759482,-89.370459
+escuela,Florinda Batista,19.847511,-90.533661
+escuela,,20.357599,-88.140768
+clinica,Centro de Salud Dzibalchén,19.459423,-89.731837
+escuela,Telesecundaria No.95 El Machetazo,18.018847,-91.197521
+clinica,Unidad Dental,18.018416,-91.125239
+escuela,Instituto Tecnológico Superior de Escárcega,18.59811,-90.763162
+escuela,ITESCHAM,18.944227,-90.724516
+escuela,ICATCAM,19.459853,-89.730026
 clinica,Centro Médico de Las Américas,20.984362,-89.615887
+escuela,Universidad Politécnica de Quintana Roo,21.181002,-86.906577
 escuela,Colegio humanista Alfred Nobel,21.070166,-89.663556
+escuela,,19.457002,-89.733228
+escuela,Andrés Henestrosa,20.656301,-87.070215
+escuela,Jardín de Niños Mar Caribe,20.652896,-87.071421
+clinica,Clínica Carranza,18.507697,-88.305852
+escuela,Edmundo Villalba Rodríguez,20.66453,-87.073331
+escuela,Escuela Primaria Federal Rafael Chazaro Perez,20.716296,-88.26227
+escuela,Escuela Telesecundaria José María Iturralde Traconis,20.720039,-88.264146
+escuela,,20.715732,-88.263313
 escuela,Remigio Aguilar Sosa,21.023777,-89.646605
 escuela,Secundaria Benito Juárez García,21.287602,-89.631397
 escuela,Mundo Infantil,21.016499,-89.646946
 escuela,"Campus de Ciencias Sociales, Económico Administrativas y Humanidades UADY",21.023599,-89.55669
+escuela,,20.660901,-87.072694
 escuela,Universidad del Valle de México Campus Merida,21.053203,-89.632834
+escuela,Escuela Secundaria General No 17,18.660807,-91.831859
+escuela,,21.162717,-86.837018
+escuela,escuela normal rural justo sierra mendez,20.167617,-90.143337
+escuela,COBACAM Plantel 01 Hecelchakán,20.184558,-90.138772
 escuela,Fernando Montes de Oca,20.877224,-89.753878
+escuela,Escuela Agustín Melgar,19.744381,-88.71015
+escuela,Escuela Primaria Amado Nervo,21.165473,-90.032928
+clinica,Centro de Salud Sisal,21.163339,-90.042566
+escuela,TBCEY Sisal (Telebachillerato Comunitario de Sisal),21.16331,-90.039013
+escuela,Secundaria Estatal N° 97,21.163108,-90.043841
+escuela,Jardín de niños Juana Figueroa,21.165721,-90.03296
+escuela,Universidad Tecnológica de Chetumal,18.501142,-88.346617
+escuela,San Estevan R. C. School,18.149785,-88.511283
+escuela,,19.851265,-90.530582
+escuela,BI Popolá (Bachillerato Intercultural 001 Popolá),20.727059,-88.235811
+escuela,Colegio de Bachilleres Plantel Ticul,20.382564,-89.529642
+escuela,Indigena Ixchel,20.381029,-89.53324
+escuela,,20.501932,-86.945242
+escuela,,20.495786,-86.948521
+escuela,Universidad UQROO,20.48844,-86.940894
 escuela,Colegio de Bachilleres de Yucatán Plantel Kanasín,20.936596,-89.572829
 escuela,,20.927434,-89.562157
+escuela,Universidad Poilitécnica de Bacalar,18.701849,-88.40015
 escuela,Primaria Carlos Carillo Vega,20.99683,-89.709451
 escuela,,20.922172,-89.578154
 escuela,,20.937081,-89.562079
 clinica,,20.932638,-89.552764
 escuela,,20.935628,-89.573092
+escuela,COBACAM Plantel 06 Mamantel,18.52406,-91.088273
+escuela,Escuela Emiliano Zapata,18.523614,-91.089242
+escuela,,18.522604,-91.086855
+escuela,Escuela Secundaria Técnica No. 30,18.531485,-91.083623
+clinica,Centro de Atención temporal Covid-19 Valladolid,20.709383,-88.189062
+clinica,Centro de Salud,21.427799,-87.338609
+escuela,,17.952016,-91.525401
+escuela,,17.893191,-91.479317
+escuela,EMSaD Chiquilá,21.420868,-87.336823
+clinica,Centro de Salud Cibalito,17.88584,-89.284627
+escuela,"Escuela Secundaria General ""Luis Alvaréz""Barret""",20.489317,-86.955358
+escuela,,21.157218,-86.877993
+escuela,,20.667465,-87.057967
+escuela,,20.668157,-87.056752
+escuela,St. Viator Vocational High School,18.305388,-88.32929
+escuela,Esc. Primaria Pilar E. Flores Acuña,19.858439,-90.489814
 escuela,Escuela Primaria Luz Y Verdad,21.065752,-89.5703
+escuela,Colegio Cumbres,19.789223,-90.616145
+clinica,,19.787604,-90.619259
+escuela,,19.801167,-90.505712
 escuela,Aureliano Pinto Ramirez,21.042343,-89.648539
 escuela,,20.897012,-89.665026
 escuela,,20.89698,-89.665988
+clinica,Hospital Americano,21.15213,-86.823592
+escuela,,18.535067,-88.283637
+clinica,Centro de Salud SSA,20.035428,-88.538042
+clinica,Centro de Salud Gavilanes,19.490185,-88.754211
+escuela,Universidad Modelo Chetumal,18.515382,-88.378946
+escuela,Instituto Tecnológico de la Zona Maya,18.518082,-88.489047
+escuela,Escuela Primaria Héctor Pérez Martínez,19.57942,-89.602258
+clinica,Centro de Salud Vicente Guerrero,19.580806,-89.600857
+escuela,Centro Preescolar Konchén,19.593403,-89.851553
+escuela,Escuela Primaria Lic. Pablo García,19.594251,-89.851347
+escuela,Esc. Primaria Benito Juárez,19.651189,-89.871677
+clinica,Centro de Salud Xcupil Cacab,19.666499,-89.860011
+escuela,Esc. Primaria Francisco I. Madero,19.423118,-89.807465
+clinica,Sarteneja Health Center,18.353407,-88.147771
+clinica,Centro de Salud Kikab,19.29006,-90.208955
+clinica,Centro de Salud Melchor Ocampo,19.373295,-90.226358
+escuela,COBACAM Plantel 18 Xbacab,18.948034,-90.72156
+clinica,Hospital Rural Prospera de Mamantel,18.531914,-91.08557
 escuela,CONALEP Mérida I,20.970859,-89.588269
+escuela,COBACAM-EMSaD Plantel 09 El Aguacatal,18.215862,-91.505526
+escuela,CECyTEC Plantel Palizada,18.255884,-92.096718
+escuela,Secundaria General No. 5,18.254683,-92.097461
+clinica,Unidad Médica Familiar,18.25536,-92.100216
+escuela,Universidad Tecnologica de Campeche (UTCAM),18.620276,-92.225443
+escuela,COBACAM Plantel 04 Seybaplaya,19.626623,-90.684603
+clinica,Centro de Salud,19.582106,-90.316156
+escuela,Telesecundaria No.48 Tixmucuy,19.584522,-90.317553
+clinica,Centro de Salud IMSS,19.657169,-90.42123
+clinica,Casa de Salud,19.608034,-90.491288
+escuela,"Escuela Primaria ""Emilio Carranza""",19.629458,-90.628441
+escuela,Telesecundaria No.57 Xkeulil,19.62782,-90.630816
+clinica,Casa de Salud IMSS,19.742911,-90.175744
+clinica,Centro de Salud Castamay,19.83795,-90.430528
+escuela,CBTa 15,19.815328,-90.380892
+clinica,Centro de Salud Nilchi,19.845744,-90.271469
+escuela,Escuela Primaria Mercedes Vasto Lara,19.965517,-90.225521
+clinica,Centro de Salud Tinún,19.965332,-90.225297
+escuela,Escuela Primaria Rural Emiliano Zapata,19.824898,-90.153846
+clinica,Casa de Salud,19.796829,-90.240475
+escuela,Preescolar Indígena Zazil Ha,19.727191,-90.077748
+clinica,Casa de Salud,19.699195,-89.991236
+escuela,Escuela Primaria Justo Sierra,19.732025,-89.965808
 clinica,Star Médica,21.016017,-89.584729
+clinica,Dr Fabro's Medical Clinic,18.352128,-88.142766
 escuela,Universidad Autónoma de Yucatán,20.96956,-89.623011
+clinica,Hospital Pemex,18.645153,-91.819645
+escuela,Escuela Primaria Emiliano Zapata,20.75716,-88.930553
 escuela,Roger's Hall,21.004621,-89.616894
+clinica,Hospital General,18.516656,-88.303666
+clinica,Cruz Roja,20.677694,-88.201484
 clinica,Centro de salud de ucu,21.033181,-89.740102
 escuela,Elmer Orlando Gorocica Lara,21.033825,-89.752127
+escuela,Escuela Primaria Juan Manuel Vargas,20.550942,-89.855844
+clinica,Unidad Médica Rural IMSS Kopomá,20.647411,-89.899316
 escuela,Escuela Primaria José C. Peniche Fajardo,21.016664,-89.705388
+escuela,Escuela Primaria Francisco I. Madero,21.016252,-89.874752
+escuela,Escuela Serapio Rendón,21.016919,-89.87746
+clinica,Unidad Médica Familiar IMSS 19,21.020979,-89.889225
+escuela,CECyTEY,21.017365,-89.866621
+escuela,Escuela Secundaria No. 17 Emiliano Zapata,21.027097,-89.854497
+clinica,Centro de Salud Hunucmá,21.02478,-89.859739
+escuela,Preescolar Manuel Ávila Camacho,20.960933,-89.93386
+escuela,Escuela Primaria Gabino de J. Vázquez,20.962983,-89.934426
+clinica,Centro de Salud IMSS,20.967217,-89.9305
+escuela,Escuela Primaria Luis Donaldo Colosio,20.966674,-89.932492
+escuela,Escuela Primaria Rafael Chazaro Pérez,20.917728,-89.947185
+escuela,Jardín de Niños Rafael Ramírez,20.91782,-89.946525
+clinica,Clínica General IMSS Kinchil,20.917525,-89.946572
+clinica,Hospital General,20.644655,-87.095264
+escuela,Universidad Anáhuac Cancun,21.061374,-86.844284
+escuela,Instituto Césare,21.113114,-86.836436
+escuela,Universidad Salle Cancun,21.053999,-86.845772
+escuela,Primaria David Alfaro Siqueiros,20.854609,-86.900226
+escuela,Escuela Primaria General Adolfo López Mateos,20.849891,-86.874803
+escuela,Colegio San Gabriel,20.620415,-87.079798
+escuela,Colegio de Bachilleres,20.63046,-87.077443
+escuela,La Salle Instituto Playa del Carmen,20.630973,-87.076456
+escuela,Escuela Primaria Niños Héroes,20.622946,-87.077003
+clinica,,20.623524,-87.077446
+escuela,Universidad Tecnológica de Cancún,21.048453,-86.846751
+escuela,Yits'atil,20.633765,-87.071876
+escuela,"Escuela Secundaria General Número 10 ""Ignacio Zaragoza""",20.62985,-87.07324
+clinica,Centro de Salud,20.834986,-89.975709
 escuela,Carlos Castillo Peraza,21.034652,-89.651905
 escuela,Manuel Crescencio Rejón y Alcalá,21.043041,-89.644962
 escuela,Rita Cetina Gutierrez,21.033953,-89.651393
@@ -281,59 +1799,404 @@ escuela,Escuela Secundaria José Andres Antuña Sánchez,21.029579,-89.643706
 escuela,Tecnologico Poniente,21.012768,-89.666764
 escuela,Plantel Azteca Merida No. 2,21.011318,-89.65949
 clinica,ISSSTE,21.0122,-89.657095
+clinica,Amerimed Hospital,21.144765,-86.822423
 escuela,Campus de Ciencias Exactas e Ingenierías,21.048565,-89.643006
 escuela,Escuela Secundaria Raquel Dzib Cicero,20.890894,-89.738102
+escuela,Belize Adventist College,18.36413,-88.438752
+escuela,Corozal Community College,18.393627,-88.404681
+escuela,Sarteneja Baptist High School,18.355036,-88.140647
+escuela,Buena Vista R.C. Primary School,18.234407,-88.525417
+escuela,Calcutta Government Primary School,18.363153,-88.432104
+escuela,Calcutta SDA Primary School,18.363007,-88.438565
+escuela,Caledonia R.C. Primary School,18.229498,-88.473946
+escuela,Chan Chen Government Primary School,18.440317,-88.427909
+escuela,Christiline Gill SDA Primary School,18.39604,-88.392482
+escuela,Chunox R.C. School,18.293423,-88.358738
+escuela,Chunox SDA Primary School,18.293122,-88.354748
+escuela,Concepcion R.C. Primary School,18.324085,-88.466801
+escuela,Concepcion Presbyterian Primary School,18.322139,-88.466669
+escuela,Copper Bank R.C. Primary School,18.319833,-88.356427
+escuela,Corozal Nazarene Primary School,18.390179,-88.389177
+escuela,Cristo Rey R.C. Primary School,18.348216,-88.496313
+escuela,Fire Burn R.C. Primary School,18.208391,-88.20045
+clinica,San Narciso Community Clinic,18.309418,-88.51154
+escuela,Libertad Methodist Primary School,18.305268,-88.455701
+escuela,Libertad SDA Primary School,18.305046,-88.454677
+escuela,Libertad R.C. Primary School,18.305652,-88.454803
+escuela,Louisville R.C. Primary School,18.320061,-88.509537
+escuela,Our Lady of Guadalupe R.C. School,18.402453,-88.383787
+escuela,Paraiso Government Primary School,18.409748,-88.394978
+escuela,Patchakan R.C. Primary School,18.401721,-88.472841
+escuela,Presbyterian Day Primary School,18.349805,-88.496385
+escuela,Progresso R.C. Primary School,18.236593,-88.409282
+escuela,Progresso Zills SDA Primary School,18.235733,-88.404862
+escuela,Ranchito Government School,18.379851,-88.412386
+escuela,San Antonio Government Primary School,18.40246,-88.399394
+escuela,San Narciso R.C. Primary School,18.301848,-88.524398
+escuela,San Pedro Government School,18.338735,-88.494104
+escuela,San Victor R.C. Primary School,18.260822,-88.575902
+escuela,Santa Clara SDA Primary School,18.295113,-88.509376
+escuela,Santa Clara - San Roman R.C. School,18.296609,-88.508604
+escuela,Sarteneja La Inmaculada R.C. School,18.3545,-88.137999
+escuela,St. Paul's Anglican Primary School,18.388806,-88.388933
+escuela,Xaibe R.C. Primary School,18.387484,-88.430926
+escuela,ITVET,18.405628,-88.403242
+escuela,Muffles College High School,18.087096,-88.562634
+escuela,CECyTE Chetumal,18.521165,-88.312154
+escuela,Centro de Atención Multiple Anne Sullivan,18.522236,-88.314022
+clinica,Casa de Salud de Santa Rita,20.861983,-88.146387
+escuela,Escuela Primaria Rural Federal Estado de Campeche,20.862436,-88.146782
+escuela,Colegio Inglés Campus Tulum,20.212596,-87.454615
+escuela,Escuela Preescolar Sac be,20.212319,-87.455269
+escuela,,18.226227,-88.577898
 escuela,"Escuela Nacional de Estudios Superiores Unidad Mérida, UNAM",20.988141,-89.73496
+escuela,Escuela Primaria Ford 198,20.20805,-87.457419
+escuela,INSTITUTO VITTORIO MONTEVERDI,20.20936,-87.462816
+escuela,JARDIN DE NIÑOS ESTADO DE QUINTANA ROO,20.208957,-87.464966
+escuela,Telesecundaria Erick Paolo Martíne,20.209623,-87.465354
+escuela,Instituto de Capacitación para el Trabajo del Estado de Quintana Roo,20.213995,-87.464391
+escuela,Escuela Secundaria General No. 15 Zamna,20.21465,-87.463208
+escuela,Escuela Primaria Octaviano Solís Aguirre,20.213585,-87.463136
+escuela,Jardín de Niños Tulum,20.213738,-87.462674
+escuela,Instituto Estatal para la Educación de Jóvenes y Adultos,20.214773,-87.464752
+escuela,"Escuela Primaria ""Gregorio Peréz Cauich""",20.217194,-87.471711
+escuela,"Centro de Estudios Trilingue ""In Najil Xook Tulum""",20.205203,-87.483886
+clinica,Centro de Salud Tulum,20.208902,-87.465362
+clinica,CONSULTORIOS MEDICOS LA LUZ,20.216084,-87.460821
+clinica,Centro Médico Maranatha,20.215669,-87.465161
+clinica,Clínica Muuchmuukiil Tulum A.C,20.210992,-87.466949
+escuela,Secundaria Carlos Monsivais,20.48705,-86.925689
+escuela,Primaria Tulum,20.212291,-87.48365
+escuela,Telesecundaria Eleuterio Llanes Pasos,20.346851,-87.353779
+escuela,Jardín de niños Chetumal,20.347559,-87.353486
+escuela,Escuela Primaria Matilde Montoya,20.346266,-87.354019
+escuela,Centro de Educación Inicial Indígena Wenceslao Yeh Maldonado,20.400094,-87.322505
+escuela,Telesecundaria José Vasconcelos,20.401951,-87.323255
+escuela,Jardín de niños Malintzin,20.402119,-87.323703
+escuela,Preescolar Otoch Paal Montessori,20.402496,-87.32348
+clinica,Farmacia y Consultorio Medical,20.401315,-87.323401
+clinica,Medico General,20.40152,-87.322948
+escuela,Escuela Primaria Ignacio Ramírez,19.801638,-87.47784
+escuela,"Jardín de niños ""Los Arrecifes""",19.801294,-87.478309
+escuela,Telesecundaria Eliezer Echeverria Gamboa,19.797645,-87.476366
+escuela,Escuela Primaria Rural Federal Juana de Asbaje,20.49615,-87.736172
+escuela,Colegio de Bachilleres EMSaD Cobá,20.496892,-87.737379
+escuela,Telesecundaria Pascual Coral Heredia,20.496108,-87.737593
+escuela,Escuela Primaria federal 21 de marzo,20.489075,-87.737625
+escuela,Jardín Preescolar Doroteo arango,20.488295,-87.738216
+clinica,Animallia,20.217203,-87.469787
+escuela,Camp 30 School,18.221269,-88.35337
+escuela,Linda Vista School,17.897494,-88.900104
+clinica,,21.134238,-88.15068
+clinica,,21.134802,-88.153788
+clinica,,21.145571,-88.145321
+clinica,IMSS Hospital General de Sub Zona con Medicina Familiar No. 5,21.145584,-88.145383
+clinica,,21.154528,-88.14516
+clinica,Cruz Roja,21.154639,-88.14551
+clinica,,21.133428,-88.150273
+clinica,Grupo Médico San Luis,21.133381,-88.150278
+escuela,Primaria Manuel Rodriguez Arcos,19.897678,-88.81014
+escuela,Jardin de niños Federico Froebel,19.898108,-88.807415
+escuela,Kinder,19.899412,-88.815002
+escuela,Escuela Telesecundaria Jose Vasconcelos,20.937694,-88.011385
+clinica,,20.759131,-86.964749
+escuela,SECUNDARIA MIGUEL ANGEL HERCILA AVILEZ,20.742517,-89.325224
+escuela,,20.742326,-89.316824
+escuela,Ambergris Caye Elementary School,17.906064,-87.977222
+escuela,La Isla Bonita Elementary School,17.924349,-87.960429
+escuela,Camp 24 School,18.207823,-88.402612
+escuela,New Hope High School,18.083426,-88.575923
+escuela,San Pablo Roman Catholic School,18.206124,-88.567368
+escuela,,18.195604,-88.60322
+escuela,Primaria Joaquin Roche Arce,21.608529,-87.989969
+escuela,St. Michael R. C. School,17.873289,-88.772642
+escuela,Telesecundaria Eduardo Urzaiz Rodriguez,20.647005,-88.143133
+escuela,Telesecundaria Juan Rivero Gutierrez,21.409748,-87.705496
+escuela,Telesecundaria Artemio Alpizar Ruz,21.040199,-87.676264
+escuela,Telesecundaria Miguel Hidalgo Y Costilla,21.513509,-87.682865
+escuela,Telesecundaria Emilian Zapata,21.239164,-87.933103
+escuela,Telesecundaria Jose María Morelos y Pavón,20.994024,-87.792558
+escuela,Jardín de Niños Juan Cupul,20.824698,-88.318279
+escuela,"Telesecundaria No. 176 ""Cultura Maya""",20.825389,-88.318244
+escuela,Telesecundaria Felipe Alcocer Castillo,20.447302,-88.563205
+escuela,Primaria Índigena Felipe Alcocer Castillo,20.44669,-88.564811
+escuela,Telesecundaria Josefa Ortiz De Dominguez,20.516055,-88.582436
+escuela,Telesecundaria Luis Gonzaga Urbina,20.517723,-88.496234
+escuela,Telesecundaria Kukulcan,20.473989,-88.450515
+escuela,Centro de Capacitación para el Trabajo Industrial Número 141,18.525099,-88.316787
+escuela,Telesecundaria Simon Bolivar,20.671621,-88.008095
+escuela,Telesecundaria Graciano Ricalde Gamboa,20.821496,-87.927122
+escuela,"Telesecundaria ""Marcelina Silva de Arceo""",20.926558,-87.72984
+escuela,Telesecundaria Juan Pío Pérez Vermont,20.497283,-87.867708
+clinica,IMSS Bienestar 43,20.417921,-88.02936
+escuela,Escuela Telesecundaria Julio Rendón Alcocer,20.891442,-87.843451
+escuela,Telesecundaria Jaime Torres Bodet,20.853821,-87.869248
+escuela,Telesecundaria Rita Cetina Gutiérrez,20.790048,-87.748872
+escuela,Telesecundaria Agustin Vadillo Cicero,20.569377,-87.96019
+escuela,Telesecundaria Juan Ruiz De Alarcon,20.770409,-87.963658
+escuela,"Escuela primaria bilingüe ""Atilano Albertos""",20.315975,-88.430569
+escuela,Escuela Telesecundaria Manuel Acuña,20.413121,-88.0324
+escuela,Primaria Niños Héroes,20.412964,-88.031268
+escuela,Primaria Niños Héroes,20.413196,-88.031452
+escuela,Escuela Telesecundaria Número126,20.09343,-88.851758
+escuela,Telesecundaria Manuel Antonio Ay,20.155078,-88.818365
+escuela,Telesecundaria Ricardo Garibay,19.987765,-88.885422
+escuela,Primaria Lázaro Cárdenas del Río,20.108556,-88.76233
+escuela,Telesecundaria Vicente Suárez,19.870801,-89.037806
+escuela,Secundaria Técnica Número 64,19.954207,-88.943457
+escuela,TBCEY Hunukú (Telebachillerato Comunitario de Hunukú),20.847983,-88.086877
+escuela,Telesecundaria Frida Kahlo,20.866206,-88.148482
+escuela,Telesecundaria Alfredo Barrera Marin,20.975346,-88.117691
+escuela,Telesecundaria Tomás Aznar Barbachano,21.055063,-88.080133
+escuela,Telesecundaria 187 Matilde Montoya,20.697587,-88.179745
+escuela,Telesecundaria Gonzalo Guerrero,21.410889,-88.503459
+escuela,Telesecundaria José González Rosado,21.384669,-88.146227
+escuela,Telesecundaria Prudencio Patrón Peniche,21.088228,-88.269366
+escuela,"Secundaria Estatal ""Mercedes Peniche López""",20.932486,-88.298345
+escuela,Telesecundaria Nicolas Bravo,21.116008,-88.471834
+escuela,Telesecundaria Nueva Creación Num. 181,20.914495,-88.417388
+escuela,Escuela Secundaria Estatal Ismael Rodriguez Aragon,20.642037,-88.296401
+escuela,Primaria Valentín Gómez Farías,20.566324,-88.431446
+clinica,Centro de Salud de Chichimilá,20.631291,-88.211817
+escuela,Telesecundaria Justo Sierra O Reilly,20.501646,-88.920111
+escuela,Telebachillera Comunitario De Libre Unión,20.698794,-88.811734
+escuela,"Telesecundaria Jacinto Canek,",20.442503,-88.834436
+escuela,TBCEY Tiholop (Telebachillerato Comunitario de Tiholop),20.321646,-88.688096
+escuela,Telesecundaria José Clemente Orozco,20.442501,-88.767046
+escuela,Telesecundaria Ricardo Flores Magón,20.513229,-88.70851
+escuela,TBCEY Tahmek (Telebachillerato Comunitario de Tahmek),20.870674,-89.250926
+escuela,Telesecundaria Ramon G. Bonfil,20.744585,-89.727078
 escuela,Telesecundaria Los Mayas,20.824324,-89.745158
 escuela,Telesecundaria Alfonso Villa Rojas,20.843818,-89.711604
+escuela,Telesecundaria Francisco Javier Mina,20.876346,-89.862867
 escuela,Telesecundaria Ramón López Velarde,20.818974,-89.8075
 escuela,Telesecundaria Niños Heróes,20.873312,-89.80697
 escuela,Telesecundaria Juan Escutia,20.945315,-89.764359
 escuela,Telesecundaria Tierra y Libertad,20.899474,-89.793096
+escuela,Telesecundaria José González Bocanegra,20.844962,-89.831327
 escuela,Escuela Secundaria Técnica No. 40,20.815027,-89.634424
+escuela,Centro de Enseñanza Siglo XXI A.C,20.680576,-88.203976
 escuela,Secundaria Rita Cetina Gutierrez #86,21.09996,-89.574793
 escuela,Preescolar Manuel Crescencio Rejón,21.099229,-89.574996
+escuela,Telesecundaria Antonio Mediz Bolio,20.752189,-89.653065
 escuela,Telesecundaria Andrés Quintana Roo,21.122891,-89.724727
 escuela,Telsecundaria Juan Alvárez,21.124734,-89.620028
 escuela,Telesecundaria Juan Miguel Castro,21.207574,-89.66382
 escuela,Telesecundaria Guadalupe Victoria,21.25496,-89.806332
 escuela,Telesecundaria Netzahulacoyotl,21.162601,-89.656174
+escuela,Telesecundaria José Peón Contreras,20.299374,-89.190122
+escuela,Telesecundaria José Díaz Bolio,20.21115,-89.198004
+escuela,Telesecundaria Mariano Escobedo,20.327541,-89.136781
+escuela,Telesecundaria Antonio Canto López,19.996134,-89.30739
+escuela,,20.194532,-89.340888
+escuela,Telesecundaria Eligio María Ancona Y Castillo,19.80711,-89.500777
+escuela,Escuela Secundaria Técnica 68,20.287706,-89.291376
+escuela,TBCEY Benito Juárez (Telebachillerato Comunitario de Benito Juárez),19.917067,-89.499676
+escuela,Telesecundaria Francisco Marquez,19.921879,-89.498117
+escuela,Telesecundaria Chichen Itza,21.195242,-89.384857
+escuela,Telesecundaria Rafael Rodriguez Castañeda,21.110437,-89.24619
+escuela,Telesecundaria Luis Rosado Vega,21.135724,-89.19639
+escuela,Telesecundaria Salvador Díaz Mirón,21.088196,-89.204424
+escuela,Telesecundaria José de La Luz Mena y Alcocer,21.052088,-89.229754
+escuela,Telesecundaria Juan Cano Y Cano,21.355706,-89.128148
+escuela,Telesecundaria Octavio Paz,21.228207,-89.114682
+escuela,Telesecundaria Eligio Ancona Rosado,20.68794,-89.596958
+escuela,"Escuela primaria ""Héroes de Chapultepec""",20.571395,-90.12642
+escuela,Telesecundaria Manuel Crecencio Rejón,20.441044,-90.100891
+escuela,Telesecundaria Rodolfo Menendez de la Peña,20.595876,-90.213874
+escuela,Telesecundaria Escudo Nacional,20.543381,-90.166022
+escuela,Telesecundaria Benémerito De Las Américas,20.483809,-90.16535
+escuela,Secundaria Técnica Número 49,20.759678,-88.940424
+escuela,TBCEY Yaxkukul (Telebachillerato Comunitario de Yaxkukul),21.055113,-89.42144
+escuela,TBCEY Texán de Palomeque (Telebachillerato Comunitario de Texán de Palomeque),20.935134,-89.831589
+escuela,Telesecundaria Leyes de Reforma,20.934888,-89.831562
+escuela,TBCEY Mayapán (Telebachillerato Comunitario de Mayapán),20.466487,-89.208526
+escuela,Escuela Primaria Orencio Itzá,20.465897,-89.208644
+escuela,TBCEY Samahil (Telebachillerato Comunitario de Samahil),20.883463,-89.88926
+escuela,TBCEY Tekal de Venegas (Telebachillerato Comunitario de Tekal de Venegas),21.007685,-88.950386
+escuela,Telesecundaria Joaquín Ancona Albertos,20.832454,-89.191117
+escuela,Telesecundaria Víctor Manuel  Cervera Pacheco,20.311079,-89.028835
+escuela,Telesecundaria Beatriz Peniche Barrera,20.2925,-89.08615
+escuela,Telesecundaria Hermenegildo Galeana,21.000093,-89.340424
+escuela,TBCEY Ekmul (Telebachillerato Comunitario de Ekmul),20.964998,-89.349652
 escuela,TBCEY Timucuy (Telebachillerato Comunitario de Timucuy),20.818356,-89.51469
 escuela,Telesecundaria Jaime Nuno,20.936715,-89.519782
+escuela,Escuela Primaria Bilingüe Doroteo Arango,20.384639,-89.393158
+escuela,TBCEY Maní (Telebachillerato Comunitario de Maní),20.38649,-89.381468
+escuela,Escuela Primaria Otilia López,21.161661,-88.14397
+escuela,,18.355273,-88.14168
+escuela,Lázaro Cárdenas del Río;Manuel Mendoza y Mendoza,20.732165,-88.236996
+escuela,,18.02765,-88.686992
+escuela,Escuela Primaria,21.428558,-87.337034
+escuela,Jardín de Niños María Enriqueta Camarillo,19.817878,-90.539852
+escuela,Escuela Secundaria General #8 María Lavalle Urbina,19.824298,-90.548011
 clinica,Clínica de Mérida,20.986399,-89.638341
 clinica,Hospital Militar,20.970527,-89.643359
 clinica,,20.986408,-89.638354
 clinica,Hospital General O'Horan,20.974848,-89.641558
+escuela,"Programa Estatal a Distancia ""Unidad Chunhuhub""",19.565028,-88.592123
 clinica,Centro de Especialidades Médicas del Sureste,20.985319,-89.620324
 escuela,Colegio Educrea Campus Poniente,21.000688,-89.683743
 escuela,Universidad Humanitas Campus Mérida,21.005531,-89.692288
+escuela,Escuela Primaria Fernando Figueroa Guardia,18.515816,-88.336077
+escuela,ESCUELA PRIMARIA RUFO FIGUEROA,18.514086,-88.30941
+escuela,Escuela Primaria Forjadores de Quintana Roo,18.513801,-88.332208
+escuela,Jardín de Niños Arcoiris,18.513821,-88.331734
+escuela,ESC. PRIM. VICENTE GUERRERO,18.702135,-88.856756
+escuela,ESC. PRIM. OCTAVIO PAZ,18.533697,-88.291556
 escuela,CRUPY - SCRU - Universidad Autónoma Chapingo,21.060904,-89.600217
 escuela,Universidad de las Artes de Yucatán,20.970486,-89.613606
+escuela,ESC. TELESEC. JOSÉ MA. MORELOS Y PAVÓN,18.193328,-88.981975
+escuela,Escuela Primaria Centenario de la Revolución Mexicana,18.543759,-88.301424
 clinica,IMSS U.M.F. 61 Los Héroes,20.990348,-89.538993
+escuela,Escuela Primaria Plan de Ayala,19.845207,-88.134544
+escuela,Escuela Primaria Benito Juárez,18.505548,-88.518783
+escuela,Escuela Telesecundaria Wilberth Antonio Cabrera,18.759421,-88.858074
+escuela,Universidad Tecmilenio,21.132096,-86.8262
+escuela,Universidad Pedagógica Nacional Unidad 231,18.513907,-88.322614
 clinica,"Unidad Médica Familiar #61 ""Los Héroes"" IMSS",20.990277,-89.538986
+escuela,Escuela Telesecundaria Ruffo Figueroa,18.420095,-88.531248
+escuela,Colegio de Bachilleres Plantel Carlos A. Madrazo,18.505216,-88.530406
+escuela,Escuela Primaria Ignacio Herrera López,18.51293,-88.29934
+escuela,Escuela Primaria Patria,18.500738,-88.305148
+escuela,Escuela Preescolar Víctor Manuel Cervera Pacheco,21.1567,-88.164946
+escuela,Escuela Miguel Barrera Palmero,21.155646,-88.151346
+escuela,,17.896204,-88.87826
+escuela,"Jardín de Niños ""Aquiles Serdán""",20.862191,-86.905766
+escuela,"Escuela Secundadía ""Mario Molina""",20.864872,-86.902305
+escuela,,20.864733,-86.902148
+escuela,Jardín de Niños Tereza de Jesús Magaña Herrera,20.866714,-86.900669
+escuela,Centro Educativo Alexander Von Humbol,20.860737,-86.908459
+escuela,"Unidad Académica de Sistemas Arrecifales, UNAM",20.868225,-86.868006
+escuela,Escuela Primaria Mariano Azuela,18.527441,-88.321335
+escuela,Centro de Bachillerato Tecnológico Industrial y de Servicios No. 253,18.526181,-88.305582
+escuela,Escuela Primaria Konhunlich,18.529964,-88.299713
+escuela,Escuela Primaria Francisco Primo de Verdad,18.533587,-88.302314
+escuela,Escuela Primaria Luis Donaldo Colosio,18.529299,-88.291172
+escuela,Escuela Primaria Francisco I. Madero,18.506598,-88.301291
+escuela,Escuela Secundaria Tecnica No. 2 Justo Sierra Méndez,18.50656,-88.316149
+escuela,Escuela Primaria Nicolás Bravo,18.494018,-88.395472
 escuela,Escuela Preescolar Nicolas Bravo,20.96948,-89.630145
+escuela,Escuela Rivera Maya,20.685847,-87.056192
+escuela,Escuela Primaria Tiburcio Mena,20.88182,-87.523923
+escuela,Esc. Prim. Leona Vicario,21.169273,-86.849493
+escuela,Colegio de Bachilleres 3,21.089485,-86.857535
+escuela,ESC.PRIMARIA CARLOS LUGO LOPEZ,19.749196,-88.716013
+escuela,Jardin de niños Miguel de Cervantes Saavedra,19.74917,-88.716854
+escuela,Esc. Sec. Tv. Rosario Sansores Sabido,21.10159,-86.944831
+escuela,Primaria Don Felipe Carillo Puerto,19.585016,-88.048323
+escuela,Secundaria Benito Juárez,21.147334,-86.895808
+escuela,Escuela Primaria Xcaret,20.669314,-87.10728
+escuela,Esc. Prim. Flores Magon,21.162999,-86.867002
+escuela,Jardín de Niños el Pipila,21.088532,-86.846791
+escuela,C.B.T.A. #186,21.128496,-87.482984
+escuela,,18.525966,-88.276305
+escuela,Centro de Estudios Tecnológicos del Mar 33,20.486442,-86.943483
+escuela,Escuela Primera Rafael Ramirez Castañeda,18.673609,-88.392957
+escuela,Cuna del mestizaje,21.115727,-86.91246
+escuela,Escuela Primaria Julio Sauri Espinosa,21.22545,-86.725852
+escuela,Escuela Secundaria Tec. Octavio Paz,20.481947,-86.952671
+escuela,Escuela Primaria Río Hondo,21.106519,-86.918288
+escuela,ESC. PRIM JOSE QUIAM CHAN,20.683795,-87.054884
+escuela,Escuela Primaria Cozumel,21.153562,-86.899222
+escuela,Primaria Constituyentes 1974,20.70623,-87.075427
+escuela,Jaime Sanibes Gutiérrez,21.076596,-87.000361
+escuela,Independencia,21.107594,-86.937305
+escuela,Escuela Primaria Pablo Latapí Sarre,21.14579,-86.913598
+escuela,Escuela Primaria Chetumal,21.185257,-86.861755
+escuela,Jardín de Niños Xochilt Angélica Palomino,21.158971,-86.91037
+escuela,Escuela Federal Andrés Quintana Roo,20.505974,-86.942416
+escuela,Conalep,20.49551,-86.953958
+escuela,Escuela Primaria Insurgentes,21.147838,-86.88885
+escuela,ESCUELA PRIMARIA OTILIO MONTAÑO,21.110424,-86.94602
+escuela,Escuela Primaria Tiburcio May Uh,19.574654,-88.044251
+escuela,"Primaria ""Mi Patria es Primero""",21.108154,-86.933898
+escuela,Escuela Primaria Carlos Fuentes Macías,21.170897,-86.909846
+escuela,Esc. Prim. Jose Vasconcelos,21.134998,-86.848238
+escuela,Escuela Primaria Luis Donaldo Colosio,20.516094,-87.231976
+escuela,ESC. PRIM. URB. FED. JAIME TORRES,20.680492,-87.046739
+escuela,Escuela Primaria Mario Chan Hoyos,20.635661,-87.099877
+escuela,Escuela Primaria Urbana José Gonzalo López Esquivel,20.632666,-87.101932
+escuela,Telesecundaria Ramon Bravo Prieto,20.850661,-86.904104
+escuela,"Escuela Secundaria Técnica 16 ""8 de Octubre""",21.164162,-86.850882
+escuela,Primaria Tenochtitlan,21.141883,-86.901177
+escuela,,19.748539,-88.706037
+escuela,Jardin de Niños  Alfredo V. Bonfil,21.088201,-86.854466
+escuela,Escuela Primaria Chichén Itzá,21.193918,-86.842379
+escuela,Conalep 297,20.685004,-87.058734
+escuela,Escuela Primaria Jose Mariano Abasolo,21.077148,-87.002088
+escuela,Primaria Moises Saenz,19.579893,-88.045549
+escuela,Escuela de Educación Especial C.A.M.,19.573727,-88.055445
+escuela,"Secundaria Tecnica 34 ""Ernesto Novelo y Novelo""",18.689235,-88.39312
+escuela,Centro de Estudios de Bachillerato Justo Sierra Méndez,18.687562,-88.386616
+escuela,Escuela Preescolar Comunitario,21.279288,-87.087594
+escuela,Lauro Aguirre Espinoza,21.094191,-86.946735
+escuela,Jardin de Niños Tumben K'in,21.200006,-86.853185
+escuela,Primaria Ek Balam,21.200634,-86.853524
+escuela,Escuela Eva Sámano de López Mateos,18.530714,-88.286746
+escuela,UPN Subsede 231 Felipe Carrillo Puerto,19.583229,-88.04026
+escuela,Escuela Primaria Sentimientos de la Nación,21.149008,-86.914538
+escuela,Escuela Secundaria Leona Vicario,19.581086,-88.050139
+escuela,ESCUELA PRIMARIA NIÑOS HEROES DE CHAPULTEPEC,21.141219,-86.907676
+escuela,Escuela Secundaria Vicente Guerrero,18.673769,-88.394034
+escuela,Escuela Secundaria Técnica José María Luis Mora,19.575756,-88.03812
+escuela,Jaime Sabines,21.182992,-86.881835
+escuela,Escuela Primaria Vicente Guerrero,19.756631,-88.707705
+escuela,Escuela Secundaria Tecnica No. 1 Benito Juárez Isla,21.23969,-86.738536
+escuela,"Jardín de Niños ""Laguna de Bacalar""",18.674821,-88.39511
+escuela,"Escuela Primaria Urbana Federal ""Julio Ruelas""",20.207292,-87.46587
+escuela,"Escuela Primaria ""Jose Francisco May""",20.428361,-87.653022
+escuela,"Escuela Primaria Indigena ""Cristobal Colon""",20.401369,-87.968047
+escuela,"Escuela Telesecundaria ""Ricardo Romero Cruz""",20.358062,-88.034285
+escuela,"Escuela Primaria Indigena ""Jose Maria Pino Suarez""",20.35834,-88.038176
+escuela,Telesecundaria,20.403211,-87.972334
 escuela,"Escuela Primaria ""Benjamin Carrillo Puerto""",20.976182,-89.609884
+escuela,,17.937839,-92.302191
+clinica,,17.937344,-92.303476
+escuela,Escuela primaria de tiempo completo Melchor Ocampo,21.187196,-86.808332
+escuela,Escuela Primaria Nachi Cocom,21.18265,-86.814726
+clinica,Centro de Salud Urbano No. 9,21.183222,-86.809664
+escuela,Mundo Maya,21.177695,-86.815764
+escuela,British International School,21.160869,-86.822522
+escuela,Instituto Benavente,21.159045,-86.82247
 escuela,Escuela Primaria Irene Duch Gary,20.949452,-89.694392
 escuela,Jardin de Niños Andres Quintana Roo,20.950096,-89.694486
 escuela,Escuela Secundaria Federal Número 11,20.951678,-89.689172
 escuela,Jardín de Niños Elvia Carrillo Puerto,20.953088,-89.689378
+escuela,Monteverde International School,21.133672,-86.825319
+escuela,CUAM Cancún,21.139769,-86.82261
+escuela,Centro Escolar Balám,21.140305,-86.822092
 clinica,,20.973629,-89.691554
 escuela,"Escuela Secundaria Técnica ""Victor Manuel Cervera Pacheco""",20.988279,-89.673687
 escuela,,20.984926,-89.664928
+escuela,Instituto Americano Leonardo Da Vinci,21.127538,-86.829244
+escuela,Colegio St. John's,21.124611,-86.830694
+escuela,Universidad de Oriente,21.086186,-86.840876
+escuela,Modern Academy Cancún,21.103846,-86.83773
 escuela,Instituto de Ciencias Humanas,20.98387,-89.608024
 clinica,Hospital Ignacio García Téllez (IMSS T1),20.978971,-89.603725
 escuela,,20.973246,-89.674796
 escuela,,20.971213,-89.673542
+escuela,,18.784942,-91.49662
+escuela,,18.792978,-91.491978
+escuela,,18.78349,-91.483452
+escuela,COBACAM-EMSaD Plantel 03 Isla Aguada,18.789529,-91.493965
 escuela,,20.953737,-89.682269
 escuela,,20.953767,-89.681746
 escuela,,20.97103,-89.667054
 escuela,Centro Educativo Renacimiento,21.025434,-89.595332
+escuela,,19.09322,-90.523379
 escuela,Escuela Primaria José Esteban Solís,20.966862,-89.644568
 escuela,Centro de Estudios Tecnológicos del Mar (CETMAR) 17 Yucalpeten,21.280921,-89.697586
+escuela,Escuela Santa Fe,19.762193,-89.899237
+escuela,Shalom Mennonite School,18.011917,-88.542066
+escuela,,18.076059,-88.238366
 escuela,,20.966506,-89.660611
 escuela,,21.036813,-89.625453
 escuela,,21.036221,-89.625585
+escuela,Escuela Primaria República de Honduras,18.637812,-91.82334
 escuela,Colegio Teresiano Enrique de Ossó Mérida,20.990006,-89.617956
+escuela,Escuela Primaria Cecilio Chi,18.677916,-88.388902
 escuela,Instituto Cumbres Mérida,21.019756,-89.591798
 escuela,,21.006907,-89.573376
 escuela,Ateneo de Mérida,21.031862,-89.604878
@@ -345,6 +2208,7 @@ escuela,Escuela Hogar de Mérida AC,21.002944,-89.606378
 escuela,Escuela Juana de Asbaje,21.008711,-89.586618
 escuela,CEMA,20.99349,-89.594132
 escuela,Preparatoria Abierta,20.995948,-89.59062
+escuela,TBCEY Xocchel (Telebachillerato Comunitario de Xocchel),20.831467,-89.186364
 escuela,Primaria AMERICA LATINA,20.986603,-89.598476
 clinica,Clínica Univeritaria Anáhuac Mayab,21.012942,-89.589568
 escuela,Univeristad Latino,21.02756,-89.569214
@@ -354,28 +2218,68 @@ clinica,CEDIMMONT,21.015591,-89.583007
 clinica,PET CT SURESTE,21.01331,-89.572353
 escuela,Colegio Tersiano Enrique de Ossó - Campus Cabo Norte,21.061032,-89.596004
 escuela,Centro Regional de Optimización y Desarrollo de Equipo,20.933287,-89.686429
+escuela,Escuela Primaria María Del Tránsito Novelo,20.837827,-88.524438
+clinica,Centro Médico Dr. Elías Martínez,20.792895,-88.20245
 escuela,,20.956818,-89.639808
+escuela,Universidad Riviera,20.659618,-87.096864
+escuela,Escuela Primaria Kukulkan,20.66133,-87.097117
+escuela,Preescolar Rosaura Zapata Cano,20.660753,-87.09694
+escuela,Tecnológico Universitario Playacar,20.679164,-87.0581
+escuela,Escuela La Salle Playa del Carmen,20.684212,-87.05834
 escuela,Escuela Primaria Ignacio Zaragoza,20.961502,-89.593844
+escuela,"Telesecundaria ""Rosa María Ruz Rejón"" Turno Matutino",21.156387,-88.183948
 escuela,"Centro de Atención Multiple ""Dr. Roberto Solís Quiroga""",21.062262,-89.610787
+escuela,Jardin De Niños Remigio Aguilar Sosa,21.137167,-88.14073
+escuela,Jardin de Niños Tzimin Cah,21.130702,-88.142439
+escuela,Escuela Primaria Luis Alvarez Barret,21.13018,-88.144254
+escuela,Escuela Primaria Nocólas Peniche Dzul,21.153667,-88.317596
+escuela,COBAY Sucilá,21.160607,-88.30966
 escuela,"Escuela Preparatoria Uno, UADY",20.978527,-89.600591
 escuela,,20.969115,-89.657675
+escuela,CONALEP,18.659565,-91.836121
+escuela,CECATI 50 DGCFT,18.659982,-91.834795
+escuela,Centro de Estudios Tecnológicos Industrial y de Servicio 20 Melchor Ocampo,18.660367,-91.83314
+escuela,Escuela Primaria Miguel Alemán Valdez,19.35686,-90.723909
+escuela,J.N. Virginia Pavón Góngora,19.355782,-90.723051
+escuela,"Escuela Preparatoria Estatal Por Cooperación ""Champotón""",19.356066,-90.723168
+escuela,Escuela Secundaria General No. 9,19.353861,-90.712281
+escuela,Escuela Secundaria Prudencio Patrón Peniche,21.042004,-87.851329
+escuela,Escuela Primaria Felipe Carrillo Puerto,21.039638,-87.848614
+escuela,Preescolar Índigena Francisco I. Madero,21.03524,-87.848758
+escuela,31EPR0021B Escuela Primaria 20 de Noviembre,21.246298,-89.042784
 escuela,COBAY Cholul,21.049317,-89.574599
 clinica,,20.969668,-89.677894
 escuela,Escuela Secundaria Técnica No 74,20.966974,-89.685375
 escuela,Escuela Primaria Julia Ruiz Fuentes,20.967722,-89.685045
 escuela,Jardin de Niños Dolores Otero Maldonado,20.967886,-89.685572
+escuela,Primaria Valentín Gómez Garías,21.053841,-88.085482
 clinica,Hospital Psiquiátrico “Yucatán”,20.972963,-89.657258
+escuela,Centro de Investigacion Instituto Tecnologico de Campeche,19.799334,-90.501996
+escuela,Escuela Primaria Índigena Lázaro Cárdenas del Río,20.936106,-88.009466
+clinica,Centro de Salud de Nahbalam,20.935102,-88.009245
+escuela,Centro de Educación Preescolar Índigena Lázaro Cárdenas del Río,20.935018,-88.00944
 escuela,Rochavi (Preescolar),21.000553,-89.662
 escuela,Rochavi (Primaria),21.000939,-89.66209
 escuela,Jardín de Niños Nuevo Amanecer,20.957952,-89.668175
+escuela,CECyTEC Plantel Felipe Carrillo Puerto,19.097517,-90.515333
+escuela,Escuela Primaria Luis Álvarez Barret,19.7618,-90.491232
 escuela,,20.951061,-89.649578
 escuela,,20.946552,-89.655654
 escuela,,20.946856,-89.657187
+escuela,Escuela Primaria F Juan Pacheco Torres,20.178048,-90.132253
+escuela,Escuela Primaria Juan Francisco Molina,20.177612,-90.132284
 escuela,,20.929994,-89.679794
+escuela,Escuela Secundaria Estatal Felipa Poot Tzuc,20.328341,-88.489634
 escuela,,21.028598,-89.629874
 escuela,,20.963755,-89.66736
+clinica,Hospiten Cancún,21.13832,-86.823195
+escuela,,20.397102,-89.531781
+escuela,,20.393531,-89.537589
 clinica,Hospital O'Horan Sur,20.901443,-89.643641
 clinica,Hospital Materno Infantil,20.903102,-89.643562
+clinica,Unidad Médica IMSS Bienestar Xocchel,20.833262,-89.182302
+escuela,31EES0046D Escuela Secundaria Turno Vespertino Jacinto Canek,20.855698,-89.197459
+escuela,Escuela Secundaria General Jacinto Canek,21.123939,-88.160141
 clinica,Centro de Salud de Dzitya,21.050379,-89.679423
 escuela,Preescolar Antonio Mediz Bolio,21.049206,-89.678966
 escuela,Telesecundaria Luis Alvarez Barret,21.05557,-89.676038
@@ -386,24 +2290,294 @@ escuela,Jardín de Niños Federal Uh Nail Chiich,20.985335,-89.603999
 escuela,"Escuela Preparatoria Estatal No. 2 ""Gral. Salvador Alvarado""",21.001528,-89.627632
 escuela,,21.003886,-89.630027
 escuela,,20.955972,-89.646248
+clinica,,20.399604,-89.559512
 escuela,,20.956532,-89.646218
 escuela,,21.00388,-89.632758
 escuela,Escuela Secundaria Técnica Num 2,21.022905,-89.627121
 escuela,Centro de Atención Multiple Luis Braille,21.02338,-89.628127
 clinica,IMSS UMF 58 Serapio Rendón,20.928271,-89.60836
+escuela,,20.516599,-88.491101
+escuela,"Escuela Secundaria ""Juan de Dios Rodríguez Heredia"" 31DES0021W",21.102905,-89.285299
+escuela,,21.102818,-89.285511
+escuela,,21.102994,-89.285117
+escuela,,21.103002,-89.285464
+escuela,,21.102829,-89.285183
+escuela,Escuela Primaria Mario H. Cuevas 31DPR0249G,21.102246,-89.286059
+escuela,Escuela secundaria José Vasconcelos 31EES0109Z,21.167488,-89.354025
 clinica,IMSS UMán,20.874069,-89.747913
 escuela,31EPR0172H Escuela Primaria Estatal Matutina Lic. Nicolás Moguel,20.887673,-89.743352
+clinica,IMSS Bienestar  UMR 12,20.267598,-89.346492
 clinica,Centro Medico Pensiones,20.995632,-89.638256
+escuela,Edenthal Kleingemeinde School,17.921632,-88.981249
 escuela,,21.021666,-89.631535
 escuela,Libertadores de america,21.010722,-89.665679
 escuela,,20.976141,-89.608707
 escuela,,20.979048,-89.60604
+escuela,Our Lady of Lourdes R. C. School,17.881688,-88.313009
+escuela,Santa Marta Government School,17.97134,-88.388129
+escuela,San Lazaro R. C. School,18.042078,-88.663073
 escuela,,20.970322,-89.604774
 escuela,Colegio Motolinia de Mérida,20.972971,-89.598029
 escuela,,21.038311,-89.609146
 escuela,Escuela Primaria Bernabe Argaez Milanes,21.013388,-89.632618
 clinica,cruz roja,20.964654,-89.629407
+clinica,Cardiologia neumologia,19.830977,-90.540095
+clinica,IMSS-Bienestar Seybaplaya,19.628354,-90.684649
+escuela,"Escuela Primaria ""Lázaro Cárdenas""",19.635729,-90.685119
+escuela,"Escuela Primaria ""Pablo García""",19.646855,-90.689951
+escuela,"Jardín de Niños ""Niño Campechano""",19.631773,-90.684154
+escuela,"Jardín de Niños ""María Elena Chanes""",19.639275,-90.688965
+escuela,"Jardín de Niños ""Guadalupe Victoria""",19.645012,-90.69249
+escuela,"Jardín de Niños ""Francisco Pacheco Segovia""",19.642038,-90.683155
+escuela,ICATCAM,19.645065,-90.68921
+escuela,"Jardín de Niños ""Zac-Nicte""",19.627733,-90.630231
+escuela,Secundaria Tecnica No. 38,19.527636,-90.69886
+escuela,"Escuela Primaria ""21 de Agosto""",19.527556,-90.69837
+escuela,"Jardín de Niños ""Francisco Gabilondo Soler""",19.528412,-90.698123
+escuela,COBACAM Plantel 03 Escárcega,18.599907,-90.746624
+escuela,COBACAM Plantel 05 Atasta,18.620538,-92.0896
+escuela,COBACAM Plantel 07 Tenabo,20.060434,-90.215428
+escuela,COBACAM Plantel 08 Nunkiní,20.40298,-90.158893
+escuela,COBACAM Plantel 09 Champotón,19.329006,-90.735512
+escuela,COBACAM Plantel 10 Chicbul,18.770144,-90.922432
+escuela,COBACAM Plantel 11 Bécal,20.444407,-90.033775
+escuela,COBACAM Plantel 13 Calkiní,20.38119,-90.063
+escuela,COBACAM Plantel 14 Xpujil,18.512253,-89.395056
+escuela,COBACAM Plantel 15 Ley Federal de Reforma Agraria,19.062792,-90.801354
+escuela,COBACAM Plantel 16 Adolfo López Mateos,18.64188,-90.297443
+escuela,COBACAM Plantel 17 Nuevo Progreso,18.62444,-92.306694
+escuela,COBACAM Plantel 19 Lerma,19.800856,-90.605339
+escuela,COBACAM Plantel 20 Don Samuel,18.357041,-90.85235
+escuela,COBACAM Plantel 21 La Libertad,18.56497,-90.510677
+escuela,COBACAM-EMSaD Plantel 01 Ukum,19.247296,-89.335591
+escuela,COBACAM-EMSaD Plantel 04 La Esmeralda,18.091441,-90.715876
+escuela,COBACAM-EMSaD Plantel 05 Bolonchén de Rejón,19.99928,-89.756281
+escuela,COBACAM-EMSaD Plantel 06 Sihochac,19.495619,-90.58375
+escuela,COBACAM-EMSaD Plantel 07 El Desengaño,17.870145,-90.443509
+escuela,COBACAM-EMSaD Plantel 08 El Civalito,17.883765,-89.284009
+escuela,COBACAM-EMSaD Plantel 11 Dzibalchén,19.465049,-89.724942
+escuela,COBACAM-EMSaD Plantel 12 El Juncal,18.042847,-91.864366
+escuela,COBACAM-EMSaD Plantel 13 El Carmen II,18.157732,-89.411431
+escuela,COBACAM-EMSaD Plantel 14 El Tesoro,18.159648,-89.183424
+escuela,COBACAM-EMSaD Plantel 18 Chiná,19.76109,-90.494732
+escuela,COBACAM-EMSaD Plantel 19 Conquista Campesina,18.17939,-91.291421
+escuela,COBACAM-EMSaD Plantel 20 Pich,19.48612,-90.109321
+escuela,COBACAM-EMSaD Plantel 21 El Naranjo,18.028866,-91.128026
+escuela,COBACAM-EMSaD Plantel 22 Constitución,18.628711,-90.140473
+escuela,CECyTEC Plantel Pomuch,20.134805,-90.160738
+escuela,CECyTEC Plantel Hopelchén,19.75108,-89.851198
+escuela,CECyTEC Plantel Alfredo V. Bonfil,19.523044,-90.176309
+escuela,CECyTEC Plantel Miguel Hidalgo y Costilla,17.883689,-90.838923
+escuela,Preescolar,18.186964,-90.546236
+escuela,"Escuela Primaria ""Román Piña Chan""",18.189136,-90.545302
+escuela,Telesecundaria No.116 Nohalal,20.102122,-89.91204
+escuela,Telesecundaria No.127 Dzitnup,20.186531,-90.11313
+escuela,Telesecundaria No.121 Tepakán,20.39364,-90.044732
+escuela,Telesecundaria No.106 Xculoc,20.186794,-89.826562
+escuela,Telesecundaria No.90 Pocboc,20.230963,-90.105715
+escuela,Telesecundaria No.91 Santa Cruz Ex-Hacienda,20.401875,-90.240644
+escuela,Telesecundaria No.44 Tinún,19.960326,-90.22866
+escuela,Telesecundaria No.47 Bacabchén,20.287541,-90.062596
+escuela,Telesecundaria No.40 Chunkanán,20.245301,-90.236582
+escuela,Telesecundaria No.19 Cumpich y Telebachillerato Comunitario Cumpich,20.17944,-89.965877
+escuela,Telesecundaria No.24 Pucnachén,20.364844,-90.221243
+escuela,Telesecundaria No.23 Isla Arena,20.695458,-90.453505
+escuela,Telesecundaria No.124 S.F Kobén,19.916725,-90.414796
+escuela,Telesecundaria No.123 Nohakal,19.653477,-90.333824
+escuela,Telesecundaria No.122 Imí,19.8859,-90.469284
+escuela,Telesecundaria No.84 Los Laureles,19.482805,-89.993768
+escuela,Telesecundaria No.92 Pueblo Nuevo,19.744641,-90.11879
+escuela,Telesecundaria No.27 Nilchí,19.842723,-90.272602
+escuela,Telesecundaria No.25 Hampolol,19.927264,-90.381558
+escuela,Telesecundaria No.26 Castamay,19.836141,-90.427925
+escuela,Telesecundaria No.01 Melchor Ocampo,19.374644,-90.23
+escuela,Telesecundaria No.02 Tikinmul y Telebachillerato Comunitario Tikinmul,19.764425,-90.219317
+escuela,Telesecundaria No.141 José María Morelos y Pavón,19.093424,-90.721734
+escuela,Telesecundaria No.114 San José Carpizo Uno,19.406555,-90.511174
+escuela,Telesecundaria No.87 Santo Domingo Kesté,19.497021,-90.506428
+escuela,Telesecundaria No.113 Kikab,19.291147,-90.206871
+escuela,Telesecundaria No.49 Adolfo Ruíz Cortínez,19.476887,-90.360978
+escuela,Telesecundaria No.36 Nayarit Castellot,19.225658,-90.247219
+escuela,Telesecundaria No.35 Ulumal,19.270147,-90.617292
+escuela,Telesecundaria No.34 Moquel,19.353509,-90.672681
+escuela,Telesecundaria No.38 Hool,19.517005,-90.443832
+escuela,Telesecundaria No.09 Villa de Guadalupe,19.26797,-90.460842
+escuela,Telesecundaria No.08 San Pablo Pixtún,19.129143,-90.730204
+escuela,Telesecundaria No.32 Venustiano Carranza,18.146498,-91.026527
+escuela,Telesecundaria No.157 San José de las Montañas,18.369555,-90.651231
+escuela,Telesecundaria No.94 El Pocito,18.215367,-90.824968
+escuela,Telesecundaria No.142 Pejelagarto,18.188257,-90.990887
+escuela,Telesecundaria No.71 El Pedregal,18.175775,-90.739846
+escuela,Telesecundaria No.140 Pablo Torres Burgos,18.293676,-90.695831
+escuela,Telesecundaria No.115 San Manuel Nuevo Canutillo,18.070248,-90.665732
+escuela,Telesecundaria No.28 Nueva Rosita,18.296226,-90.737362
+escuela,Telesecundaria No.143 Nueva Esperanza,18.251865,-90.805807
+escuela,Telesecundaria No.29 Miguel Alemán,18.240644,-90.950229
+escuela,Telesecundaria No.62 La Esmeralda,18.092318,-90.712339
+escuela,Telesecundaria No.72 San Juan Arroyo Las Golondrinas,18.104706,-90.633499
+escuela,Telesecundaria No.89 Luna,18.296811,-90.897438
+escuela,Telesecundaria No.15 Felipe Ángeles,18.398166,-91.026922
+escuela,Telesecundaria No.04 Monclova,18.057189,-90.820187
+escuela,Telesecundaria No.03 Estado de México,18.020082,-90.879068
+escuela,Telesecundaria No.100 La Victoria,18.495885,-90.924813
+escuela,Telesecundaria No.146 Kilometro 74,18.704335,-90.75596
+escuela,Telesecundaria No.110 Kilometro 36,18.621401,-90.848098
+escuela,Telesecundaria No.111 Benito Juárez 2,18.381024,-90.976305
+escuela,Telesecundaria No.126 San Isidro,18.632844,-91.04717
+escuela,Telesecundaria No.125 Oxcabal y Telebachillerato Comunitario Oxcabal,18.862384,-90.971549
+escuela,Telesecundaria No.152 Checubul,18.816377,-91.004504
+escuela,Telesecundaria No.156 Abelardo L. Rodriguez,18.732319,-90.904867
+escuela,Telesecundaria No.633 Nuevo Progreso 2,18.617537,-90.913663
+escuela,Telesecundaria No.80 José de la Cruz Blanco,18.621252,-90.785379
+escuela,Telesecundaria No.64 Haro,18.447292,-90.791346
+escuela,Telesecundaria No.14 Don Samuel,18.359157,-90.85897
+escuela,Telesecundaria No.16 Dieciocho de Marzo,18.63101,-91.005498
+escuela,Telesecundaria No.07 Ignacio Gutierrez,18.900026,-90.939462
+escuela,Telesecundaria No.139 La Virgencita de la Candelaria,18.240011,-89.314271
+escuela,Telesecundaria No.138 Unión 20 de Junio y Telebachillerato Comunitario Unión 20 de Junio,18.809652,-89.289632
+escuela,Telesecundaria No.148 Ricardo Flores Magón,18.824231,-89.165277
+escuela,Telesecundaria No.147 Heriberto Jara Corona,18.506716,-89.443902
+escuela,Telesecundaria No.149 El Sacrifio,17.999903,-89.377649
+escuela,Telesecundaria No.133 Nueva Vida,18.802651,-89.364292
+escuela,Telesecundaria No.132 Manuel Castilla Brito,18.357389,-89.438446
+escuela,Telesecundaria No.119 El Manantial,18.26173,-89.381576
+escuela,Telesecundaria No.119 Ley de Fomento Agropecuario,18.065205,-89.421389
+escuela,Telesecundaria No.131 La Guadalupe,18.329888,-89.48036
+escuela,Telesecundaria No.130 Dos Naciones,17.972113,-89.354059
+escuela,Telesecundaria No.102 Quiché de las Pailas,18.073077,-89.339952
+escuela,Telesecundaria No.103 Narciso Mendoza,18.233011,-89.451934
+escuela,Telesecundaria No.78 Los Ángeles,18.214807,-89.184401
+escuela,Telesecundaria No.69 El Tesoro,18.155597,-89.190902
+escuela,Telesecundaria No.43 Nuevo Bécal,18.610796,-89.298967
+escuela,Telesecundaria No.66 San Antonio Soda,18.42104,-89.136984
+escuela,Telesecundaria No.22 Lázaro Cárdenas 2,17.961306,-89.226391
+escuela,Telesecundaria Nº 21 Ingeniero Ricardo Payró Jene,18.313495,-89.446338
+escuela,Telesecundaria No.41 El Carmen II,18.157649,-89.412929
+escuela,Telesecundaria No.85 Paraíso Nuevo,18.0732,-91.107151
+escuela,Telesecundaria No.109 Vicente Guerrero,18.187912,-91.230965
+escuela,Telesecundaria No.150 El Pañuelo,17.995217,-90.40632
+escuela,Telesecundaria No.134 General Francisco J. Mújica,18.224185,-91.057371
+escuela,Telesecundaria No.86 Primer Presidente de México,18.262435,-91.164342
+escuela,Telesecundaria No.74 San Miguel,17.917572,-90.549367
+escuela,Telesecundaria No.73 Francisco I. Madero,17.899406,-90.660119
+escuela,Telesecundaria No.73 Flor de Chiapas,17.885676,-90.605047
+escuela,Telesecundaria No.51 Estrella del Sur,17.827502,-90.668098
+escuela,Telesecundaria No.75 El Desengaño,17.869123,-90.444108
+escuela,Telesecundaria No.50 Cuauhtémoc,18.039952,-91.273791
+escuela,Telesecundaria No.31 Benito Juárez Uno,18.282826,-91.097982
+escuela,Telesecundaria No.06 Pablo García y Telebachillerato Comunitario Pablo García,18.07706,-90.926472
+escuela,Telesecundaria No.30 El Naranjo,18.021104,-91.133623
+escuela,Telesecundaria No.05 Justo Sierra Méndez,17.958265,-90.74689
+escuela,Telesecundaria No.115 Xmejía,19.23378,-89.373624
+escuela,Telesecundaria No.128 Xcupil,19.667584,-89.85617
+escuela,Telesecundaria No.117 San Antonio Yaxché,20.112739,-89.735051
+escuela,Telesecundaria No.129 Komchén,19.597602,-89.853292
+escuela,Telesecundaria No.120 Santa Rita Becanchén,19.654673,-89.871131
+escuela,Telesecundaria No.112 Xmabén,19.237163,-89.31859
+escuela,Telesecundaria No.82 San Juan Bautista Sahcabchén,19.867232,-89.926892
+escuela,,19.307622,-89.631711
+escuela,Telesecundaria No.77 Chunchintok,19.360943,-89.586355
+escuela,Telesecundaria No.105 Chencoh,19.425913,-89.80391
+escuela,Telesecundaria No.68 X-Canhá,19.101703,-89.331262
+escuela,Telesecundaria No.67 Suc-Tuc,19.715275,-90.035196
+escuela,Telesecundaria No.42 Ukum,19.248376,-89.336498
+escuela,Telesecundaria No.20 Iturbide,19.583353,-89.606045
+escuela,Telesecundaria No.158 San Juan,18.446403,-90.503929
+escuela,Telesecundaria No.144 Xbonil,18.633875,-90.165399
+escuela,Telesecundaria No.137 Altamira de Zináparo,18.582264,-90.257743
+escuela,Telesecundaria No.136 Nuevo Campeche,18.504398,-90.536531
+escuela,Telesecundaria No.96 José López Portillo,18.720653,-90.263054
+escuela,Telesecundaria No.101 El Lechugal,18.598886,-90.426029
+escuela,Telesecundaria No.53 Nuevo Conhuás,18.538827,-89.92027
+escuela,Telesecundaria No.76 Benito Juárez 3,18.752324,-90.26889
+escuela,Telesecundaria No.55 Laguna Grande,18.820484,-90.289726
+escuela,Telesecundaria No.52 Chan Laguna,18.478918,-90.203308
+escuela,Telesecundaria No.39 Matamoros,18.585945,-90.640438
+escuela,Telesecundaria No.18 La Libertad,18.567085,-90.514445
+escuela,Telesecundaria No.17 Justicia Social,18.621732,-90.386931
+escuela,Telesecundaria No.11 Constitución,18.621358,-90.137793
+escuela,Telesecundaria No.159 El Zapote,18.217896,-91.802344
+escuela,Telesecundaria No.107 Ribera Lagón Dulce,18.332211,-91.918679
+escuela,Telesecundaria No.108 Ribera Las Bodegas,18.265315,-92.008813
+escuela,Telesecundaria No.99 El Quebrache,18.298492,-91.21035
+escuela,Telesecundaria No.145 Colonia Emiliano Zapata,18.664475,-92.305424
+escuela,Telesecundaria No.151 Puerto Rico,18.623271,-91.93919
+escuela,Telesecundaria No.45 Ribera Santa Isabel,18.334274,-92.097255
+escuela,Telesecundaria No.70 El Juncal,18.039425,-91.865948
+escuela,Telesecundaria No.79 Ribera de la Corriente,18.235079,-92.043776
+escuela,Telesecundaria No.33 Venustiano Carranza,18.183892,-91.353731
+escuela,Telesecundaria No.98 Ojo de Agua,18.338909,-91.220567
+escuela,Telesecundaria No.81 Ignacio Zaragoza,18.38373,-91.302147
+escuela,Telesecundaria No.65 Murallas de Campeche,18.33397,-91.580734
+escuela,Telesecundaria No.13 Conquista Campesina,18.178634,-91.291615
+escuela,Telesecundaria No.61 Juan de la Barrera,18.825639,-90.812125
+escuela,Telesecundaria No.153 Pustunich,19.144796,-90.482346
+escuela,Telesecundaria No.135 Maya Tecún I,19.151988,-90.509124
+escuela,Telesecundaria No.97 Lázaro Cárdenas,19.007281,-90.564813
+escuela,Telesecundaria No.88 Maya Tecún II,19.165501,-90.509574
+escuela,Telesecundaria No.59 Carlos Salinas de Gotari,19.151407,-90.26897
+escuela,Telesecundaria No.54 Miguel Colorado,18.78814,-90.661414
+escuela,Telesecundaria No.60 Pixoyal,18.932424,-90.605282
+escuela,Telesecundaria No.58 San Antonio Yacasay,19.145669,-90.401681
+escuela,Telesecundaria No.56 Profesor Graciano Sánchez,18.803792,-90.741807
+escuela,Telesecundaria No.37 Chilam Balam,19.002387,-90.248121
+escuela,Telesecundaria No.12 Cinco de Febrero,18.860501,-90.632868
+escuela,Telesecundaria No.10 Yohaltún,19.015992,-90.315639
+escuela,Telesecundaria No.161 San Dimas,17.818418,-90.368251
+escuela,Telesecundaria No.162 Chan-Chen,19.210844,-89.260323
+escuela,Telesecundaria No.160 Villamar,19.289631,-90.769853
+escuela,Telesecundaria No.163 Agua Azul,18.432393,-90.519763
+escuela,C.E.B. Jeronimo Baqueiro Foster,19.75765,-89.839972
+escuela,Instituto La Salle Cancún,21.151739,-86.830953
 escuela,EDAI Comunidad Educativa,21.016676,-89.570523
+escuela,,21.159266,-86.828756
+escuela,,21.16114,-86.828629
+escuela,Escuela Secundaria Técnica No. 1,19.826805,-90.560455
+escuela,Escuela Secundaria Técnica No. 2,18.610276,-90.746409
+escuela,Escuela Secundaria Técnica No. 3,20.360535,-90.053555
+escuela,Escuela Secundaria Técnica No. 5,20.034004,-90.225147
+escuela,Escuela Secundaria Técnica No. 6,19.463108,-89.723973
+escuela,Escuela Secundaria Técnica No. 7,18.664148,-91.800324
+escuela,Escuela Secundaria Técnica No. 8,19.804532,-90.60332
+escuela,Escuela Secundaria Técnica No. 9,18.615102,-92.199453
+escuela,Escuela Secundaria Técnica No. 11,19.629859,-90.684358
+escuela,Escuela Secundaria Técnica No. 12,19.756467,-90.472745
+escuela,Escuela Secundaria Técnica No. 13,20.428559,-90.02913
+escuela,Escuela Secundaria Técnica No. 15,20.397954,-90.136306
+escuela,Escuela Secundaria Técnica No. 14,20.30508,-90.063205
+escuela,Escuela Secundaria Técnica No. 16,19.539124,-90.179364
+escuela,Escuela Secundaria Técnica No. 17,19.85686,-90.509649
+escuela,Escuela Secundaria Técnica No. 18,20.003233,-89.739654
+escuela,Escuela Secundaria Técnica No. 19,19.47659,-90.700672
+escuela,Escuela Secundaria Técnica No. 20,19.090534,-90.517766
+escuela,Escuela Secundaria Técnica No. 21,18.63571,-91.822938
+escuela,Escuela Secundaria Técnica No. 22,19.071924,-90.812164
+escuela,Escuela Secundaria Técnica No. 23,19.83718,-90.489441
+escuela,Escuela Secundaria Técnica No. 24,18.777258,-90.926772
+escuela,Escuela Secundaria Técnica No. 25,18.647386,-91.82194
+escuela,Escuela Secundaria Técnica No. 26,18.660775,-91.802674
+escuela,Escuela Secundaria Técnica No. 27,19.862756,-90.491238
+escuela,Escuela Secundaria Técnica No. 28,19.830199,-90.518218
+escuela,Escuela Secundaria Técnica No. 29,18.535968,-90.764261
+escuela,Escuela Secundaria Técnica No. 31,17.89176,-90.844898
+escuela,Escuela Secundaria Técnica No. 32,18.650184,-90.279839
+escuela,Escuela Secundaria Técnica No. 33,19.492056,-90.117516
+escuela,Escuela Secundaria Técnica No. 34,18.513367,-89.395029
+escuela,Kambes Colegio,20.626926,-87.087034
+escuela,"Escuela Primaria ""Ricardo Contreras""",19.639767,-90.687822
+escuela,,20.631934,-87.097592
+escuela,Lany Dance,20.631885,-87.097624
+escuela,"Telesecundaria ""José María De la Vega""",18.55084,-88.258754
+escuela,,18.555733,-88.256319
+escuela,,18.555969,-88.256721
+escuela,"Jardín De Niños ""Ya'ax K' Ansaj""",18.56147,-88.253703
+escuela,,18.496984,-88.290066
+escuela,Escuela Hidalgo,18.495046,-88.295137
+escuela,CETMAR 10 Centro de Estudios Tecnológicos del Mar,18.515711,-88.273611
+escuela,,18.516804,-88.274406
+escuela,,18.52102,-88.282949
+clinica,,18.506824,-88.310181
+escuela,Secundaria Adolfo López Mateos,18.500988,-88.308803
 escuela,Primaria Alfonso N. Urueta Carrillo,20.99104,-89.593055
 escuela,,20.991063,-89.59207
 escuela,,20.991429,-89.592632
@@ -415,14 +2589,128 @@ escuela,,20.974403,-89.586758
 escuela,,20.990104,-89.601258
 escuela,,21.000858,-89.604892
 escuela,,20.991763,-89.67245
+escuela,,18.660097,-91.827501
+escuela,,18.647345,-91.836408
+escuela,,18.651956,-91.835482
+escuela,,18.654874,-91.846205
+escuela,CETMAR 29,18.656237,-91.846561
+escuela,UPN Unidad 042,18.657393,-91.845282
+escuela,Universidad Autónoma del Carmen,18.646907,-91.818644
+clinica,Hospital ISSSTE Ciudad del Carmen,18.646887,-91.821355
+escuela,Universidad Autónoma del Carmen Campus II,18.652721,-91.809514
+escuela,Jardín de Niños Isla de Tris,18.654959,-91.835688
+escuela,Primaria Urbana Federal Virginia Díaz Rivero,18.660824,-91.802044
+escuela,Primaria Ramón G. Bonfil,18.661235,-91.780439
+escuela,Escuela Primaria Galaxia del Carmen,20.652705,-87.078997
+escuela,Frederico Froebel,20.670692,-87.084442
+escuela,Primaria Justo Sierra Méndez,20.671561,-87.08375
+escuela,"Jardín de Niños ""Francisco Mendoza Palma""",20.916552,-88.42024
+escuela,Kinder - Abigail Rahab Silva Becerra,20.6734,-87.133787
+escuela,Escuela Primaria Clementina Batalla Torres,20.673172,-87.13416
+escuela,Escuela Secundaria Técnica #41 - María Luz Zapata Rejon,20.673855,-87.134948
+escuela,Escuela primaria 'KA'AMBES,20.670104,-87.132022
+escuela,Ocho de Octubre,18.51252,-88.317945
+escuela,Ocho de Octubre,18.513802,-88.317994
+escuela,Cumbres,18.509811,-88.319484
+clinica,ISSSTE UMF Playa del Carmen,20.668301,-87.06414
+escuela,Centro de Estudios Tecnológicos del Mar N. 36,20.669686,-87.116707
+escuela,Jardín de niños Felipe Carrillo Puerto,20.669669,-87.116
+escuela,Escuela Primaria Independencia de México,20.669329,-87.11602
+escuela,"Escuela Primaria ""Cecilio Chi""",20.669022,-87.116395
+clinica,ISSSTE UMF Calkini,20.374347,-90.06048
+escuela,"Escuela Primaria Federal ""Rosario Castellanos",20.673494,-87.12269
+escuela,Tecnológico de Monterrey Campus Campeche,19.845689,-90.5376
+escuela,Escuela Primaria Manuel Cepeda Peraza 31EPR0183N,20.549933,-88.833594
+escuela,Albergue Felipe Alocer Castillo,20.447374,-88.564829
+escuela,Escuela Preescolar Ixtaccihuatl,21.158657,-86.867781
+escuela,Escuela Preescolar Rosas de la Infancia,21.161051,-86.863569
+escuela,Escuela Secundaria Tecnica #40,20.669674,-87.132364
+escuela,Jardín de Niños Fernando Montes de Oca,20.668747,-87.10772
+escuela,Escuela Secundaria Técnica 33 Vicente Guerrero,20.651214,-87.101616
+escuela,"Jardín de niños: Narciso Mendoza, el Niño Artillero",20.655614,-87.104041
+escuela,Escuela Primaria Evaristo Segundo Montejo Pérez,20.65771,-87.109014
+escuela,Jardín de Niños Tierra y Libertad,20.658554,-87.108854
+escuela,Escuela Primaria Adriana Beatriz Cupul Itza,20.65667,-87.05427
+escuela,Jardín de Niños Simón Bolívar,20.655253,-87.053166
+escuela,Escuela Ricardo López Méndez,20.628707,-87.095405
+escuela,CADI Ejido,20.624253,-87.093553
+escuela,Escuela Secundaria General Gabriel García Márquez,20.62858,-87.099458
+escuela,Colegio Francisco May,20.626907,-87.100345
+escuela,Britt Academy,20.625348,-87.105186
+escuela,Consorcio Educativo Riviera Maya,20.625856,-87.082262
+escuela,Facultad de Ciencias de la Salud,20.646189,-87.081569
+escuela,Comunidad Educativa El Papalote,20.608384,-87.112773
+escuela,Colegio Libero,20.630988,-87.100237
+escuela,Centro Educativo José Martí,20.636924,-87.097506
+escuela,Universidad Vizcaya de las Américas,20.673775,-87.047325
+escuela,Plaza Comunitaria Roberto Castellanos Tovar,20.623064,-87.080497
+escuela,don Quijote,20.628754,-87.07896
+escuela,Jardín de Niños Playa del Carmen,20.666942,-87.078204
+escuela,Oxtaan-Kaaj,20.664917,-87.064301
+escuela,Secundaria General Sebastián Segundo Canul Tamayo,20.680963,-87.127734
+escuela,Primaria José Edilberto Chuc Aguilar,20.681476,-87.128027
+escuela,Colegio Inglés Playa,20.654876,-87.06528
+escuela,Jardín de Niños Centenario de la Revolución Mexicana,20.650738,-87.095302
+escuela,Centro de Atención Múltiple Jean Piaget,20.652188,-87.099717
+clinica,IMSS Xcopteil No. 33,20.513573,-88.582286
+clinica,ISSTE,18.517987,-88.323979
+escuela,Instituto Monteverdi,20.672406,-87.12055
+escuela,Héroes de México,20.671798,-87.121116
 escuela,Rochavi (Secundaria y Prepa),20.996536,-89.651054
+clinica,IMSS UMF #11,20.627708,-87.078685
+escuela,Jardín de Niños Benito Juárez García,18.310728,-92.460105
+escuela,Escuela Primaria Manuel González Manzanilla,18.310047,-92.454086
+clinica,Centro de Salud Chichicastle 1a Sección,18.309618,-92.453614
+escuela,Telesecundaria Lic. Ocampo Ramírez,18.30971,-92.45329
+escuela,EMSAD No. 42,18.306009,-92.437369
+escuela,Escuela Primaria Tomás Garrido Canabal,18.303991,-92.431635
+escuela,Esc. Prim. Rural Miguel Hidalgo y Costilla,18.29552,-92.371188
+escuela,,18.295142,-92.37107
+escuela,Jardín de Niños Conafe,18.295867,-92.370113
+escuela,Primaria Comunitaria Conafe,18.285738,-92.340057
+escuela,Instituto Tepeyac Xcaret,20.597194,-87.119232
+escuela,Instituto SUTSAMS,20.633152,-87.078037
+clinica,Clínica Zazil Ha,20.640222,-87.07179
+escuela,Jardín de Niños Diana Laura Riojas,20.63996,-87.071419
+escuela,Centro de Atención Múltiple Gabriela Brimmer,20.639425,-87.071542
+escuela,Escuela Primaria General Eduardo Priego León,20.639756,-87.072076
+clinica,Hospital Morelos,18.502079,-88.29831
+escuela,Sylvana's Place,20.693647,-88.191587
+escuela,Gonzalo Guerrero,20.634123,-87.074609
 escuela,Facultad de Educación UADY,21.023593,-89.557833
 escuela,Facultad de Psicología UADY,21.025343,-89.559174
+escuela,Escuela Primaria Federal María Montessori,20.64258,-87.062706
+escuela,Jardín de Niños Vicente Suárez,20.642172,-87.06291
+escuela,Universidad para el Bienestar Benito Juárez Yaxcabá (UBBJ),20.546666,-88.813282
+clinica,Independencia,18.499124,-88.298842
 escuela,"Escuela secundaria federal #14 ""Pastor Gaspar Castro Soberanis""",20.891785,-89.671244
 escuela,"Escuela Primaria ""Mtra. Amelga Maria Moguel Aguilar""",20.892254,-89.670926
 escuela,"Jardín de niños ""María del Socorro Trinchán Aguilar""",20.892464,-89.67163
+escuela,Laura Méndez de Cuenca,20.656413,-87.077216
+escuela,Rafael Kantún Chi,20.665214,-87.068293
+escuela,Augusto Ramón Sosa Centeno,20.664615,-87.067868
+escuela,Universidad Autónoma del Estado de Quintana Roo,20.685475,-87.066122
+escuela,Escuela Primaria Pancho Villa,18.261758,-92.315699
+escuela,Preescolar Comunitario Conafe,18.259636,-92.315986
+escuela,Preparatoria La Salle Playa del Carmen,20.681743,-87.060346
+escuela,Colegio Herbart,20.680388,-87.061739
+escuela,Colegio Miguel Ángel,20.682165,-87.065808
+escuela,La Inmaculada Catholic Primary School,18.079908,-88.558527
+clinica,Northern Regional Hospital,18.09386,-88.56285
+escuela,Escuela Primaria Francisco Sarabia,20.40017,-87.321946
+escuela,Holy Cross Anglican Primary School,17.932109,-87.957929
+escuela,Escuela Secundaria Armando Escobar Nava,18.526853,-88.300486
+escuela,,21.181871,-86.807734
 escuela,Universidad Modelo,21.027394,-89.567516
+escuela,Xaman-Ha,20.635394,-87.074566
+escuela,Jardín de Niños José Joaquín Fernández de Lizardi,20.624434,-87.077346
+escuela,Escuela Viva,20.635187,-87.076317
+escuela,Escuela Secundaria José España Cruz,20.650279,-87.056766
+escuela,Escuela Primaria Gregoria Cob Cob,20.648176,-87.061069
+escuela,Escuela Primaria Rodolfo Menéndez de La Peña,20.65669,-87.051818
 escuela,Facultad de Contaduría y Administración UADY,21.021814,-89.557272
 escuela,Facultad de Ciencias Antropológicas UADY,21.02592,-89.5581
 escuela,Facultad de Economía UADY,21.024726,-89.558736
 escuela,Facultad de Derecho UADY,21.022386,-89.555632
+escuela,Universidad de Valladolid Yucatán,20.681111,-88.185124
+escuela,Universidad Tecnológica de la Riviera Maya,20.684075,-87.062718

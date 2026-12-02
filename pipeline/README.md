@@ -10,8 +10,8 @@ Mérida, y también se puede lanzar a mano desde *Actions → VigiVector — dat
 
 | Fuente | Qué aporta | Módulo | Clave |
 |---|---|---|---|
-| INEGI — Marco Geoestadístico (servicio GeoJSON) | Municipios de Campeche, Quintana Roo y Yucatán; AGEB urbanas de Mérida, Kanasín, Umán y Progreso | `fuentes/inegi.py` | No |
-| INEGI — Censo 2020 | Población, viviendas sin agua entubada, drenaje, piso de tierra, escolaridad | `fuentes/inegi.py` | No |
+| INEGI — Marco Geoestadístico (servicio GeoJSON) | Municipios y AGEB urbanas y rurales de Campeche, Quintana Roo y Yucatán (~3,900 AGEB) | `fuentes/inegi.py` | No |
+| INEGI — Censo 2020 | Población, agua entubada, drenaje, piso de tierra y escolaridad por municipio, por AGEB urbana y (sumando localidades) por AGEB rural | `fuentes/inegi.py` | No |
 | Secretaría de Salud — DGE, datos abiertos de dengue | Casos por municipio de residencia y semana epidemiológica (sin descartados) | `fuentes/dge.py` | No |
 | NASA POWER | Temperatura, humedad y lluvia diarias | `fuentes/power.py` | No |
 | NASA GPM IMERG (GES DISC, OPeNDAP) | Lluvia satelital diaria (~10 km) | `fuentes/imerg.py` | **Earthdata** |
@@ -51,9 +51,9 @@ Cada etapa es independiente: si una fuente falla, las demás continúan y el est
   IRV se limita a 49 (amarillo): no se emiten alertas sin casos recientes.
 - Los "componentes" que muestra la app son la contribución de cada grupo de variables (clima,
   casos, estructura) al pronóstico.
-- **Colonias (AGEB):** estimación; IRV municipal ajustado ±30 puntos según la vulnerabilidad
-  estructural del AGEB frente a su zona. No se puede validar con casos reales, porque la DGE
-  publica casos por municipio.
+- **Colonias (AGEB urbanas y rurales de toda la Península):** estimación; IRV municipal ajustado
+  ±30 puntos según la vulnerabilidad estructural del AGEB frente a las demás de su municipio. No se
+  puede validar con casos reales, porque la DGE publica casos por municipio.
 
 ## Validación (backtesting)
 
@@ -64,6 +64,11 @@ una línea base simple para mostrar cuánto aporta el modelo.
 
 ## Salida para la app (`public/data/v1/`)
 
-`meta.json`, `geo/municipios.json`, `geo/colonias.json`, `riesgo/index.json`,
-`riesgo/AAAA-MM-DD.json` (valores por municipio y colonia de cada semana) y `series/<id>.json`.
+`meta.json`, `geo/municipios.json`, `geo/colonias/<municipio>.json`, `geo/indice.json` (buscador),
+`geo/infraestructura.json` (escuelas y clínicas), `riesgo/index.json`,
+`riesgo/AAAA-MM-DD/municipios.json`, `riesgo/AAAA-MM-DD/colonias/<municipio>.json` y
+`series/<municipio>.json`. La app carga las colonias solo de los municipios que se ven en pantalla.
+
+**Historial congelado:** cada semana se recalcula solo mientras es la vigente; las semanas pasadas
+conservan lo que se pronosticó en su momento. `VV_RECALCULAR_HISTORIAL=1` las regenera.
 La app los lee con `src/data/StaticDataProvider.ts`; si no existen, vuelve a los datos de demostración.

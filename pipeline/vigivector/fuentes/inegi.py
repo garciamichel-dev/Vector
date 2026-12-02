@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import logging
 import zipfile
 
@@ -97,30 +98,36 @@ def descargar_municipios() -> None:
 
 
 def descargar_agebs() -> None:
+    """AGEB urbanas (colonias) y rurales de toda la Península. Urbanas + rurales cubren todo el territorio."""
     s = sesion()
     salida = []
-    for cve in config.MUNICIPIOS_COLONIAS:
-        for f in _get_geojson(s, f"{WSCATGEO}/agebu/{cve[:2]}/{cve[2:]}"):
-            p = _props_minusculas(f.get("properties"))
-            cvegeo = str(p.get("cvegeo"))
-            geom = _poligono_principal(shape(f["geometry"]))
-            area_km2 = transform(_A_METROS, geom).area / 1e6
-            c = geom.representative_point()
-            salida.append({
-                "type": "Feature",
-                "properties": {
-                    "id": cvegeo,
-                    "municipio_id": cve,
-                    "ageb": p.get("cve_ageb") or cvegeo[-4:],
-                    "lat": round(c.y, 5),
-                    "lon": round(c.x, 5),
-                    "area_km2": round(area_km2, 3),
-                },
-                "geometry": _redondear(mapping(geom.simplify(0.0002, preserve_topology=True)), 6),
-            })
-    fc = {"type": "FeatureCollection", "features": salida}
+    for ent in config.ENTIDADES:
+        for tipo, ruta, tolerancia in (("urbana", "agebu", 0.0002), ("rural", "agebr", 0.001)):
+            for f in _get_geojson(s, f"{WSCATGEO}/{ruta}/{ent}"):
+                p = _props_minusculas(f.get("properties"))
+                cvegeo = str(p.get("cvegeo"))
+                geom = _poligono_principal(shape(f["geometry"]))
+                if geom.is_empty:
+                    continue
+                area_km2 = transform(_A_METROS, geom).area / 1e6
+                c = geom.representative_point()
+                salida.append({
+                    "type": "Feature",
+                    "properties": {
+                        "id": cvegeo,
+                        "municipio_id": cvegeo[:5],
+                        "tipo_ageb": tipo,
+                        "ageb": str(p.get("cve_ageb") or cvegeo[-4:]),
+                        "lat": round(c.y, 5),
+                        "lon": round(c.x, 5),
+                        "area_km2": round(area_km2, 3),
+                    },
+                    "geometry": _redondear(mapping(geom.simplify(tolerancia, preserve_topology=True)), 6),
+                })
+    fc = {"type": "FeatureCollection", "features": sorted(salida, key=lambda f: f["properties"]["id"])}
     (config.PROCESADOS / "agebs.geojson").write_text(json.dumps(fc, ensure_ascii=False))
-    log.info("agebs.geojson: %d AGEB urbanas", len(salida))
+    n_u = sum(f["properties"]["tipo_ageb"] == "urbana" for f in salida)
+    log.info("agebs.geojson: %d AGEB (%d urbanas, %d rurales)", len(salida), n_u, len(salida) - n_u)
 
 
 # ---------------------------------------------------------------- Censo 2020
@@ -171,31 +178,91 @@ def _indicadores(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _dms(valor) -> float:
+    """Convierte coordenadas del ITER (p. ej. 89°37'26.208" W) a grados decimales."""
+    if valor is None or (isinstance(valor, float) and np.isnan(valor)):
+        return np.nan
+    txt = str(valor).strip()
+    try:
+        return float(txt)
+    except ValueError:
+        pass
+    nums = [float(x) for x in re.findall(r"[\d.]+", txt)]
+    if not nums:
+        return np.nan
+    dec = nums[0] + (nums[1] if len(nums) > 1 else 0) / 60 + (nums[2] if len(nums) > 2 else 0) / 3600
+    return -dec if re.search(r"[WSOwso]", txt) else dec
+
+
+def _rurales_desde_localidades(iter_df: pd.DataFrame) -> pd.DataFrame:
+    """Indicadores de cada AGEB rural sumando las localidades del ITER que caen dentro de ella."""
+    from shapely.geometry import Point
+    from shapely.strtree import STRtree
+
+    feats = [f for f in json.loads((config.PROCESADOS / "agebs.geojson").read_text())["features"]
+             if f["properties"]["tipo_ageb"] == "rural"]
+    if not feats:
+        return pd.DataFrame()
+    geoms = [shape(f["geometry"]) for f in feats]
+    ids = [f["properties"]["id"] for f in feats]
+    arbol = STRtree(geoms)
+    loc = iter_df[(iter_df["LOC"] != "0000") & (iter_df["LOC"] != "9998") & (iter_df["LOC"] != "9999")].copy()
+    loc["lon"] = loc["LONGITUD"].map(_dms)
+    loc["lat"] = loc["LATITUD"].map(_dms)
+    loc = loc.dropna(subset=["lon", "lat"])
+    asignada = []
+    for lon, lat, mun in zip(loc["lon"], loc["lat"], loc["ENTIDAD"].str.zfill(2) + loc["MUN"].str.zfill(3)):
+        pt = Point(lon, lat)
+        cand = [ids[i] for i in arbol.query(pt, predicate="intersects") if ids[i][:5] == mun]
+        asignada.append(cand[0] if cand else None)
+    loc["ageb_id"] = asignada
+    loc = loc.dropna(subset=["ageb_id"])
+    cols = [c for c in _VARIABLES if c in loc.columns and c != "GRAPROES"]
+    suma = loc.groupby("ageb_id")[cols].sum(min_count=1)
+    # Escolaridad: promedio ponderado por población
+    if "GRAPROES" in loc.columns:
+        pond = (loc["GRAPROES"] * loc["POBTOT"]).groupby(loc["ageb_id"]).sum(min_count=1)
+        suma["GRAPROES"] = pond / loc.groupby("ageb_id")["POBTOT"].sum().replace(0, np.nan)
+    principal = loc.sort_values("POBTOT", ascending=False).groupby("ageb_id")["NOM_LOC"].first()
+    ind = _indicadores(suma.reset_index())
+    ind.insert(0, "id", suma.index.values)
+    ind["localidad"] = principal.reindex(suma.index).values
+    log.info("  AGEB rurales con localidades asignadas: %d de %d (%d localidades)", len(ind), len(ids), len(loc))
+    return ind
+
+
 def descargar_censo() -> None:
     s = sesion()
     munis, agebs = [], []
     for ent in config.ENTIDADES:
         # Municipal: ITER (resultados por localidad); la fila LOC=0000 es el total municipal
         z = descargar(s, f"{CENSO}/iter/iter_{ent}_cpv2020_csv.zip", config.CACHE / "inegi" / f"iter_{ent}.zip")
-        df = _numerico(_leer_csv_de_zip(z, "iter"))
-        df = df[(df["LOC"] == "0000") & (df["MUN"] != "000")].copy()
+        iter_df = _numerico(_leer_csv_de_zip(z, "iter"))
+        df = iter_df[(iter_df["LOC"] == "0000") & (iter_df["MUN"] != "000")].copy()
         ind = _indicadores(df)
         ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3))
         munis.append(ind)
-        # AGEB urbana (filas MZA=000 son totales por AGEB), solo municipios con colonias
-        mun_col = [m[2:] for m in config.MUNICIPIOS_COLONIAS if m[:2] == ent]
-        if mun_col:
-            z = descargar(s, f"{CENSO}/ageb_manzana/ageb_mza_urbana_{ent}_cpv2020_csv.zip",
-                          config.CACHE / "inegi" / f"ageb_{ent}.zip")
-            df = _numerico(_leer_csv_de_zip(z, "ageb"))
-            df = df[(df["MZA"] == "000") & (df["AGEB"] != "0000") & (df["MUN"].isin(mun_col))].copy()
-            ind = _indicadores(df)
-            ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3)
-                       + df["LOC"].str.zfill(4) + df["AGEB"].str.upper())
-            agebs.append(ind)
+        # AGEB urbanas: filas MZA=000 son totales por AGEB
+        z = descargar(s, f"{CENSO}/ageb_manzana/ageb_mza_urbana_{ent}_cpv2020_csv.zip",
+                      config.CACHE / "inegi" / f"ageb_{ent}.zip")
+        todo = _numerico(_leer_csv_de_zip(z, "ageb"))
+        # El archivo por AGEB dice "Total AGEB urbana" en NOM_LOC: el nombre real de la localidad viene del ITER
+        clave_loc = todo["ENTIDAD"].str.zfill(2) + todo["MUN"].str.zfill(3) + todo["LOC"].str.zfill(4)
+        clave_iter = iter_df["ENTIDAD"].str.zfill(2) + iter_df["MUN"].str.zfill(3) + iter_df["LOC"].str.zfill(4)
+        nombres_loc = dict(zip(clave_iter, iter_df["NOM_LOC"]))
+        df = todo[(todo["MZA"] == "000") & (todo["AGEB"] != "0000") & (todo["MUN"] != "000")].copy()
+        ind = _indicadores(df)
+        ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3)
+                   + df["LOC"].str.zfill(4) + df["AGEB"].str.upper())
+        ind["localidad"] = clave_loc[df.index].map(nombres_loc).values
+        agebs.append(ind)
+        # AGEB rurales: a partir de las localidades del ITER
+        try:
+            agebs.append(_rurales_desde_localidades(iter_df))
+        except Exception as e:  # sin coordenadas legibles: las rurales usarán el valor municipal
+            log.warning("No se pudieron asignar localidades a AGEB rurales de %s: %s", ent, e)
     pd.concat(munis).to_csv(config.PROCESADOS / "censo_municipios.csv", index=False)
-    if agebs:
-        pd.concat(agebs).to_csv(config.PROCESADOS / "censo_agebs.csv", index=False)
+    pd.concat(agebs).to_csv(config.PROCESADOS / "censo_agebs.csv", index=False)
     log.info("Censo: %d municipios, %d AGEB", sum(map(len, munis)), sum(map(len, agebs)))
 
 

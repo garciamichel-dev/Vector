@@ -21,9 +21,8 @@ for _d in (CACHE, PROCESADOS, REPORTES, SALIDA_WEB):
 # Península de Yucatán: Campeche (04), Quintana Roo (23), Yucatán (31)
 ENTIDADES = {"04": "Campeche", "23": "Quintana Roo", "31": "Yucatán"}
 
-# Municipio piloto y zona metropolitana donde se calculan colonias (AGEB urbanas)
+# Municipio piloto (vista inicial y gráficas del reporte). Las colonias (AGEB) cubren toda la Península.
 MUNICIPIO_PILOTO = "31050"  # Mérida
-MUNICIPIOS_COLONIAS = ["31050", "31041", "31101", "31059"]  # Mérida, Kanasín, Umán, Progreso
 
 # Caja envolvente de la Península (grados) para recortar datos satelitales
 BBOX = {"lat_min": 17.6, "lat_max": 22.0, "lon_min": -92.6, "lon_max": -86.5}
