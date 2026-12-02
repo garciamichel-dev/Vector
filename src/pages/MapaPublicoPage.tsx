@@ -87,6 +87,8 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   const [munsColonias, setMunsColonias] = useState<string[]>([MAPA_CONFIG.municipioPilotoId]);
   /** Colonia por seleccionar en cuanto se carguen las colonias de su municipio. */
   const [pendiente, setPendiente] = useState<string | null>(null);
+  /** Punto de "Mi ubicación" cuya colonia se selecciona en cuanto se carguen sus colonias. */
+  const [puntoPendiente, setPuntoPendiente] = useState<{ lat: number; lng: number } | null>(null);
   const [indiceColonias, setIndiceColonias] = useState<IndiceZona[]>([]);
   const [infraestructura, setInfraestructura] = useState<PuntoInfraestructura[]>([]);
   const [cargandoDatos, setCargandoDatos] = useState(true);
@@ -222,6 +224,16 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       setPendiente(null);
     }
   }, [pendiente, colonias]);
+
+  useEffect(() => {
+    if (!puntoPendiente || !colonias) return;
+    const col = encontrarZonaPorCoordenada(puntoPendiente.lat, puntoPendiente.lng, colonias);
+    if (col) {
+      setZonaSeleccionada({ props: col.properties, centro: getCentroidePoligono(col.geometry.coordinates) });
+      setMiUbicacionMsg({ texto: col.properties.nombre, nivel: col.properties.nivel, irv: col.properties.irv });
+      setPuntoPendiente(null);
+    }
+  }, [puntoPendiente, colonias]);
 
   // Cajas envolventes de cada municipio para saber cuáles se ven en pantalla
   const cajasMunicipios = useMemo(() => {
@@ -988,7 +1000,10 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
           ? encontrarZonaPorCoordenada(latitude, longitude, municipios)
           : null;
         // Si las colonias de ese municipio aún no están cargadas, se cargan y se selecciona después
-        if (!enColonia && enMunicipio) asegurarColoniasDe(enMunicipio.properties.id);
+        if (!enColonia && enMunicipio) {
+          asegurarColoniasDe(enMunicipio.properties.id);
+          setPuntoPendiente({ lat: latitude, lng: longitude });
+        }
         const encontrada = enColonia ?? enMunicipio;
 
         if (encontrada) {

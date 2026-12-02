@@ -96,6 +96,8 @@ def _colonias_base(nombres_mun: dict[str, str]) -> pd.DataFrame:
             base = f"Zona rural · {loc}" if loc else f"Zona rural de {nombres_mun.get(r['municipio_id'], '')}".strip()
         else:
             base = osm.get(i) or (loc.title() if loc and loc.isupper() else loc) or nombres_mun.get(r["municipio_id"], "")
+        if base and base.isupper():  # algunos nombres de OSM vienen en mayúsculas
+            base = base.title()
         nombres.append(f"{base} (AGEB {r['ageb']})" if base else f"AGEB {r['ageb']}")
     ag["nombre"] = nombres
 
