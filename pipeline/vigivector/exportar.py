@@ -338,6 +338,9 @@ def ejecutar() -> None:
                            nombres_mun.get(ids_m[int(hits[0])], "") if len(hits) else ""])
         _escribir(salida / "geo" / "infraestructura.json", puntos)
     _metodologia(salida, p, modelos, ultimo_anio_completo)
+    # Histórico permanente: lo que el sistema pronosticó hoy (para compararlo después con lo real)
+    from . import historico
+    historico.registrar_emision(ventana[ventana["semana"] == vigente], modelos, ultimo_anio_completo, colonias)
     _escribir(salida / "meta.json", _meta(p))
     log.info("Exportado: %d semanas escritas (%d registradas), %d municipios, %d AGEB (vigente %s)", escritas,
              len(disponibles), ventana["municipio_id"].nunique(), len(colonias), vigente.date())

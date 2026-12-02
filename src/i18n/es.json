@@ -224,7 +224,8 @@
       "rutas": "Ranking y Rutas",
       "bandeja": "Bandeja Ciudadana",
       "brigadas": "Carga Brigadas",
-      "equipo": "Roles"
+      "equipo": "Roles",
+      "historico": "Predicción vs Real"
     },
     "rankingTitulo": "Ranking de colonias por riesgo (IRV)",
     "ordenarPor": "Ordenar por",

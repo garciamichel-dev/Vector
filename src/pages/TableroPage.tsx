@@ -44,6 +44,7 @@ import {
 } from "../services/reportes";
 import { formatearFechaMerida, getHoyMeridaIso } from "../utils/fechas";
 import { getCentroidePoligono } from "../utils/geo";
+import { HistoricoPanel } from "../components/HistoricoPanel";
 import { exportarRutaBrigadaPdf } from "../utils/pdf";
 import {
   optimizarRutaBrigadas,
@@ -59,7 +60,7 @@ interface TableroPageProps {
   onVerEnMapa: (id: string, tipo: "municipio" | "colonia") => void;
 }
 
-type TabTablero = "rutas" | "bandeja" | "brigadas" | "equipo";
+type TabTablero = "rutas" | "bandeja" | "brigadas" | "historico" | "equipo";
 
 interface FilaValidada {
   filaNumero: number;
@@ -604,6 +605,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 { id: "rutas", label: t("tablero.tabs.rutas") },
                 { id: "bandeja", label: t("tablero.tabs.bandeja") },
                 { id: "brigadas", label: t("tablero.tabs.brigadas") },
+                { id: "historico", label: t("tablero.tabs.historico") },
                 ...(authState.esAdmin
                   ? [{ id: "equipo" as const, label: t("tablero.tabs.equipo") }]
                   : []),
@@ -1227,6 +1229,8 @@ export const TableroPage: React.FC<TableroPageProps> = ({
         )}
 
         {/* TAB 4: GESTIÓN DE ROLES (ADMIN) */}
+        {tab === "historico" && <HistoricoPanel municipioInicial={municipioSel} />}
+
         {tab === "equipo" && authState.esAdmin && (
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">

@@ -671,6 +671,11 @@ R² = 1 − Σ (y − ŷ)² / Σ (y − ȳ)²,  con y = log(1 + casos)
 Alerta = IRV ≥ 50 (naranja o rojo);  alerta roja = IRV ≥ 70
 Línea base: "habrá brote si la última semana completa (t−2) ya era de brote"`}</Formula>
 
+        <p className="text-xs">
+          {l === "es"
+            ? "Además, cada pronóstico que emite el sistema (todos los municipios, colonias y horizontes, cada día) se archiva con fecha certificada en GitHub antes de conocerse el resultado y se compara después con los casos reales. Ese histórico Predicción vs Real, con sus métricas por día, semana, mes y año, está disponible en el Tablero municipal."
+            : "In addition, every forecast the system issues (all municipalities, neighborhoods and horizons, every day) is archived with a GitHub-certified timestamp before the outcome is known, and later compared with actual cases. That Prediction vs Actual history, with metrics by day, week, month and year, is available in the municipal Dashboard."}
+        </p>
         {metricas ? (
           <>
             <div className="overflow-x-auto -mx-1">

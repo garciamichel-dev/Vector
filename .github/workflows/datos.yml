@@ -8,7 +8,11 @@ on:
         default: "todo"
         required: true
   schedule:
-    - cron: "17 11 * * *"   # diario 05:17 hora de Mérida
+    # Tres veces al día (05:17, 11:47 y 17:47 de Mérida): GitHub a veces retrasa u omite una
+    # ejecución programada; así siempre queda registrada la emisión diaria del histórico.
+    - cron: "17 11 * * *"
+    - cron: "47 17 * * *"
+    - cron: "47 23 * * *"
 
 permissions:
   contents: write
@@ -62,7 +66,7 @@ jobs:
         run: |
           git config user.name "vigivector-bot"
           git config user.email "vigivector-bot@users.noreply.github.com"
-          git add pipeline/data/processed pipeline/reports public/data || true
+          git add pipeline/data/processed pipeline/reports pipeline/historico public/data || true
           if git diff --cached --quiet; then
             echo "Sin cambios en datos"
           else

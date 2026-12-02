@@ -224,7 +224,8 @@
       "rutas": "Ranking & Routes",
       "bandeja": "Citizen Inbox",
       "brigadas": "Brigade Upload",
-      "equipo": "Roles"
+      "equipo": "Roles",
+      "historico": "Prediction vs Actual"
     },
     "rankingTitulo": "Neighborhood risk ranking (IRV)",
     "ordenarPor": "Sort by",

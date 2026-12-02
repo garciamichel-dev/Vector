@@ -1,7 +1,8 @@
 """Uso: python -m vigivector <etapa> [<etapa> ...]
 
 Etapas: inegi, osm, dge, power, imerg, descargar (todas las anteriores),
-        modelo (entrena + backtesting), predecir (pronóstico vigente + JSON de la app), todo
+        modelo (entrena + backtesting), predecir (pronóstico vigente + JSON de la app),
+        historico (Predicción vs Real), retrospectivo (regenera los pronósticos simulados), todo
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ def main(etapas: list[str]) -> int:
                  "power": power.ejecutar, "imerg": imerg.ejecutar}
     if "descargar" in etapas or "todo" in etapas:
         etapas = [e for e in etapas if e not in ("descargar", "todo")] + list(descargas) + (
-            ["modelo", "predecir"] if "todo" in etapas else [])
+            ["modelo", "predecir", "historico"] if "todo" in etapas else [])
     fallos = []
     for e in etapas:
         if e in descargas:
@@ -66,6 +67,12 @@ def main(etapas: list[str]) -> int:
         elif e == "predecir":
             from . import exportar
             ok = _correr(e, exportar.ejecutar)
+        elif e == "historico":
+            from . import historico
+            ok = _correr(e, historico.ejecutar)
+        elif e == "retrospectivo":
+            from . import historico
+            ok = _correr(e, lambda: historico.generar_retrospectivo(forzar=True))
         else:
             log.error("Etapa desconocida: %s", e)
             ok = False

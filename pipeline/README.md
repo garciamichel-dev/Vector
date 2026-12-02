@@ -72,3 +72,19 @@ una línea base simple para mostrar cuánto aporta el modelo.
 **Historial congelado:** cada semana se recalcula solo mientras es la vigente; las semanas pasadas
 conservan lo que se pronosticó en su momento. `VV_RECALCULAR_HISTORIAL=1` las regenera.
 La app los lee con `src/data/StaticDataProvider.ts`; si no existen, vuelve a los datos de demostración.
+
+## Histórico Predicción vs Real (`historico.py`)
+
+Cada corrida guarda en `pipeline/historico/` (solo se agregan archivos; la fecha del commit en
+GitHub certifica cuándo se emitió cada pronóstico):
+
+- `prospectivo/municipios/AAAA/AAAA-MM-DD.csv.gz` y `prospectivo/colonias/…`: lo que el sistema
+  pronosticó ese día (130 municipios y ~3,950 AGEB × 4 horizontes).
+- `retrospectivo/municipios_AAAA.csv.gz`: pronósticos simulados semana a semana desde 2022 con
+  origen móvil (modelo entrenado con años previos y calibrado con el año anterior al pronosticado).
+  Se regeneran solo si cambia la versión del modelo.
+- `observados/corte_AAAA-MM-DD.csv.gz`: casos tal como los publicó la DGE en cada corte.
+
+La etapa `historico` compara cada pronóstico con los casos reales más recientes y publica en
+`public/data/v1/historico/` los datos del panel "Predicción vs Real" del Tablero y las descargas
+para análisis científico (con `DICCIONARIO.md`).
