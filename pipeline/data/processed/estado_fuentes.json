@@ -46,5 +46,11 @@
     "ultima_actualizacion": "2026-12-02T15:50:08-06:00",
     "ok": true,
     "detalle": ""
+  },
+  "diagnostico": {
+    "ultimo_intento": "2026-12-02T17:00:37-06:00",
+    "ultima_actualizacion": "2026-12-02T17:00:37-06:00",
+    "ok": true,
+    "detalle": ""
   }
 }
