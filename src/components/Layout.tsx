@@ -80,6 +80,15 @@ export const Layout: React.FC<LayoutProps> = ({
               onRetry={onRetryMeta}
             />
           </div>
+          {/* Celular y tableta: indicador compacto dentro de la barra (ahorra una franja completa) */}
+          <div className="lg:hidden min-w-0">
+            <IndicadorActualizacion
+              meta={meta}
+              metaError={metaError}
+              onRetry={onRetryMeta}
+              compacto
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -89,11 +98,31 @@ export const Layout: React.FC<LayoutProps> = ({
             </span>
           )}
 
-          {/* Selector de idioma ES / EN / MAYA */}
+          {mockMode && (
+            <span className="lg:hidden text-[10px] font-mono font-bold text-amber-900 bg-amber-50 border border-amber-300 px-1.5 py-1 rounded-md whitespace-nowrap">
+              DEMO
+            </span>
+          )}
+
+          {/* Selector de idioma: menú compacto en celular, botones en pantallas medianas y grandes */}
+          <label className="sm:hidden">
+            <span className="sr-only">{t("idioma.selectorLabel")}</span>
+            <select
+              value={idioma}
+              onChange={(e) => setIdioma(e.target.value as Idioma)}
+              className="min-h-[44px] pl-2 pr-6 rounded-xl border border-slate-300 bg-slate-100 text-xs font-bold text-[#0E5A6B]"
+            >
+              {idiomas.map((lang) => (
+                <option key={lang.id} value={lang.id}>
+                  {lang.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div
             role="group"
             aria-label={t("idioma.selectorLabel")}
-            className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300"
+            className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300"
           >
             {idiomas.map((lang) => (
               <button
@@ -139,22 +168,6 @@ export const Layout: React.FC<LayoutProps> = ({
           )}
         </div>
       </header>
-
-      {/* Franja móvil compacta de actualización + etiqueta demo */}
-      <div className="lg:hidden shrink-0 bg-white border-b border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 z-30">
-        <div className="min-w-0 flex-1">
-          <IndicadorActualizacion
-            meta={meta}
-            metaError={metaError}
-            onRetry={onRetryMeta}
-          />
-        </div>
-        {mockMode && (
-          <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-50 border border-amber-300 px-2 py-1 rounded-md whitespace-nowrap shrink-0">
-            {t("app.demoBadge")}
-          </span>
-        )}
-      </div>
 
       {/* Aviso breve de traducción al maya pendiente de revisión */}
       {idioma === "yua" && (

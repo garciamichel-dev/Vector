@@ -95,7 +95,7 @@ const SECCIONES: { id: string; icono: React.ReactNode; titulo: Txt }[] = [
   { id: "colonias", icono: <Layers className="w-4 h-4" />, titulo: { es: "Colonias (AGEB)", en: "Neighborhoods (AGEB)" } },
   { id: "validacion", icono: <LineChart className="w-4 h-4" />, titulo: { es: "Validación", en: "Validation" } },
   { id: "limitaciones", icono: <ShieldAlert className="w-4 h-4" />, titulo: { es: "Limitaciones", en: "Limitations" } },
-  { id: "reproducir", icono: <FlaskConical className="w-4 h-4" />, titulo: { es: "Reproducir y descargar", en: "Reproduce and download" } },
+  { id: "reproducir", icono: <FlaskConical className="w-4 h-4" />, titulo: { es: "Datos abiertos y descargas", en: "Open data and downloads" } },
 ];
 
 const QUE_HACE: Txt[] = [
@@ -771,17 +771,6 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
             </li>
           ))}
         </ul>
-        <p>
-          {l === "es"
-            ? "El código del pipeline está en la carpeta pipeline/ del repositorio del proyecto (Python 3.12). Para reproducir los resultados:"
-            : "The pipeline code lives in the project repository's pipeline/ folder (Python 3.12). To reproduce the results:"}
-        </p>
-        <Formula>{`cd pipeline
-pip install -r requirements.txt
-export EARTHDATA_USERNAME=…  EARTHDATA_PASSWORD=…   # cuenta gratuita NASA Earthdata
-python -m vigivector descargar     # INEGI, OSM, DGE, NASA POWER, NASA IMERG
-python -m vigivector modelo        # backtesting → reports/BACKTESTING.md y metricas.json
-python -m vigivector predecir      # pronóstico vigente → public/data/v1/`}</Formula>
         <p className="text-xs text-slate-500">
           {l === "es" ? "Cómo citar: " : "How to cite: "}VigiVector Web (v{APP_VERSION}).{" "}
           {l === "es"

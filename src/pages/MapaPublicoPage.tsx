@@ -43,7 +43,6 @@ import {
   encontrarZonaPorCoordenada,
   getCentroidePoligono,
 } from "../utils/geo";
-import { APP_VERSION } from "../version";
 
 interface MapaPublicoPageProps {
   reportesPublicos: ReportePublico[];
@@ -68,6 +67,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const layersBoxRef = useRef<HTMLDivElement | null>(null);
   const timelineBtnRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const timelineScrollRef = useRef<HTMLDivElement | null>(null);
   const isColoniasRef = useRef<boolean>(
     MAPA_CONFIG.zoomInicial >= MAPA_CONFIG.zoomCambioColonias
   );
@@ -285,6 +285,12 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   }, [reproduciendo, pasos.length]);
 
   useEffect(() => {
+    // En "Hoy" o en el pronóstico, mostrar el final de la línea de tiempo (+7, +14 y +21 días completos)
+    if (pasoIdx >= 8 && timelineScrollRef.current) {
+      const el = timelineScrollRef.current;
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
     const btn = timelineBtnRefs.current[pasoIdx];
     if (btn) {
       btn.scrollIntoView({
@@ -343,6 +349,12 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       "bottom-right"
     );
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+    // En celular la atribución inicia contraída (botón "i") para no tapar el mapa
+    map.once("load", () => {
+      if (window.innerWidth < 768) {
+        container.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+      }
+    });
 
     map.on("error", (ev) => {
       const msg = ev?.error?.message ?? String(ev?.error ?? "");
@@ -1045,13 +1057,13 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   return (
     <div className="relative flex-1 w-full h-full min-h-[420px] overflow-hidden bg-slate-100">
       {/* Contenedor MapLibre */}
-      <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
+      <div ref={mapContainerRef} className="vigi-mapa absolute inset-0 w-full h-full" />
 
       {/* Controles flotantes superiores */}
       <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 z-20 flex flex-col gap-2 pointer-events-none">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2">
           {/* Buscador */}
-          <div ref={searchBoxRef} className="relative pointer-events-auto flex-1 min-w-[200px] sm:flex-none sm:w-72">
+          <div ref={searchBoxRef} className="relative pointer-events-auto flex-1 min-w-[160px] sm:flex-none sm:w-72">
             <div className="flex items-center bg-white rounded-xl border border-slate-300 shadow-md px-3 min-h-[44px]">
               <Search className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
               <input
@@ -1139,10 +1151,12 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             <button
               type="button"
               onClick={manejarMiUbicacion}
-              className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
+              aria-label={t("mapa.miUbicacion")}
+              title={t("mapa.miUbicacion")}
+              className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
             >
               <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{t("mapa.miUbicacion")}</span>
+              <span className="hidden sm:inline">{t("mapa.miUbicacion")}</span>
             </button>
 
             {/* Selector de capas */}
@@ -1150,11 +1164,13 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
               <button
                 type="button"
                 onClick={() => setCapasAbiertas((v) => !v)}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                aria-label={t("mapa.capas")}
+                title={t("mapa.capas")}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
                 aria-expanded={capasAbiertas}
               >
                 <Layers className="w-4 h-4 text-[#0E5A6B] shrink-0" aria-hidden="true" />
-                <span>{t("mapa.capas")}</span>
+                <span className="hidden sm:inline">{t("mapa.capas")}</span>
               </button>
 
               {capasAbiertas && (
@@ -1381,7 +1397,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       </div>
 
       {/* Leyenda compacta fija en móvil */}
-      <div className="sm:hidden absolute left-2.5 bottom-[134px] z-20">
+      <div className="sm:hidden absolute left-2.5 bottom-[108px] z-20">
         {leyendaMovilAbierta ? (
           <div className="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md p-3 w-56">
             <div className="flex items-center justify-between mb-1.5">
@@ -1445,7 +1461,11 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
       </div>
 
       {/* Línea de tiempo inferior: 8 semanas pasadas, Hoy, +7, +14, +21 días */}
-      <div className="absolute bottom-2 left-2 right-2 sm:left-3 sm:right-3 md:right-[424px] z-20 pointer-events-none flex flex-col gap-1.5">
+      <div
+        className={`absolute bottom-2 left-2 right-2 sm:left-3 sm:right-3 ${
+          zonaSeleccionada ? "lg:right-[424px]" : ""
+        } z-20 pointer-events-none flex flex-col gap-1.5`}
+      >
         <div className="pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl border border-slate-300 shadow-lg p-2 flex flex-col gap-1.5">
           {/* Barra superior de estado del corte temporal */}
           <div className="flex items-center justify-between gap-2 px-1 text-xs">
@@ -1484,7 +1504,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
               {reproduciendo ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
+            <div ref={timelineScrollRef} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
               {pasosHistoricos.map((paso) => {
                 const activo = paso.indice === pasoIdx;
                 return (
@@ -1498,7 +1518,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                       setReproduciendo(false);
                       setPasoIdx(paso.indice);
                     }}
-                    className={`min-h-[44px] sm:min-h-[38px] px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
+                    className={`min-h-[44px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
                       activo
                         ? "bg-[#0E5A6B] text-white border-[#0E5A6B] shadow-xs"
                         : paso.esHoy
@@ -1520,7 +1540,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 }}
                 aria-label={t("mapa.pronostico")}
               >
-                <span className="text-[11px] font-bold uppercase tracking-wide text-amber-950 px-1 select-none">
+                <span className="hidden sm:inline text-[11px] font-bold uppercase tracking-wide text-amber-950 px-1 select-none">
                   {t("mapa.pronostico")}
                 </span>
                 {pasosPronostico.map((paso) => {
@@ -1551,11 +1571,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
           </div>
         </div>
 
-        {/* Pie legal compacto visible en móvil */}
-        <div className="md:hidden pointer-events-auto bg-white/95 rounded-xl border border-slate-200 px-3 py-1 flex items-center justify-between gap-2 text-[11px] text-slate-700">
-          <span className="truncate">{t("app.avisoLegal")}</span>
-          <span className="font-mono font-semibold shrink-0">{t("app.version", { version: APP_VERSION })}</span>
-        </div>
+        {/* El aviso legal y la versión en celular están en el panel "Fuentes de datos" y en Conóceme */}
       </div>
 
       {/* Ficha de zona */}

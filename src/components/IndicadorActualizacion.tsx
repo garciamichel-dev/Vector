@@ -3,11 +3,14 @@ import React, { useEffect, useState } from "react";
 import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
 import { formatearFechaMerida, formatearTiempoRelativo } from "../utils/fechas";
+import { APP_VERSION } from "../version";
 
 interface IndicadorActualizacionProps {
   meta: Meta | null;
   metaError?: boolean;
   onRetry?: () => void;
+  /** Versión para la barra superior del celular: dot + fecha/hora corta + "hace …" en dos líneas. */
+  compacto?: boolean;
 }
 
 /** Indicador superior obligatorio de última actualización en hora de Mérida y panel de Fuentes de datos. */
@@ -15,6 +18,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
   meta,
   metaError = false,
   onRetry,
+  compacto = false,
 }) => {
   const { idioma, t } = useI18n();
   const [abierto, setAbierto] = useState(false);
@@ -89,8 +93,37 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
     return t("actualizacion.estadoSinDatos");
   };
 
+  const fechaCorta = new Intl.DateTimeFormat(idioma === "en" ? "en-US" : "es-MX", {
+    timeZone: "America/Merida",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  })
+    .format(new Date(meta.generado_en))
+    .replace(".", "");
+
   return (
     <div className="relative">
+      {compacto ? (
+        <button
+          type="button"
+          onClick={() => setAbierto((v) => !v)}
+          className="flex items-center gap-1.5 min-h-[44px] px-2 py-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left"
+          aria-expanded={abierto}
+          aria-label={`${t("actualizacion.actualizado", { fecha: fechaFormateada })} · ${relativo}. ${t("actualizacion.verFuentes")}`}
+        >
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${hayRetraso ? "bg-amber-600" : "bg-[#2E9E5B]"}`}
+            aria-hidden="true"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="text-[11px] font-bold text-slate-900 whitespace-nowrap tabular-nums">{fechaCorta}</span>
+            <span className="text-[10px] font-mono font-semibold text-[#0E5A6B] whitespace-nowrap">{relativo}</span>
+          </span>
+        </button>
+      ) : (
       <button
         type="button"
         onClick={() => setAbierto((v) => !v)}
@@ -116,6 +149,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
           {relativo}
         </span>
       </button>
+      )}
 
       {abierto && (
         <>
@@ -165,9 +199,17 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-slate-600 font-mono tabular-nums">
                       <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{formatearFechaMerida(fuente.ultima_actualizacion, idioma)}</span>
-                      <span>·</span>
-                      <span>{formatearTiempoRelativo(fuente.ultima_actualizacion, idioma)}</span>
+                      {!fuente.ultima_actualizacion ? (
+                        <span>{t("actualizacion.sinRegistros")}</span>
+                      ) : fuente.frecuencia === "estatica" ? (
+                        <span>{t("actualizacion.datosDe", { anio: fuente.ultima_actualizacion.slice(0, 4) })}</span>
+                      ) : (
+                        <>
+                          <span>{formatearFechaMerida(fuente.ultima_actualizacion, idioma)}</span>
+                          <span>·</span>
+                          <span>{formatearTiempoRelativo(fuente.ultima_actualizacion, idioma)}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                   <div className="text-right shrink-0">
@@ -199,6 +241,9 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
                 </div>
               ))}
             </div>
+            <p className="mt-3 pt-3 border-t border-slate-200 text-[11px] text-slate-600 leading-snug">
+              {t("app.avisoLegal")} · v{APP_VERSION}
+            </p>
           </div>
         </>
       )}

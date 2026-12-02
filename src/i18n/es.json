@@ -54,7 +54,9 @@
     "frecuenciaEstatica": "Base cartográfica",
     "estadoAlDia": "Al día",
     "estadoRetrasada": "Retrasada",
-    "estadoSinDatos": "Sin datos"
+    "estadoSinDatos": "Sin datos",
+    "sinRegistros": "Aún sin registros",
+    "datosDe": "Datos de {{anio}}"
   },
   "semaforo": {
     "verde": "Sin riesgo relevante",

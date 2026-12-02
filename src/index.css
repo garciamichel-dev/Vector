@@ -73,3 +73,13 @@
 .maplibregl-ctrl-bottom-left {
   z-index: 10;
 }
+
+/* Celular y tableta: controles de MapLibre por encima de la línea de tiempo y sin botones de zoom (se usa el gesto) */
+@media (max-width: 1023px) {
+  .vigi-mapa .maplibregl-ctrl-bottom-right {
+    margin-bottom: 104px;
+  }
+  .vigi-mapa .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+    display: none;
+  }
+}
