@@ -83,6 +83,7 @@ def tabla_pronosticos(filas: pd.DataFrame, modelos: dict[int, ModeloHorizonte], 
             "objetivo_inicio": (sem + pd.Timedelta(weeks=min(VENTANAS[h]))).dt.date.values,
             "objetivo_fin": (sem + pd.Timedelta(weeks=max(VENTANAS[h]), days=6)).dt.date.values,
             "municipio_id": filas["municipio_id"].values,
+            "grupo_casos": filas["grupo_casos"].values if "grupo_casos" in filas else filas["municipio_id"].values,
             "entidad": filas["municipio_id"].str[:2].values,
             "probabilidad": np.round(prob, 6),
             "irv": np.round(irv, 2),
@@ -188,7 +189,11 @@ def evaluar() -> pd.DataFrame:
     df = _leer_todo()
     if df.empty:
         return df
-    obs = construir()[["municipio_id", "semana", "casos"]]
+    base = construir()
+    obs = base[["municipio_id", "semana", "casos"]]
+    # Municipios nuevos combinados con su origen: sus casos son los del origen; se excluyen de la
+    # evaluación para no contar dos veces el mismo brote
+    nuevos = set(base.loc[base["es_combinado_nuevo"], "municipio_id"])
     ultima_completa = obs.loc[obs["casos"].notna(), "semana"].max()
     casos = obs.set_index(["municipio_id", "semana"])["casos"]
 
@@ -210,6 +215,7 @@ def evaluar() -> pd.DataFrame:
             brote[sel] = np.maximum(brote[sel], (v0 >= df.loc[sel, "umbral_brote"].values).astype(float))
     clave_h = pd.MultiIndex.from_arrays([df["municipio_id"], df["semana_referencia"] + pd.to_timedelta(df["horizonte"] * 7, unit="D")])
     df["casos_reales_semana_h"] = casos.reindex(clave_h).values
+    falta |= df["municipio_id"].isin(nuevos).values
     df["casos_reales_ventana"] = np.where(falta, np.nan, suma)
     df["casos_max_semanal_ventana"] = np.where(falta, np.nan, maximo)
     df["brote_real"] = np.where(falta, np.nan, brote)

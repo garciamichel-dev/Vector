@@ -128,7 +128,7 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
         irv = m.irv(sel)
         alerta = irv >= UMBRAL_ALERTA
         # Línea base ingenua: "habrá brote si la última semana con datos completos (t-2) ya era brote"
-        base = (sel["inc_l2"] * sel["poblacion"].clip(lower=100) / 1e5 >= sel["umbral_brote"]).values
+        base = (sel["inc_l2"] * sel["pob_inc"].clip(lower=100) / 1e5 >= sel["umbral_brote"]).values
         tp, fn = int((alerta & (y == 1)).sum()), int((~alerta & (y == 1)).sum())
         fp, tn = int((alerta & (y == 0)).sum()), int((~alerta & (y == 0)).sum())
         btp, bfn = int((base & (y == 1)).sum()), int((~base & (y == 1)).sum())

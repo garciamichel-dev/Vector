@@ -146,9 +146,10 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
         "tendencia": _tendencia(irv[0], irv_prev),
         "componentes": {"clima": int(comp["comp_clima"]), "casos": int(comp["comp_casos"]),
                         "estructura": int(comp["comp_estructura"]), "reportes": 0},
-        "casos_semana": None if pd.isna(fila["casos_ult"]) else int(fila["casos_ult"]),
+        "casos_semana": None if pd.isna(fila["casos_ult"]) else int(round(fila["casos_ult"])),
         "poblacion": None if pd.isna(fila["poblacion"]) else int(fila["poblacion"]),
-        "es_estimacion": False,
+        # En municipios combinados (p. ej. Calkiní + Dzitbalché) los casos se reparten por población
+        "es_estimacion": bool(fila.get("fraccion_poblacion", 1.0) < 1),
         "pronostico": [{"horizonte_dias": 7 * h, "irv": int(round(irv[h])), "nivel": config.nivel_de(irv[h])}
                        for h in (1, 2, 3)],
     }
@@ -243,7 +244,7 @@ def ejecutar() -> None:
         ventana[f"irv_h{h}"] = modelos[h].irv(ventana)
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
-    ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill()
+    ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill() * ventana["fraccion_poblacion"]
 
     gm = json.loads((config.PROCESADOS / "municipios.geojson").read_text())
     nombres_mun = {f["properties"]["id"]: f["properties"]["nombre"] for f in gm["features"]}
@@ -298,10 +299,12 @@ def ejecutar() -> None:
         for _, r in d.iterrows():
             fecha = str(r["semana"].date())
             serie.append({"fecha": fecha, "irv": int(registrado.get(mid, {}).get(fecha, round(r["irv_h0"]))),
-                          "casos": None if pd.isna(r["casos"]) else int(r["casos"]), "es_pronostico": False})
+                          "casos": None if pd.isna(r["casos"]) else int(round(r["casos"] * r["fraccion_poblacion"])),
+                          "es_pronostico": False})
         u = d.iloc[-1]
         serie += [{"fecha": str((u["semana"] + pd.Timedelta(weeks=h)).date()), "irv": int(round(u[f"irv_h{h}"])),
-                   "casos": int(round(modelos[h].casos(d.iloc[[-1]])[0])), "es_pronostico": True} for h in (1, 2, 3)]
+                   "casos": int(round(modelos[h].casos(d.iloc[[-1]])[0] * u["fraccion_poblacion"])),
+                   "es_pronostico": True} for h in (1, 2, 3)]
         _escribir(salida / "series" / f"{mid}.json", serie)
 
     # Geometrías (cambian rara vez) e índice del buscador

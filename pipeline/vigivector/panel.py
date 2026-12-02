@@ -55,6 +55,12 @@ def vecinos() -> dict[str, list[str]]:
     return {ids[i]: [ids[j] for j in arbol.query(g, predicate="intersects") if j != i] for i, g in enumerate(geoms)}
 
 
+def combinados_activos(casos: pd.DataFrame) -> dict[str, str]:
+    """{municipio nuevo: municipio de origen} para los que la DGE aún no registra casos propios."""
+    con_casos = set(casos.loc[casos["casos"] > 0, "municipio_id"])
+    return {h: o for h, o in config.MUNICIPIOS_COMBINADOS.items() if h not in con_casos}
+
+
 def umbral_brote(casos: pd.DataFrame, hasta_anio: int) -> pd.Series:
     """Umbral por municipio a partir de los años <= hasta_anio."""
     ent = casos[casos["semana"].dt.year <= hasta_anio]
@@ -90,6 +96,19 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
         incompletas = (p["semana"].dt.year == int(anio)) & (p["semana"] > limite)
         p.loc[incompletas, "casos"] = np.nan
     p.loc[p["semana"] > casos["semana"].max(), "casos"] = np.nan
+    # Municipios combinados: el nuevo usa los casos de su municipio de origen (que los incluye) y la
+    # incidencia se calcula sobre la población sumada de ambos
+    comb = combinados_activos(casos)
+    p["grupo_casos"] = p["municipio_id"].map(lambda m: comb.get(m, m))
+    p["es_combinado_nuevo"] = p["municipio_id"].isin(list(comb))
+    casos_grupo = p.loc[~p["es_combinado_nuevo"]].set_index(["municipio_id", "semana"])["casos"]
+    p["casos"] = casos_grupo.reindex(pd.MultiIndex.from_arrays([p["grupo_casos"], p["semana"]])).values
+    pob_grupo = base.assign(g=base["municipio_id"].map(lambda m: comb.get(m, m))).groupby("g")["poblacion"].sum()
+    p["pob_inc"] = p["grupo_casos"].map(pob_grupo).where(lambda x: x > 0, p["poblacion"])
+    en_par = p["municipio_id"].isin(list(comb)) | p["municipio_id"].isin(list(comb.values()))
+    p["fraccion_poblacion"] = np.where(en_par, p["poblacion"] / p["pob_inc"], 1.0)
+    if comb:
+        log.info("Municipios combinados con su origen (sin casos propios en la DGE): %s", comb)
     p = p.merge(clima, on=["municipio_id", "semana"], how="left")
     if lluvia is not None:
         p = p.merge(lluvia[["municipio_id", "semana", "lluvia_mm", "lluvia_max_dia", "dias_lluvia"]],
@@ -100,7 +119,7 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
     p = p.sort_values(["municipio_id", "semana"]).reset_index(drop=True)
 
     g = p.groupby("municipio_id", sort=False)
-    pob = p["poblacion"].clip(lower=100)
+    pob = p["pob_inc"].clip(lower=100)
     # Para las variables, los huecos de fin de año se rellenan con la última semana conocida
     # (los objetivos sí quedan vacíos). Después de la última semana publicada no se rellena.
     ultima = casos["semana"].max()
@@ -158,6 +177,9 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
     # Objetivos
     for h in HORIZONTES:
         p[f"casos_h{h}"] = g["casos"].shift(-h)
+        # El municipio nuevo de un par combinado comparte los casos de su origen: no se usa como
+        # objetivo (contaría dos veces el mismo dato)
+        p.loc[p["es_combinado_nuevo"], f"casos_h{h}"] = np.nan
     return p
 
 
@@ -173,9 +195,12 @@ def etiquetar(p: pd.DataFrame, hasta_anio: int) -> pd.DataFrame:
     p["umbral_brote"] = p["municipio_id"].map(umbral).fillna(3)
     p["brote"] = (p["casos"] >= p["umbral_brote"]).astype(float).where(p["casos"].notna())
     gb = p.groupby("municipio_id", sort=False)["brote"]
+    nuevo = p["es_combinado_nuevo"] if "es_combinado_nuevo" in p else pd.Series(False, index=p.index)
     for h, semanas in VENTANAS.items():
         fut = pd.concat([gb.shift(-k) for k in semanas], axis=1)
         p[f"y_h{h}"] = fut.max(axis=1).where(fut.notna().all(axis=1))
+        p.loc[nuevo, f"y_h{h}"] = np.nan
+    p.loc[nuevo, "brote"] = np.nan   # sus brotes ya cuentan en el municipio de origen
     # Casos recientes relativos al umbral propio del municipio (¿qué tan cerca está de un brote?)
     g = p.groupby("municipio_id", sort=False)["casos_var"]
     p["razon_umbral_l2"] = g.shift(2) / p["umbral_brote"]

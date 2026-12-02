@@ -35,6 +35,15 @@ HORIZONTES_SEMANAS = (1, 2, 3)  # +7, +14, +21 días
 
 ZONA_HORARIA = "America/Merida"
 
+# Municipios creados recientemente que la Secretaría de Salud todavía registra dentro del municipio
+# del que se separaron (sus casos aparecen en el de origen). Mientras no tengan ningún caso propio en
+# la base de la DGE, su riesgo se calcula con los casos del conjunto (origen + nuevo) sobre la
+# población sumada, y los casos mostrados se reparten por población (marcados como estimación).
+MUNICIPIOS_COMBINADOS = {
+    "04012": "04004",  # Seybaplaya ← Champotón
+    "04013": "04001",  # Dzitbalché ← Calkiní
+}
+
 # Semáforo (debe coincidir con src/config/semaforo.ts)
 UMBRALES_NIVEL = [(70, "rojo"), (50, "naranja"), (25, "amarillo"), (0, "verde")]
 
