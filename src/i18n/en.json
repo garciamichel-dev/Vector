@@ -66,7 +66,9 @@
     "rojoCorto": "Alert",
     "irv": "IRV Index",
     "irvCorto": "IRV",
-    "leyendaTitulo": "Risk levels"
+    "leyendaTitulo": "Risk levels",
+    "significadoMes": "Outbreak in the next 7–28 days",
+    "significadoHorizonte": "Outbreak around the date (±7 days)"
   },
   "mapa": {
     "buscarPlaceholder": "Search neighborhood or municipality...",
@@ -110,8 +112,8 @@
     "lluviaDesc": "IMERG precipitation rate"
   },
   "ficha": {
-    "subtituloColonia": "Mérida · Neighborhood",
-    "subtituloMunicipio": "Yucatán · Municipality",
+    "subtituloColonia": "Mérida metropolitan area · Neighborhood",
+    "subtituloMunicipio": "{{estado}} · Municipality",
     "tendenciaSube": "Rising trend",
     "tendenciaEstable": "Stable trend",
     "tendenciaBaja": "Declining trend",
@@ -136,7 +138,9 @@
     "tapa": "Cover water tanks, cisterns and drums tightly.",
     "voltea": "Flip buckets, pots and containers that collect rain.",
     "tira": "Discard unused bottles, tires, cans and junk.",
-    "reportarAqui": "Report breeding site here"
+    "reportarAqui": "Report breeding site here",
+    "significadoMes": "Outbreak risk over the next 7 to 28 days from this date.",
+    "significadoHorizonte": "Outbreak risk around this date (±7 days)."
   },
   "reportar": {
     "titulo": "Report breeding site",

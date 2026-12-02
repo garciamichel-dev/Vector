@@ -28,6 +28,9 @@ import type { RiskProps, SeriePunto } from "../data/types";
 import { useI18n } from "../i18n";
 import { NivelBadge, NivelIcon } from "./NivelBadge";
 
+/** Entidades de la Península según la clave INEGI del municipio. */
+const ESTADOS: Record<string, string> = { "04": "Campeche", "23": "Quintana Roo", "31": "Yucatán" };
+
 interface FichaZonaProps {
   zona: RiskProps;
   centroZona: [number, number];
@@ -137,7 +140,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             <div className="text-xs text-slate-600 font-medium">
               {zona.tipo === "colonia"
                 ? t("ficha.subtituloColonia")
-                : t("ficha.subtituloMunicipio")}{" "}
+                : t("ficha.subtituloMunicipio", { estado: ESTADOS[zona.id.slice(0, 2)] ?? "" })}{" "}
               <span className="font-mono">({zona.id})</span>
             </div>
             <h2 className="text-xl font-bold text-slate-900 truncate mt-0.5">
@@ -170,6 +173,10 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             )}
           </div>
         )}
+
+        <p className="mt-1.5 text-xs font-medium text-slate-700">
+          {esPronosticoActivo ? t("ficha.significadoHorizonte") : t("ficha.significadoMes")}
+        </p>
 
         {zona.es_estimacion && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-600">

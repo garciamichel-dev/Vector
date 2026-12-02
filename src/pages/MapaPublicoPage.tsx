@@ -1169,8 +1169,11 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
       {/* Leyenda fija y compacta (escritorio siempre expandida; móvil compacta con expansión opcional) */}
       <div className="hidden sm:block absolute left-3 bottom-32 z-20 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md p-2.5">
-        <div className="text-[11px] font-bold text-slate-800 mb-1.5">
+        <div className="text-[11px] font-bold text-slate-800">
           {t("semaforo.leyendaTitulo")}
+        </div>
+        <div className="text-[10px] text-slate-600 mb-1.5">
+          {pasoActual.esPronostico ? t("semaforo.significadoHorizonte") : t("semaforo.significadoMes")}
         </div>
         <div className="space-y-1">
           {NIVELES_LEYENDA.map((nivel) => {
@@ -1202,6 +1205,9 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-bold text-slate-800">
                 {t("semaforo.leyendaTitulo")}
+                <span className="block text-[10px] font-normal text-slate-600">
+                  {pasoActual.esPronostico ? t("semaforo.significadoHorizonte") : t("semaforo.significadoMes")}
+                </span>
               </span>
               <button
                 type="button"

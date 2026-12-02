@@ -66,7 +66,9 @@
     "rojoCorto": "Alerta",
     "irv": "Índice IRV",
     "irvCorto": "IRV",
-    "leyendaTitulo": "Semáforo de riesgo"
+    "leyendaTitulo": "Semáforo de riesgo",
+    "significadoMes": "Brote en los próximos 7–28 días",
+    "significadoHorizonte": "Brote alrededor de la fecha (±7 días)"
   },
   "mapa": {
     "buscarPlaceholder": "Buscar colonia o municipio...",
@@ -110,8 +112,8 @@
     "lluviaDesc": "Tasa de precipitación IMERG"
   },
   "ficha": {
-    "subtituloColonia": "Mérida · Colonia",
-    "subtituloMunicipio": "Yucatán · Municipio",
+    "subtituloColonia": "Zona metropolitana de Mérida · Colonia",
+    "subtituloMunicipio": "{{estado}} · Municipio",
     "tendenciaSube": "Tendencia al alza",
     "tendenciaEstable": "Tendencia estable",
     "tendenciaBaja": "Tendencia a la baja",
@@ -136,7 +138,9 @@
     "tapa": "Tapa tinacos, cisternas y tambos donde guardas agua.",
     "voltea": "Voltea cubetas, macetas y recipientes que acumulen lluvia.",
     "tira": "Tira botellas, llantas, latas y cacharros sin uso.",
-    "reportarAqui": "Reportar criadero aquí"
+    "reportarAqui": "Reportar criadero aquí",
+    "significadoMes": "Riesgo de brote en los próximos 7 a 28 días desde esta fecha.",
+    "significadoHorizonte": "Riesgo de brote alrededor de esta fecha (±7 días)."
   },
   "reportar": {
     "titulo": "Reportar posible criadero",

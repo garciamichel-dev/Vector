@@ -87,8 +87,27 @@ def _colonias_base() -> pd.DataFrame:
     return ag
 
 
-def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float) -> dict:
+def _infra_municipios() -> dict[str, dict[str, int]]:
+    """Escuelas y clínicas (OSM) dentro de cada municipio; solo donde se descargó OSM (zona de Mérida)."""
+    ruta = config.PROCESADOS / "infraestructura.csv"
+    if not ruta.exists():
+        return {}
+    feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
+    ids = set(config.MUNICIPIOS_COLONIAS)
+    geoms = {f["properties"]["id"]: shape(f["geometry"]) for f in feats if f["properties"]["id"] in ids}
+    out = {m: {"escuelas_cercanas": 0, "clinicas_cercanas": 0} for m in geoms}
+    for _, r in pd.read_csv(ruta).iterrows():
+        pt = Point(r["lon"], r["lat"])
+        for m, g in geoms.items():
+            if g.contains(pt):
+                out[m]["escuelas_cercanas" if r["tipo"] == "escuela" else "clinicas_cercanas"] += 1
+                break
+    return out
+
+
+def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: dict | None = None) -> dict:
     return {
+        **(infra or {}),
         "id": fila["municipio_id"],
         "nombre": fila["nombre"],
         "tipo": "municipio",
@@ -192,6 +211,7 @@ def ejecutar() -> None:
     ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill()
 
     colonias = _colonias_base()
+    infra = _infra_municipios()
     salida = config.SALIDA_WEB
     for sub in ("riesgo", "series"):
         shutil.rmtree(salida / sub, ignore_errors=True)
@@ -202,7 +222,8 @@ def ejecutar() -> None:
         munis = {}
         for _, r in d.iterrows():
             irv = {h: r[f"irv_h{h}"] for h in HORIZONTES}
-            munis[r["municipio_id"]] = _props_municipio(r, irv, r, previa.get(r["municipio_id"], np.nan))
+            munis[r["municipio_id"]] = _props_municipio(r, irv, r, previa.get(r["municipio_id"], np.nan),
+                                                        infra.get(r["municipio_id"]))
         cols = {c["id"]: _props_colonia(c, munis[c["municipio_id"]])
                 for _, c in colonias.iterrows() if c["municipio_id"] in munis}
         _escribir(salida / "riesgo" / f"{f.date()}.json",

@@ -112,7 +112,7 @@
   },
   "ficha": {
     "subtituloColonia": "Jo' (Mérida) · Colonia",
-    "subtituloMunicipio": "Yucatán · Municipio",
+    "subtituloMunicipio": "{{estado}} · Municipio",
     "tendenciaSube": "Táan u na'akal",
     "tendenciaEstable": "Junp'éelili' yanik",
     "tendenciaBaja": "Táan u yéemel",
