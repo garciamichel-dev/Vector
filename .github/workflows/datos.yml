@@ -13,12 +13,15 @@ on:
     - cron: "17 11 * * *"
     - cron: "47 17 * * *"
     - cron: "47 23 * * *"
+    # Boletín semanal: viernes 7:53 de Mérida (el pipeline lo genera y envía si es viernes)
+    - cron: "53 13 * * 5"
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
-  group: vigivector-datos
+  group: vigivector-datos-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -32,6 +35,15 @@ jobs:
       VV_CACHE: ${{ github.workspace }}/pipeline/.cache
       EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USER }}
       EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASS }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+      WHATSAPP_PHONE_ID: ${{ secrets.WHATSAPP_PHONE_ID }}
+      WHATSAPP_PLANTILLA: ${{ secrets.WHATSAPP_PLANTILLA }}
+      # Solo la rama principal avisa a usuarios y registra pronósticos oficiales
+      VV_ENVIAR_AVISOS: ${{ github.ref_name == 'main' && '1' || '0' }}
+      VV_REGISTRAR_EMISION: ${{ github.ref_name == 'main' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,6 +65,29 @@ jobs:
       - name: Correr pipeline
         run: python -m vigivector ${{ github.event.inputs.etapas || 'todo' }}
 
+      - name: Vigilancia (fallos y datos atrasados)
+        if: always()
+        run: python -m vigivector vigilancia || true
+
+      - name: Abrir o actualizar issue si hay problemas
+        if: always() && github.ref_name == 'main'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=pipeline/reports/vigilancia.json
+          [ -f "$f" ] || exit 0
+          n=$(python -c "import json;print(len(json.load(open('$f'))['problemas']))")
+          [ "$n" -gt 0 ] || exit 0
+          cuerpo=$(python -c "import json;d=json.load(open('$f'));print('Corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\n\n'+'\n'.join('- '+p for p in d['problemas']))")
+          gh label create vigilancia --color D7263D --description "Avisos automáticos del pipeline" 2>/dev/null || true
+          abierto=$(gh issue list --label vigilancia --state open --json number --jq '.[0].number')
+          if [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body "$cuerpo"
+          else
+            gh issue create --title "VigiVector: revisar el proceso automático" --label vigilancia --body "$cuerpo"
+          fi
+
       - name: Guardar descargas
         if: always()
         uses: actions/cache/save@v4
@@ -66,7 +101,7 @@ jobs:
         run: |
           git config user.name "vigivector-bot"
           git config user.email "vigivector-bot@users.noreply.github.com"
-          git add pipeline/data/processed pipeline/reports pipeline/historico public/data || true
+          git add pipeline/data/processed pipeline/reports pipeline/historico public/data pipeline/modelo_config.json CITATION.cff .zenodo.json || true
           if git diff --cached --quiet; then
             echo "Sin cambios en datos"
           else

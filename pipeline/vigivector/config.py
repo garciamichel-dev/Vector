@@ -44,8 +44,25 @@ MUNICIPIOS_COMBINADOS = {
     "04013": "04001",  # Dzitbalché ← Calkiní
 }
 
+# Señal de campo (reportes, ovitrampas, encuestas larvarias) que ajusta el IRV. Regla experta provisional,
+# no entrenada; los umbrales deben validarse con el programa estatal de control de vectores.
+CAMPO = {
+    "indice_casa_nivel_1": 5.0,     # % de casas con larvas: suma AJUSTE_NIVEL_1 puntos
+    "indice_casa_nivel_2": 10.0,    # suma AJUSTE_NIVEL_2 puntos
+    "ajuste_nivel_1": 5.0,
+    "ajuste_nivel_2": 10.0,
+    "ovitrampas_positivas": 0.5,    # fracción de ovitrampas con huevos que suma 5 puntos
+    "reportes_por_10mil_por_punto": 2.0,
+    "ajuste_reportes_max": 5.0,
+    "ajuste_total_max": 10.0,
+}
+
 # Semáforo (debe coincidir con src/config/semaforo.ts)
 UMBRALES_NIVEL = [(70, "rojo"), (50, "naranja"), (25, "amarillo"), (0, "verde")]
+
+
+class EtapaOmitida(Exception):
+    """Una etapa que no puede correr por falta de configuración (p. ej. un secreto); no es un fallo."""
 
 
 def nivel_de(irv: float) -> str:

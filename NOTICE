@@ -1,0 +1,15 @@
+VigiVector
+Copyright 2026 Michel García García, Cinhtia Maribel González Segura (Universidad Autónoma de Yucatán)
+
+El código de este repositorio se distribuye bajo la Licencia Apache 2.0 (archivo LICENSE).
+Los datos generados (public/data/, pipeline/data/processed/, pipeline/historico/ y pipeline/reports/)
+se distribuyen bajo Creative Commons Atribución 4.0 Internacional (CC BY 4.0); ver DATA_LICENSE.md.
+
+Fuentes de datos de terceros y sus términos:
+- Secretaría de Salud, Dirección General de Epidemiología: datos abiertos de enfermedades transmitidas
+  por vector (Libre Uso MX).
+- INEGI: Censo de Población y Vivienda 2020 y Marco Geoestadístico (Términos de Libre Uso de la
+  Información del INEGI).
+- NASA POWER, GPM IMERG (GES DISC), MODIS (ORNL DAAC) y GIBS: datos de la NASA sin restricciones de uso;
+  se solicita citar la fuente.
+- OpenStreetMap: © colaboradores de OpenStreetMap, ODbL 1.0.

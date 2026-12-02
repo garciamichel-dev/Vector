@@ -31,7 +31,7 @@ import pandas as pd
 from . import __version__, config
 from .modelo import (IRV_MAX_SIN_CASOS, PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, UMBRAL_ALERTA,
                      ModeloHorizonte, entrenar)
-from .panel import HORIZONTES, VARIABLES, VENTANAS, construir, etiquetar
+from .panel import HORIZONTES, MODO_CASOS, OPCIONES, VARIABLES, VENTANAS, construir, etiquetar
 
 log = logging.getLogger("vigivector.historico")
 
@@ -47,6 +47,7 @@ def version_modelo() -> str:
     firma = json.dumps({
         "variables": VARIABLES, "clf": PARAMS_CLF, "reg": PARAMS_REG, "anclas": SENSIBILIDAD_ANCLAS,
         "ventanas": {str(k): v for k, v in VENTANAS.items()}, "irv_max_sin_casos": IRV_MAX_SIN_CASOS,
+        **({"opciones": OPCIONES, "modo_casos": MODO_CASOS[0]} if OPCIONES or MODO_CASOS[0] != "final" else {}),
     }, sort_keys=True, default=str)
     return f"vv{__version__}-{hashlib.sha1(firma.encode()).hexdigest()[:8]}"
 
@@ -71,6 +72,12 @@ def tabla_pronosticos(filas: pd.DataFrame, modelos: dict[int, ModeloHorizonte], 
         m = modelos[h]
         prob = m.clf.predict_proba(filas[VARIABLES])[:, 1]
         irv = m.irv(filas)
+        # Señal de campo (reportes y entomología) sumada al IRV en la emisión en vivo
+        ajuste = filas["ajuste_campo"].fillna(0).values if "ajuste_campo" in filas else np.zeros(len(filas))
+        if ajuste.any():
+            aj = np.clip(irv + ajuste, 0, 100)
+            sin = (filas["casos_4s_log"] == 0).values
+            irv = np.where(sin, np.minimum(aj, np.maximum(irv, IRV_MAX_SIN_CASOS)), aj)
         sem = filas["semana"]
         d = pd.DataFrame({
             "tipo": tipo,
@@ -86,6 +93,8 @@ def tabla_pronosticos(filas: pd.DataFrame, modelos: dict[int, ModeloHorizonte], 
             "grupo_casos": filas["grupo_casos"].values if "grupo_casos" in filas else filas["municipio_id"].values,
             "entidad": filas["municipio_id"].str[:2].values,
             "probabilidad": np.round(prob, 6),
+            "probabilidad_calibrada": np.round(m.probabilidad(filas), 6),
+            "ajuste_campo": np.round(ajuste, 2),
             "irv": np.round(irv, 2),
             "nivel": [config.nivel_de(v) for v in irv],
             "alerta_naranja": (irv >= UMBRAL_ALERTA).astype(int),
@@ -155,11 +164,16 @@ def generar_retrospectivo(forzar: bool = False) -> None:
         return
     shutil.rmtree(HIST / "retrospectivo", ignore_errors=True)
     base = construir()
+    # Las semanas pronosticadas usan siempre los casos tal como se conocían entonces (si hay cortes)
+    base_prueba = construir(modo_casos="tiempo_real")
+    if base_prueba["casos_en_tiempo_real"].sum() == 0:
+        base_prueba = base
     hoy = pd.Timestamp.today()
     for anio in range(ANIO_INICIO_RETRO, hoy.year + 1):
         p = etiquetar(base, hasta_anio=anio - 1)   # umbrales con datos previos al año pronosticado
         modelos = entrenar(p, anio - 1)
-        filas = p[(p["semana"].dt.year == anio) & p["inc_l4"].notna()].copy()
+        pp = etiquetar(base_prueba, hasta_anio=anio - 1)
+        filas = pp[(pp["semana"].dt.year == anio) & pp["inc_l4"].notna()].copy()
         if filas.empty:
             continue
         emision = (filas["semana"] + pd.Timedelta(days=7)).dt.date   # domingo siguiente a la semana de referencia
@@ -227,6 +241,25 @@ def evaluar() -> pd.DataFrame:
     # Emisión oficial: la primera emitida para cada municipio, semana de referencia y horizonte
     df = df.sort_values(["tipo", "municipio_id", "horizonte", "semana_referencia", "fecha_emision"])
     df["emision_oficial"] = (~df.duplicated(["tipo", "municipio_id", "horizonte", "semana_referencia"])).astype(int)
+    # Acciones de brigada registradas entre la emisión y el fin de la ventana objetivo: una "falsa
+    # alarma" con acción puede ser un brote evitado (no se puede distinguir con los datos)
+    df["acciones_brigada"] = 0
+    ruta_acc = config.PROCESADOS / "app_acciones_semanal.csv"
+    if ruta_acc.exists():
+        acc = pd.read_csv(ruta_acc, dtype={"municipio_id": str}, parse_dates=["semana"])
+        if len(acc):
+            acc = acc.groupby(["municipio_id", "semana"])["acciones"].sum()
+            for mid, g in df.groupby("municipio_id"):
+                if mid not in acc.index.get_level_values(0):
+                    continue
+                serie = acc.loc[mid]
+                cum = serie.sort_index().cumsum()
+                def tot(hasta, desde):
+                    a = cum.reindex(cum.index.union([hasta])).sort_index().ffill().fillna(0).loc[hasta]
+                    b = cum.reindex(cum.index.union([desde])).sort_index().ffill().fillna(0).loc[desde]
+                    return a - b
+                df.loc[g.index, "acciones_brigada"] = [
+                    int(tot(fin, ref)) for ref, fin in zip(g["semana_referencia"], g["objetivo_fin"])]
     df.attrs["ultima_semana_con_datos"] = str(ultima_completa.date())
     return df.reset_index(drop=True)
 
@@ -250,7 +283,8 @@ def _publicar(df: pd.DataFrame) -> None:
             "sr": d["semana_referencia"].dt.strftime("%Y-%m-%d").tolist(),
             "h": d["horizonte"].astype(int).tolist(),
             "m": d["municipio_id"].map(idx_mun).astype(int).tolist(),
-            "p": d["probabilidad"].round(4).tolist(),
+            "p": (d["probabilidad_calibrada"].fillna(d["probabilidad"]) if "probabilidad_calibrada" in d
+                  else d["probabilidad"]).round(4).tolist(),
             "i": d["irv"].round(0).astype(int).tolist(),
             "ce": d["casos_esperados_semana_h"].round(1).tolist(),
             "u": d["umbral_brote"].astype(int).tolist(),
@@ -258,6 +292,7 @@ def _publicar(df: pd.DataFrame) -> None:
             "cs": [None if pd.isna(x) else int(x) for x in d["casos_reales_semana_h"]],
             "b": [None if pd.isna(x) else int(x) for x in d["brote_real"]],
             "e": d["estado_resultado"].map(estados).astype(int).tolist(),
+            "a": d["acciones_brigada"].astype(int).tolist(),
             "o": d["emision_oficial"].astype(int).tolist(),
         }
         (SALIDA / f"evaluacion_{anio}.json").write_text(json.dumps(col, separators=(",", ":")))
@@ -328,6 +363,9 @@ referencia × horizonte × fecha de emisión).
 | objetivo_inicio / objetivo_fin | Primer y último día de las semanas que cuentan como acierto |
 | municipio_id / municipio / entidad | Clave INEGI (5 dígitos), nombre y clave de entidad |
 | probabilidad | Salida cruda del clasificador XGBoost (no calibrada como probabilidad) |
+| probabilidad_calibrada | Probabilidad de brote calibrada con regresión isotónica en el año de calibración (úsela para Brier y confiabilidad) |
+| ajuste_campo | Puntos sumados al IRV por reportes ciudadanos, ovitrampas y encuestas larvarias (regla experta; 0 si no hubo datos) |
+| grupo_casos | Municipio cuyos casos se usaron (distinto del propio en municipios nuevos que la DGE registra con su municipio de origen) |
 | irv | Índice de Riesgo Vectorial 0–100 (ver /conoceme) |
 | nivel | verde (0–24), amarillo (25–49), naranja (50–69), rojo (70–100) |
 | alerta_naranja / alerta_roja | 1 si IRV ≥ 50 / IRV ≥ 70 |
@@ -341,6 +379,7 @@ referencia × horizonte × fecha de emisión).
 | casos_max_semanal_ventana | Máximo semanal real dentro de las semanas objetivo |
 | brote_real | 1 si alguna semana objetivo alcanzó el umbral de brote; vacío si aún no hay datos |
 | estado_resultado | `definitivo` (semanas objetivo con más de 8 semanas de antigüedad), `provisional` (aún puede cambiar por notificación tardía), `pendiente` (sin datos todavía) o `sin_dato` (semanas de fin de año que la DGE no publica completas; se excluyen) |
+| acciones_brigada | Acciones de brigada registradas en la app entre la semana de referencia y el fin de la ventana objetivo |
 | emision_oficial | 1 para la primera emisión de cada municipio, semana de referencia y horizonte (evita contar varias veces los pronósticos diarios de la misma semana) |
 
 Otros archivos:
@@ -351,7 +390,10 @@ Otros archivos:
 
 Notas metodológicas:
 - Los resultados reales usan la base de la DGE más reciente (casos probables y confirmados, sin descartados).
-- Los pronósticos retrospectivos usan los datos finales disponibles hoy; en la operación real, los casos
-  recientes llegan con retraso. Por eso deben reportarse por separado de los prospectivos.
+- Desde la versión 0.2 los pronósticos retrospectivos usan los casos tal como existían cada semana (cortes
+  semanales de la DGE corregidos por retraso de notificación), igual que en la operación real. Aun así,
+  deben reportarse por separado de los prospectivos, que son la evidencia más fuerte.
+- Municipios nuevos combinados con su origen (Seybaplaya, Dzitbalché) aparecen como `sin_dato`: sus casos
+  ya cuentan en el municipio de origen.
 - Para métricas por semana, mes o año use solo `emision_oficial = 1`.
 """

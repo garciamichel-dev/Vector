@@ -1,0 +1,269 @@
+"""Avisos automáticos.
+
+1. Alertas a usuarios municipales cuando su municipio SUBE a naranja o a rojo (un aviso por subida; no
+   se repite mientras se mantenga el nivel; si baja de naranja, la siguiente subida vuelve a avisar).
+2. Vigilancia del sistema: si alguna etapa falló o los datos están atrasados, avisa a los
+   administradores (correo) y el workflow abre un issue en GitHub (te llega por correo de GitHub).
+
+Canales (cada uno se activa solo si su secreto existe en GitHub):
+  correo    GMAIL_USER, GMAIL_APP_PASSWORD (contraseña de aplicación de Gmail)
+  push      FIREBASE_SERVICE_ACCOUNT (Firebase Cloud Messaging); los usuarios activan las
+            notificaciones desde la app y su token queda en usuarios/{uid}.tokens_push
+  whatsapp  WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_PLANTILLA (Meta Cloud API). Apagado por ahora.
+
+Estado (sin datos personales): pipeline/historico/avisos_estado.json
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+import os
+import smtplib
+from email.message import EmailMessage
+from zoneinfo import ZoneInfo
+
+import requests
+
+from . import config
+from .fuentes.app_firestore import SALIDA_USUARIOS
+
+log = logging.getLogger("vigivector.avisos")
+
+ESTADO = config.RAIZ_PIPELINE / "historico" / "avisos_estado.json"
+URL_APP = os.environ.get("VV_URL_APP", "https://vigivector.ai.studio")
+RANGO = {"verde": 0, "amarillo": 1, "naranja": 2, "rojo": 3}
+ADMIN_RESPALDO = os.environ.get("VV_ADMIN_EMAIL", "garcia.michel@gmail.com")
+NOMBRE_NIVEL = {"naranja": "NARANJA (precaución)", "rojo": "ROJO (alerta)"}
+
+
+# ---------------------------------------------------------------- Canales
+
+def envio_activo() -> bool:
+    """Solo la rama principal envía avisos (las pruebas en otras ramas no notifican a nadie)."""
+    return os.environ.get("VV_ENVIAR_AVISOS") == "1"
+
+
+def correo_disponible() -> bool:
+    return bool(os.environ.get("GMAIL_USER") and os.environ.get("GMAIL_APP_PASSWORD"))
+
+
+def enviar_correo(destinos: list[str], asunto: str, html: str, texto: str,
+                  adjuntos: list[tuple[str, bytes, str]] | None = None) -> int:
+    """Envía un correo (copia oculta a todos). Devuelve cuántos destinatarios."""
+    destinos = sorted({d.strip() for d in destinos if d and "@" in d})
+    if not destinos or not correo_disponible():
+        return 0
+    if not envio_activo():
+        log.info("[simulación] correo «%s» a %d destinatarios", asunto, len(destinos))
+        return 0
+    usuario = os.environ["GMAIL_USER"]
+    msg = EmailMessage()
+    msg["Subject"] = asunto
+    msg["From"] = f"VigiVector <{usuario}>"
+    msg["To"] = usuario
+    msg["Bcc"] = ", ".join(destinos)
+    msg.set_content(texto)
+    msg.add_alternative(html, subtype="html")
+    for nombre, datos, tipo in adjuntos or []:
+        principal, sub = tipo.split("/")
+        msg.add_attachment(datos, maintype=principal, subtype=sub, filename=nombre)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
+        s.login(usuario, os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
+        s.send_message(msg)
+    return len(destinos)
+
+
+def _token_fcm() -> tuple[str, str] | None:
+    crudo = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "").strip()
+    if not crudo:
+        return None
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    info = json.loads(crudo)
+    cred = service_account.Credentials.from_service_account_info(
+        info, scopes=["https://www.googleapis.com/auth/firebase.messaging"])
+    cred.refresh(Request())
+    app_cfg = json.loads((config.RAIZ_REPO / "firebase-applet-config.json").read_text())
+    return cred.token, app_cfg.get("projectId") or info["project_id"]
+
+
+def enviar_push(tokens: list[str], titulo: str, cuerpo: str, url: str) -> tuple[int, list[str]]:
+    """Notificación web (FCM HTTP v1). Devuelve (enviados, tokens inválidos)."""
+    if tokens and not envio_activo():
+        log.info("[simulación] push «%s» a %d dispositivos", titulo, len(set(tokens)))
+        return 0, []
+    auth = _token_fcm() if tokens else None
+    if not auth:
+        return 0, []
+    token, proyecto = auth
+    enviados, invalidos = 0, []
+    for t in set(tokens):
+        r = requests.post(
+            f"https://fcm.googleapis.com/v1/projects/{proyecto}/messages:send",
+            headers={"Authorization": f"Bearer {token}"}, timeout=30,
+            json={"message": {"token": t,
+                              "notification": {"title": titulo, "body": cuerpo},
+                              "webpush": {"fcm_options": {"link": url},
+                                          "notification": {"icon": f"{URL_APP}/pwa-192x192.png"}}}})
+        if r.ok:
+            enviados += 1
+        elif r.status_code in (400, 404) and ("UNREGISTERED" in r.text or "INVALID_ARGUMENT" in r.text):
+            invalidos.append(t)
+        else:
+            log.warning("Push falló (%s): %s", r.status_code, r.text[:200])
+    return enviados, invalidos
+
+
+def whatsapp_disponible() -> bool:
+    return all(os.environ.get(k) for k in ("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID", "WHATSAPP_PLANTILLA"))
+
+
+def enviar_whatsapp(telefonos: list[str], parametros: list[str]) -> int:
+    """Mensaje de plantilla aprobada por Meta (WhatsApp Business Cloud API). Apagado si no hay secretos."""
+    if not whatsapp_disponible():
+        return 0
+    if not envio_activo():
+        log.info("[simulación] WhatsApp a %d teléfonos", len({t for t in telefonos if t}))
+        return 0
+    n = 0
+    for tel in {t for t in telefonos if t}:
+        r = requests.post(
+            f"https://graph.facebook.com/v20.0/{os.environ['WHATSAPP_PHONE_ID']}/messages", timeout=30,
+            headers={"Authorization": f"Bearer {os.environ['WHATSAPP_TOKEN']}"},
+            json={"messaging_product": "whatsapp", "to": tel.lstrip("+"), "type": "template",
+                  "template": {"name": os.environ["WHATSAPP_PLANTILLA"], "language": {"code": "es_MX"},
+                               "components": [{"type": "body", "parameters": [
+                                   {"type": "text", "text": p} for p in parametros]}]}})
+        n += int(r.ok)
+        if not r.ok:
+            log.warning("WhatsApp falló (%s): %s", r.status_code, r.text[:200])
+    return n
+
+
+def _quitar_tokens(invalidos: dict[str, list[str]]) -> None:
+    if not invalidos:
+        return
+    try:
+        from google.cloud import firestore
+        from .fuentes.app_firestore import cliente
+        db = cliente()
+        for uid, toks in invalidos.items():
+            db.collection("usuarios").document(uid).update({"tokens_push": firestore.ArrayRemove(toks)})
+    except Exception as e:  # noqa: BLE001
+        log.warning("No se pudieron limpiar tokens push inválidos: %s", e)
+
+
+# ---------------------------------------------------------------- Alertas por municipio
+
+def _usuarios() -> list[dict]:
+    return json.loads(SALIDA_USUARIOS.read_text()) if SALIDA_USUARIOS.exists() else []
+
+
+def _quiere(u: dict, canal: str) -> bool:
+    pref = u.get("avisos") or {}
+    if canal in pref:
+        return bool(pref[canal])
+    return canal == "correo" and u.get("rol") in ("municipio", "admin")   # correo activado por defecto
+
+
+def _destinatarios(mid: str, usuarios: list[dict]) -> list[dict]:
+    return [u for u in usuarios if u.get("rol") == "admin"
+            or (u.get("rol") == "municipio" and mid in (u.get("municipios") or []))]
+
+
+def ejecutar() -> None:
+    salida = config.SALIDA_WEB
+    idx = json.loads((salida / "riesgo" / "index.json").read_text())
+    vigente = idx["vigente"]
+    actual = json.loads((salida / "riesgo" / vigente / "municipios.json").read_text())
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    primera_vez = not estado
+    usuarios = _usuarios()
+    subidas = []
+    for mid, z in actual.items():
+        previo = estado.get(mid, {}).get("nivel", "verde")
+        nivel = z["nivel"]
+        if RANGO[nivel] >= RANGO["naranja"] and RANGO[nivel] > RANGO[previo] and not primera_vez:
+            subidas.append((mid, z, previo))
+        # Se recuerda el nivel más alto avisado; si baja de naranja, se reinicia
+        if RANGO[nivel] < RANGO["naranja"]:
+            estado[mid] = {"nivel": nivel, "semana": vigente}
+        elif RANGO[nivel] > RANGO[previo]:
+            estado[mid] = {"nivel": nivel, "semana": vigente}
+    ESTADO.parent.mkdir(parents=True, exist_ok=True)
+    ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1, sort_keys=True))
+    if primera_vez:
+        log.info("Avisos: estado inicial registrado (%d municipios); no se envía nada la primera vez", len(estado))
+        return
+    if not subidas:
+        log.info("Avisos: ningún municipio subió a naranja o rojo")
+        return
+
+    invalidos: dict[str, list[str]] = {}
+    totales = {"correo": 0, "push": 0, "whatsapp": 0}
+    for mid, z, previo in subidas:
+        url = f"{URL_APP}/tablero?municipio={mid}"
+        titulo = f"VigiVector: {z['nombre']} subió a {z['nivel'].upper()}"
+        pron = ", ".join(f"+{p['horizonte_dias']} d: {p['irv']}" for p in z.get("pronostico", []))
+        cuerpo = (f"Índice de riesgo {z['irv']}/100 (antes {previo}). Pronóstico IRV {pron}. "
+                  f"Semana {vigente}.")
+        html = (f"<p><strong>{z['nombre']}</strong> pasó a nivel "
+                f"<strong>{NOMBRE_NIVEL.get(z['nivel'], z['nivel'])}</strong> en la semana del {vigente}.</p>"
+                f"<p>Índice de Riesgo Vectorial: <strong>{z['irv']}/100</strong> (nivel anterior: {previo}).<br>"
+                f"Pronóstico: {pron}.<br>Casos recientes: {z.get('casos_semana') or 0} por semana"
+                f"{' (estimación)' if z.get('es_estimacion') else ''}.</p>"
+                f"<p><a href=\"{url}\">Abrir el tablero del municipio</a></p>"
+                f"<p style=\"color:#64748b;font-size:12px\">Herramienta de apoyo preventivo; no sustituye la "
+                f"información oficial de la Secretaría de Salud. Puede cambiar sus avisos en la app "
+                f"(Tablero → Mis avisos).</p>")
+        dest = _destinatarios(mid, usuarios)
+        if not dest:
+            dest = [{"email": ADMIN_RESPALDO, "rol": "admin"}]
+        totales["correo"] += enviar_correo([u["email"] for u in dest if _quiere(u, "correo")], titulo, html,
+                                           f"{titulo}\n{cuerpo}\n{url}")
+        for u in dest:
+            if _quiere(u, "push") and u.get("tokens_push"):
+                n, inv = enviar_push(u["tokens_push"], titulo, cuerpo, url)
+                totales["push"] += n
+                if inv:
+                    invalidos.setdefault(u["uid"], []).extend(inv)
+        totales["whatsapp"] += enviar_whatsapp([u.get("telefono", "") for u in dest if _quiere(u, "whatsapp")],
+                                               [z["nombre"], z["nivel"], str(z["irv"]), url])
+    _quitar_tokens(invalidos)
+    log.info("Avisos: %d municipios subieron; enviados %s", len(subidas), totales)
+
+
+# ---------------------------------------------------------------- Vigilancia del sistema
+
+def vigilancia() -> dict:
+    """Revisa fallos de la corrida y antigüedad de los datos. Devuelve el diagnóstico (y avisa)."""
+    ahora = dt.datetime.now(ZoneInfo(config.ZONA_HORARIA))
+    problemas = []
+    ruta_f = config.REPORTES / "fallos.json"
+    if ruta_f.exists():
+        f = json.loads(ruta_f.read_text())
+        for etapa in f.get("fallos", []):
+            problemas.append(f"Falló la etapa «{etapa}»: {f.get('detalle', {}).get(etapa, '')[:300]}")
+    meta = config.SALIDA_WEB / "meta.json"
+    if meta.exists():
+        m = json.loads(meta.read_text())
+        gen = dt.datetime.fromisoformat(m["generado_en"])
+        if (ahora - gen).total_seconds() > 30 * 3600:
+            problemas.append(f"Los datos de la app no se actualizan desde {m['generado_en']}")
+        for fuente in m.get("fuentes", []):
+            if fuente.get("estado") == "retrasada":
+                problemas.append(f"Fuente atrasada: {fuente['nombre']} (última: {fuente.get('ultima_actualizacion')})")
+    res = {"fecha": ahora.isoformat(timespec="seconds"), "problemas": problemas}
+    (config.REPORTES / "vigilancia.json").write_text(json.dumps(res, ensure_ascii=False, indent=2))
+    if problemas:
+        admins = [u["email"] for u in _usuarios() if u.get("rol") == "admin"] or [ADMIN_RESPALDO]
+        texto = "\n".join(f"- {p}" for p in problemas)
+        enviar_correo(admins, "VigiVector: revisar el proceso automático",
+                      "<p>El proceso automático de VigiVector detectó:</p><ul>"
+                      + "".join(f"<li>{p}</li>" for p in problemas)
+                      + "</ul><p>Detalle en GitHub → Actions.</p>", texto)
+        log.warning("Vigilancia: %d problemas", len(problemas))
+    else:
+        log.info("Vigilancia: sin problemas")
+    return res

@@ -31,7 +31,7 @@ from shapely.strtree import STRtree
 
 from . import config
 from .modelo import PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, IRV_MAX_SIN_CASOS, UMBRAL_ALERTA, entrenar
-from .panel import GRUPOS, HORIZONTES, REZAGO_CASOS, VENTANAS, construir, etiquetar
+from .panel import GRUPOS, HORIZONTES, MODO_CASOS, OPCIONES, REZAGO_CASOS, VENTANAS, construir, etiquetar
 
 log = logging.getLogger("vigivector.exportar")
 SEMANAS_HISTORIA_MAPA = 8
@@ -66,6 +66,7 @@ def _colonias_base(nombres_mun: dict[str, str]) -> pd.DataFrame:
     geoms = [shape(f["geometry"]) for f in feats]
     censo = pd.read_csv(config.PROCESADOS / "censo_agebs.csv", dtype={"id": str})
     ag = ag.merge(censo.drop_duplicates("id"), on="id", how="left")
+    ag = _imputar_agebs(ag)
     ag["densidad_log"] = np.log10((ag["poblacion"] / ag["area_km2"].clip(lower=0.01)).clip(lower=1))
     ag["vuln"] = (_z_por_municipio(ag, "pct_sin_agua_dentro") + _z_por_municipio(ag, "pct_sin_drenaje")
                   + _z_por_municipio(ag, "pct_piso_tierra") - _z_por_municipio(ag, "escolaridad")
@@ -118,6 +119,45 @@ def _colonias_base(nombres_mun: dict[str, str]) -> pd.DataFrame:
     return ag
 
 
+INDICADORES_AGEB = ["pct_sin_agua_dentro", "pct_tinaco", "pct_cisterna", "pct_sin_drenaje", "pct_piso_tierra",
+                    "escolaridad", "pct_sin_servicios_salud"]
+
+
+def _imputar_agebs(ag: pd.DataFrame, k: int = 5) -> pd.DataFrame:
+    """AGEB sin datos del Censo 2020 (creadas después o sin viviendas registradas): sus indicadores se
+    estiman con el promedio ponderado por distancia de las k AGEB más cercanas del mismo municipio que sí
+    tienen datos. La población no se imputa. Se marca con estructura_imputada = True."""
+    ag = ag.copy()
+    falta = ag[INDICADORES_AGEB].isna().all(axis=1)
+    ag["estructura_imputada"] = False
+    for mid, idx in ag[falta].groupby("municipio_id").groups.items():
+        donantes = ag[(ag["municipio_id"] == mid) & ~falta]
+        if donantes.empty:
+            continue
+        dx = np.radians(donantes["lon"].values)[None, :] - np.radians(ag.loc[idx, "lon"].values)[:, None]
+        dy = np.radians(donantes["lat"].values)[None, :] - np.radians(ag.loc[idx, "lat"].values)[:, None]
+        dist = np.hypot(dx * np.cos(np.radians(ag.loc[idx, "lat"].values))[:, None], dy) * 6371
+        cerca = np.argsort(dist, axis=1)[:, :k]
+        for fila, (i, vec) in enumerate(zip(idx, cerca)):
+            w = 1 / np.maximum(dist[fila, vec], 0.2)
+            for col in INDICADORES_AGEB:
+                v = donantes[col].values[vec]
+                ok = ~np.isnan(v)
+                if ok.any():
+                    ag.at[i, col] = float(np.sum(v[ok] * w[ok]) / np.sum(w[ok]))
+            ag.at[i, "estructura_imputada"] = True
+    # Sin vecinas con datos (p. ej. un municipio nuevo): valores del municipio completo
+    aun = ag[INDICADORES_AGEB].isna().all(axis=1)
+    if aun.any():
+        mun = pd.read_csv(config.PROCESADOS / "censo_municipios.csv", dtype={"id": str}).set_index("id")
+        for col in INDICADORES_AGEB:
+            if col in mun:
+                ag.loc[aun, col] = ag.loc[aun, "municipio_id"].map(mun[col])
+        ag.loc[aun, "estructura_imputada"] = True
+    log.info("AGEB sin Censo con indicadores imputados: %d", int(ag["estructura_imputada"].sum()))
+    return ag
+
+
 def _infra_municipios() -> dict[str, dict[str, int]]:
     """Escuelas y clínicas (OpenStreetMap) dentro de cada municipio."""
     ruta = config.PROCESADOS / "infraestructura.csv"
@@ -145,7 +185,8 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
         "nivel": config.nivel_de(irv[0]),
         "tendencia": _tendencia(irv[0], irv_prev),
         "componentes": {"clima": int(comp["comp_clima"]), "casos": int(comp["comp_casos"]),
-                        "estructura": int(comp["comp_estructura"]), "reportes": 0},
+                        "estructura": int(comp["comp_estructura"]),
+                        "reportes": int(comp.get("comp_reportes", 0) or 0)},
         "casos_semana": None if pd.isna(fila["casos_ult"]) else int(round(fila["casos_ult"])),
         "poblacion": None if pd.isna(fila["poblacion"]) else int(fila["poblacion"]),
         # En municipios combinados (p. ej. Calkiní + Dzitbalché) los casos se reparten por población
@@ -153,6 +194,31 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
         "pronostico": [{"horizonte_dias": 7 * h, "irv": int(round(irv[h])), "nivel": config.nivel_de(irv[h])}
                        for h in (1, 2, 3)],
     }
+
+
+def _aplicar_campo(ventana: pd.DataFrame, fechas) -> pd.DataFrame:
+    """Suma al IRV la señal de campo (reportes, ovitrampas, encuestas) de cada semana escrita."""
+    from .fuentes import app_firestore
+    partes = []
+    for f in fechas:
+        s = app_firestore.senal_municipal(f)
+        if len(s):
+            partes.append(s.assign(semana=f))
+    ventana = ventana.copy()
+    ventana["ajuste_campo"], ventana["comp_reportes"] = 0.0, 0
+    if not partes:
+        return ventana
+    campo = pd.concat(partes).set_index(["municipio_id", "semana"])
+    clave = pd.MultiIndex.from_arrays([ventana["municipio_id"], ventana["semana"]])
+    ventana["ajuste_campo"] = campo["ajuste_campo"].reindex(clave).fillna(0).values
+    ventana["comp_reportes"] = campo["comp_reportes"].reindex(clave).fillna(0).astype(int).values
+    sin_casos = (ventana["casos_4s_log"] == 0).values
+    for h in HORIZONTES:
+        ajustado = (ventana[f"irv_h{h}"] + ventana["ajuste_campo"]).clip(0, 100)
+        ventana[f"irv_h{h}"] = np.where(sin_casos, np.minimum(ajustado, np.maximum(ventana[f"irv_h{h}"],
+                                                                                    IRV_MAX_SIN_CASOS)), ajustado)
+    log.info("Señal de campo aplicada a %d municipio-semanas", int((ventana["ajuste_campo"] > 0).sum()))
+    return ventana
 
 
 def _ajuste(c) -> float:
@@ -175,6 +241,7 @@ def _props_colonia(c, mun: dict) -> dict:
         "escuelas_cercanas": int(c["escuelas_cercanas"]),
         "clinicas_cercanas": int(c["clinicas_cercanas"]),
         "es_estimacion": True,
+        **({"estructura_imputada": True} if bool(c.get("estructura_imputada", False)) else {}),
         "pronostico": [{"horizonte_dias": x["horizonte_dias"], "irv": int(round(np.clip(x["irv"] + ajuste, 0, 100))),
                         "nivel": config.nivel_de(float(np.clip(x["irv"] + ajuste, 0, 100)))} for x in mun["pronostico"]],
     }
@@ -213,18 +280,20 @@ def _meta(p: pd.DataFrame) -> dict:
          "ultima_actualizacion": fecha_iso(corte_dge)},
         {"id": "inegi", "nombre": "INEGI — Censo 2020 y Marco Geoestadístico", "frecuencia": "estatica",
          "ultima_actualizacion": "2020-03-15T00:00:00-06:00"},
-        {"id": "reportes", "nombre": "Reportes ciudadanos", "frecuencia": "tiempo_real",
-         "ultima_actualizacion": ahora.isoformat(timespec="seconds")},
-        {"id": "brigadas", "nombre": "Brigadas municipales", "frecuencia": "semanal",
-         "ultima_actualizacion": None},
+        # Reportes, ovitrampas y brigadas: los lee el pipeline desde Firestore (etapa "app"). Si no hay
+        # credenciales, la app los muestra en el mapa pero no entran al IRV: se marca "sin datos".
+        {"id": "reportes", "nombre": "Reportes ciudadanos (en el cálculo del IRV)", "frecuencia": "diaria",
+         "ultima_actualizacion": estado.get("app", {}).get("ultima_actualizacion")},
+        {"id": "brigadas", "nombre": "Brigadas: ovitrampas, encuestas y acciones", "frecuencia": "diaria",
+         "ultima_actualizacion": estado.get("app", {}).get("ultima_actualizacion")},
     ]
     for f in fuentes:
         if f["frecuencia"] == "estatica":
             f["estado"] = "al_dia"
-        elif f["frecuencia"] == "tiempo_real":
-            f["estado"] = "al_dia"
         else:
             f["estado"] = estado_de(f["ultima_actualizacion"], 3 if f["frecuencia"] == "diaria" else 10)
+        if f["id"] in ("reportes", "brigadas") and str(estado.get("app", {}).get("detalle", "")).startswith("omitida"):
+            f["estado"] = "sin_datos"
     return {"generado_en": ahora.isoformat(timespec="seconds"),
             "region": "Península de Yucatán (piloto: Mérida)", "fuentes": fuentes}
 
@@ -243,6 +312,7 @@ def ejecutar() -> None:
     for h in HORIZONTES:
         ventana[f"irv_h{h}"] = modelos[h].irv(ventana)
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
+    ventana = _aplicar_campo(ventana, fechas)
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
     ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill() * ventana["fraccion_poblacion"]
 
@@ -293,14 +363,23 @@ def ejecutar() -> None:
         for mid, props in datos.items():
             registrado.setdefault(mid, {})[fecha] = props["irv"]
     shutil.rmtree(salida / "series", ignore_errors=True)
+    # Canal endémico (cuartiles de los 5 años previos) para dibujarlo junto a los casos
+    from . import estadistica
+    canal = estadistica.canal_endemico(p.loc[~p["es_combinado_nuevo"], ["municipio_id", "semana", "casos"]])
+    canal = canal.set_index(["municipio_id", "anio", "sem"])
     for mid, d in ventana[ventana["semana"] >= vigente - pd.Timedelta(weeks=SEMANAS_SERIE)].groupby("municipio_id"):
         d = d.sort_values("semana")
         serie = []
         for _, r in d.iterrows():
             fecha = str(r["semana"].date())
-            serie.append({"fecha": fecha, "irv": int(registrado.get(mid, {}).get(fecha, round(r["irv_h0"]))),
-                          "casos": None if pd.isna(r["casos"]) else int(round(r["casos"] * r["fraccion_poblacion"])),
-                          "es_pronostico": False})
+            punto = {"fecha": fecha, "irv": int(registrado.get(mid, {}).get(fecha, round(r["irv_h0"]))),
+                     "casos": None if pd.isna(r["casos"]) else int(round(r["casos"] * r["fraccion_poblacion"])),
+                     "es_pronostico": False}
+            clave = (r["grupo_casos"], r["semana"].year, min(52, (r["semana"].dayofyear - 1) // 7 + 1))
+            if clave in canal.index:
+                q = canal.loc[clave] * r["fraccion_poblacion"]
+                punto["canal"] = [round(float(q["q1"]), 1), round(float(q["q2"]), 1), round(float(q["q3"]), 1)]
+            serie.append(punto)
         u = d.iloc[-1]
         serie += [{"fecha": str((u["semana"] + pd.Timedelta(weeks=h)).date()), "irv": int(round(u[f"irv_h{h}"])),
                    "casos": int(round(modelos[h].casos(d.iloc[[-1]])[0] * u["fraccion_poblacion"])),
@@ -343,7 +422,10 @@ def ejecutar() -> None:
     _metodologia(salida, p, modelos, ultimo_anio_completo)
     # Histórico permanente: lo que el sistema pronosticó hoy (para compararlo después con lo real)
     from . import historico
-    historico.registrar_emision(ventana[ventana["semana"] == vigente], modelos, ultimo_anio_completo, colonias)
+    if os.environ.get("VV_REGISTRAR_EMISION", "1") == "1":   # las ramas de prueba no registran emisiones
+        historico.registrar_emision(ventana[ventana["semana"] == vigente], modelos, ultimo_anio_completo, colonias)
+    else:
+        log.info("Emisión no registrada en el histórico (VV_REGISTRAR_EMISION=0)")
     _escribir(salida / "meta.json", _meta(p))
     log.info("Exportado: %d semanas escritas (%d registradas), %d municipios, %d AGEB (vigente %s)", escritas,
              len(disponibles), ventana["municipio_id"].nunique(), len(colonias), vigente.date())
@@ -353,7 +435,7 @@ def _metodologia(salida, p: pd.DataFrame, modelos, anio_calib: int) -> None:
     """Material para la sección Conóceme: parámetros del modelo, métricas, gráficas y datos descargables."""
     met = salida / "metodologia"
     met.mkdir(parents=True, exist_ok=True)
-    for nombre in ("metricas.json", "backtesting_merida.png", "backtesting_peninsula.png"):
+    for nombre in ("metricas.json", "backtesting_merida.png", "backtesting_peninsula.png", "experimentos.json"):
         origen = config.REPORTES / nombre
         if origen.exists():
             shutil.copy(origen, met / nombre)
@@ -367,6 +449,8 @@ def _metodologia(salida, p: pd.DataFrame, modelos, anio_calib: int) -> None:
         "rezago_casos_semanas": REZAGO_CASOS,
         "horizontes": {str(h): {"dias": 7 * h, "semanas_objetivo": [int(k) for k in VENTANAS[h]]} for h in HORIZONTES},
         "variables": GRUPOS,
+        "opciones": list(OPCIONES),
+        "modo_casos": MODO_CASOS[0],
         "xgboost_clasificador": {k: v for k, v in PARAMS_CLF.items() if k != "n_jobs"},
         "xgboost_casos": {k: v for k, v in PARAMS_REG.items() if k != "n_jobs"},
         "sensibilidad_por_ancla_irv": {str(k): v for k, v in SENSIBILIDAD_ANCLAS.items()},
@@ -378,7 +462,8 @@ def _metodologia(salida, p: pd.DataFrame, modelos, anio_calib: int) -> None:
     desc = met / "datos"
     desc.mkdir(parents=True, exist_ok=True)
     for nombre in ("casos_semanales.csv", "clima_semanal.csv", "lluvia_semanal.csv", "censo_municipios.csv",
-                   "dge_fuentes.json"):
+                   "dge_fuentes.json", "retraso_dge.csv", "serotipos_semanales.csv", "modis_semanal.csv",
+                   "hospedaje_osm.csv"):
         origen = config.PROCESADOS / nombre
         if origen.exists():
             shutil.copy(origen, desc / nombre)

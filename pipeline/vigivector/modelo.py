@@ -22,10 +22,11 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import r2_score, roc_auc_score
 
-from . import config
-from .panel import GRUPOS, HORIZONTES, VARIABLES, construir, etiquetar
+from . import config, estadistica
+from .panel import GRUPOS, HORIZONTES, OPCIONES, VARIABLES, construir, etiquetar
 
 log = logging.getLogger("vigivector.modelo")
 
@@ -51,10 +52,27 @@ class ModeloHorizonte:
     clf: xgb.XGBClassifier
     anclas: np.ndarray   # probabilidades que corresponden a IRV 0, 25, 50, 70, 100
     reg: xgb.XGBRegressor
+    # Opcional: anclas calibradas por entidad (cada estado con su propia proporción de brotes)
+    anclas_ent: dict[str, np.ndarray] | None = None
+    # Probabilidad calibrada (regresión isotónica en el año de calibración) y prevalencia de entrenamiento
+    iso: IsotonicRegression | None = None
+    prevalencia: float = float("nan")
+
+    def probabilidad(self, X: pd.DataFrame) -> np.ndarray:
+        """Probabilidad de brote calibrada (0-1); se usa para Brier y la curva de confiabilidad."""
+        prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
+        return self.iso.predict(prob) if self.iso is not None else prob
 
     def irv(self, X: pd.DataFrame) -> np.ndarray:
         prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
-        irv = np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
+        if self.anclas_ent:
+            ent = X["municipio_id"].str[:2].values
+            irv = np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
+            for e, a in self.anclas_ent.items():
+                sel = ent == e
+                irv[sel] = np.interp(prob[sel], a, [0, 25, 50, 70, 100])
+        else:
+            irv = np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
         # Sin casos en las 4 semanas con datos más recientes no se emite alerta: como máximo vigilancia
         sin_casos = (X["casos_4s_log"] == 0).values
         return np.where(sin_casos, np.minimum(irv, IRV_MAX_SIN_CASOS), irv)
@@ -81,16 +99,32 @@ def _ajustar(df: pd.DataFrame, h: int, calib: pd.DataFrame) -> ModeloHorizonte:
     p_pos = clf.predict_proba(calib.loc[calib[f"y_h{h}"] == 1, VARIABLES])[:, 1]
     if len(p_pos) < 5:  # sin brotes suficientes para calibrar: usar los de entrenamiento
         p_pos = clf.predict_proba(df.loc[y == 1, VARIABLES])[:, 1]
+    anclas = _anclas(p_pos)
+    anclas_ent = None
+    if "anclas_entidad" in OPCIONES:
+        anclas_ent = {}
+        for e in sorted(set(calib["municipio_id"].str[:2])):
+            pos = calib[(calib[f"y_h{h}"] == 1) & (calib["municipio_id"].str[:2] == e)]
+            if len(pos) >= 15:  # con pocos brotes en el año de calibración se usan las anclas generales
+                anclas_ent[e] = _anclas(clf.predict_proba(pos[VARIABLES])[:, 1])
+    iso = None
+    if 0 < calib[f"y_h{h}"].sum() < len(calib):
+        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+        iso.fit(clf.predict_proba(calib[VARIABLES])[:, 1], calib[f"y_h{h}"].values)
+    reg = xgb.XGBRegressor(**PARAMS_REG)
+    con_casos = df[f"casos_h{h}"].notna() & df["casos_4s_log"].notna()
+    d = df[con_casos]
+    reg.fit(d[VARIABLES], np.log1p(d[f"casos_h{h}"]) - np.log1p(nivel_reciente(d)))
+    return ModeloHorizonte(h, clf, anclas, reg, anclas_ent, iso, float(y.mean()))
+
+
+def _anclas(p_pos: np.ndarray) -> np.ndarray:
     a = [np.quantile(p_pos, 1 - SENSIBILIDAD_ANCLAS[k]) for k in (25, 50, 70)]
     anclas = [0.0]
     for v in a:
         anclas.append(max(v, anclas[-1] + 1e-6))
     anclas.append(max(1.0, anclas[-1] + 1e-6))
-    reg = xgb.XGBRegressor(**PARAMS_REG)
-    con_casos = df[f"casos_h{h}"].notna() & df["casos_4s_log"].notna()
-    d = df[con_casos]
-    reg.fit(d[VARIABLES], np.log1p(d[f"casos_h{h}"]) - np.log1p(nivel_reciente(d)))
-    return ModeloHorizonte(h, clf, np.array(anclas), reg)
+    return np.array(anclas)
 
 
 def _anio_objetivo(p: pd.DataFrame, h: int) -> pd.Series:
@@ -119,13 +153,27 @@ def _inicios_brote(df: pd.DataFrame) -> pd.DataFrame:
     return df[(df["brote"] == 1) & (previo == 0)][["municipio_id", "semana"]]
 
 
-def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> dict:
+def _alerta_canal(sel: pd.DataFrame, canal: pd.DataFrame) -> np.ndarray:
+    """Canal endémico: alerta si los casos conocidos de la semana t-2 superan el cuartil 3 histórico."""
+    w = sel["semana"] - pd.Timedelta(weeks=2)
+    clave = pd.DataFrame({"municipio_id": sel["grupo_casos"].values if "grupo_casos" in sel else sel["municipio_id"].values,
+                          "anio": w.dt.year.values, "sem": ((w.dt.dayofyear - 1) // 7 + 1).clip(upper=52).values})
+    q3 = clave.merge(canal, on=["municipio_id", "anio", "sem"], how="left")["q3"].values
+    casos_l2 = sel["casos_rt_l2"].values if "casos_rt_l2" in sel else np.full(len(sel), np.nan)
+    casos_l2 = np.where(np.isnan(casos_l2), (sel["inc_l2"] * sel["pob_inc"].clip(lower=100) / 1e5).values, casos_l2)
+    return (casos_l2 > np.nan_to_num(q3, nan=np.inf)) & (casos_l2 >= 1)
+
+
+def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic: bool = True) -> dict:
     res = {"anio": anio, "horizontes": {}}
+    canal = estadistica.canal_endemico(p.loc[~p.get("es_combinado_nuevo", pd.Series(False, index=p.index)),
+                                             ["municipio_id", "semana", "casos"]])
     for h, m in modelos.items():
         sel = p[(_anio_objetivo(p, h) == anio) & p[f"y_h{h}"].notna() & p["inc_l4"].notna()]
         y = sel[f"y_h{h}"].values
         real_casos = sel[f"casos_h{h}"]
         irv = m.irv(sel)
+        prob = m.probabilidad(sel)
         alerta = irv >= UMBRAL_ALERTA
         # Línea base ingenua: "habrá brote si la última semana con datos completos (t-2) ya era brote"
         base = (sel["inc_l2"] * sel["pob_inc"].clip(lower=100) / 1e5 >= sel["umbral_brote"]).values
@@ -135,6 +183,9 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
         bfp, btn = int((base & (y == 0)).sum()), int((~base & (y == 0)).sum())
         pred = m.casos(sel)
         rojo = irv >= 70
+        bin_m = estadistica.binarias(y, alerta)
+        bin_c = estadistica.binarias(y, _alerta_canal(sel, canal))
+        br = estadistica.brier(y, prob, referencia=m.prevalencia)
         res["horizontes"][str(h)] = {
             "dias": 7 * h,
             "rojo_sensibilidad": round(int((rojo & (y == 1)).sum()) / max(1, int(y.sum())), 3),
@@ -145,12 +196,36 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
             "sensibilidad": round(tp / max(1, tp + fn), 3),
             "especificidad": round(tn / max(1, tn + fp), 3),
             "precision": round(tp / max(1, tp + fp), 3),
+            "vpn": estadistica.redondear(bin_m)["vpn"],
+            "f1": estadistica.redondear(bin_m)["f1"],
+            "mcc": estadistica.redondear(bin_m)["mcc"],
+            "vp": tp, "fp": fp, "fn": fn, "vn": tn,
+            "brier": round(br["brier"], 4),
+            "brier_referencia": round(br["brier_referencia"], 4),
+            "brier_skill": round(br["brier_skill"], 3) if br["brier_skill"] == br["brier_skill"] else None,
+            "confiabilidad": estadistica.confiabilidad(y, prob),
             "base_sensibilidad": round(btp / max(1, btp + bfn), 3),
             "base_especificidad": round(btn / max(1, btn + bfp), 3),
             "base_precision": round(btp / max(1, btp + bfp), 3),
+            "canal_sensibilidad": estadistica.redondear(bin_c)["sensibilidad"],
+            "canal_precision": estadistica.redondear(bin_c)["precision"],
+            "canal_especificidad": estadistica.redondear(bin_c)["especificidad"],
+            "canal_f1": estadistica.redondear(bin_c)["f1"],
+            "canal_mcc": estadistica.redondear(bin_c)["mcc"],
             "r2_log_casos": round(float(r2_score(np.log1p(real_casos.fillna(0)), np.log1p(pred))), 3),
             "r2_casos_merida": None,
+            "casos_en_tiempo_real": round(float(sel["casos_en_tiempo_real"].mean()), 3)
+            if "casos_en_tiempo_real" in sel else 0.0,
         }
+        if ic and 0 < y.sum() < len(y):
+            def metr(a):
+                b = estadistica.binarias(a["y"], a["irv"] >= UMBRAL_ALERTA)
+                return {"sensibilidad": b["sensibilidad"], "precision": b["precision"],
+                        "especificidad": b["especificidad"], "f1": b["f1"], "mcc": b["mcc"],
+                        "auc": estadistica.auc(a["y"], a["irv"]),
+                        "brier_skill": estadistica.brier(a["y"], a["p"], m.prevalencia)["brier_skill"]}
+            res["horizontes"][str(h)]["ic95"] = estadistica.bootstrap(
+                sel["municipio_id"].values, {"y": y, "irv": irv, "p": prob}, metr)
         mer = sel["municipio_id"] == config.MUNICIPIO_PILOTO
         if mer.sum() > 10:
             ok = mer & real_casos.notna()
