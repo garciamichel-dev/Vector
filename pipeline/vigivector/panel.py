@@ -6,7 +6,9 @@ Convenciones
 - Retraso de notificación: los casos de las semanas t y t-1 aún no están completos cuando se
   decide, así que las variables de casos usan rezagos >= 2 semanas (como en la operación real).
 - El clima satelital llega con 1-2 días de retraso: se usa hasta la semana t.
-- Objetivo h (h = 0..3): ¿habrá brote en la semana t+h? (0 = semana actual, 1 = +7 días, ...)
+- Objetivos:
+    "hoy" (h=0): ¿habrá brote en el próximo mes? (alguna semana entre t+1 y t+4, 7 a 28 días)
+    +7/+14/+21 días (h=1..3): ¿habrá brote alrededor de t+h? (semanas t+h-1 a t+h+1, tolerancia ±7 días)
 - Brote en un municipio: casos semanales >= max(3, percentil 90 de sus casos semanales en el
   periodo de entrenamiento). Es un umbral relativo a cada municipio (canal endémico simplificado).
 """
@@ -119,6 +121,8 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
     p["inc_4s"] = suma("inc", 4, REZAGO_CASOS)
     p["inc_tend"] = p["inc_l2"] - p["inc_l5"]
     p["casos_4s_log"] = np.log1p(suma("casos_var", 4, REZAGO_CASOS))
+    # Máximo semanal reciente (para acotar el pronóstico de casos a un crecimiento plausible)
+    p["casos_max8"] = g["casos_var"].transform(lambda x: x.shift(REZAGO_CASOS).rolling(8, min_periods=1).max())
 
     # Rezago espacial: incidencia media de municipios vecinos
     vec = vecinos()
@@ -157,16 +161,21 @@ def construir(semana_max: pd.Timestamp | None = None) -> pd.DataFrame:
     return p
 
 
+# Semanas futuras (respecto a t) que cuentan como acierto para cada horizonte
+VENTANAS = {0: (1, 2, 3, 4), 1: (0, 1, 2), 2: (1, 2, 3), 3: (2, 3, 4)}
+
+
 def etiquetar(p: pd.DataFrame, hasta_anio: int) -> pd.DataFrame:
-    """Agrega y_h (brote en t+h) usando umbrales calculados con años <= hasta_anio."""
+    """Agrega y_h según VENTANAS, con umbrales de brote calculados con años <= hasta_anio."""
     casos = p[["municipio_id", "semana", "casos"]].dropna()
     umbral = umbral_brote(casos, hasta_anio)
     p = p.copy()
     p["umbral_brote"] = p["municipio_id"].map(umbral).fillna(3)
-    for h in HORIZONTES:
-        y = (p[f"casos_h{h}"] >= p["umbral_brote"]).astype(float)
-        p[f"y_h{h}"] = y.where(p[f"casos_h{h}"].notna())
     p["brote"] = (p["casos"] >= p["umbral_brote"]).astype(float).where(p["casos"].notna())
+    gb = p.groupby("municipio_id", sort=False)["brote"]
+    for h, semanas in VENTANAS.items():
+        fut = pd.concat([gb.shift(-k) for k in semanas], axis=1)
+        p[f"y_h{h}"] = fut.max(axis=1).where(fut.notna().all(axis=1))
     # Casos recientes relativos al umbral propio del municipio (¿qué tan cerca está de un brote?)
     g = p.groupby("municipio_id", sort=False)["casos_var"]
     p["razon_umbral_l2"] = g.shift(2) / p["umbral_brote"]

@@ -41,10 +41,16 @@ Cada etapa es independiente: si una fuente falla, las demás continúan y el est
 - **Variables:** casos con 2 semanas de rezago (retraso real de notificación), casos de municipios
   vecinos, lluvia acumulada (0–2, 2–6 y 6–10 semanas atrás), temperatura, días en rango térmico
   favorable (25–32 °C), humedad, estacionalidad y condiciones de vivienda del Censo.
-- **Modelos:** XGBoost por horizonte (hoy, +7, +14 y +21 días) para probabilidad de brote
-  (calibrada) y para número esperado de casos.
-- **IRV (0–100)** = probabilidad calibrada de brote × 100. Los "componentes" que muestra la app
-  son la contribución de cada grupo de variables (clima, casos, estructura) al pronóstico.
+- **Qué pronostica:** *hoy* = ¿habrá brote en el próximo mes (7 a 28 días)?; *+7, +14 y +21 días* =
+  ¿habrá brote alrededor de esa semana (±7 días)? Calificar con una ventana, en lugar de la semana
+  exacta, reduce las falsas alarmas a una cuarta parte.
+- **Modelos:** XGBoost por horizonte para la probabilidad de brote, y otro para el cambio de casos
+  respecto al nivel de las últimas 4 semanas (así no repite la magnitud de la epidemia de 2023).
+- **IRV (0–100):** escala anclada al año de calibración: IRV 25/50/70 son los umbrales que detectan
+  95/80/50 % de los brotes. Si un municipio no tuvo casos en las 4 semanas con datos completos, su
+  IRV se limita a 49 (amarillo): no se emiten alertas sin casos recientes.
+- Los "componentes" que muestra la app son la contribución de cada grupo de variables (clima,
+  casos, estructura) al pronóstico.
 - **Colonias (AGEB):** estimación; IRV municipal ajustado ±30 puntos según la vulnerabilidad
   estructural del AGEB frente a su zona. No se puede validar con casos reales, porque la DGE
   publica casos por municipio.

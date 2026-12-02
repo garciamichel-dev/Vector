@@ -177,10 +177,10 @@ def _meta(p: pd.DataFrame) -> dict:
 def ejecutar() -> None:
     hoy = pd.Timestamp.today().normalize()
     p = construir()
-    ultimo_anio_completo = (hoy - pd.Timedelta(weeks=8)).year
+    ultimo_anio_completo = hoy.year - 1
     p = etiquetar(p, hasta_anio=ultimo_anio_completo)
-    # Modelo vigente: entrena con todo lo etiquetado y calibra con el último año completo
-    modelos = entrenar(p, ultimo_anio_completo)
+    # Modelo vigente: calibra los colores con el último año completo y entrena con todos los demás
+    modelos = entrenar(p, ultimo_anio_completo, incluir_posteriores=True)
 
     vigente = p["semana"].max()
     fechas = [vigente - pd.Timedelta(weeks=k) for k in range(SEMANAS_HISTORIA_MAPA, -1, -1)]

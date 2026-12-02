@@ -31,10 +31,18 @@ log = logging.getLogger("vigivector.modelo")
 
 PARAMS_CLF = dict(n_estimators=400, max_depth=4, learning_rate=0.04, subsample=0.8, colsample_bytree=0.8,
                   min_child_weight=5, reg_lambda=2.0, eval_metric="logloss", tree_method="hist", n_jobs=4)
-PARAMS_REG = dict(n_estimators=400, max_depth=4, learning_rate=0.04, subsample=0.8, colsample_bytree=0.8,
-                  min_child_weight=5, objective="reg:squarederror", tree_method="hist", n_jobs=4)
+# El pronóstico de casos predice el CAMBIO respecto al nivel reciente (media de las 4 semanas con datos
+# completos), no el número absoluto: así no "recuerda" la magnitud de la epidemia de 2023.
+PARAMS_REG = dict(n_estimators=300, max_depth=2, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8,
+                  min_child_weight=20, reg_lambda=5.0, objective="reg:squarederror", tree_method="hist", n_jobs=4)
 SENSIBILIDAD_ANCLAS = {25: 0.95, 50: 0.80, 70: 0.50}
+IRV_MAX_SIN_CASOS = 49  # amarillo
 UMBRAL_ALERTA = 50  # IRV >= 50 (naranja o rojo) se considera alerta emitida
+
+
+def nivel_reciente(X: pd.DataFrame) -> np.ndarray:
+    """Casos semanales promedio de las 4 semanas con datos completos (rezago 2)."""
+    return (np.expm1(X["casos_4s_log"]) / 4).fillna(0).values
 
 
 @dataclass
@@ -46,10 +54,13 @@ class ModeloHorizonte:
 
     def irv(self, X: pd.DataFrame) -> np.ndarray:
         prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
-        return np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
+        irv = np.interp(prob, self.anclas, [0, 25, 50, 70, 100])
+        # Sin casos en las 4 semanas con datos más recientes no se emite alerta: como máximo vigilancia
+        sin_casos = (X["casos_4s_log"] == 0).values
+        return np.where(sin_casos, np.minimum(irv, IRV_MAX_SIN_CASOS), irv)
 
     def casos(self, X: pd.DataFrame) -> np.ndarray:
-        return np.clip(np.expm1(self.reg.predict(X[VARIABLES])), 0, None)
+        return np.clip(np.expm1(np.log1p(nivel_reciente(X)) + self.reg.predict(X[VARIABLES])), 0, None)
 
     def componentes(self, X: pd.DataFrame) -> pd.DataFrame:
         """Aporte de cada grupo (clima, casos, estructura) en escala 0-100 (50 = neutro)."""
@@ -76,7 +87,9 @@ def _ajustar(df: pd.DataFrame, h: int, calib: pd.DataFrame) -> ModeloHorizonte:
         anclas.append(max(v, anclas[-1] + 1e-6))
     anclas.append(max(1.0, anclas[-1] + 1e-6))
     reg = xgb.XGBRegressor(**PARAMS_REG)
-    reg.fit(df[VARIABLES], np.log1p(df[f"casos_h{h}"]))
+    con_casos = df[f"casos_h{h}"].notna() & df["casos_4s_log"].notna()
+    d = df[con_casos]
+    reg.fit(d[VARIABLES], np.log1p(d[f"casos_h{h}"]) - np.log1p(nivel_reciente(d)))
     return ModeloHorizonte(h, clf, np.array(anclas), reg)
 
 
@@ -84,12 +97,14 @@ def _anio_objetivo(p: pd.DataFrame, h: int) -> pd.Series:
     return (p["semana"] + pd.Timedelta(weeks=h)).dt.year
 
 
-def entrenar(p: pd.DataFrame, anio_calib: int) -> dict[int, ModeloHorizonte]:
+def entrenar(p: pd.DataFrame, anio_calib: int, incluir_posteriores: bool = False) -> dict[int, ModeloHorizonte]:
+    """Entrena con los años previos a anio_calib (y, para el modelo vigente, también los posteriores)."""
     modelos = {}
     for h in HORIZONTES:
         anio = _anio_objetivo(p, h)
         ok = p[f"y_h{h}"].notna() & p["inc_l4"].notna()
-        ent, cal = p[ok & (anio < anio_calib)], p[ok & (anio == anio_calib)]
+        en_entrenamiento = (anio != anio_calib) if incluir_posteriores else (anio < anio_calib)
+        ent, cal = p[ok & en_entrenamiento], p[ok & (anio == anio_calib)]
         modelos[h] = _ajustar(ent, h, cal)
         log.info("h=%d: entrenamiento %d filas (%d brotes), calibración %d filas", h, len(ent),
                  int(ent[f"y_h{h}"].sum()), len(cal))
@@ -109,6 +124,7 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
     for h, m in modelos.items():
         sel = p[(_anio_objetivo(p, h) == anio) & p[f"y_h{h}"].notna() & p["inc_l4"].notna()]
         y = sel[f"y_h{h}"].values
+        real_casos = sel[f"casos_h{h}"]
         irv = m.irv(sel)
         alerta = irv >= UMBRAL_ALERTA
         # Línea base ingenua: "habrá brote si la última semana con datos completos (t-2) ya era brote"
@@ -132,12 +148,13 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
             "base_sensibilidad": round(btp / max(1, btp + bfn), 3),
             "base_especificidad": round(btn / max(1, btn + bfp), 3),
             "base_precision": round(btp / max(1, btp + bfp), 3),
-            "r2_log_casos": round(float(r2_score(np.log1p(sel[f"casos_h{h}"]), np.log1p(pred))), 3),
+            "r2_log_casos": round(float(r2_score(np.log1p(real_casos.fillna(0)), np.log1p(pred))), 3),
             "r2_casos_merida": None,
         }
         mer = sel["municipio_id"] == config.MUNICIPIO_PILOTO
         if mer.sum() > 10:
-            res["horizontes"][str(h)]["r2_casos_merida"] = round(float(r2_score(sel.loc[mer, f"casos_h{h}"], pred[mer.values])), 3)
+            ok = mer & real_casos.notna()
+            res["horizontes"][str(h)]["r2_casos_merida"] = round(float(r2_score(real_casos[ok], pred[ok.values])), 3)
 
     # Anticipación: ¿se alertó 14-21 días antes del inicio de cada brote?
     inicios = _inicios_brote(p[p["semana"].dt.year == anio])
@@ -145,12 +162,13 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> 
     anticipados, adelantos = 0, []
     for _, r in inicios.iterrows():
         mejor = None
-        for h in (3, 2):
-            t = r["semana"] - pd.Timedelta(weeks=h)
+        # (modelo, semanas antes del inicio): +21 d, próximo mes con 3 semanas, +14 d, próximo mes con 2 semanas
+        for h, antes in ((3, 3), (0, 3), (2, 2), (0, 2)):
+            t = r["semana"] - pd.Timedelta(weeks=antes)
             if (r["municipio_id"], t) in clave.index:
                 fila = clave.loc[[(r["municipio_id"], t)]].reset_index()
                 if fila["inc_l4"].notna().all() and modelos[h].irv(fila)[0] >= UMBRAL_ALERTA:
-                    mejor = 7 * h
+                    mejor = 7 * antes
                     break
         if mejor:
             anticipados += 1
@@ -215,20 +233,29 @@ def _reporte_md(m: dict) -> str:
         f"prueba: {t['anio']} (datos que el modelo nunca vio).",
         "",
         "**Brote** = semana en que un municipio alcanza al menos max(3, percentil 90 de sus casos semanales históricos). "
-        f"**Alerta** = IRV ≥ {UMBRAL_ALERTA}. Las variables de casos usan rezago de 2 semanas para simular el retraso real de notificación.",
+        f"**Alerta** = IRV ≥ {UMBRAL_ALERTA} (naranja); **roja** = IRV ≥ 70. Sin casos en las 4 semanas con datos más recientes "
+        "no se emite alerta (máximo amarillo). Las variables de casos usan rezago de 2 semanas para simular el retraso real de notificación.",
         "",
-        "| Horizonte | Sensibilidad | Especificidad | Precisión | AUC | R² log(casos) | Línea base: sensibilidad / precisión |",
-        "|---|---|---|---|---|---|---|",
+        "**Qué cuenta como acierto:** *hoy* = brote en algún momento del próximo mes (7 a 28 días); "
+        "*+7, +14 y +21 días* = brote en esa semana con tolerancia de ±7 días.",
+        "",
+        "| Horizonte | Brotes detectados (naranja) | Alertas naranja que aciertan | Brotes detectados (roja) | Alertas rojas que aciertan | Especificidad | AUC | Línea base: detecta / acierta |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for h, r in t["horizontes"].items():
-        lineas.append(f"| {'hoy' if r['dias'] == 0 else '+' + str(r['dias']) + ' días'} | {r['sensibilidad']:.0%} | "
-                      f"{r['especificidad']:.0%} | {r['precision']:.0%} | {r['auc']} | {r['r2_log_casos']} | "
-                      f"{r['base_sensibilidad']:.0%} / {r['base_precision']:.0%} |")
+        lineas.append(f"| {'hoy (próximo mes)' if r['dias'] == 0 else '+' + str(r['dias']) + ' días'} | {r['sensibilidad']:.0%} | "
+                      f"{r['precision']:.0%} | {r['rojo_sensibilidad']:.0%} | {r['rojo_precision']:.0%} | "
+                      f"{r['especificidad']:.0%} | {r['auc']} | {r['base_sensibilidad']:.0%} / {r['base_precision']:.0%} |")
     b = t["brotes"]
     lineas += [
         "",
         f"**Anticipación:** de {b['inicios']} inicios de brote en {t['anio']}, el modelo emitió alerta 14–21 días antes en "
         f"{b['anticipados_14_21_dias']} ({b['porcentaje_anticipado']}%).",
+        "",
+        "**Pronóstico de casos:** R² de log(casos) a +14 días = "
+        f"{t['horizontes']['2']['r2_log_casos']}; en Mérida, R² = {t['horizontes']['2']['r2_casos_merida']}. "
+        "El modelo de casos pronostica el cambio respecto al nivel de las últimas 4 semanas con datos completos, "
+        "para no repetir la magnitud de la epidemia de 2023.",
         "",
         "La *línea base* supone que habrá brote si la última semana con datos completos ya era de brote; "
         "sirve para medir cuánto aporta el modelo frente a una regla simple.",
