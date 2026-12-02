@@ -93,18 +93,33 @@ jobs:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
+      - name: Comprobar si GitHub Pages está activado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null | grep -q workflow; then
+            echo "activo=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages no está activado (Settings → Pages → Source: GitHub Actions); la app usa raw.githubusercontent.com."
+          fi
       - uses: actions/checkout@v4
+        if: steps.pages.outputs.activo == '1'
         with:
           ref: ${{ github.ref_name }}
       - name: Preparar sitio de datos
+        if: steps.pages.outputs.activo == '1'
         run: |
           mkdir -p _site/data
           cp -r public/data/v1 _site/data/v1
           touch _site/.nojekyll
           echo "VigiVector — datos abiertos. Ver /data/v1/" > _site/index.html
       - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.activo == '1'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.activo == '1'
         with:
           path: _site
       - id: despliegue
+        if: steps.pages.outputs.activo == '1'
         uses: actions/deploy-pages@v4
