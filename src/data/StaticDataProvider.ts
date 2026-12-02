@@ -119,7 +119,9 @@ export class StaticDataProvider implements DataProvider {
       if (filtro && !filtro(f.properties)) continue;
       const v = valores[f.properties.id];
       if (!v) continue;
-      features.push({ type: "Feature", id: f.properties.id, geometry: f.geometry, properties: this.aplicarHorizonte(v, horizonte) });
+      // El nombre vigente viene de la geometría (las semanas congeladas pueden traer nombres anteriores)
+      const props = { ...this.aplicarHorizonte(v, horizonte), nombre: f.properties.nombre || v.nombre };
+      features.push({ type: "Feature", id: f.properties.id, geometry: f.geometry, properties: props });
     }
     return { type: "FeatureCollection", features };
   }

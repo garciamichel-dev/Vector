@@ -246,9 +246,10 @@ def descargar_censo() -> None:
         z = descargar(s, f"{CENSO}/ageb_manzana/ageb_mza_urbana_{ent}_cpv2020_csv.zip",
                       config.CACHE / "inegi" / f"ageb_{ent}.zip")
         todo = _numerico(_leer_csv_de_zip(z, "ageb"))
-        # El nombre de la localidad está en su fila total (AGEB=0000); en las filas por AGEB dice "Total AGEB urbana"
+        # El archivo por AGEB dice "Total AGEB urbana" en NOM_LOC: el nombre real de la localidad viene del ITER
         clave_loc = todo["ENTIDAD"].str.zfill(2) + todo["MUN"].str.zfill(3) + todo["LOC"].str.zfill(4)
-        nombres_loc = dict(zip(clave_loc[todo["AGEB"] == "0000"], todo.loc[todo["AGEB"] == "0000", "NOM_LOC"]))
+        clave_iter = iter_df["ENTIDAD"].str.zfill(2) + iter_df["MUN"].str.zfill(3) + iter_df["LOC"].str.zfill(4)
+        nombres_loc = dict(zip(clave_iter, iter_df["NOM_LOC"]))
         df = todo[(todo["MZA"] == "000") & (todo["AGEB"] != "0000") & (todo["MUN"] != "000")].copy()
         ind = _indicadores(df)
         ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3)
