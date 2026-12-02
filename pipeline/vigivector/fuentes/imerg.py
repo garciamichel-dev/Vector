@@ -3,8 +3,12 @@
 Requiere cuenta NASA Earthdata (variables EARTHDATA_USERNAME / EARTHDATA_PASSWORD) y la
 aplicación "NASA GESDISC DATA ARCHIVE" autorizada en el perfil de Earthdata.
 
-- Historia: producto Final (GPM_3IMERGDF, latencia ~3.5 meses, mejor calidad).
-- Últimos meses: producto Late (GPM_3IMERGDL, latencia ~14 h).
+- Historia: producto Final (GPM_3IMERGDF, latencia ~3.5 meses, mejor calidad, ajustado con pluviómetros).
+- Resto: producto Late (GPM_3IMERGDL, latencia ~14 h).
+
+NASA terminó el registro Final V07 el 30-sep-2025 (sus insumos pasaron a V08) y el Final V08 aún no
+se publica. Por eso desde el 1-oct-2025 se usa Late V07. En cada corrida se prueba una sola vez si
+ya existe el Final V08; cuando aparezca, se usa automáticamente para los meses que cubra.
 
 Salida: data/processed/lluvia_semanal.csv (municipio_id, semana, lluvia_mm, lluvia_max_dia, dias_lluvia, producto)
 """
@@ -28,10 +32,15 @@ log = logging.getLogger("vigivector.imerg")
 OPENDAP = "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3"
 PRODUCTOS = {
     "final": ("GPM_3IMERGDF.07", "3B-DAY.MS.MRG.3IMERG.{d:%Y%m%d}-S000000-E235959.{v}.nc4"),
+    "final08": ("GPM_3IMERGDF.08", "3B-DAY.MS.MRG.3IMERG.{d:%Y%m%d}-S000000-E235959.{v}.nc4"),
     "late": ("GPM_3IMERGDL.07", "3B-DAY-L.MS.MRG.3IMERG.{d:%Y%m%d}-S000000-E235959.{v}.nc4"),
 }
-VERSIONES = ("V07B", "V07C", "V07A")
+VERSIONES = {"final": ("V07B", "V07C", "V07A"), "final08": ("V08A", "V08B", "V08C"),
+             "late": ("V07B", "V07C", "V07A")}
 LATENCIA_FINAL_DIAS = 110
+FIN_FINAL_V07 = dt.date(2025, 9, 30)  # último día del registro Final V07
+# Semanas con menos días válidos se descartan (se usa la lluvia de NASA POWER en su lugar)
+MIN_DIAS_SEMANA = 5
 
 # Índices de la malla global 0.1°: centro de celda = -179.95 + 0.1·i (lon), -89.95 + 0.1·j (lat)
 I0 = int(round((config.BBOX["lon_min"] + 179.95) / 0.1))
@@ -72,7 +81,7 @@ class _Cliente:
                 self._detectar_sin_candado(producto, d)
 
     def _detectar_sin_candado(self, producto: str, d: dt.date) -> None:
-        for v in VERSIONES:
+        for v in VERSIONES[producto]:
             r = self.s.get(self._url(producto, d, v) + ".dds", timeout=120)
             if r.status_code == 200:
                 self.version[producto] = v
@@ -83,6 +92,15 @@ class _Cliente:
                 return
             log.info("IMERG %s %s → HTTP %s", producto, v, r.status_code)
         raise RuntimeError(f"No se encontró IMERG {producto} para {d}. ¿Autorizaste GES DISC en Earthdata?")
+
+    def disponible(self, producto: str, d: dt.date) -> bool:
+        """True si el producto existe para ese día (una sola consulta; no cuenta como fallo)."""
+        try:
+            self._detectar(producto, d)
+            return True
+        except Exception as e:
+            log.info("IMERG %s aún no disponible (%s)", producto, str(e)[:120])
+            return False
 
     def dia(self, producto: str, d: dt.date) -> np.ndarray | None:
         """Como _dia, pero un día que falla no detiene la descarga: se reintenta en la próxima corrida."""
@@ -170,15 +188,21 @@ def _celdas_por_municipio() -> dict[str, list[tuple[int, int]]]:
 def ejecutar(hoy: dt.date | None = None) -> None:
     hoy = hoy or dt.date.today()
     cliente = _Cliente()
-    corte_final = hoy - dt.timedelta(days=LATENCIA_FINAL_DIAS)
+    corte_final = min(hoy - dt.timedelta(days=LATENCIA_FINAL_DIAS), FIN_FINAL_V07)
+    # Final V08 (cuando NASA lo publique) para los meses posteriores al fin del V07
+    usar_v08 = cliente.disponible("final08", FIN_FINAL_V07 + dt.timedelta(days=1))
+    corte_v08 = hoy - dt.timedelta(days=LATENCIA_FINAL_DIAS)
     dias: dict[dt.date, tuple[np.ndarray, str]] = {}
     mes = dt.date(config.ANIO_INICIO, 1, 1)
     while mes <= hoy:
-        if mes <= corte_final:
-            for d, a in _mes(cliente, "final", mes.year, mes.month, hoy).items():
-                dias[d] = (a, "final")
         fin_mes = (mes.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
-        if fin_mes > corte_final - dt.timedelta(days=31):
+        if mes <= corte_final:
+            for d, a in _mes(cliente, "final", mes.year, mes.month, corte_final).items():
+                dias[d] = (a, "final")
+        elif usar_v08 and mes <= corte_v08:
+            for d, a in _mes(cliente, "final08", mes.year, mes.month, corte_v08).items():
+                dias[d] = (a, "final")
+        if fin_mes > corte_final:
             for d, a in _mes(cliente, "late", mes.year, mes.month, hoy - dt.timedelta(days=1)).items():
                 dias.setdefault(d, (a, "late"))  # Final tiene prioridad
         mes = (mes.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
@@ -199,5 +223,10 @@ def ejecutar(hoy: dt.date | None = None) -> None:
         dias_lluvia=("lluvia", lambda x: int((x > 1).sum())), dias_imerg=("lluvia", "count"),
         producto=("producto", lambda x: "late" if (x == "late").any() else "final"),
     ).reset_index()
+    # Semana con días faltantes: la suma se lleva a 7 días; con muy pocos días se descarta
+    pocos = sem["dias_imerg"] < MIN_DIAS_SEMANA
+    escala = 7 / sem["dias_imerg"].clip(lower=1)
+    sem["lluvia_mm"] = (sem["lluvia_mm"] * escala).where(~pocos)
+    sem.loc[pocos, ["lluvia_max_dia", "dias_lluvia"]] = np.nan
     sem.round(2).to_csv(config.PROCESADOS / "lluvia_semanal.csv", index=False)
     log.info("lluvia_semanal.csv: %d filas; último día %s", len(sem), max(dias))

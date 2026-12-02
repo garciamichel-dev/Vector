@@ -185,7 +185,10 @@ const FUENTES: { nombre: string; url: string; aporta: Txt; resolucion: Txt; frec
       en: "Daily satellite rainfall estimate; cells inside each municipality are averaged.",
     },
     resolucion: { es: "0.1° (~10 km), diaria", en: "0.1° (~10 km), daily" },
-    frecuencia: { es: "Final: ~3.5 meses de retraso; Late: ~14 h (se usa para los meses recientes)", en: "Final: ~3.5 months latency; Late: ~14 h (used for recent months)" },
+    frecuencia: {
+      es: "Final (ajustado con pluviómetros) hasta el 30-sep-2025, cuando NASA cerró el registro V07; desde el 1-oct-2025, Late (~14 h de retraso). Cuando NASA publique el Final V08 se usará automáticamente.",
+      en: "Final (gauge-adjusted) through 30 Sep 2025, when NASA closed the V07 record; from 1 Oct 2025, Late (~14 h latency). The Final V08 will be used automatically once NASA releases it.",
+    },
     acceso: { es: "Cuenta gratuita NASA Earthdata", en: "Free NASA Earthdata account" },
   },
   {
