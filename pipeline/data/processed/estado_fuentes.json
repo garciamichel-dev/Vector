@@ -1,13 +1,13 @@
 {
   "inegi": {
-    "ultimo_intento": "2026-12-02T15:40:16-06:00",
-    "ultima_actualizacion": "2026-12-02T15:40:16-06:00",
+    "ultimo_intento": "2026-12-02T17:06:01-06:00",
+    "ultima_actualizacion": "2026-12-02T17:06:01-06:00",
     "ok": true,
     "detalle": ""
   },
   "osm": {
-    "ultimo_intento": "2026-12-02T15:41:11-06:00",
-    "ultima_actualizacion": "2026-12-02T15:41:11-06:00",
+    "ultimo_intento": "2026-12-02T17:07:00-06:00",
+    "ultima_actualizacion": "2026-12-02T17:07:00-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -50,6 +50,18 @@
   "diagnostico": {
     "ultimo_intento": "2026-12-02T17:00:37-06:00",
     "ultima_actualizacion": "2026-12-02T17:00:37-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "dge_cortes": {
+    "ultimo_intento": "2026-12-02T17:07:40-06:00",
+    "ultima_actualizacion": "2026-12-02T17:07:40-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "modis": {
+    "ultimo_intento": "2026-12-02T17:30:44-06:00",
+    "ultima_actualizacion": "2026-12-02T17:30:44-06:00",
     "ok": true,
     "detalle": ""
   }
