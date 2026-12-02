@@ -245,12 +245,15 @@ def descargar_censo() -> None:
         # AGEB urbanas: filas MZA=000 son totales por AGEB
         z = descargar(s, f"{CENSO}/ageb_manzana/ageb_mza_urbana_{ent}_cpv2020_csv.zip",
                       config.CACHE / "inegi" / f"ageb_{ent}.zip")
-        df = _numerico(_leer_csv_de_zip(z, "ageb"))
-        df = df[(df["MZA"] == "000") & (df["AGEB"] != "0000") & (df["MUN"] != "000")].copy()
+        todo = _numerico(_leer_csv_de_zip(z, "ageb"))
+        # El nombre de la localidad está en su fila total (AGEB=0000); en las filas por AGEB dice "Total AGEB urbana"
+        clave_loc = todo["ENTIDAD"].str.zfill(2) + todo["MUN"].str.zfill(3) + todo["LOC"].str.zfill(4)
+        nombres_loc = dict(zip(clave_loc[todo["AGEB"] == "0000"], todo.loc[todo["AGEB"] == "0000", "NOM_LOC"]))
+        df = todo[(todo["MZA"] == "000") & (todo["AGEB"] != "0000") & (todo["MUN"] != "000")].copy()
         ind = _indicadores(df)
         ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3)
                    + df["LOC"].str.zfill(4) + df["AGEB"].str.upper())
-        ind["localidad"] = df["NOM_LOC"].values
+        ind["localidad"] = clave_loc[df.index].map(nombres_loc).values
         agebs.append(ind)
         # AGEB rurales: a partir de las localidades del ITER
         try:

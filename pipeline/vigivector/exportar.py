@@ -322,6 +322,19 @@ def ejecutar() -> None:
     for mid, feats in por_mun.items():
         _escribir(salida / "geo" / "colonias" / f"{mid}.json", {"type": "FeatureCollection", "features": feats})
     _escribir(salida / "geo" / "indice.json", indice)
+    # Escuelas y clínicas (OpenStreetMap) para la capa del mapa: [tipo, nombre, lon, lat, municipio]
+    ruta_inf = config.PROCESADOS / "infraestructura.csv"
+    if ruta_inf.exists():
+        inf = pd.read_csv(ruta_inf).fillna({"nombre": ""})
+        ids_m = [f["properties"]["id"] for f in gm["features"]]
+        arbol_m = STRtree([shape(f["geometry"]) for f in json.loads(
+            (config.PROCESADOS / "municipios.geojson").read_text())["features"]])
+        puntos = []
+        for tipo, nombre, lon, lat in zip(inf["tipo"], inf["nombre"], inf["lon"], inf["lat"]):
+            hits = arbol_m.query(Point(lon, lat), predicate="intersects")
+            puntos.append([tipo, nombre, round(lon, 5), round(lat, 5),
+                           nombres_mun.get(ids_m[int(hits[0])], "") if len(hits) else ""])
+        _escribir(salida / "geo" / "infraestructura.json", puntos)
     _escribir(salida / "meta.json", _meta(p))
     log.info("Exportado: %d semanas escritas (%d registradas), %d municipios, %d AGEB (vigente %s)", escritas,
              len(disponibles), ventana["municipio_id"].nunique(), len(colonias), vigente.date())
