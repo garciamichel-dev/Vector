@@ -125,11 +125,20 @@ class _Cliente:
             sub = f"[0:0][{J0}:{J1}][{I0}:{I1}]"
         else:
             sub = f"[0:0][{I0}:{I1}][{J0}:{J1}]"
-        url = self._url(producto, d, self.version[producto]) + ".ascii?precipitation" + sub
-        r = self.s.get(url, timeout=120)
+        # NASA cambia la versión del archivo sin aviso (p. ej. Late V07B → V07C en mar-2026):
+        # si el día no existe con la versión detectada, se prueban las demás.
+        actual = self.version[producto]
+        for v in (actual,) + tuple(x for x in VERSIONES[producto] if x != actual):
+            url = self._url(producto, d, v) + ".ascii?precipitation" + sub
+            r = self.s.get(url, timeout=120)
+            if r.status_code != 404:
+                break
         if r.status_code == 404:
             return None
         r.raise_for_status()
+        if v != actual:
+            with self._candado:
+                self.version[producto] = v
         filas = []
         for linea in r.text.splitlines():
             linea = linea.strip()
