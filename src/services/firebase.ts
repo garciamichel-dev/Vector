@@ -14,17 +14,58 @@ import {
   getDoc,
   getDocFromServer,
   getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
   serverTimestamp,
   setDoc,
+  type Firestore,
 } from "firebase/firestore";
+import { initializeAppCheck, ReCaptchaV3Provider, getToken as getTokenAppCheck, type AppCheck } from "firebase/app-check";
 import { getStorage } from "firebase/storage";
 import firebaseConfig from "../../firebase-applet-config.json";
 import type { RolUsuario, UsuarioPerfil } from "../data/types";
 
 const ADMIN_EMAIL = "garcia.michel@gmail.com";
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const app = initializeApp(firebaseConfig);
+
+// App Check (reCAPTCHA v3): solo si hay clave del sitio en firebase-applet-config.json o VITE_RECAPTCHA_SITE_KEY.
+// Mientras no se active "Aplicar" en la consola de Firebase, la app funciona igual con o sin clave.
+const claveRecaptcha = ((import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined) ||
+  (firebaseConfig as { recaptchaSiteKey?: string }).recaptchaSiteKey || "").trim();
+export const appCheck: AppCheck | null = (() => {
+  if (!claveRecaptcha || typeof window === "undefined") return null;
+  try {
+    return initializeAppCheck(app, { provider: new ReCaptchaV3Provider(claveRecaptcha), isTokenAutoRefreshEnabled: true });
+  } catch (err) {
+    console.warn("App Check no disponible:", err);
+    return null;
+  }
+})();
+
+/** Token de App Check para enviarlo al servidor propio (cabecera X-Firebase-AppCheck). */
+export async function tokenAppCheck(): Promise<string | null> {
+  if (!appCheck) return null;
+  try {
+    return (await getTokenAppCheck(appCheck, false)).token;
+  } catch {
+    return null;
+  }
+}
+
+// Caché local persistente: la app funciona sin conexión y las escrituras se envían al reconectar
+function crearDb(): Firestore {
+  try {
+    return initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+    }, firebaseConfig.firestoreDatabaseId);
+  } catch (err) {
+    console.warn("Caché sin conexión de Firestore no disponible:", err);
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+export const db = crearDb();
 export const auth = getAuth(app);
 export const storage = getStorage(app);
 

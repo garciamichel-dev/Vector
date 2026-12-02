@@ -139,12 +139,55 @@ service cloud.firestore {
 
     function isValidUsuarioPerfil(data, targetUid) {
       return data.keys().hasAll(['uid', 'email', 'nombre', 'rol', 'creado_en']) &&
-        data.keys().hasOnly(['uid', 'email', 'nombre', 'rol', 'creado_en']) &&
+        data.keys().hasOnly(['uid', 'email', 'nombre', 'rol', 'creado_en',
+                             'municipios', 'avisos', 'tokens_push', 'telefono']) &&
         data.uid is string && data.uid == targetUid && data.uid.size() <= 128 &&
         data.email is string && data.email.size() <= 200 &&
         data.nombre is string && data.nombre.size() <= 120 &&
         data.rol is string && data.rol in ['ciudadano', 'municipio', 'admin'] &&
-        data.creado_en is timestamp;
+        data.creado_en is timestamp &&
+        (!('municipios' in data) || (data.municipios is list && data.municipios.size() <= 130)) &&
+        (!('avisos' in data) || isValidAvisos(data.avisos)) &&
+        (!('tokens_push' in data) || (data.tokens_push is list && data.tokens_push.size() <= 10)) &&
+        (!('telefono' in data) || (data.telefono is string && data.telefono.size() <= 20));
+    }
+
+    function isValidAvisos(a) {
+      return a is map &&
+        a.keys().hasOnly(['correo', 'push', 'whatsapp', 'boletin']) &&
+        (!('correo' in a) || a.correo is bool) &&
+        (!('push' in a) || a.push is bool) &&
+        (!('whatsapp' in a) || a.whatsapp is bool) &&
+        (!('boletin' in a) || a.boletin is bool);
+    }
+
+    function isValidAccionBrigada(data) {
+      return data.keys().hasAll(['creado_en', 'usuario_uid', 'fecha', 'municipio_id', 'tipo']) &&
+        data.keys().hasOnly(['creado_en', 'usuario_uid', 'fecha', 'municipio_id', 'ageb_id', 'ageb_nombre',
+                             'tipo', 'viviendas_visitadas', 'criaderos_eliminados', 'notas']) &&
+        data.creado_en is timestamp &&
+        data.usuario_uid is string && data.usuario_uid == request.auth.uid &&
+        data.fecha is string && data.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.municipio_id is string && data.municipio_id.matches('^[0-9]{5}$') &&
+        (!('ageb_id' in data) || (data.ageb_id is string && data.ageb_id.size() <= 20)) &&
+        (!('ageb_nombre' in data) || (data.ageb_nombre is string && data.ageb_nombre.size() <= 160)) &&
+        data.tipo is string && data.tipo in ['descacharrizacion', 'nebulizacion', 'rociado_intradomiciliar',
+                                              'control_larvario', 'visita_casa', 'promocion', 'otro'] &&
+        (!('viviendas_visitadas' in data) || (data.viviendas_visitadas is int && data.viviendas_visitadas >= 0 &&
+                                              data.viviendas_visitadas <= 100000)) &&
+        (!('criaderos_eliminados' in data) || (data.criaderos_eliminados is int && data.criaderos_eliminados >= 0 &&
+                                               data.criaderos_eliminados <= 1000000)) &&
+        (!('notas' in data) || (data.notas is string && data.notas.size() <= 500));
+    }
+
+    function isValidPublicacion(data) {
+      return data.keys().hasOnly(['titulo', 'descripcion', 'autores', 'palabras_clave', 'doi', 'actualizado_en']) &&
+        (!('titulo' in data) || (data.titulo is string && data.titulo.size() <= 300)) &&
+        (!('descripcion' in data) || (data.descripcion is string && data.descripcion.size() <= 3000)) &&
+        (!('autores' in data) || (data.autores is list && data.autores.size() <= 40)) &&
+        (!('palabras_clave' in data) || (data.palabras_clave is list && data.palabras_clave.size() <= 20)) &&
+        (!('doi' in data) || (data.doi is string && data.doi.size() <= 100)) &&
+        data.actualizado_en is timestamp;
     }
 
     function isValidBrigadaCarga(data) {
@@ -225,12 +268,30 @@ service cloud.firestore {
           (request.auth.uid == uid && isBootstrappedAdmin() && incoming().rol == 'admin') ||
           isAdmin()
         );
-      allow update: if isValidId(uid) &&
+      allow update: if (isValidId(uid) &&
         isAdmin() &&
         isValidUsuarioPerfil(incoming(), uid) &&
         incoming().uid == existing().uid &&
         incoming().creado_en == existing().creado_en &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'nombre']);
+        incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'nombre', 'municipios'])) ||
+        // Cada usuario edita sus propias preferencias de avisos, teléfono y dispositivos para notificaciones
+        (isValidId(uid) && isSignedIn() && request.auth.uid == uid &&
+         isValidUsuarioPerfil(incoming(), uid) &&
+         incoming().diff(existing()).affectedKeys().hasOnly(['avisos', 'tokens_push', 'telefono']));
+    }
+
+    // Acciones de campo de las brigadas (descacharrización, nebulización, control larvario...)
+    match /brigadas_acciones/{accionId} {
+      allow get, list: if isMunicipalOrAdmin();
+      allow create: if isValidId(accionId) && isMunicipalOrAdmin() &&
+        isValidAccionBrigada(incoming()) && incoming().creado_en == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // Metadatos de publicación (autores de la cita, DOI): públicos; los edita un administrador
+    match /config/publicacion {
+      allow get: if true;
+      allow write: if isAdmin() && isValidPublicacion(incoming()) && incoming().actualizado_en == request.time;
     }
 
     // Cargas de ovitrampas y encuestas larvarias por brigadas

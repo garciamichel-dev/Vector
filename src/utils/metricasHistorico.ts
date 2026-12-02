@@ -18,6 +18,8 @@ export interface FilaHistorico {
   brote: 0 | 1 | null;
   estado: 0 | 1 | 2 | 3; // 0 definitivo, 1 provisional, 2 pendiente, 3 sin dato
   oficial: boolean;
+  /** Acciones de brigada registradas entre la emisión y el fin de la ventana objetivo. */
+  acciones: number;
 }
 
 /** Formato columnar publicado por el pipeline (public/data/v1/historico/evaluacion_AAAA.json). */
@@ -36,6 +38,7 @@ export interface ArchivoEvaluacion {
   b: (number | null)[];
   e: number[];
   o: number[];
+  a?: number[];
 }
 
 export function desempacar(a: ArchivoEvaluacion, municipios: string[]): FilaHistorico[] {
@@ -57,6 +60,7 @@ export function desempacar(a: ArchivoEvaluacion, municipios: string[]): FilaHist
       brote: a.b[k] as 0 | 1 | null,
       estado: a.e[k] as 0 | 1 | 2 | 3,
       oficial: a.o[k] === 1,
+      acciones: a.a ? a.a[k] : 0,
     };
   }
   return filas;
@@ -81,6 +85,9 @@ export interface Metricas {
   prevalencia: number | null;
   mae: number | null; // error absoluto medio de casos (semana t+h)
   r2Log: number | null; // R² de log(1 + casos)
+  brier: number | null; // media de (probabilidad − resultado)²
+  brierSkill: number | null; // 1 − Brier / Brier de la prevalencia (climatología)
+  fpConAccion: number; // falsas alarmas con acción de brigada registrada (posibles brotes evitados)
 }
 
 const div = (a: number, b: number) => (b > 0 ? a / b : null);
@@ -108,6 +115,7 @@ export function calcularMetricas(filas: FilaHistorico[], umbralAlerta: number): 
   const puntajes: number[] = [];
   const ys: number[] = [];
   let sumaAbs = 0, nCasos = 0;
+  let sumaBrier = 0, fpAccion = 0;
   const logReal: number[] = [];
   const logPred: number[] = [];
   for (const f of filas) {
@@ -117,8 +125,11 @@ export function calcularMetricas(filas: FilaHistorico[], umbralAlerta: number): 
     else if (alerta) fp++;
     else if (f.brote === 1) fn++;
     else vn++;
-    puntajes.push(f.probabilidad);
+    // AUC con el IRV (igual que el pipeline); la probabilidad desempata
+    puntajes.push(f.irv + f.probabilidad * 1e-3);
     ys.push(f.brote);
+    sumaBrier += (f.probabilidad - f.brote) ** 2;
+    if (alerta && f.brote === 0 && f.acciones > 0) fpAccion++;
     if (f.casosRealesSemana !== null) {
       sumaAbs += Math.abs(f.casosEsperados - f.casosRealesSemana);
       nCasos++;
@@ -156,7 +167,75 @@ export function calcularMetricas(filas: FilaHistorico[], umbralAlerta: number): 
     prevalencia: div(vp + fn, n),
     mae: nCasos ? sumaAbs / nCasos : null,
     r2Log: r2,
+    brier: n ? sumaBrier / n : null,
+    brierSkill: (() => {
+      const prev = div(vp + fn, n);
+      if (!n || prev === null) return null;
+      const ref = prev * (1 - prev); // Brier de pronosticar siempre la prevalencia
+      return ref > 0 ? 1 - sumaBrier / n / ref : null;
+    })(),
+    fpConAccion: fpAccion,
   };
+}
+
+/** Curva de confiabilidad: deciles de probabilidad pronosticada vs frecuencia observada. */
+export function confiabilidad(filas: FilaHistorico[], grupos = 10): { p: number; obs: number; n: number }[] {
+  const v = filas.filter((f) => f.brote !== null).map((f) => [f.probabilidad, f.brote as number] as const);
+  if (v.length < grupos) return [];
+  v.sort((a, b) => a[0] - b[0]);
+  const salida: { p: number; obs: number; n: number }[] = [];
+  for (let g = 0; g < grupos; g++) {
+    const parte = v.slice(Math.floor((g * v.length) / grupos), Math.floor(((g + 1) * v.length) / grupos));
+    if (!parte.length) continue;
+    salida.push({
+      p: parte.reduce((a, x) => a + x[0], 0) / parte.length,
+      obs: parte.reduce((a, x) => a + x[1], 0) / parte.length,
+      n: parte.length,
+    });
+  }
+  return salida;
+}
+
+export type IntervalosConfianza = Partial<Record<"sensibilidad" | "precision" | "especificidad" | "auc" | "f1" | "mcc", [number, number]>>;
+
+/**
+ * Intervalos de confianza del 95 % por bootstrap por conglomerados: se remuestrean municipios
+ * completos (sus semanas están correlacionadas) y se toman los percentiles 2.5 y 97.5.
+ */
+export function bootstrapIC(filas: FilaHistorico[], umbralAlerta: number, replicas = 200, semilla = 20251): IntervalosConfianza {
+  const porMun = new Map<string, FilaHistorico[]>();
+  for (const f of filas) {
+    if (f.brote === null) continue;
+    if (!porMun.has(f.municipio)) porMun.set(f.municipio, []);
+    porMun.get(f.municipio)!.push(f);
+  }
+  const grupos = [...porMun.values()];
+  if (grupos.length < 5) return {};
+  let x = semilla >>> 0;
+  const azar = () => {
+    // xorshift32: reproducible
+    x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+    return x / 4294967296;
+  };
+  const claves = ["sensibilidad", "precision", "especificidad", "auc", "f1", "mcc"] as const;
+  const reps: Record<string, number[]> = Object.fromEntries(claves.map((k) => [k, []]));
+  for (let r = 0; r < replicas; r++) {
+    const muestra: FilaHistorico[] = [];
+    for (let k = 0; k < grupos.length; k++) muestra.push(...grupos[Math.floor(azar() * grupos.length)]);
+    const m = calcularMetricas(muestra, umbralAlerta);
+    for (const c of claves) {
+      const v = m[c];
+      if (v !== null && Number.isFinite(v)) reps[c].push(v);
+    }
+  }
+  const salida: IntervalosConfianza = {};
+  for (const c of claves) {
+    const v = reps[c].sort((a, b) => a - b);
+    if (v.length > replicas / 2) {
+      salida[c] = [v[Math.floor(0.025 * (v.length - 1))], v[Math.ceil(0.975 * (v.length - 1))]];
+    }
+  }
+  return salida;
 }
 
 /** Clave de periodo para agrupar. */
