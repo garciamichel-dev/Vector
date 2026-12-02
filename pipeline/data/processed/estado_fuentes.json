@@ -54,14 +54,26 @@
     "detalle": ""
   },
   "dge_cortes": {
-    "ultimo_intento": "2026-12-02T17:07:40-06:00",
-    "ultima_actualizacion": "2026-12-02T17:07:40-06:00",
+    "ultimo_intento": "2026-12-02T17:32:47-06:00",
+    "ultima_actualizacion": "2026-12-02T17:32:47-06:00",
     "ok": true,
     "detalle": ""
   },
   "modis": {
-    "ultimo_intento": "2026-12-02T17:30:44-06:00",
-    "ultima_actualizacion": "2026-12-02T17:30:44-06:00",
+    "ultimo_intento": "2026-12-02T17:32:50-06:00",
+    "ultima_actualizacion": "2026-12-02T17:32:50-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "experimentos": {
+    "ultimo_intento": "2026-12-02T17:35:20-06:00",
+    "ultima_actualizacion": "2026-12-02T17:35:20-06:00",
+    "ok": true,
+    "detalle": ""
+  },
+  "vigilancia": {
+    "ultimo_intento": "2026-12-02T17:35:21-06:00",
+    "ultima_actualizacion": "2026-12-02T17:35:21-06:00",
     "ok": true,
     "detalle": ""
   }
