@@ -13,6 +13,8 @@ import {
   YAxis,
 } from "recharts";
 import { baseDatos } from "../config/datos";
+import type { ClaveGlosario } from "../config/glosario";
+import { Termino } from "./Termino";
 import { useI18n } from "../i18n";
 import {
   type Agregacion,
@@ -68,9 +70,11 @@ function descargarCsv(nombre: string, contenido: string) {
   URL.revokeObjectURL(url);
 }
 
-const Kpi: React.FC<{ etiqueta: string; valor: string; ayuda?: string }> = ({ etiqueta, valor, ayuda }) => (
-  <div className="rounded-xl border border-slate-200 bg-white p-3" title={ayuda}>
-    <div className="text-[11px] font-semibold text-slate-600">{etiqueta}</div>
+const Kpi: React.FC<{ etiqueta: string; valor: string; ayuda?: React.ReactNode; termino?: ClaveGlosario }> = ({ etiqueta, valor, ayuda, termino }) => (
+  <div className="rounded-xl border border-slate-200 bg-white p-3">
+    <div className="text-[11px] font-semibold text-slate-600">
+      {termino ? <Termino id={termino}>{etiqueta}</Termino> : etiqueta}
+    </div>
     <div className="text-lg font-bold text-slate-900 tabular-nums">{valor}</div>
     {ayuda && <div className="text-[10px] text-slate-500 leading-snug mt-0.5">{ayuda}</div>}
   </div>
@@ -273,8 +277,9 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
           <Kpi etiqueta={tx("Pronósticos guardados", "Stored forecasts")} valor={indice.conteos.pronosticos.toLocaleString("es-MX")} />
-          <Kpi etiqueta={tx("Retrospectivos", "Retrospective")} valor={indice.conteos.retrospectivos.toLocaleString("es-MX")} />
+          <Kpi termino="retrospectivo" etiqueta={tx("Retrospectivos", "Retrospective")} valor={indice.conteos.retrospectivos.toLocaleString("es-MX")} />
           <Kpi
+            termino="retrospectivo"
             etiqueta={tx("Prospectivos (en vivo)", "Prospective (live)")}
             valor={indice.conteos.prospectivos.toLocaleString("es-MX")}
             ayuda={
@@ -302,7 +307,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       {/* Filtros */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-end gap-3">
         <label className="text-[11px] font-semibold text-slate-600 flex flex-col gap-1">
-          {tx("Tipo", "Type")}
+          <Termino id="retrospectivo">{tx("Tipo", "Type")}</Termino>
           <select className={selectCls} value={tipo} onChange={(e) => setTipo(e.target.value as Tipo)}>
             <option value="retrospectivo">{tx("Retrospectivo (simulado)", "Retrospective (simulated)")}</option>
             <option value="prospectivo">{tx("Prospectivo (en vivo)", "Prospective (live)")}</option>
@@ -310,7 +315,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           </select>
         </label>
         <label className="text-[11px] font-semibold text-slate-600 flex flex-col gap-1">
-          {tx("Horizonte", "Horizon")}
+          <Termino id="horizonte">{tx("Horizonte", "Horizon")}</Termino>
           <select className={selectCls} value={h} onChange={(e) => setH(Number(e.target.value) as 0 | 1 | 2 | 3)}>
             {HORIZONTES[l].map((lab, k) => (
               <option key={k} value={k}>{lab}</option>
@@ -318,7 +323,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           </select>
         </label>
         <label className="text-[11px] font-semibold text-slate-600 flex flex-col gap-1">
-          {tx("Alerta", "Alert")}
+          <Termino id="alertas">{tx("Alerta", "Alert")}</Termino>
           <select className={selectCls} value={umbral} onChange={(e) => setUmbral(Number(e.target.value) as 50 | 70)}>
             <option value={50}>{tx("Naranja o roja (IRV ≥ 50)", "Orange or red (IRV ≥ 50)")}</option>
             <option value={70}>{tx("Solo roja (IRV ≥ 70)", "Red only (IRV ≥ 70)")}</option>
@@ -365,25 +370,26 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
         </fieldset>
         <label className="inline-flex items-center gap-2 min-h-[40px] text-xs font-semibold text-slate-700">
           <input type="checkbox" checked={soloDefinitivos} onChange={(e) => setSoloDefinitivos(e.target.checked)} />
-          {tx("Solo resultados definitivos", "Final outcomes only")}
+          <Termino id="definitivo">{tx("Solo resultados definitivos", "Final outcomes only")}</Termino>
         </label>
         {cargando && <Loader2 className="w-4 h-4 animate-spin text-[#0E5A6B]" />}
       </div>
 
       {/* Métricas globales */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-        <Kpi etiqueta={tx("Pronósticos evaluados", "Forecasts scored")} valor={global.n.toLocaleString("es-MX")} />
-        <Kpi etiqueta={tx("Brotes reales", "Actual outbreaks")} valor={global.brotes.toLocaleString("es-MX")} ayuda={tx(`Prevalencia ${pct(global.prevalencia)}`, `Prevalence ${pct(global.prevalencia)}`)} />
-        <Kpi etiqueta={tx("Detecta (sensibilidad)", "Detects (sensitivity)")} valor={pct(global.sensibilidad)} ayuda={tx("Brotes que tuvieron alerta", "Outbreaks that had an alert")} />
-        <Kpi etiqueta={tx("Acierta (precisión)", "Correct (precision)")} valor={pct(global.precision)} ayuda={tx("Alertas que terminaron en brote", "Alerts that became outbreaks")} />
-        <Kpi etiqueta={tx("Especificidad", "Specificity")} valor={pct(global.especificidad)} ayuda={tx("Sin brote y sin alerta", "No outbreak, no alert")} />
-        <Kpi etiqueta="AUC" valor={num(global.auc)} ayuda={tx("1 = perfecto, 0.5 = azar", "1 = perfect, 0.5 = chance")} />
-        <Kpi etiqueta={tx("Valor predictivo negativo", "Negative predictive value")} valor={pct(global.vpn)} />
-        <Kpi etiqueta="F1" valor={num(global.f1)} />
-        <Kpi etiqueta={tx("MCC (Matthews)", "MCC (Matthews)")} valor={num(global.mcc)} ayuda={tx("−1 a 1; 0 = azar", "−1 to 1; 0 = chance")} />
-        <Kpi etiqueta={tx("Exactitud", "Accuracy")} valor={pct(global.exactitud)} />
-        <Kpi etiqueta={tx("Error medio de casos", "Mean case error")} valor={global.mae === null ? "—" : global.mae.toFixed(1)} ayuda={tx("Casos por semana (MAE)", "Cases per week (MAE)")} />
+        <Kpi termino="n" etiqueta={tx("Pronósticos evaluados", "Forecasts scored")} valor={global.n.toLocaleString("es-MX")} />
+        <Kpi termino="brotes" etiqueta={tx("Brotes reales", "Actual outbreaks")} valor={global.brotes.toLocaleString("es-MX")} ayuda={<Termino id="prevalencia">{tx(`Prevalencia ${pct(global.prevalencia)}`, `Prevalence ${pct(global.prevalencia)}`)}</Termino>} />
+        <Kpi termino="sensibilidad" etiqueta={tx("Detecta (sensibilidad)", "Detects (sensitivity)")} valor={pct(global.sensibilidad)} ayuda={tx("Brotes que tuvieron alerta", "Outbreaks that had an alert")} />
+        <Kpi termino="precision" etiqueta={tx("Acierta (precisión)", "Correct (precision)")} valor={pct(global.precision)} ayuda={tx("Alertas que terminaron en brote", "Alerts that became outbreaks")} />
+        <Kpi termino="especificidad" etiqueta={tx("Especificidad", "Specificity")} valor={pct(global.especificidad)} ayuda={tx("Sin brote y sin alerta", "No outbreak, no alert")} />
+        <Kpi termino="auc" etiqueta="AUC" valor={num(global.auc)} ayuda={tx("1 = perfecto, 0.5 = azar", "1 = perfect, 0.5 = chance")} />
+        <Kpi termino="vpn" etiqueta={tx("Valor predictivo negativo", "Negative predictive value")} valor={pct(global.vpn)} />
+        <Kpi termino="f1" etiqueta="F1" valor={num(global.f1)} />
+        <Kpi termino="mcc" etiqueta={tx("MCC (Matthews)", "MCC (Matthews)")} valor={num(global.mcc)} ayuda={tx("−1 a 1; 0 = azar", "−1 to 1; 0 = chance")} />
+        <Kpi termino="exactitud" etiqueta={tx("Exactitud", "Accuracy")} valor={pct(global.exactitud)} />
+        <Kpi termino="mae" etiqueta={tx("Error medio de casos", "Mean case error")} valor={global.mae === null ? "—" : global.mae.toFixed(1)} ayuda={tx("Casos por semana (MAE)", "Cases per week (MAE)")} />
         <Kpi
+          termino="anticipacion"
           etiqueta={tx("Anticipación 14–21 días", "Lead time 14–21 days")}
           valor={pct(anticipacion.pct)}
           ayuda={tx(`${anticipacion.anticipados} de ${anticipacion.total} inicios de brote`, `${anticipacion.anticipados} of ${anticipacion.total} outbreak onsets`)}
@@ -393,7 +399,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       {/* Matriz de confusión y comparación por horizonte */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <h3 className="text-sm font-bold text-slate-900 mb-2">{tx("Matriz de confusión", "Confusion matrix")}</h3>
+          <h3 className="text-sm font-bold text-slate-900 mb-2"><Termino id="matriz">{tx("Matriz de confusión", "Confusion matrix")}</Termino></h3>
           <table className="w-full text-xs text-center border-collapse">
             <thead>
               <tr>
@@ -405,13 +411,13 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
             <tbody>
               <tr>
                 <th className="p-2 text-left text-slate-600">{tx("Alerta", "Alert")}</th>
-                <td className="p-3 bg-emerald-50 font-bold text-emerald-900">{global.vp}<div className="text-[10px] font-normal">{tx("Aciertos (VP)", "True positives")}</div></td>
-                <td className="p-3 bg-amber-50 font-bold text-amber-900">{global.fp}<div className="text-[10px] font-normal">{tx("Falsas alarmas (FP)", "False alarms")}</div></td>
+                <td className="p-3 bg-emerald-50 font-bold text-emerald-900">{global.vp}<div className="text-[10px] font-normal"><Termino id="vp">{tx("Aciertos (VP)", "True positives (TP)")}</Termino></div></td>
+                <td className="p-3 bg-amber-50 font-bold text-amber-900">{global.fp}<div className="text-[10px] font-normal"><Termino id="fp">{tx("Falsas alarmas (FP)", "False alarms (FP)")}</Termino></div></td>
               </tr>
               <tr>
                 <th className="p-2 text-left text-slate-600">{tx("Sin alerta", "No alert")}</th>
-                <td className="p-3 bg-red-50 font-bold text-red-900">{global.fn}<div className="text-[10px] font-normal">{tx("Brotes sin aviso (FN)", "Missed (FN)")}</div></td>
-                <td className="p-3 bg-slate-50 font-bold text-slate-900">{global.vn}<div className="text-[10px] font-normal">{tx("Correctos sin alerta (VN)", "True negatives")}</div></td>
+                <td className="p-3 bg-red-50 font-bold text-red-900">{global.fn}<div className="text-[10px] font-normal"><Termino id="fn">{tx("Brotes sin aviso (FN)", "Missed (FN)")}</Termino></div></td>
+                <td className="p-3 bg-slate-50 font-bold text-slate-900">{global.vn}<div className="text-[10px] font-normal"><Termino id="vn">{tx("Correctos sin alerta (VN)", "True negatives (TN)")}</Termino></div></td>
               </tr>
             </tbody>
           </table>
@@ -421,14 +427,14 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           <table className="w-full min-w-[520px] text-xs border-collapse">
             <thead>
               <tr className="text-left text-slate-600 border-b border-slate-200">
-                <th className="py-1.5 pr-2">{tx("Horizonte", "Horizon")}</th>
-                <th className="py-1.5 pr-2">n</th>
-                <th className="py-1.5 pr-2">{tx("Brotes", "Outbreaks")}</th>
-                <th className="py-1.5 pr-2">{tx("Detecta", "Detects")}</th>
-                <th className="py-1.5 pr-2">{tx("Acierta", "Correct")}</th>
-                <th className="py-1.5 pr-2">{tx("Especif.", "Specif.")}</th>
-                <th className="py-1.5 pr-2">AUC</th>
-                <th className="py-1.5">R² log</th>
+                <th className="py-1.5 pr-2"><Termino id="horizonte">{tx("Horizonte", "Horizon")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="n">n</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="brotes">{tx("Brotes", "Outbreaks")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="sensibilidad">{tx("Detecta", "Detects")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="precision">{tx("Acierta", "Correct")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="especificidad">{tx("Especif.", "Specif.")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="auc">AUC</Termino></th>
+                <th className="py-1.5"><Termino id="r2log">R² log</Termino></th>
               </tr>
             </thead>
             <tbody>
@@ -494,14 +500,14 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
 
       {/* Calibración por rango de IRV */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 overflow-x-auto">
-        <h3 className="text-sm font-bold text-slate-900 mb-1">{tx("Calibración: ¿qué tan seguido hubo brote según el IRV?", "Calibration: how often an outbreak occurred by IRV")}</h3>
+        <h3 className="text-sm font-bold text-slate-900 mb-1"><Termino id="calibracion">{tx("Calibración", "Calibration")}</Termino>{tx(": ¿qué tan seguido hubo brote según el IRV?", ": how often an outbreak occurred by IRV")}</h3>
         <p className="text-xs text-slate-600 mb-2">
           {tx("Si el IRV funciona, el porcentaje de brotes reales debe subir con el IRV.", "If the IRV works, the share of actual outbreaks should rise with IRV.")}
         </p>
         <table className="w-full min-w-[560px] text-xs border-collapse">
           <thead>
             <tr className="text-left text-slate-600 border-b border-slate-200">
-              <th className="py-1.5 pr-2">IRV</th>
+              <th className="py-1.5 pr-2"><Termino id="irv">IRV</Termino></th>
               {calibracion.map((b) => (
                 <th key={b.desde} className="py-1.5 pr-2 text-center">{b.desde}–{b.desde + 9 + (b.desde === 90 ? 1 : 0)}</th>
               ))}
@@ -538,9 +544,13 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           <table className="w-full min-w-[820px] text-xs border-collapse">
             <thead className="sticky top-0 bg-white">
               <tr className="text-left text-slate-600 border-b border-slate-200">
-                {[tx("Periodo", "Period"), "n", tx("Brotes", "Outbreaks"), tx("Alertas", "Alerts"), "VP", "FP", "FN", "VN",
-                  tx("Detecta", "Detects"), tx("Acierta", "Correct"), tx("Especif.", "Specif."), "AUC", "MAE"].map((c) => (
-                  <th key={c} className="py-1.5 pr-2">{c}</th>
+                {([
+                  [tx("Periodo", "Period"), null], ["n", "n"], [tx("Brotes", "Outbreaks"), "brotes"], [tx("Alertas", "Alerts"), "alertas"],
+                  [tx("VP", "TP"), "vp"], ["FP", "fp"], ["FN", "fn"], [tx("VN", "TN"), "vn"],
+                  [tx("Detecta", "Detects"), "sensibilidad"], [tx("Acierta", "Correct"), "precision"],
+                  [tx("Especif.", "Specif."), "especificidad"], ["AUC", "auc"], ["MAE", "mae"],
+                ] as [string, ClaveGlosario | null][]).map(([c, id]) => (
+                  <th key={c} className="py-1.5 pr-2">{id ? <Termino id={id}>{c}</Termino> : c}</th>
                 ))}
               </tr>
             </thead>
@@ -569,7 +579,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
 
       {/* Registro de brotes */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <h3 className="text-sm font-bold text-slate-900 mb-1">{tx("Registro de brotes: ¿se anticiparon?", "Outbreak log: were they anticipated?")}</h3>
+        <h3 className="text-sm font-bold text-slate-900 mb-1"><Termino id="anticipacion">{tx("Registro de brotes: ¿se anticiparon?", "Outbreak log: were they anticipated?")}</Termino></h3>
         <p className="text-xs text-slate-600 mb-2">
           {tx(
             "Cada inicio de brote real (semana que alcanza el umbral sin brote en las 2 previas) y si hubo alerta 14 a 21 días antes.",
@@ -582,7 +592,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
               <tr className="text-left text-slate-600 border-b border-slate-200">
                 <th className="py-1.5 pr-2">{tx("Semana de inicio", "Onset week")}</th>
                 <th className="py-1.5 pr-2">{tx("Municipio", "Municipality")}</th>
-                <th className="py-1.5 pr-2">{tx("Casos / umbral", "Cases / threshold")}</th>
+                <th className="py-1.5 pr-2"><Termino id="umbral">{tx("Casos / umbral", "Cases / threshold")}</Termino></th>
                 <th className="py-1.5 pr-2">{tx("¿Anticipado?", "Anticipated?")}</th>
                 <th className="py-1.5 pr-2">{tx("Días antes", "Days ahead")}</th>
                 <th className="py-1.5">{tx("IRV previo más alto", "Highest prior IRV")}</th>
@@ -617,8 +627,11 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           <table className="w-full min-w-[620px] text-xs border-collapse">
             <thead className="sticky top-0 bg-white">
               <tr className="text-left text-slate-600 border-b border-slate-200">
-                {[tx("Municipio", "Municipality"), "n", tx("Brotes", "Outbreaks"), tx("Alertas", "Alerts"), tx("Detecta", "Detects"), tx("Acierta", "Correct"), "AUC"].map((c) => (
-                  <th key={c} className="py-1.5 pr-2">{c}</th>
+                {([
+                  [tx("Municipio", "Municipality"), null], ["n", "n"], [tx("Brotes", "Outbreaks"), "brotes"], [tx("Alertas", "Alerts"), "alertas"],
+                  [tx("Detecta", "Detects"), "sensibilidad"], [tx("Acierta", "Correct"), "precision"], ["AUC", "auc"],
+                ] as [string, ClaveGlosario | null][]).map(([c, id]) => (
+                  <th key={c} className="py-1.5 pr-2">{id ? <Termino id={id}>{c}</Termino> : c}</th>
                 ))}
               </tr>
             </thead>

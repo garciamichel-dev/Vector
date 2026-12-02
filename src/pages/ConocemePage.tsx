@@ -14,6 +14,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { SEMAFORO } from "../config/semaforo";
 import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
+import { Termino } from "../components/Termino";
 import { baseDatos } from "../config/datos";
 import { formatearFechaMerida } from "../utils/fechas";
 import { APP_VERSION } from "../version";
@@ -689,15 +690,15 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
               <table className="w-full min-w-[720px] text-xs border-collapse">
                 <thead>
                   <tr className="text-left text-slate-600 border-b border-slate-200">
-                    <th className="py-2 pr-2">{l === "es" ? `Prueba ${metricas.prueba.anio}` : `Test ${metricas.prueba.anio}`}</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Brotes detectados (naranja)" : "Outbreaks detected (orange)"}</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Alertas naranja que aciertan" : "Orange alerts correct"}</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Detectados (rojo)" : "Detected (red)"}</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Alertas rojas que aciertan" : "Red alerts correct"}</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Especificidad" : "Specificity"}</th>
-                    <th className="py-2 pr-2">AUC</th>
-                    <th className="py-2 pr-2">{l === "es" ? "Línea base: detecta / acierta" : "Baseline: detects / correct"}</th>
-                    <th className="py-2">R² log(casos)</th>
+                    <th className="py-2 pr-2"><Termino id="horizonte">{l === "es" ? `Prueba ${metricas.prueba.anio}` : `Test ${metricas.prueba.anio}`}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="sensibilidad">{l === "es" ? "Brotes detectados (naranja)" : "Outbreaks detected (orange)"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="precision">{l === "es" ? "Alertas naranja que aciertan" : "Orange alerts correct"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="sensibilidad">{l === "es" ? "Detectados (rojo)" : "Detected (red)"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="precision">{l === "es" ? "Alertas rojas que aciertan" : "Red alerts correct"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="especificidad">{l === "es" ? "Especificidad" : "Specificity"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="auc">AUC</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="lineaBase">{l === "es" ? "Línea base: detecta / acierta" : "Baseline: detects / correct"}</Termino></th>
+                    <th className="py-2"><Termino id="r2log">R² log(casos)</Termino></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -720,7 +721,7 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
               </table>
             </div>
             <p>
-              <strong>{l === "es" ? "Anticipación: " : "Lead time: "}</strong>
+              <strong><Termino id="anticipacion">{l === "es" ? "Anticipación" : "Lead time"}</Termino>: </strong>
               {l === "es"
                 ? `de ${metricas.prueba.brotes.inicios} inicios de brote en ${metricas.prueba.anio}, el modelo emitió alerta 14–21 días antes en ${metricas.prueba.brotes.anticipados_14_21_dias} (${metricas.prueba.brotes.porcentaje_anticipado} %).`
                 : `of ${metricas.prueba.brotes.inicios} outbreak onsets in ${metricas.prueba.anio}, the model alerted 14–21 days ahead in ${metricas.prueba.brotes.anticipados_14_21_dias} (${metricas.prueba.brotes.porcentaje_anticipado}%).`}

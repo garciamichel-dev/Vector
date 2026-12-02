@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { Termino } from "./Termino";
 import {
   CartesianGrid,
   Line,
@@ -114,10 +115,10 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
     ultimoHistoriaIdx >= 0 ? serie[ultimoHistoriaIdx]?.fecha.slice(5) : undefined;
 
   const componentes = [
-    { key: "clima", label: t("ficha.clima"), value: zona.componentes.clima },
-    { key: "casos", label: t("ficha.casos"), value: zona.componentes.casos },
-    { key: "estructura", label: t("ficha.estructura"), value: zona.componentes.estructura },
-    { key: "reportes", label: t("ficha.reportes"), value: zona.componentes.reportes },
+    { key: "clima", label: t("ficha.clima"), value: zona.componentes.clima, termino: "compClima" as const },
+    { key: "casos", label: t("ficha.casos"), value: zona.componentes.casos, termino: "compCasos" as const },
+    { key: "estructura", label: t("ficha.estructura"), value: zona.componentes.estructura, termino: "compEstructura" as const },
+    { key: "reportes", label: t("ficha.reportes"), value: zona.componentes.reportes, termino: "compReportes" as const },
   ];
 
   const tieneCasosSemana =
@@ -243,7 +244,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             {componentes.map((comp) => (
               <div key={comp.key}>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-slate-700 font-medium">{comp.label}</span>
+                  <span className="text-slate-700 font-medium"><Termino id={comp.termino}>{comp.label}</Termino></span>
                   <span className="font-mono font-semibold tabular-nums text-slate-900">
                     {comp.value}/100
                   </span>
