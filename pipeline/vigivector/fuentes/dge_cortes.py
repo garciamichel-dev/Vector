@@ -37,7 +37,7 @@ log = logging.getLogger("vigivector.dge_cortes")
 CARPETA = config.CACHE / "dge_cortes"
 SEMANAS_GUARDADAS = 20
 D_MAX = 12  # a partir de 12 semanas se considera completo
-SEROTIPOS = {"1": "denv1", "2": "denv2", "3": "denv3", "4": "denv4"}  # RESULTADO_PCR (5 = sin resultado)
+SEROTIPOS = {"1": "denv1", "2": "denv2", "3": "denv3", "4": "denv4"}  # catálogo DGE RESULTADO_PCR (5 = sin serotipo aislado)
 
 
 def _listar(s, hoy: dt.date) -> list[tuple[dt.date, int]]:

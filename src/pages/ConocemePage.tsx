@@ -199,8 +199,8 @@ const FUENTES: { nombre: string; url: string; aporta: Txt; resolucion: Txt; frec
     },
     resolucion: { es: "Municipio × día", en: "Municipality × day" },
     frecuencia: {
-      es: "Semanal. Se usan la última base de cada año (2020 en adelante) y además cada corte semanal publicado: con ellos se mide el retraso de notificación y se reconstruye lo que se sabía cada semana. RESULTADO_PCR indica el serotipo (1–4 = DENV-1 a DENV-4; 5 = sin resultado, según la distribución de valores).",
-      en: "Weekly. The last release of each year (2020 onward) is used, plus every weekly release: they measure the reporting delay and reconstruct what was known each week. RESULTADO_PCR gives the serotype (1–4 = DENV-1 to DENV-4; 5 = no result, per the value distribution).",
+      es: "Semanal. Se usan la última base de cada año (2020 en adelante) y además cada corte semanal publicado: con ellos se mide el retraso de notificación y se reconstruye lo que se sabía cada semana. RESULTADO_PCR indica el serotipo según el catálogo oficial de la DGE (1–4 = DENV-1 a DENV-4; 5 = sin serotipo aislado).",
+      en: "Weekly. The last release of each year (2020 onward) is used, plus every weekly release: they measure the reporting delay and reconstruct what was known each week. RESULTADO_PCR gives the serotype per the DGE's official catalog (1–4 = DENV-1 to DENV-4; 5 = no serotype isolated).",
     },
     acceso: { es: "Abierto, sin clave", en: "Open, no key" },
   },
