@@ -7,6 +7,7 @@ import type { Meta, ReportePublico, RiskProps } from "./data/types";
 import { useAuth } from "./hooks/useAuth";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { I18nProvider, useI18n } from "./i18n";
+import { ConocemePage } from "./pages/ConocemePage";
 import { MapaPublicoPage } from "./pages/MapaPublicoPage";
 import { ReportarPage } from "./pages/ReportarPage";
 import { SimuladorPage } from "./pages/SimuladorPage";
@@ -14,12 +15,41 @@ import { TableroPage } from "./pages/TableroPage";
 import { suscribirReportesPublicos } from "./services/reportes";
 import { contarColaOffline, sincronizarColaOffline } from "./utils/offlineQueue";
 
+/** Cada vista tiene su dirección: /, /reportar, /tablero, /simulador y /conoceme. */
+const RUTAS: Record<VistaActiva, string> = {
+  mapa: "/",
+  reportar: "/reportar",
+  tablero: "/tablero",
+  simulador: "/simulador",
+  conoceme: "/conoceme",
+};
+
+function vistaDesdeRuta(pathname: string): VistaActiva {
+  const limpia = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const encontrada = (Object.entries(RUTAS) as [VistaActiva, string][]).find(([, ruta]) => ruta === limpia);
+  return encontrada ? encontrada[0] : "mapa";
+}
+
 const AppContent: React.FC = () => {
   const { t } = useI18n();
   const authState = useAuth();
   const isOnline = useOnlineStatus();
 
-  const [vista, setVista] = useState<VistaActiva>("mapa");
+  const [vista, setVistaEstado] = useState<VistaActiva>(() => vistaDesdeRuta(window.location.pathname));
+
+  // Cambiar de vista actualiza la dirección del navegador (y el botón Atrás regresa a la anterior)
+  const setVista = useCallback((v: VistaActiva) => {
+    setVistaEstado(v);
+    if (window.location.pathname !== RUTAS[v]) {
+      window.history.pushState({ vista: v }, "", RUTAS[v] + window.location.hash.replace(/^#.*/, ""));
+    }
+  }, []);
+
+  useEffect(() => {
+    const alVolver = () => setVistaEstado(vistaDesdeRuta(window.location.pathname));
+    window.addEventListener("popstate", alVolver);
+    return () => window.removeEventListener("popstate", alVolver);
+  }, []);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [metaError, setMetaError] = useState(false);
   const [reportesPublicos, setReportesPublicos] = useState<ReportePublico[]>([]);
@@ -191,6 +221,8 @@ const AppContent: React.FC = () => {
         {vista === "simulador" && (
           <SimuladorPage authState={authState} meta={meta} />
         )}
+
+        {vista === "conoceme" && <ConocemePage meta={meta} />}
       </Layout>
 
       <OfflineIndicator

@@ -20,7 +20,8 @@
     "tablero": "Dashboard",
     "simulador": "Simulator",
     "principalLabel": "Main navigation",
-    "movilLabel": "Mobile navigation"
+    "movilLabel": "Mobile navigation",
+    "conoceme": "About"
   },
   "idioma": {
     "es": "ES",
@@ -109,7 +110,10 @@
     "infraestructura": "Schools & clinics",
     "infraestructuraDesc": "Priority public infrastructure",
     "lluvia": "Satellite rainfall (NASA GIBS)",
-    "lluviaDesc": "IMERG precipitation rate"
+    "lluviaDesc": "Daily satellite rainfall estimate (IMERG)",
+    "lluviaBuscando": "Finding the latest day…",
+    "lluviaNoDisponible": "NASA has no image for these days",
+    "lluviaFecha": "Rainfall on {{fecha}} (UTC)"
   },
   "ficha": {
     "subtituloColonia": "Neighborhood / AGEB",

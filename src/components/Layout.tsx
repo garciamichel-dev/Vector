@@ -1,5 +1,6 @@
 import {
   Activity,
+  BookOpen,
   Camera,
   LayoutDashboard,
   LogOut,
@@ -16,7 +17,7 @@ import { IndicadorActualizacion } from "./IndicadorActualizacion";
 import { LogoVigiVector } from "./LogoVigiVector";
 import { PWAInstallButton } from "./PWAInstallButton";
 
-export type VistaActiva = "mapa" | "reportar" | "tablero" | "simulador";
+export type VistaActiva = "mapa" | "reportar" | "tablero" | "simulador" | "conoceme";
 
 interface LayoutProps {
   vista: VistaActiva;
@@ -45,6 +46,7 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: "reportar", label: t("nav.reportar"), icon: <Camera className="w-5 h-5" /> },
     { id: "tablero", label: t("nav.tablero"), icon: <LayoutDashboard className="w-5 h-5" /> },
     { id: "simulador", label: t("nav.simulador"), icon: <Activity className="w-5 h-5" /> },
+    { id: "conoceme", label: t("nav.conoceme"), icon: <BookOpen className="w-5 h-5" /> },
   ];
 
   const idiomas: { id: Idioma; label: string }[] = [
@@ -163,7 +165,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       {/* Cuerpo principal con barra lateral en escritorio */}
       <div className="flex-1 flex min-h-0 relative">
-        <aside className="hidden md:flex flex-col justify-between w-56 shrink-0 bg-white border-r border-slate-200 p-3 z-20">
+        <aside className="hidden md:flex flex-col justify-between w-56 shrink-0 bg-white border-r border-slate-200 p-3 z-20 md:sticky md:top-14 md:self-start md:h-[calc(100dvh-3.5rem)]">
           <nav className="space-y-1" aria-label={t("nav.principalLabel")}>
             {navItems.map((item) => {
               const activo = vista === item.id;
@@ -206,7 +208,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Navegación inferior en móvil */}
       <nav
         aria-label={t("nav.movilLabel")}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 items-center"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5 items-center"
       >
         {navItems.map((item) => {
           const activo = vista === item.id;
@@ -227,7 +229,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 />
               )}
               {item.icon}
-              <span className="truncate max-w-[78px]">{item.label}</span>
+              <span className="truncate max-w-[70px] text-[10.5px]">{item.label}</span>
             </button>
           );
         })}

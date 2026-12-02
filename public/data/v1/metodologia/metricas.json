@@ -1,0 +1,180 @@
+{
+  "generado_en": "2026-12-01T20:36:42",
+  "municipios": 130,
+  "prueba": {
+    "anio": 2025,
+    "horizontes": {
+      "0": {
+        "dias": 0,
+        "rojo_sensibilidad": 0.408,
+        "rojo_precision": 0.261,
+        "filas": 5805,
+        "semanas_brote": 120,
+        "auc": 0.902,
+        "sensibilidad": 0.642,
+        "especificidad": 0.927,
+        "precision": 0.157,
+        "base_sensibilidad": 0.142,
+        "base_especificidad": 0.995,
+        "base_precision": 0.386,
+        "r2_log_casos": 0.769,
+        "r2_casos_merida": 0.207
+      },
+      "1": {
+        "dias": 7,
+        "rojo_sensibilidad": 0.41,
+        "rojo_precision": 0.217,
+        "filas": 5934,
+        "semanas_brote": 100,
+        "auc": 0.92,
+        "sensibilidad": 0.68,
+        "especificidad": 0.928,
+        "precision": 0.14,
+        "base_sensibilidad": 0.22,
+        "base_especificidad": 0.996,
+        "base_precision": 0.478,
+        "r2_log_casos": 0.759,
+        "r2_casos_merida": -0.133
+      },
+      "2": {
+        "dias": 14,
+        "rojo_sensibilidad": 0.416,
+        "rojo_precision": 0.172,
+        "filas": 5934,
+        "semanas_brote": 101,
+        "auc": 0.899,
+        "sensibilidad": 0.673,
+        "especificidad": 0.915,
+        "precision": 0.121,
+        "base_sensibilidad": 0.158,
+        "base_especificidad": 0.994,
+        "base_precision": 0.327,
+        "r2_log_casos": 0.73,
+        "r2_casos_merida": -0.552
+      },
+      "3": {
+        "dias": 21,
+        "rojo_sensibilidad": 0.505,
+        "rojo_precision": 0.174,
+        "filas": 5934,
+        "semanas_brote": 101,
+        "auc": 0.891,
+        "sensibilidad": 0.723,
+        "especificidad": 0.905,
+        "precision": 0.116,
+        "base_sensibilidad": 0.109,
+        "base_especificidad": 0.993,
+        "base_precision": 0.22,
+        "r2_log_casos": 0.708,
+        "r2_casos_merida": -0.7
+      }
+    },
+    "brotes": {
+      "inicios": 22,
+      "anticipados_14_21_dias": 17,
+      "porcentaje_anticipado": 77.3,
+      "adelanto_mediano_dias": 21.0
+    }
+  },
+  "importancia": {
+    "0": {
+      "casos": 77.0,
+      "clima": 15.2,
+      "estructura": 7.7
+    },
+    "1": {
+      "casos": 83.8,
+      "clima": 10.5,
+      "estructura": 5.7
+    },
+    "2": {
+      "casos": 80.3,
+      "clima": 13.1,
+      "estructura": 6.6
+    },
+    "3": {
+      "casos": 76.0,
+      "clima": 16.3,
+      "estructura": 7.7
+    }
+  },
+  "en_vivo": {
+    "anio": 2026,
+    "horizontes": {
+      "0": {
+        "dias": 0,
+        "rojo_sensibilidad": 0.35,
+        "rojo_precision": 0.22,
+        "filas": 5289,
+        "semanas_brote": 80,
+        "auc": 0.907,
+        "sensibilidad": 0.55,
+        "especificidad": 0.938,
+        "precision": 0.12,
+        "base_sensibilidad": 0.125,
+        "base_especificidad": 0.999,
+        "base_precision": 0.588,
+        "r2_log_casos": 0.805,
+        "r2_casos_merida": 0.15
+      },
+      "1": {
+        "dias": 7,
+        "rojo_sensibilidad": 0.429,
+        "rojo_precision": 0.198,
+        "filas": 5289,
+        "semanas_brote": 56,
+        "auc": 0.947,
+        "sensibilidad": 0.732,
+        "especificidad": 0.941,
+        "precision": 0.117,
+        "base_sensibilidad": 0.107,
+        "base_especificidad": 0.998,
+        "base_precision": 0.353,
+        "r2_log_casos": 0.789,
+        "r2_casos_merida": 0.235
+      },
+      "2": {
+        "dias": 14,
+        "rojo_sensibilidad": 0.443,
+        "rojo_precision": 0.155,
+        "filas": 5418,
+        "semanas_brote": 61,
+        "auc": 0.925,
+        "sensibilidad": 0.656,
+        "especificidad": 0.93,
+        "precision": 0.096,
+        "base_sensibilidad": 0.115,
+        "base_especificidad": 0.998,
+        "base_precision": 0.412,
+        "r2_log_casos": 0.766,
+        "r2_casos_merida": -0.112
+      },
+      "3": {
+        "dias": 21,
+        "rojo_sensibilidad": 0.5,
+        "rojo_precision": 0.149,
+        "filas": 5547,
+        "semanas_brote": 68,
+        "auc": 0.91,
+        "sensibilidad": 0.662,
+        "especificidad": 0.917,
+        "precision": 0.09,
+        "base_sensibilidad": 0.118,
+        "base_especificidad": 0.998,
+        "base_precision": 0.471,
+        "r2_log_casos": 0.742,
+        "r2_casos_merida": -0.187
+      }
+    },
+    "brotes": {
+      "inicios": 15,
+      "anticipados_14_21_dias": 9,
+      "porcentaje_anticipado": 60.0,
+      "adelanto_mediano_dias": 21.0
+    }
+  },
+  "graficas": [
+    "backtesting_merida.png",
+    "backtesting_peninsula.png"
+  ]
+}

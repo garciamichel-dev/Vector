@@ -16,6 +16,7 @@ import { FichaZona } from "../components/FichaZona";
 import { NivelBadge, NivelIcon } from "../components/NivelBadge";
 import {
   buildNasaGibsRainUrl,
+  resolverFechaLluviaGibs,
   CAPAS_CONFIG,
   MAPA_CONFIG,
   type CapaId,
@@ -91,6 +92,8 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   const [puntoPendiente, setPuntoPendiente] = useState<{ lat: number; lng: number } | null>(null);
   const [indiceColonias, setIndiceColonias] = useState<IndiceZona[]>([]);
   const [infraestructura, setInfraestructura] = useState<PuntoInfraestructura[]>([]);
+  /** Día de lluvia NASA mostrado: undefined = buscando, null = no disponible. */
+  const [fechaLluvia, setFechaLluvia] = useState<string | null | undefined>(undefined);
   const [cargandoDatos, setCargandoDatos] = useState(true);
   const [errorDatos, setErrorDatos] = useState<string | null>(null);
 
@@ -387,7 +390,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
         type: "raster",
         source: "nasa-rain-source",
         layout: { visibility: "none" },
-        paint: { "raster-opacity": 0.52 },
+        paint: { "raster-opacity": 0.7 },
       });
 
       // Fuente de polígonos de riesgo
@@ -827,20 +830,30 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
     }
     if (map.getLayer("nasa-rain-layer")) {
       map.setLayoutProperty("nasa-rain-layer", "visibility", vis(capasActivas.lluvia));
+      // La lluvia se dibuja encima del semáforo (las zonas sin lluvia son transparentes) y debajo de los puntos
+      if (capasActivas.lluvia && map.getLayer("reportes-dots")) {
+        map.moveLayer("nasa-rain-layer", "reportes-dots");
+      }
     }
   }, [mapReady, capasActivas]);
 
-  // Actualizar tiles de lluvia NASA GIBS cuando cambia la fecha en la línea de tiempo
+  // Actualizar tiles de lluvia NASA GIBS con el día disponible más cercano a la fecha de la línea de tiempo
   useEffect(() => {
     if (!mapReady || !mapRef.current || !capasActivas.lluvia) return;
-    const map = mapRef.current;
-    const nextUrl = buildNasaGibsRainUrl(pasoActual.fechaIso);
-    const src = map.getSource("nasa-rain-source") as
-      | (maplibregl.RasterTileSource & { setTiles?: (tiles: string[]) => void })
-      | undefined;
-    if (src && typeof src.setTiles === "function") {
-      src.setTiles([nextUrl]);
-    }
+    let activo = true;
+    setFechaLluvia(undefined);
+    resolverFechaLluviaGibs(pasoActual.fechaIso).then((fecha) => {
+      if (!activo || !mapRef.current) return;
+      setFechaLluvia(fecha);
+      if (!fecha) return;
+      const src = mapRef.current.getSource("nasa-rain-source") as
+        | (maplibregl.RasterTileSource & { setTiles?: (tiles: string[]) => void })
+        | undefined;
+      src?.setTiles?.([buildNasaGibsRainUrl(fecha)]);
+    });
+    return () => {
+      activo = false;
+    };
   }, [mapReady, capasActivas.lluvia, pasoActual.fechaIso]);
 
   // Enfocar zona si viene desde "Ver en mapa" del Tablero Municipal
@@ -1160,6 +1173,15 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                       <div className="text-xs">
                         <div className="font-semibold text-slate-900">{t(capa.labelKey)}</div>
                         <div className="text-slate-600 leading-snug">{t(capa.descKey)}</div>
+                        {capa.id === "lluvia" && capasActivas.lluvia && (
+                          <div className="text-[11px] font-semibold text-[#0E5A6B] mt-0.5">
+                            {fechaLluvia === undefined
+                              ? t("capas.lluviaBuscando")
+                              : fechaLluvia === null
+                                ? t("capas.lluviaNoDisponible")
+                                : t("capas.lluviaFecha", { fecha: fechaLluvia })}
+                          </div>
+                        )}
                       </div>
                     </label>
                   ))}

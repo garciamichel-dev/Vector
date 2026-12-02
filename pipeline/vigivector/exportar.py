@@ -30,8 +30,8 @@ from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
 from . import config
-from .modelo import entrenar
-from .panel import HORIZONTES, construir, etiquetar
+from .modelo import PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, IRV_MAX_SIN_CASOS, UMBRAL_ALERTA, entrenar
+from .panel import GRUPOS, HORIZONTES, REZAGO_CASOS, VENTANAS, construir, etiquetar
 
 log = logging.getLogger("vigivector.exportar")
 SEMANAS_HISTORIA_MAPA = 8
@@ -337,6 +337,43 @@ def ejecutar() -> None:
             puntos.append([tipo, nombre, round(lon, 5), round(lat, 5),
                            nombres_mun.get(ids_m[int(hits[0])], "") if len(hits) else ""])
         _escribir(salida / "geo" / "infraestructura.json", puntos)
+    _metodologia(salida, p, modelos, ultimo_anio_completo)
     _escribir(salida / "meta.json", _meta(p))
     log.info("Exportado: %d semanas escritas (%d registradas), %d municipios, %d AGEB (vigente %s)", escritas,
              len(disponibles), ventana["municipio_id"].nunique(), len(colonias), vigente.date())
+
+
+def _metodologia(salida, p: pd.DataFrame, modelos, anio_calib: int) -> None:
+    """Material para la sección Conóceme: parámetros del modelo, métricas, gráficas y datos descargables."""
+    met = salida / "metodologia"
+    met.mkdir(parents=True, exist_ok=True)
+    for nombre in ("metricas.json", "backtesting_merida.png", "backtesting_peninsula.png"):
+        origen = config.REPORTES / nombre
+        if origen.exists():
+            shutil.copy(origen, met / nombre)
+    umbrales = p.groupby("municipio_id")["umbral_brote"].first()
+    modelo = {
+        "version_pipeline": __import__("vigivector").__version__,
+        "generado_en": pd.Timestamp.now(tz=config.ZONA_HORARIA).isoformat(timespec="seconds"),
+        "region": {"entidades": config.ENTIDADES, "municipios": int(p["municipio_id"].nunique())},
+        "periodo_datos": {"inicio": str(p["semana"].min().date()), "semana_vigente": str(p["semana"].max().date())},
+        "anio_calibracion_modelo_vigente": anio_calib,
+        "rezago_casos_semanas": REZAGO_CASOS,
+        "horizontes": {str(h): {"dias": 7 * h, "semanas_objetivo": [int(k) for k in VENTANAS[h]]} for h in HORIZONTES},
+        "variables": GRUPOS,
+        "xgboost_clasificador": {k: v for k, v in PARAMS_CLF.items() if k != "n_jobs"},
+        "xgboost_casos": {k: v for k, v in PARAMS_REG.items() if k != "n_jobs"},
+        "sensibilidad_por_ancla_irv": {str(k): v for k, v in SENSIBILIDAD_ANCLAS.items()},
+        "anclas_probabilidad": {str(h): [round(float(a), 6) for a in m.anclas] for h, m in modelos.items()},
+        "irv_maximo_sin_casos_recientes": IRV_MAX_SIN_CASOS,
+        "umbral_alerta_irv": UMBRAL_ALERTA,
+    }
+    _escribir(met / "modelo.json", modelo)
+    desc = met / "datos"
+    desc.mkdir(parents=True, exist_ok=True)
+    for nombre in ("casos_semanales.csv", "clima_semanal.csv", "lluvia_semanal.csv", "censo_municipios.csv",
+                   "dge_fuentes.json"):
+        origen = config.PROCESADOS / nombre
+        if origen.exists():
+            shutil.copy(origen, desc / nombre)
+    umbrales.rename("umbral_brote_casos_semana").reset_index().to_csv(desc / "umbrales_brote.csv", index=False)

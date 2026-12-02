@@ -20,7 +20,8 @@
     "tablero": "Tablero",
     "simulador": "Simulador",
     "principalLabel": "Navegación principal",
-    "movilLabel": "Navegación móvil"
+    "movilLabel": "Navegación móvil",
+    "conoceme": "Conóceme"
   },
   "idioma": {
     "es": "ES",
@@ -109,7 +110,10 @@
     "infraestructura": "Escuelas y clínicas",
     "infraestructuraDesc": "Puntos prioritarios de atención",
     "lluvia": "Lluvia satelital (NASA GIBS)",
-    "lluviaDesc": "Tasa de precipitación IMERG"
+    "lluviaDesc": "Lluvia diaria estimada por satélite (IMERG)",
+    "lluviaBuscando": "Buscando el día más reciente…",
+    "lluviaNoDisponible": "NASA no tiene imagen para estos días",
+    "lluviaFecha": "Lluvia del {{fecha}} (UTC)"
   },
   "ficha": {
     "subtituloColonia": "Colonia / AGEB",

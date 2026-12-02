@@ -57,11 +57,59 @@ export const CAPAS_CONFIG: CapaConfig[] = [
     labelKey: "capas.lluvia",
     descKey: "capas.lluviaDesc",
     activaPorDefecto: false,
+    // Capa diaria (promedio del día). Ojo: no acepta hora; la de 30 minutos es IMERG_Precipitation_Rate_30min.
     tileUrlTemplate:
       "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/IMERG_Precipitation_Rate/default/{date}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png",
     atribucion: "NASA GIBS / GPM IMERG",
   },
 ];
+
+const TILE_PRUEBA_YUCATAN = { z: 5, y: 14, x: 8 }; // mosaico que cubre la Península
+const cacheFechasGibs = new Map<string, Promise<string | null>>();
+
+function restarDias(fechaIso: string, dias: number): string {
+  const d = new Date(`${fechaIso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - dias);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * NASA GIBS publica la lluvia diaria de IMERG con 1–2 días de retraso y con algunos días faltantes;
+ * si se pide un día sin imagen, GIBS responde 404 y la capa queda vacía. Esta función busca el día
+ * disponible más cercano (hasta 7 días antes) probando un mosaico de la Península.
+ */
+export function resolverFechaLluviaGibs(fechaIso: string): Promise<string | null> {
+  const ayer = restarDias(new Date().toISOString().slice(0, 10), 1);
+  const objetivo = fechaIso > ayer ? ayer : fechaIso;
+  if (!cacheFechasGibs.has(objetivo)) {
+    const capa = CAPAS_CONFIG.find((c) => c.id === "lluvia");
+    const plantilla = capa?.tileUrlTemplate ?? "";
+    const { z, y, x } = TILE_PRUEBA_YUCATAN;
+    const buscar = async (): Promise<string | null> => {
+      for (let k = 0; k <= 7; k++) {
+        const fecha = restarDias(objetivo, k);
+        const url = plantilla
+          .replace("{date}", fecha)
+          .replace("{z}", String(z))
+          .replace("{y}", String(y))
+          .replace("{x}", String(x));
+        try {
+          const r = await fetch(url);
+          if (r.ok && (r.headers.get("content-type") ?? "").startsWith("image/")) return fecha;
+        } catch {
+          // sin red o bloqueado: probar el día anterior
+        }
+      }
+      return null;
+    };
+    const promesa = buscar();
+    promesa.then((f) => {
+      if (f === null) cacheFechasGibs.delete(objetivo); // reintentar después
+    });
+    cacheFechasGibs.set(objetivo, promesa);
+  }
+  return cacheFechasGibs.get(objetivo)!;
+}
 
 /** Construye la URL de mosaicos NASA GIBS para una fecha ISO YYYY-MM-DD (o ayer si es futuro). */
 export function buildNasaGibsRainUrl(fechaIso: string): string {
