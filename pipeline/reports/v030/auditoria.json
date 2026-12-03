@@ -1,0 +1,1496 @@
+{
+ "reproduccion": {
+  "2025": {
+   "0": {
+    "filas": {
+     "reproducido": 5888,
+     "publicado": 5888
+    },
+    "semanas_brote": {
+     "reproducido": 120,
+     "publicado": 120
+    },
+    "sensibilidad": {
+     "reproducido": 0.683,
+     "publicado": 0.683
+    },
+    "precision": {
+     "reproducido": 0.191,
+     "publicado": 0.191
+    },
+    "especificidad": {
+     "reproducido": 0.94,
+     "publicado": 0.94
+    },
+    "auc": {
+     "reproducido": 0.919,
+     "publicado": 0.919
+    },
+    "mcc": {
+     "reproducido": 0.338,
+     "publicado": 0.338
+    },
+    "vp": {
+     "reproducido": 82,
+     "publicado": 82
+    },
+    "fp": {
+     "reproducido": 348,
+     "publicado": 348
+    },
+    "fn": {
+     "reproducido": 38,
+     "publicado": 38
+    },
+    "vn": {
+     "reproducido": 5420,
+     "publicado": 5420
+    },
+    "brier": {
+     "reproducido": 0.0169,
+     "publicado": 0.0169
+    },
+    "brier_skill": {
+     "reproducido": 0.323,
+     "publicado": 0.323
+    },
+    "coincide": true,
+    "ic95": {
+     "sensibilidad": [
+      0.529,
+      0.797
+     ],
+     "precision": [
+      0.099,
+      0.285
+     ],
+     "especificidad": [
+      0.919,
+      0.958
+     ],
+     "f1": [
+      0.168,
+      0.412
+     ],
+     "mcc": [
+      0.218,
+      0.441
+     ],
+     "auc": [
+      0.864,
+      0.954
+     ],
+     "brier_skill": [
+      0.236,
+      0.424
+     ]
+    }
+   },
+   "1": {
+    "filas": {
+     "reproducido": 6016,
+     "publicado": 6016
+    },
+    "semanas_brote": {
+     "reproducido": 101,
+     "publicado": 101
+    },
+    "sensibilidad": {
+     "reproducido": 0.733,
+     "publicado": 0.733
+    },
+    "precision": {
+     "reproducido": 0.178,
+     "publicado": 0.178
+    },
+    "especificidad": {
+     "reproducido": 0.942,
+     "publicado": 0.942
+    },
+    "auc": {
+     "reproducido": 0.93,
+     "publicado": 0.93
+    },
+    "mcc": {
+     "reproducido": 0.342,
+     "publicado": 0.342
+    },
+    "vp": {
+     "reproducido": 74,
+     "publicado": 74
+    },
+    "fp": {
+     "reproducido": 342,
+     "publicado": 342
+    },
+    "fn": {
+     "reproducido": 27,
+     "publicado": 27
+    },
+    "vn": {
+     "reproducido": 5573,
+     "publicado": 5573
+    },
+    "brier": {
+     "reproducido": 0.0136,
+     "publicado": 0.0136
+    },
+    "brier_skill": {
+     "reproducido": 0.346,
+     "publicado": 0.346
+    },
+    "coincide": true,
+    "ic95": {
+     "sensibilidad": [
+      0.565,
+      0.855
+     ],
+     "precision": [
+      0.097,
+      0.262
+     ],
+     "especificidad": [
+      0.922,
+      0.961
+     ],
+     "f1": [
+      0.169,
+      0.394
+     ],
+     "mcc": [
+      0.228,
+      0.442
+     ],
+     "auc": [
+      0.87,
+      0.966
+     ],
+     "brier_skill": [
+      0.252,
+      0.467
+     ]
+    }
+   },
+   "2": {
+    "filas": {
+     "reproducido": 6016,
+     "publicado": 6016
+    },
+    "semanas_brote": {
+     "reproducido": 101,
+     "publicado": 101
+    },
+    "sensibilidad": {
+     "reproducido": 0.723,
+     "publicado": 0.723
+    },
+    "precision": {
+     "reproducido": 0.145,
+     "publicado": 0.145
+    },
+    "especificidad": {
+     "reproducido": 0.927,
+     "publicado": 0.927
+    },
+    "auc": {
+     "reproducido": 0.916,
+     "publicado": 0.916
+    },
+    "mcc": {
+     "reproducido": 0.301,
+     "publicado": 0.301
+    },
+    "vp": {
+     "reproducido": 73,
+     "publicado": 73
+    },
+    "fp": {
+     "reproducido": 432,
+     "publicado": 432
+    },
+    "fn": {
+     "reproducido": 28,
+     "publicado": 28
+    },
+    "vn": {
+     "reproducido": 5483,
+     "publicado": 5483
+    },
+    "brier": {
+     "reproducido": 0.0143,
+     "publicado": 0.0143
+    },
+    "brier_skill": {
+     "reproducido": 0.312,
+     "publicado": 0.312
+    },
+    "coincide": true,
+    "ic95": {
+     "sensibilidad": [
+      0.556,
+      0.839
+     ],
+     "precision": [
+      0.074,
+      0.218
+     ],
+     "especificidad": [
+      0.903,
+      0.948
+     ],
+     "f1": [
+      0.132,
+      0.339
+     ],
+     "mcc": [
+      0.194,
+      0.393
+     ],
+     "auc": [
+      0.855,
+      0.955
+     ],
+     "brier_skill": [
+      0.218,
+      0.424
+     ]
+    }
+   },
+   "3": {
+    "filas": {
+     "reproducido": 6016,
+     "publicado": 6016
+    },
+    "semanas_brote": {
+     "reproducido": 101,
+     "publicado": 101
+    },
+    "sensibilidad": {
+     "reproducido": 0.743,
+     "publicado": 0.743
+    },
+    "precision": {
+     "reproducido": 0.127,
+     "publicado": 0.127
+    },
+    "especificidad": {
+     "reproducido": 0.913,
+     "publicado": 0.913
+    },
+    "auc": {
+     "reproducido": 0.901,
+     "publicado": 0.901
+    },
+    "mcc": {
+     "reproducido": 0.283,
+     "publicado": 0.283
+    },
+    "vp": {
+     "reproducido": 75,
+     "publicado": 75
+    },
+    "fp": {
+     "reproducido": 515,
+     "publicado": 515
+    },
+    "fn": {
+     "reproducido": 26,
+     "publicado": 26
+    },
+    "vn": {
+     "reproducido": 5400,
+     "publicado": 5400
+    },
+    "brier": {
+     "reproducido": 0.015,
+     "publicado": 0.015
+    },
+    "brier_skill": {
+     "reproducido": 0.283,
+     "publicado": 0.283
+    },
+    "coincide": true,
+    "ic95": {
+     "sensibilidad": [
+      0.544,
+      0.87
+     ],
+     "precision": [
+      0.06,
+      0.197
+     ],
+     "especificidad": [
+      0.888,
+      0.936
+     ],
+     "f1": [
+      0.108,
+      0.318
+     ],
+     "mcc": [
+      0.168,
+      0.38
+     ],
+     "auc": [
+      0.821,
+      0.95
+     ],
+     "brier_skill": [
+      0.205,
+      0.378
+     ]
+    }
+   },
+   "brotes": {
+    "reproducido": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 17,
+     "porcentaje_anticipado": 77.3,
+     "adelanto_mediano_dias": 21.0
+    },
+    "publicado": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 17,
+     "porcentaje_anticipado": 77.3,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "2026": {
+   "0": {
+    "filas": {
+     "reproducido": 5248,
+     "publicado": 5248
+    },
+    "semanas_brote": {
+     "reproducido": 80,
+     "publicado": 80
+    },
+    "sensibilidad": {
+     "reproducido": 0.512,
+     "publicado": 0.512
+    },
+    "precision": {
+     "reproducido": 0.115,
+     "publicado": 0.115
+    },
+    "especificidad": {
+     "reproducido": 0.939,
+     "publicado": 0.939
+    },
+    "auc": {
+     "reproducido": 0.923,
+     "publicado": 0.923
+    },
+    "mcc": {
+     "reproducido": 0.22,
+     "publicado": 0.22
+    },
+    "vp": {
+     "reproducido": 41,
+     "publicado": 41
+    },
+    "fp": {
+     "reproducido": 315,
+     "publicado": 315
+    },
+    "fn": {
+     "reproducido": 39,
+     "publicado": 39
+    },
+    "vn": {
+     "reproducido": 4853,
+     "publicado": 4853
+    },
+    "brier": {
+     "reproducido": 0.0141,
+     "publicado": 0.0141
+    },
+    "brier_skill": {
+     "reproducido": 0.322,
+     "publicado": 0.322
+    },
+    "coincide": true,
+    "ic95": null
+   },
+   "1": {
+    "filas": {
+     "reproducido": 5248,
+     "publicado": 5248
+    },
+    "semanas_brote": {
+     "reproducido": 56,
+     "publicado": 56
+    },
+    "sensibilidad": {
+     "reproducido": 0.661,
+     "publicado": 0.661
+    },
+    "precision": {
+     "reproducido": 0.12,
+     "publicado": 0.12
+    },
+    "especificidad": {
+     "reproducido": 0.948,
+     "publicado": 0.948
+    },
+    "auc": {
+     "reproducido": 0.951,
+     "publicado": 0.951
+    },
+    "mcc": {
+     "reproducido": 0.266,
+     "publicado": 0.266
+    },
+    "vp": {
+     "reproducido": 37,
+     "publicado": 37
+    },
+    "fp": {
+     "reproducido": 271,
+     "publicado": 271
+    },
+    "fn": {
+     "reproducido": 19,
+     "publicado": 19
+    },
+    "vn": {
+     "reproducido": 4921,
+     "publicado": 4921
+    },
+    "brier": {
+     "reproducido": 0.0099,
+     "publicado": 0.0099
+    },
+    "brier_skill": {
+     "reproducido": 0.367,
+     "publicado": 0.367
+    },
+    "coincide": true,
+    "ic95": null
+   },
+   "2": {
+    "filas": {
+     "reproducido": 5376,
+     "publicado": 5376
+    },
+    "semanas_brote": {
+     "reproducido": 61,
+     "publicado": 61
+    },
+    "sensibilidad": {
+     "reproducido": 0.607,
+     "publicado": 0.607
+    },
+    "precision": {
+     "reproducido": 0.087,
+     "publicado": 0.087
+    },
+    "especificidad": {
+     "reproducido": 0.927,
+     "publicado": 0.927
+    },
+    "auc": {
+     "reproducido": 0.934,
+     "publicado": 0.934
+    },
+    "mcc": {
+     "reproducido": 0.21,
+     "publicado": 0.21
+    },
+    "vp": {
+     "reproducido": 37,
+     "publicado": 37
+    },
+    "fp": {
+     "reproducido": 386,
+     "publicado": 386
+    },
+    "fn": {
+     "reproducido": 24,
+     "publicado": 24
+    },
+    "vn": {
+     "reproducido": 4929,
+     "publicado": 4929
+    },
+    "brier": {
+     "reproducido": 0.011,
+     "publicado": 0.011
+    },
+    "brier_skill": {
+     "reproducido": 0.324,
+     "publicado": 0.324
+    },
+    "coincide": true,
+    "ic95": null
+   },
+   "3": {
+    "filas": {
+     "reproducido": 5504,
+     "publicado": 5504
+    },
+    "semanas_brote": {
+     "reproducido": 68,
+     "publicado": 68
+    },
+    "sensibilidad": {
+     "reproducido": 0.632,
+     "publicado": 0.632
+    },
+    "precision": {
+     "reproducido": 0.083,
+     "publicado": 0.083
+    },
+    "especificidad": {
+     "reproducido": 0.912,
+     "publicado": 0.912
+    },
+    "auc": {
+     "reproducido": 0.913,
+     "publicado": 0.913
+    },
+    "mcc": {
+     "reproducido": 0.206,
+     "publicado": 0.206
+    },
+    "vp": {
+     "reproducido": 43,
+     "publicado": 43
+    },
+    "fp": {
+     "reproducido": 476,
+     "publicado": 476
+    },
+    "fn": {
+     "reproducido": 25,
+     "publicado": 25
+    },
+    "vn": {
+     "reproducido": 4960,
+     "publicado": 4960
+    },
+    "brier": {
+     "reproducido": 0.0119,
+     "publicado": 0.0119
+    },
+    "brier_skill": {
+     "reproducido": 0.307,
+     "publicado": 0.307
+    },
+    "coincide": true,
+    "ic95": null
+   },
+   "brotes": {
+    "reproducido": {
+     "inicios": 15,
+     "anticipados_14_21_dias": 9,
+     "porcentaje_anticipado": 60.0,
+     "adelanto_mediano_dias": 21.0
+    },
+    "publicado": {
+     "inicios": 15,
+     "anticipados_14_21_dias": 9,
+     "porcentaje_anticipado": 60.0,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  }
+ },
+ "falsos_positivos_h14": {
+  "horizonte_dias": 14,
+  "falsas_alarmas": 432,
+  "alertas": 505,
+  "aciertos": 73,
+  "por_causa": {
+   "sin_actividad": 201,
+   "desfase_temporal": 82,
+   "aumento_estacional": 81,
+   "sobreestimacion_nowcast": 32,
+   "casi_brote": 22,
+   "cola_de_brote": 14
+  },
+  "por_causa_pct": {
+   "sin_actividad": 46.5,
+   "desfase_temporal": 19.0,
+   "aumento_estacional": 18.8,
+   "sobreestimacion_nowcast": 7.4,
+   "casi_brote": 5.1,
+   "cola_de_brote": 3.2
+  },
+  "municipios_con_falsas": 50,
+  "municipios_que_explican_50pct": 12,
+  "top_municipios": [
+   {
+    "municipio_id": "23003",
+    "nombre": "Isla Mujeres",
+    "falsas": 36,
+    "alertas": 36,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "23005",
+    "nombre": "Benito Juárez",
+    "falsas": 23,
+    "alertas": 23,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "31019",
+    "nombre": "Chemax",
+    "falsas": 23,
+    "alertas": 25,
+    "brotes_2025": 3
+   },
+   {
+    "municipio_id": "04007",
+    "nombre": "Palizada",
+    "falsas": 19,
+    "alertas": 31,
+    "brotes_2025": 14
+   },
+   {
+    "municipio_id": "31101",
+    "nombre": "Umán",
+    "falsas": 19,
+    "alertas": 19,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "04008",
+    "nombre": "Tenabo",
+    "falsas": 17,
+    "alertas": 17,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "23001",
+    "nombre": "Cozumel",
+    "falsas": 16,
+    "alertas": 33,
+    "brotes_2025": 19
+   },
+   {
+    "municipio_id": "31052",
+    "nombre": "Motul",
+    "falsas": 15,
+    "alertas": 18,
+    "brotes_2025": 6
+   },
+   {
+    "municipio_id": "23010",
+    "nombre": "Bacalar",
+    "falsas": 15,
+    "alertas": 15,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "04003",
+    "nombre": "Carmen",
+    "falsas": 14,
+    "alertas": 14,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "04004",
+    "nombre": "Champotón",
+    "falsas": 14,
+    "alertas": 20,
+    "brotes_2025": 6
+   },
+   {
+    "municipio_id": "23011",
+    "nombre": "Puerto Morelos",
+    "falsas": 14,
+    "alertas": 14,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "31050",
+    "nombre": "Mérida",
+    "falsas": 13,
+    "alertas": 16,
+    "brotes_2025": 6
+   },
+   {
+    "municipio_id": "31059",
+    "nombre": "Progreso",
+    "falsas": 12,
+    "alertas": 12,
+    "brotes_2025": 0
+   },
+   {
+    "municipio_id": "23007",
+    "nombre": "Lázaro Cárdenas",
+    "falsas": 12,
+    "alertas": 15,
+    "brotes_2025": 3
+   }
+  ],
+  "por_estado": {
+   "Yucatán": 172,
+   "Quintana Roo": 147,
+   "Campeche": 113
+  },
+  "tasa_falsas_por_estado": {
+   "Campeche": 21.86,
+   "Quintana Roo": 28.43,
+   "Yucatán": 3.45
+  },
+  "por_tipo": {
+   "intermedio": 158,
+   "turistico": 140,
+   "urbano": 76,
+   "rural": 58
+  },
+  "tasa_falsas_por_tipo": {
+   "intermedio": 13.45,
+   "rural": 1.81,
+   "turistico": 10.64,
+   "urbano": 23.1
+  },
+  "precision_por_tipo": {
+   "intermedio": 0.151,
+   "rural": 0.171,
+   "turistico": 0.141,
+   "urbano": 0.116
+  },
+  "por_trimestre": {
+   "1": 21,
+   "2": 90,
+   "3": 270,
+   "4": 51
+  },
+  "umbral_minimo_3": {
+   "falsas": 174,
+   "pct": 40.3
+  },
+  "sin_casos_recientes_conocidos": 0,
+  "mediana_irv_falsas": 65.75662053079951,
+  "mediana_irv_aciertos": 76.87227444956716,
+  "falsas_rojas_irv70": 162
+ },
+ "falsos_positivos_otros": {
+  "0": {
+   "horizonte_dias": 28,
+   "falsas_alarmas": 348,
+   "alertas": 430,
+   "aciertos": 82,
+   "por_causa": {
+    "sin_actividad": 147,
+    "aumento_estacional": 78,
+    "desfase_temporal": 66,
+    "sobreestimacion_nowcast": 25,
+    "casi_brote": 23,
+    "cola_de_brote": 9
+   },
+   "por_causa_pct": {
+    "sin_actividad": 42.2,
+    "aumento_estacional": 22.4,
+    "desfase_temporal": 19.0,
+    "sobreestimacion_nowcast": 7.2,
+    "casi_brote": 6.6,
+    "cola_de_brote": 2.6
+   },
+   "municipios_con_falsas": 46,
+   "municipios_que_explican_50pct": 11,
+   "top_municipios": [
+    {
+     "municipio_id": "23003",
+     "nombre": "Isla Mujeres",
+     "falsas": 31,
+     "alertas": 31,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31019",
+     "nombre": "Chemax",
+     "falsas": 21,
+     "alertas": 22,
+     "brotes_2025": 4
+    },
+    {
+     "municipio_id": "23005",
+     "nombre": "Benito Juárez",
+     "falsas": 18,
+     "alertas": 18,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31101",
+     "nombre": "Umán",
+     "falsas": 16,
+     "alertas": 16,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04008",
+     "nombre": "Tenabo",
+     "falsas": 15,
+     "alertas": 15,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04003",
+     "nombre": "Carmen",
+     "falsas": 14,
+     "alertas": 14,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23011",
+     "nombre": "Puerto Morelos",
+     "falsas": 12,
+     "alertas": 12,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31052",
+     "nombre": "Motul",
+     "falsas": 12,
+     "alertas": 15,
+     "brotes_2025": 7
+    },
+    {
+     "municipio_id": "04007",
+     "nombre": "Palizada",
+     "falsas": 12,
+     "alertas": 26,
+     "brotes_2025": 17
+    },
+    {
+     "municipio_id": "04004",
+     "nombre": "Champotón",
+     "falsas": 12,
+     "alertas": 19,
+     "brotes_2025": 7
+    },
+    {
+     "municipio_id": "23007",
+     "nombre": "Lázaro Cárdenas",
+     "falsas": 11,
+     "alertas": 15,
+     "brotes_2025": 4
+    },
+    {
+     "municipio_id": "23010",
+     "nombre": "Bacalar",
+     "falsas": 11,
+     "alertas": 11,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31098",
+     "nombre": "Tzucacab",
+     "falsas": 11,
+     "alertas": 11,
+     "brotes_2025": 3
+    },
+    {
+     "municipio_id": "31050",
+     "nombre": "Mérida",
+     "falsas": 11,
+     "alertas": 15,
+     "brotes_2025": 7
+    },
+    {
+     "municipio_id": "04001",
+     "nombre": "Calkiní",
+     "falsas": 8,
+     "alertas": 14,
+     "brotes_2025": 7
+    }
+   ],
+   "por_estado": {
+    "Yucatán": 142,
+    "Quintana Roo": 118,
+    "Campeche": 88
+   },
+   "tasa_falsas_por_estado": {
+    "Campeche": 17.39,
+    "Quintana Roo": 23.32,
+    "Yucatán": 2.91
+   },
+   "por_tipo": {
+    "intermedio": 133,
+    "turistico": 105,
+    "urbano": 65,
+    "rural": 45
+   },
+   "tasa_falsas_por_tipo": {
+    "intermedio": 11.57,
+    "rural": 1.44,
+    "turistico": 8.15,
+    "urbano": 20.19
+   },
+   "precision_por_tipo": {
+    "intermedio": 0.189,
+    "rural": 0.237,
+    "turistico": 0.198,
+    "urbano": 0.145
+   },
+   "por_trimestre": {
+    "1": 8,
+    "2": 79,
+    "3": 231,
+    "4": 30
+   },
+   "umbral_minimo_3": {
+    "falsas": 145,
+    "pct": 41.7
+   },
+   "sin_casos_recientes_conocidos": 0,
+   "mediana_irv_falsas": 65.21842788483538,
+   "mediana_irv_aciertos": 75.31399512771952,
+   "falsas_rojas_irv70": 120
+  },
+  "1": {
+   "horizonte_dias": 7,
+   "falsas_alarmas": 342,
+   "alertas": 416,
+   "aciertos": 74,
+   "por_causa": {
+    "sin_actividad": 154,
+    "desfase_temporal": 77,
+    "aumento_estacional": 56,
+    "casi_brote": 26,
+    "sobreestimacion_nowcast": 23,
+    "cola_de_brote": 6
+   },
+   "por_causa_pct": {
+    "sin_actividad": 45.0,
+    "desfase_temporal": 22.5,
+    "aumento_estacional": 16.4,
+    "casi_brote": 7.6,
+    "sobreestimacion_nowcast": 6.7,
+    "cola_de_brote": 1.8
+   },
+   "municipios_con_falsas": 44,
+   "municipios_que_explican_50pct": 10,
+   "top_municipios": [
+    {
+     "municipio_id": "23003",
+     "nombre": "Isla Mujeres",
+     "falsas": 36,
+     "alertas": 36,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31019",
+     "nombre": "Chemax",
+     "falsas": 20,
+     "alertas": 22,
+     "brotes_2025": 3
+    },
+    {
+     "municipio_id": "04007",
+     "nombre": "Palizada",
+     "falsas": 19,
+     "alertas": 30,
+     "brotes_2025": 14
+    },
+    {
+     "municipio_id": "23001",
+     "nombre": "Cozumel",
+     "falsas": 17,
+     "alertas": 35,
+     "brotes_2025": 19
+    },
+    {
+     "municipio_id": "31101",
+     "nombre": "Umán",
+     "falsas": 17,
+     "alertas": 17,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31052",
+     "nombre": "Motul",
+     "falsas": 16,
+     "alertas": 18,
+     "brotes_2025": 6
+    },
+    {
+     "municipio_id": "04004",
+     "nombre": "Champotón",
+     "falsas": 14,
+     "alertas": 20,
+     "brotes_2025": 6
+    },
+    {
+     "municipio_id": "23010",
+     "nombre": "Bacalar",
+     "falsas": 14,
+     "alertas": 14,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04008",
+     "nombre": "Tenabo",
+     "falsas": 14,
+     "alertas": 14,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04003",
+     "nombre": "Carmen",
+     "falsas": 14,
+     "alertas": 14,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23005",
+     "nombre": "Benito Juárez",
+     "falsas": 13,
+     "alertas": 13,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23011",
+     "nombre": "Puerto Morelos",
+     "falsas": 13,
+     "alertas": 13,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23007",
+     "nombre": "Lázaro Cárdenas",
+     "falsas": 10,
+     "alertas": 13,
+     "brotes_2025": 3
+    },
+    {
+     "municipio_id": "31050",
+     "nombre": "Mérida",
+     "falsas": 9,
+     "alertas": 13,
+     "brotes_2025": 6
+    },
+    {
+     "municipio_id": "31098",
+     "nombre": "Tzucacab",
+     "falsas": 9,
+     "alertas": 9,
+     "brotes_2025": 3
+    }
+   ],
+   "por_estado": {
+    "Yucatán": 130,
+    "Quintana Roo": 115,
+    "Campeche": 97
+   },
+   "tasa_falsas_por_estado": {
+    "Campeche": 18.76,
+    "Quintana Roo": 22.24,
+    "Yucatán": 2.61
+   },
+   "por_tipo": {
+    "intermedio": 135,
+    "turistico": 112,
+    "urbano": 51,
+    "rural": 44
+   },
+   "tasa_falsas_por_tipo": {
+    "intermedio": 11.49,
+    "rural": 1.38,
+    "turistico": 8.51,
+    "urbano": 15.5
+   },
+   "precision_por_tipo": {
+    "intermedio": 0.172,
+    "rural": 0.2,
+    "turistico": 0.176,
+    "urbano": 0.177
+   },
+   "por_trimestre": {
+    "1": 17,
+    "2": 64,
+    "3": 217,
+    "4": 44
+   },
+   "umbral_minimo_3": {
+    "falsas": 146,
+    "pct": 42.7
+   },
+   "sin_casos_recientes_conocidos": 0,
+   "mediana_irv_falsas": 66.40765885679079,
+   "mediana_irv_aciertos": 74.32224773847977,
+   "falsas_rojas_irv70": 129
+  },
+  "3": {
+   "horizonte_dias": 21,
+   "falsas_alarmas": 515,
+   "alertas": 590,
+   "aciertos": 75,
+   "por_causa": {
+    "sin_actividad": 248,
+    "aumento_estacional": 103,
+    "desfase_temporal": 81,
+    "sobreestimacion_nowcast": 32,
+    "casi_brote": 28,
+    "cola_de_brote": 23
+   },
+   "por_causa_pct": {
+    "sin_actividad": 48.2,
+    "aumento_estacional": 20.0,
+    "desfase_temporal": 15.7,
+    "sobreestimacion_nowcast": 6.2,
+    "casi_brote": 5.4,
+    "cola_de_brote": 4.5
+   },
+   "municipios_con_falsas": 59,
+   "municipios_que_explican_50pct": 14,
+   "top_municipios": [
+    {
+     "municipio_id": "23003",
+     "nombre": "Isla Mujeres",
+     "falsas": 36,
+     "alertas": 36,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31019",
+     "nombre": "Chemax",
+     "falsas": 26,
+     "alertas": 27,
+     "brotes_2025": 3
+    },
+    {
+     "municipio_id": "23005",
+     "nombre": "Benito Juárez",
+     "falsas": 23,
+     "alertas": 23,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04011",
+     "nombre": "Candelaria",
+     "falsas": 19,
+     "alertas": 19,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04003",
+     "nombre": "Carmen",
+     "falsas": 19,
+     "alertas": 19,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31101",
+     "nombre": "Umán",
+     "falsas": 19,
+     "alertas": 19,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23011",
+     "nombre": "Puerto Morelos",
+     "falsas": 18,
+     "alertas": 18,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "04007",
+     "nombre": "Palizada",
+     "falsas": 18,
+     "alertas": 31,
+     "brotes_2025": 14
+    },
+    {
+     "municipio_id": "04008",
+     "nombre": "Tenabo",
+     "falsas": 17,
+     "alertas": 17,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31052",
+     "nombre": "Motul",
+     "falsas": 16,
+     "alertas": 20,
+     "brotes_2025": 6
+    },
+    {
+     "municipio_id": "23010",
+     "nombre": "Bacalar",
+     "falsas": 15,
+     "alertas": 15,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31096",
+     "nombre": "Tizimín",
+     "falsas": 14,
+     "alertas": 14,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "23007",
+     "nombre": "Lázaro Cárdenas",
+     "falsas": 14,
+     "alertas": 17,
+     "brotes_2025": 3
+    },
+    {
+     "municipio_id": "31059",
+     "nombre": "Progreso",
+     "falsas": 13,
+     "alertas": 13,
+     "brotes_2025": 0
+    },
+    {
+     "municipio_id": "31050",
+     "nombre": "Mérida",
+     "falsas": 13,
+     "alertas": 17,
+     "brotes_2025": 6
+    }
+   ],
+   "por_estado": {
+    "Yucatán": 221,
+    "Quintana Roo": 163,
+    "Campeche": 131
+   },
+   "tasa_falsas_por_estado": {
+    "Campeche": 25.34,
+    "Quintana Roo": 31.53,
+    "Yucatán": 4.44
+   },
+   "por_tipo": {
+    "intermedio": 186,
+    "turistico": 168,
+    "urbano": 96,
+    "rural": 65
+   },
+   "tasa_falsas_por_tipo": {
+    "intermedio": 15.83,
+    "rural": 2.03,
+    "turistico": 12.77,
+    "urbano": 29.18
+   },
+   "precision_por_tipo": {
+    "intermedio": 0.127,
+    "rural": 0.167,
+    "turistico": 0.125,
+    "urbano": 0.103
+   },
+   "por_trimestre": {
+    "1": 15,
+    "2": 127,
+    "3": 301,
+    "4": 72
+   },
+   "umbral_minimo_3": {
+    "falsas": 203,
+    "pct": 39.4
+   },
+   "sin_casos_recientes_conocidos": 0,
+   "mediana_irv_falsas": 67.25454992072531,
+   "mediana_irv_aciertos": 82.3144058260932,
+   "falsas_rojas_irv70": 215
+  }
+ },
+ "retraso": {
+  "razon_por_retraso": {
+   "0": 0.297,
+   "1": 0.713,
+   "2": 1.081,
+   "3": 1.02,
+   "4": 1.012,
+   "5": 1.009,
+   "6": 1.008,
+   "7": 1.007,
+   "8": 1.005
+  },
+  "error_nowcast_2024_2026": {
+   "k0": {
+    "n": 18460,
+    "error_absoluto_medio": 1.544,
+    "sesgo_medio": -1.544,
+    "correlacion": NaN,
+    "sobreestima_x1_5": 0.0,
+    "subestima_x0_67": 0.0781
+   },
+   "k1": {
+    "n": 18460,
+    "error_absoluto_medio": 0.775,
+    "sesgo_medio": 0.376,
+    "correlacion": 0.952,
+    "sobreestima_x1_5": 0.0239,
+    "subestima_x0_67": 0.01
+   },
+   "k2": {
+    "n": 18460,
+    "error_absoluto_medio": 0.282,
+    "sesgo_medio": 0.226,
+    "correlacion": 0.992,
+    "sobreestima_x1_5": 0.0037,
+    "subestima_x0_67": 0.001
+   }
+  }
+ },
+ "importancia": {
+  "ganancia_pct": {
+   "0": {
+    "vec_inc_4s": 22.3,
+    "razon_umbral_4s": 20.9,
+    "vec_inc_l2": 16.9,
+    "inc_4s": 4.8,
+    "razon_umbral_l2": 3.0,
+    "nc_inc_l1": 2.8,
+    "inc_l2": 2.5,
+    "nc_razon_l1": 2.4,
+    "t_min_4s": 2.0,
+    "cos_sem": 1.8,
+    "t_media_4s": 1.6,
+    "dias_lluvia_4s": 1.5,
+    "sen_sem": 1.4,
+    "lluvia_l2_4s": 1.4,
+    "log_poblacion": 1.3,
+    "inc_l3": 1.3,
+    "log_umbral": 1.1,
+    "pct_sin_agua_dentro": 1.1,
+    "pct_sin_drenaje": 1.1,
+    "escolaridad": 0.9,
+    "hr_media_4s": 0.9,
+    "log_densidad": 0.9,
+    "pct_tinaco": 0.9,
+    "lluvia_2s": 0.9,
+    "pct_piso_tierra": 0.7,
+    "lluvia_l6_4s": 0.7,
+    "dias_optimos_4s": 0.6,
+    "lluvia_max_4s": 0.6,
+    "inc_l4": 0.6,
+    "casos_4s_log": 0.5,
+    "inc_tend": 0.5
+   },
+   "1": {
+    "razon_umbral_4s": 34.6,
+    "inc_4s": 20.1,
+    "vec_inc_l2": 9.1,
+    "vec_inc_4s": 7.9,
+    "razon_umbral_l2": 3.5,
+    "nc_razon_l1": 2.3,
+    "nc_inc_l1": 2.3,
+    "inc_l3": 1.4,
+    "t_min_4s": 1.3,
+    "cos_sem": 1.2,
+    "log_umbral": 1.2,
+    "inc_l2": 1.2,
+    "dias_lluvia_4s": 1.2,
+    "log_poblacion": 1.1,
+    "lluvia_l2_4s": 1.0,
+    "pct_sin_drenaje": 1.0,
+    "sen_sem": 0.9,
+    "t_media_4s": 0.9,
+    "escolaridad": 0.8,
+    "dias_optimos_4s": 0.7,
+    "hr_media_4s": 0.7,
+    "pct_sin_agua_dentro": 0.7,
+    "inc_l4": 0.6,
+    "pct_piso_tierra": 0.6,
+    "lluvia_l6_4s": 0.6,
+    "lluvia_max_4s": 0.6,
+    "lluvia_2s": 0.6,
+    "casos_4s_log": 0.5,
+    "pct_tinaco": 0.5,
+    "log_densidad": 0.5,
+    "inc_tend": 0.4
+   },
+   "2": {
+    "razon_umbral_4s": 27.0,
+    "vec_inc_4s": 15.8,
+    "vec_inc_l2": 13.6,
+    "inc_4s": 11.3,
+    "razon_umbral_l2": 3.6,
+    "nc_razon_l1": 2.6,
+    "nc_inc_l1": 2.5,
+    "cos_sem": 1.7,
+    "t_min_4s": 1.6,
+    "sen_sem": 1.6,
+    "inc_l2": 1.5,
+    "inc_l3": 1.5,
+    "t_media_4s": 1.4,
+    "log_poblacion": 1.2,
+    "lluvia_l2_4s": 1.1,
+    "pct_sin_drenaje": 1.0,
+    "dias_lluvia_4s": 1.0,
+    "log_umbral": 1.0,
+    "pct_sin_agua_dentro": 0.9,
+    "lluvia_2s": 0.9,
+    "escolaridad": 0.8,
+    "log_densidad": 0.8,
+    "pct_piso_tierra": 0.8,
+    "hr_media_4s": 0.8,
+    "pct_tinaco": 0.7,
+    "lluvia_max_4s": 0.7,
+    "lluvia_l6_4s": 0.6,
+    "inc_l4": 0.6,
+    "dias_optimos_4s": 0.6,
+    "casos_4s_log": 0.5,
+    "inc_tend": 0.4
+   },
+   "3": {
+    "vec_inc_l2": 21.2,
+    "vec_inc_4s": 19.5,
+    "razon_umbral_4s": 18.8,
+    "razon_umbral_l2": 5.0,
+    "inc_4s": 4.5,
+    "nc_inc_l1": 2.6,
+    "dias_lluvia_4s": 2.6,
+    "t_min_4s": 2.2,
+    "nc_razon_l1": 2.2,
+    "cos_sem": 1.7,
+    "t_media_4s": 1.6,
+    "lluvia_l2_4s": 1.4,
+    "sen_sem": 1.3,
+    "inc_l2": 1.3,
+    "log_poblacion": 1.2,
+    "inc_l3": 1.2,
+    "pct_sin_agua_dentro": 1.0,
+    "pct_sin_drenaje": 1.0,
+    "log_umbral": 0.9,
+    "hr_media_4s": 0.9,
+    "pct_piso_tierra": 0.9,
+    "log_densidad": 0.9,
+    "dias_optimos_4s": 0.8,
+    "pct_tinaco": 0.8,
+    "escolaridad": 0.8,
+    "lluvia_2s": 0.7,
+    "lluvia_l6_4s": 0.7,
+    "inc_tend": 0.6,
+    "lluvia_max_4s": 0.6,
+    "casos_4s_log": 0.6,
+    "inc_l4": 0.5
+   }
+  },
+  "pares_redundantes": [
+   [
+    "inc_l2",
+    "razon_umbral_l2",
+    0.999
+   ],
+   [
+    "inc_4s",
+    "casos_4s_log",
+    0.989
+   ],
+   [
+    "inc_4s",
+    "razon_umbral_4s",
+    0.997
+   ],
+   [
+    "casos_4s_log",
+    "razon_umbral_4s",
+    0.994
+   ],
+   [
+    "nc_inc_l1",
+    "nc_razon_l1",
+    0.998
+   ]
+  ]
+ }
+}
