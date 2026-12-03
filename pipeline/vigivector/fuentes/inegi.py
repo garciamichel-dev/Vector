@@ -231,38 +231,52 @@ def _rurales_desde_localidades(iter_df: pd.DataFrame) -> pd.DataFrame:
     return ind
 
 
-def _municipios_nuevos(munis: pd.DataFrame, iters: list[pd.DataFrame]) -> pd.DataFrame:
-    """Municipios creados después del Censo 2020 (p. ej. Dzitbalché, 04013): sus indicadores se
-    calculan sumando las localidades del ITER cuyas coordenadas caen dentro de su polígono actual."""
+def _municipios_nuevos(totales: pd.DataFrame, iters: list[pd.DataFrame]) -> pd.DataFrame:
+    """Municipios creados después del Censo 2020 (p. ej. Dzitbalché, 04013): sus conteos se obtienen
+    sumando las localidades del ITER cuyas coordenadas caen dentro de su polígono actual, y se restan
+    del municipio al que pertenecían en 2020. Recibe y devuelve conteos (no porcentajes)."""
     from shapely.geometry import Point
 
     feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
-    faltan = [f for f in feats if f["properties"]["id"] not in set(munis["id"])]
+    faltan = [f for f in feats if f["properties"]["id"] not in set(totales["id"])]
     if not faltan:
-        return pd.DataFrame()
+        return totales
     loc = pd.concat(iters, ignore_index=True)
     loc = loc[~loc["LOC"].isin(["0000", "9998", "9999"])].copy()
     loc["lon"] = loc["LONGITUD"].map(_dms)
     loc["lat"] = loc["LATITUD"].map(_dms)
     loc = loc.dropna(subset=["lon", "lat"])
-    salida = []
+    loc["mun_2020"] = loc["ENTIDAD"].str.zfill(2) + loc["MUN"].str.zfill(3)
+    cols = [c for c in _VARIABLES if c in totales.columns and c != "GRAPROES"]
+    tot = totales.set_index("id").copy()
+    # Escolaridad (promedio): se trabaja como suma ponderada por población
+    tot["_grap_pob"] = tot["GRAPROES"] * tot["POBTOT"]
+    nuevos = []
     for f in faltan:
+        nid = f["properties"]["id"]
         g = shape(f["geometry"])
         dentro = loc[[g.contains(Point(x, y)) for x, y in zip(loc["lon"], loc["lat"])]]
         if dentro.empty:
-            log.warning("Municipio %s sin Censo 2020 ni localidades dentro", f["properties"]["id"])
+            log.warning("Municipio %s sin Censo 2020 ni localidades dentro", nid)
             continue
-        cols = [c for c in _VARIABLES if c in dentro.columns and c != "GRAPROES"]
-        suma = dentro[cols].sum(min_count=1).to_frame().T
-        if "GRAPROES" in dentro.columns:
-            pesos = dentro["POBTOT"].where(dentro["GRAPROES"].notna())
-            suma["GRAPROES"] = (dentro["GRAPROES"] * pesos).sum() / (pesos.sum() or np.nan)
-        ind = _indicadores(suma)
-        ind.insert(0, "id", f["properties"]["id"])
-        salida.append(ind)
-        log.info("  %s (%s): Censo 2020 reconstruido con %d localidades, %d hab.", f["properties"]["id"],
-                 f["properties"].get("nombre"), len(dentro), int(ind["poblacion"].iloc[0]))
-    return pd.concat(salida) if salida else pd.DataFrame()
+        suma = dentro[cols].sum(min_count=1)
+        pesos = dentro["POBTOT"].where(dentro["GRAPROES"].notna())
+        grap_pob = float((dentro["GRAPROES"] * pesos).sum())
+        fila = suma.to_dict()
+        fila["GRAPROES"] = grap_pob / (pesos.sum() or np.nan)
+        fila["_grap_pob"] = grap_pob
+        nuevos.append(pd.Series(fila, name=nid))
+        # Restar del municipio de origen lo que ahora pertenece al nuevo
+        for origen, d in dentro.groupby("mun_2020"):
+            if origen in tot.index:
+                tot.loc[origen, cols] = tot.loc[origen, cols] - d[cols].sum(min_count=1).fillna(0)
+                tot.loc[origen, "_grap_pob"] -= float((d["GRAPROES"] * d["POBTOT"]).sum())
+                log.info("  %s: se restan %d hab. que hoy pertenecen a %s", origen, int(d["POBTOT"].sum()), nid)
+        log.info("  %s (%s): Censo 2020 reconstruido con %d localidades, %d hab.", nid,
+                 f["properties"].get("nombre"), len(dentro), int(fila["POBTOT"]))
+    tot = pd.concat([tot, pd.DataFrame(nuevos)])
+    tot["GRAPROES"] = tot["_grap_pob"] / tot["POBTOT"].replace(0, np.nan)
+    return tot.drop(columns="_grap_pob").rename_axis("id").reset_index()
 
 
 def descargar_censo() -> None:
@@ -274,9 +288,8 @@ def descargar_censo() -> None:
         iter_df = _numerico(_leer_csv_de_zip(z, "iter"))
         iters.append(iter_df)
         df = iter_df[(iter_df["LOC"] == "0000") & (iter_df["MUN"] != "000")].copy()
-        ind = _indicadores(df)
-        ind.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3))
-        munis.append(ind)
+        df.insert(0, "id", df["ENTIDAD"].str.zfill(2) + df["MUN"].str.zfill(3))
+        munis.append(df[["id"] + [c for c in _VARIABLES if c in df.columns]])
         # AGEB urbanas: filas MZA=000 son totales por AGEB
         z = descargar(s, f"{CENSO}/ageb_manzana/ageb_mza_urbana_{ent}_cpv2020_csv.zip",
                       config.CACHE / "inegi" / f"ageb_{ent}.zip")
@@ -296,14 +309,16 @@ def descargar_censo() -> None:
             agebs.append(_rurales_desde_localidades(iter_df))
         except Exception as e:  # sin coordenadas legibles: las rurales usarán el valor municipal
             log.warning("No se pudieron asignar localidades a AGEB rurales de %s: %s", ent, e)
-    munis = [pd.concat(munis)]
+    totales = pd.concat(munis, ignore_index=True)
     try:
-        munis.append(_municipios_nuevos(munis[0], iters))
+        totales = _municipios_nuevos(totales, iters)
     except Exception as e:
         log.warning("No se pudieron reconstruir municipios posteriores al Censo 2020: %s", e)
-    pd.concat(munis).to_csv(config.PROCESADOS / "censo_municipios.csv", index=False)
+    ind = _indicadores(totales)
+    ind.insert(0, "id", totales["id"].values)
+    ind.to_csv(config.PROCESADOS / "censo_municipios.csv", index=False)
     pd.concat(agebs).to_csv(config.PROCESADOS / "censo_agebs.csv", index=False)
-    log.info("Censo: %d municipios, %d AGEB", sum(map(len, munis)), sum(map(len, agebs)))
+    log.info("Censo: %d municipios, %d AGEB", len(ind), sum(map(len, agebs)))
 
 
 def ejecutar() -> None:

@@ -6,12 +6,14 @@ import fs from "fs";
 import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { createRemoteJWKSet, jwtVerify } from "jose";
+import { registrarCuentas } from "./server_cuentas.ts";
 
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const UPLOADS_DIR = path.resolve(__dirname, "uploads", "reportes");
 
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -37,16 +39,91 @@ function getGeminiClient(): GoogleGenAI {
   });
 }
 
+/**
+ * Límite de solicitudes en memoria (ventana deslizante por IP). Protege el análisis con Gemini y la
+ * subida de fotos contra abuso. Los límites se pueden ajustar con variables de entorno.
+ */
+function limitador(nombre: string, maximo: number, ventanaMs: number, maximoGlobalDia: number) {
+  const porIp = new Map<string, number[]>();
+  let diaGlobal = { dia: "", n: 0 };
+  return (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const ahora = Date.now();
+    const ip = String(req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "?").split(",")[0].trim();
+    const lista = (porIp.get(ip) ?? []).filter((t) => ahora - t < ventanaMs);
+    const hoy = new Date(ahora).toISOString().slice(0, 10);
+    if (diaGlobal.dia !== hoy) diaGlobal = { dia: hoy, n: 0 };
+    if (lista.length >= maximo || diaGlobal.n >= maximoGlobalDia) {
+      res.setHeader("Retry-After", String(Math.ceil(ventanaMs / 1000)));
+      res.status(429).json({ error: "Demasiadas solicitudes. Intente de nuevo en unos minutos." });
+      console.warn(`[limite] ${nombre}: bloqueada ${ip} (${lista.length} en ventana, ${diaGlobal.n} hoy)`);
+      return;
+    }
+    lista.push(ahora);
+    porIp.set(ip, lista);
+    diaGlobal.n++;
+    if (porIp.size > 5000) {
+      for (const [k, v] of porIp) if (!v.some((t) => ahora - t < ventanaMs)) porIp.delete(k);
+    }
+    next();
+  };
+}
+
+/**
+ * App Check: si llega el token (cabecera X-Firebase-AppCheck) se verifica con las llaves públicas de
+ * Firebase. Con APP_CHECK_REQUERIDO=1 se rechazan las solicitudes sin token válido.
+ */
+const appConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname, "firebase-applet-config.json"), "utf8")) as {
+  messagingSenderId?: string;
+};
+const JWKS = createRemoteJWKSet(new URL("https://firebaseappcheck.googleapis.com/v1/jwks"));
+async function verificarAppCheck(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const requerido = process.env.APP_CHECK_REQUERIDO === "1";
+  const token = req.header("X-Firebase-AppCheck");
+  if (!token) {
+    if (requerido) {
+      res.status(401).json({ error: "Solicitud no verificada." });
+      return;
+    }
+    next();
+    return;
+  }
+  try {
+    const numero = appConfig.messagingSenderId ?? "";
+    await jwtVerify(token, JWKS, {
+      issuer: `https://firebaseappcheck.googleapis.com/${numero}`,
+      audience: `projects/${numero}`,
+    });
+    next();
+  } catch {
+    if (requerido) {
+      res.status(401).json({ error: "Solicitud no verificada." });
+      return;
+    }
+    console.warn("[app-check] token inválido (no se exige todavía)");
+    next();
+  }
+}
+
+const n = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
+
 async function startServer() {
   const app = express();
+  app.set("trust proxy", true);
   app.use(express.json({ limit: "6mb" }));
+  const limiteGemini = limitador("gemini", n(process.env.LIMITE_GEMINI_IP, 12), 10 * 60 * 1000,
+    n(process.env.LIMITE_GEMINI_DIA, 1500));
+  const limiteFotos = limitador("fotos", n(process.env.LIMITE_FOTOS_IP, 20), 10 * 60 * 1000,
+    n(process.env.LIMITE_FOTOS_DIA, 3000));
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, service: "vigivector-web" });
   });
 
+  // Cuentas (solicitudes, decisiones) y administración (integraciones, corridas de GitHub)
+  registrarCuentas(app, limitador("cuentas", n(process.env.LIMITE_CUENTAS_IP, 30), 10 * 60 * 1000, 2000));
+
   /** Respaldo de almacenamiento seguro cuando Firebase Storage no esté activo en el proyecto. */
-  app.post("/api/uploads/reporte-foto", async (req, res) => {
+  app.post("/api/uploads/reporte-foto", limiteFotos, verificarAppCheck, async (req, res) => {
     try {
       const body = req.body as {
         imageBase64?: unknown;
@@ -105,7 +182,7 @@ async function startServer() {
   });
 
   /** Revisión de foto de criadero con Gemini (respuesta JSON estructurada). */
-  app.post("/api/gemini/analizar-criadero", async (req, res) => {
+  app.post("/api/gemini/analizar-criadero", limiteGemini, verificarAppCheck, async (req, res) => {
     try {
       const body = req.body as {
         imageBase64?: unknown;
@@ -247,7 +324,10 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, "dist");
     app.use(express.static(distDir));
-    app.get("/{*path}", (_req, res) => {
+    // Rutas de la app (/conoceme, /tablero, /administracion…): siempre index.html. Funciona con
+    // Express 4 y 5 (el patrón "/{*path}" solo existe en Express 5 y en 4 devolvía 404 al recargar).
+    app.use((req, res, next) => {
+      if ((req.method !== "GET" && req.method !== "HEAD") || req.path.startsWith("/api/") || /\.[a-z0-9]+$/i.test(req.path)) return next();
       res.sendFile(path.join(distDir, "index.html"));
     });
   }

@@ -1,6 +1,6 @@
 # VigiVector — Diccionario de datos del histórico Predicción vs Real
 
-Versión de modelo vigente: `vv0.1.0-e888f449`
+Versión de modelo vigente: `vv0.2.0-8963ed4a`
 
 Archivos `pronosticos_vs_real_municipios_AAAA.csv.gz` (uno por año de la semana de referencia): una fila por pronóstico (municipio × semana de
 referencia × horizonte × fecha de emisión).
@@ -18,6 +18,9 @@ referencia × horizonte × fecha de emisión).
 | objetivo_inicio / objetivo_fin | Primer y último día de las semanas que cuentan como acierto |
 | municipio_id / municipio / entidad | Clave INEGI (5 dígitos), nombre y clave de entidad |
 | probabilidad | Salida cruda del clasificador XGBoost (no calibrada como probabilidad) |
+| probabilidad_calibrada | Probabilidad de brote calibrada con regresión isotónica en el año de calibración (úsela para Brier y confiabilidad) |
+| ajuste_campo | Puntos sumados al IRV por reportes ciudadanos, ovitrampas y encuestas larvarias (regla experta; 0 si no hubo datos) |
+| grupo_casos | Municipio cuyos casos se usaron (distinto del propio en municipios nuevos que la DGE registra con su municipio de origen) |
 | irv | Índice de Riesgo Vectorial 0–100 (ver /conoceme) |
 | nivel | verde (0–24), amarillo (25–49), naranja (50–69), rojo (70–100) |
 | alerta_naranja / alerta_roja | 1 si IRV ≥ 50 / IRV ≥ 70 |
@@ -31,6 +34,7 @@ referencia × horizonte × fecha de emisión).
 | casos_max_semanal_ventana | Máximo semanal real dentro de las semanas objetivo |
 | brote_real | 1 si alguna semana objetivo alcanzó el umbral de brote; vacío si aún no hay datos |
 | estado_resultado | `definitivo` (semanas objetivo con más de 8 semanas de antigüedad), `provisional` (aún puede cambiar por notificación tardía), `pendiente` (sin datos todavía) o `sin_dato` (semanas de fin de año que la DGE no publica completas; se excluyen) |
+| acciones_brigada | Acciones de brigada registradas en la app entre la semana de referencia y el fin de la ventana objetivo |
 | emision_oficial | 1 para la primera emisión de cada municipio, semana de referencia y horizonte (evita contar varias veces los pronósticos diarios de la misma semana) |
 
 Otros archivos:
@@ -41,6 +45,9 @@ Otros archivos:
 
 Notas metodológicas:
 - Los resultados reales usan la base de la DGE más reciente (casos probables y confirmados, sin descartados).
-- Los pronósticos retrospectivos usan los datos finales disponibles hoy; en la operación real, los casos
-  recientes llegan con retraso. Por eso deben reportarse por separado de los prospectivos.
+- Desde la versión 0.2 los pronósticos retrospectivos usan los casos tal como existían cada semana (cortes
+  semanales de la DGE corregidos por retraso de notificación), igual que en la operación real. Aun así,
+  deben reportarse por separado de los prospectivos, que son la evidencia más fuerte.
+- Municipios nuevos combinados con su origen (Seybaplaya, Dzitbalché) aparecen como `sin_dato`: sus casos
+  ya cuentan en el municipio de origen.
 - Para métricas por semana, mes o año use solo `emision_oficial = 1`.

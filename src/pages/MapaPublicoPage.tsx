@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import * as maplibregl from "maplibre-gl";
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AvisoMapa } from "../components/AvisoMapa";
 import { FichaZona } from "../components/FichaZona";
 import { NivelBadge, NivelIcon } from "../components/NivelBadge";
 import {
@@ -1061,6 +1062,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
       {/* Controles flotantes superiores */}
       <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 z-20 flex flex-col gap-2 pointer-events-none">
+        <AvisoMapa />
         <div className="flex flex-nowrap sm:flex-wrap items-center gap-2">
           {/* Buscador */}
           <div ref={searchBoxRef} className="relative pointer-events-auto flex-1 min-w-[160px] sm:flex-none sm:w-72">

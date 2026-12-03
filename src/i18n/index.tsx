@@ -62,7 +62,25 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIdiomaState(nuevo);
   };
 
+  // Textos en maya revisados por hablantes nativos (cargados desde Administración → Traducción maya)
+  const [mayaRevisado, setMayaRevisado] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (idioma !== "yua") return;
+    let activo = true;
+    import("../services/configuracion")
+      .then((m) => m.leerTraduccion())
+      .then((x) => {
+        if (activo) setMayaRevisado(x);
+      })
+      .catch(() => {});
+    return () => {
+      activo = false;
+    };
+  }, [idioma]);
+
   const t = (clave: string, vars?: Record<string, string | number>): string => {
+    const revisado = idioma === "yua" ? mayaRevisado[clave] : undefined;
+    if (revisado) return interpolar(revisado, vars);
     const seleccionado = buscarClave(DICCIONARIOS[idioma], clave);
     // Respaldo automático al español si la clave no existe en maya u otro idioma
     const respaldo = seleccionado ?? buscarClave(DICCIONARIOS.es, clave) ?? clave;

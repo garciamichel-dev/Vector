@@ -1,8 +1,9 @@
 """Uso: python -m vigivector <etapa> [<etapa> ...]
 
-Etapas: inegi, osm, dge, power, imerg, descargar (todas las anteriores),
+Etapas: inegi, osm, dge, dge_cortes, power, imerg, modis, descargar (todas las anteriores),
         modelo (entrena + backtesting), predecir (pronóstico vigente + JSON de la app),
-        historico (Predicción vs Real), retrospectivo (regenera los pronósticos simulados), todo
+        historico (Predicción vs Real), retrospectivo (regenera los pronósticos simulados),
+        experimentos (selección pre-registrada de variables), diagnostico, todo
 """
 from __future__ import annotations
 
@@ -43,20 +44,70 @@ def _correr(nombre: str, fn) -> bool:
         _registrar(nombre, True)
         log.info("==== %s OK (%.0f s) ====", nombre, time.time() - t0)
         return True
+    except config.EtapaOmitida as e:
+        log.warning("==== %s OMITIDA: %s ====", nombre, e)
+        _registrar(nombre, False, f"omitida: {e}")
+        return True
     except Exception as e:
         log.error("==== %s FALLÓ: %s ====\n%s", nombre, e, traceback.format_exc())
         _registrar(nombre, False, f"{type(e).__name__}: {e}")
         return False
 
 
+def _publicar_sistema(etapas: list[str], fallos: list[str]) -> None:
+    """Estado del sistema para Administración (public/data/v1/sistema.json): sin secretos ni datos personales."""
+    import os
+
+    from . import __version__
+    ruta = config.SALIDA_WEB / "sistema.json"
+    try:
+        previo = json.loads(ruta.read_text()) if ruta.exists() else {}
+    except json.JSONDecodeError:
+        previo = {}
+    ahora = dt.datetime.now(ZoneInfo(config.ZONA_HORARIA)).isoformat(timespec="seconds")
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    if etapas != ["vigilancia"]:
+        previo["corrida"] = {"fecha": ahora, "rama": os.environ.get("GITHUB_REF_NAME", "local"),
+                             "id": os.environ.get("GITHUB_RUN_ID", ""), "etapas": etapas, "fallos": fallos}
+    previo["version"] = __version__
+    previo["etapas"] = {
+        k: {"ok": bool(v.get("ok")), "omitida": str(v.get("detalle", "")).startswith("omitida"),
+            "ultimo_intento": v.get("ultimo_intento"), "ultima_actualizacion": v.get("ultima_actualizacion")}
+        for k, v in sorted(estado.items())}
+    hay = lambda *ks: all(os.environ.get(k) for k in ks)  # noqa: E731
+    previo["integraciones"] = {
+        "firebase_service_account": hay("FIREBASE_SERVICE_ACCOUNT"),
+        "gmail": hay("GMAIL_USER", "GMAIL_APP_PASSWORD"),
+        "earthdata": hay("EARTHDATA_USERNAME", "EARTHDATA_PASSWORD"),
+        "whatsapp": hay("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID", "WHATSAPP_PLANTILLA"),
+        "envio_avisos": os.environ.get("VV_ENVIAR_AVISOS") == "1",
+    }
+    vig = config.REPORTES / "vigilancia.json"
+    if vig.exists():
+        v = json.loads(vig.read_text())
+        # Solo el título de cada problema (sin trazas de error)
+        previo["vigilancia"] = {"fecha": v.get("fecha"), "problemas": [p.split(":")[0][:160] for p in v.get("problemas", [])]}
+    mc = config.RAIZ_PIPELINE / "modelo_config.json"
+    if mc.exists():
+        previo["modelo"] = json.loads(mc.read_text())
+    previo["generado_en"] = ahora
+    ruta.write_text(json.dumps(previo, ensure_ascii=False, indent=1))
+
+
 def main(etapas: list[str]) -> int:
-    from .fuentes import dge, imerg, inegi, osm, power
+    from . import operacion
+    from .fuentes import app_firestore, dge, dge_cortes, imerg, inegi, modis, osm, power
+
+    operacion.aplicar()  # umbrales de campo configurados en Administración (copia de la última corrida)
 
     descargas = {"inegi": inegi.ejecutar, "osm": osm.ejecutar, "dge": dge.ejecutar,
-                 "power": power.ejecutar, "imerg": imerg.ejecutar}
+                 "dge_cortes": dge_cortes.ejecutar, "power": power.ejecutar, "imerg": imerg.ejecutar,
+                 "modis": modis.ejecutar, "app": app_firestore.ejecutar}
+    explicitas = set(etapas)
     if "descargar" in etapas or "todo" in etapas:
         etapas = [e for e in etapas if e not in ("descargar", "todo")] + list(descargas) + (
-            ["modelo", "predecir", "historico"] if "todo" in etapas else [])
+            ["modelo", "predecir", "historico", "validacion_colonias", "publicacion", "boletin", "avisos"]
+            if "todo" in etapas else [])
     fallos = []
     for e in etapas:
         if e in descargas:
@@ -70,6 +121,25 @@ def main(etapas: list[str]) -> int:
         elif e == "historico":
             from . import historico
             ok = _correr(e, historico.ejecutar)
+        elif e == "boletin":
+            from . import boletin
+            ok = _correr(e, lambda: boletin.ejecutar(forzar="boletin" in explicitas))
+        elif e in ("avisos", "publicacion"):
+            import importlib
+            mod = importlib.import_module(f".{e}", __package__)
+            ok = _correr(e, mod.ejecutar)
+        elif e == "vigilancia":
+            from . import avisos
+            ok = _correr(e, avisos.vigilancia)
+        elif e == "validacion_colonias":
+            from . import validacion_colonias
+            ok = _correr(e, validacion_colonias.ejecutar)
+        elif e == "experimentos":
+            from . import experimentos
+            ok = _correr(e, experimentos.ejecutar)
+        elif e == "diagnostico":
+            from . import diagnostico
+            ok = _correr(e, diagnostico.ejecutar)
         elif e == "retrospectivo":
             from . import historico
             ok = _correr(e, lambda: historico.generar_retrospectivo(forzar=True))
@@ -79,6 +149,17 @@ def main(etapas: list[str]) -> int:
         if not ok:
             fallos.append(e)
     log.info("Resumen: %d etapas, fallaron %s", len(etapas), fallos or "ninguna")
+    # Para la vigilancia del sistema (el workflow abre un issue y avisa por correo si hay fallos)
+    (config.REPORTES / "fallos.json").write_text(json.dumps({
+        "fecha": dt.datetime.now(ZoneInfo(config.ZONA_HORARIA)).isoformat(timespec="seconds"),
+        "etapas": etapas, "fallos": fallos,
+        "detalle": {f: json.loads(ESTADO.read_text()).get(f, {}).get("detalle", "") for f in fallos}
+        if ESTADO.exists() else {},
+    }, ensure_ascii=False, indent=2))
+    try:
+        _publicar_sistema(etapas, fallos)
+    except Exception as e:  # noqa: BLE001
+        log.warning("No se pudo publicar sistema.json: %s", e)
     return 1 if fallos else 0
 
 

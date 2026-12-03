@@ -2,6 +2,9 @@
 
 Salidas: data/processed/infraestructura.csv (tipo, nombre, lat, lon)
          data/processed/colonias_osm.csv     (nombre, lat, lon)
+         data/processed/hospedaje_osm.csv    (municipio_id, hospedajes): hoteles, hostales y casas de
+             huéspedes registrados en OSM. Es un indicador fijo de actividad turística (población
+             flotante); SECTUR/DataTur no permiten descargar la ocupación mensual de forma automática.
 """
 from __future__ import annotations
 
@@ -59,16 +62,19 @@ def ejecutar() -> None:
   nwr["amenity"~"^(hospital|clinic|doctors)$"]({bb});
   nwr["healthcare"~"^(hospital|clinic|centre|doctor)$"]({bb});
   node["place"~"^(neighbourhood|suburb|quarter)$"]({bb});
+  nwr["tourism"~"^(hotel|hostel|guest_house|motel|apartment|resort)$"]({bb});
 );
 out center tags;"""
-    infra, colonias = [], []
+    infra, colonias, hospedaje = [], [], []
     for e in _consulta(s, q):
         pt = _punto(e)
         if not pt:
             continue
         t = e.get("tags", {})
         nombre = t.get("name", "")
-        if t.get("place"):
+        if t.get("tourism"):
+            hospedaje.append((pt[1], pt[0]))
+        elif t.get("place"):
             if nombre:
                 colonias.append({"nombre": nombre, "lat": pt[0], "lon": pt[1]})
         elif t.get("amenity") in ("school", "kindergarten", "college", "university"):
@@ -77,4 +83,18 @@ out center tags;"""
             infra.append({"tipo": "clinica", "nombre": nombre, "lat": pt[0], "lon": pt[1]})
     pd.DataFrame(infra).drop_duplicates().round(6).to_csv(config.PROCESADOS / "infraestructura.csv", index=False)
     pd.DataFrame(colonias).drop_duplicates("nombre").round(6).to_csv(config.PROCESADOS / "colonias_osm.csv", index=False)
-    log.info("OSM: %d escuelas/clínicas, %d nombres de colonia", len(infra), len(colonias))
+    # Hospedajes por municipio
+    from shapely.geometry import Point
+    from shapely.strtree import STRtree
+    feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
+    ids = [f["properties"]["id"] for f in feats]
+    arbol = STRtree([shape(f["geometry"]) for f in feats])
+    cuenta = dict.fromkeys(ids, 0)
+    for lon, lat in hospedaje:
+        hits = arbol.query(Point(lon, lat), predicate="intersects")
+        if len(hits):
+            cuenta[ids[int(hits[0])]] += 1
+    pd.DataFrame(sorted(cuenta.items()), columns=["municipio_id", "hospedajes"]).to_csv(
+        config.PROCESADOS / "hospedaje_osm.csv", index=False)
+    log.info("OSM: %d escuelas/clínicas, %d nombres de colonia, %d hospedajes", len(infra), len(colonias),
+             len(hospedaje))

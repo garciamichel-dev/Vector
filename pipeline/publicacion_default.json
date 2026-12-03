@@ -1,0 +1,14 @@
+{
+  "titulo": "VigiVector: sistema abierto de alerta temprana de dengue para la Península de Yucatán",
+  "descripcion": "Plataforma y modelo de pronóstico de brotes de dengue por municipio y colonia (AGEB) con datos abiertos de la Secretaría de Salud (DGE), NASA (POWER, GPM IMERG, MODIS), INEGI y OpenStreetMap. Incluye el archivo permanente de pronósticos (Predicción vs Real) para evaluación prospectiva.",
+  "autores": [
+    {"titulo": "Dr.", "nombres": "Michel", "apellidos": "García García", "institucion": "Universidad Autónoma de Yucatán", "orcid": "0000-0003-2003-8412"},
+    {"titulo": "Dra.", "nombres": "Cinhtia Maribel", "apellidos": "González Segura", "institucion": "Universidad Autónoma de Yucatán", "orcid": "0000-0002-9042-8320"}
+  ],
+  "palabras_clave": ["dengue", "alerta temprana", "aprendizaje automático", "XGBoost", "nowcasting", "Península de Yucatán", "vigilancia epidemiológica", "datos abiertos"],
+  "licencia_codigo": "Apache-2.0",
+  "licencia_datos": "CC-BY-4.0",
+  "doi": "",
+  "repositorio": "https://github.com/garciamichel-dev/Vector",
+  "url": "https://vigivector.ai.studio"
+}

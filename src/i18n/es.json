@@ -21,7 +21,9 @@
     "simulador": "Simulador",
     "principalLabel": "Navegación principal",
     "movilLabel": "Navegación móvil",
-    "conoceme": "Conóceme"
+    "conoceme": "Conóceme",
+    "administracion": "Administración",
+    "administracionCorto": "Admin"
   },
   "idioma": {
     "es": "ES",
@@ -225,7 +227,11 @@
       "bandeja": "Bandeja Ciudadana",
       "brigadas": "Carga Brigadas",
       "equipo": "Roles",
-      "historico": "Predicción vs Real"
+      "historico": "Predicción vs Real",
+      "comparar": "Comparar",
+      "boletines": "Boletines",
+      "avisos": "Mis avisos",
+      "publicacion": "Cita y autores"
     },
     "rankingTitulo": "Ranking de colonias por riesgo (IRV)",
     "ordenarPor": "Ordenar por",

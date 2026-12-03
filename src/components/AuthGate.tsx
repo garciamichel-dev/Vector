@@ -1,6 +1,7 @@
 import { Lock, LogOut, ShieldAlert } from "lucide-react";
 import React, { useState } from "react";
 import type { AuthState } from "../hooks/useAuth";
+import { EstadoAcceso } from "./SolicitudAcceso";
 import { useI18n } from "../i18n";
 import {
   cerrarSesion,
@@ -12,9 +13,11 @@ import {
 interface AuthGateProps {
   authState: AuthState;
   children: React.ReactNode;
+  /** Nivel mínimo: "consultar" (cualquier rol aprobado), "campo" (brigadista o más), "municipal" o "admin". */
+  requiere?: "consultar" | "campo" | "municipal" | "admin";
 }
 
-export const AuthGate: React.FC<AuthGateProps> = ({ authState, children }) => {
+export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requiere = "consultar" }) => {
   const { t } = useI18n();
   const [modoRegistro, setModoRegistro] = useState(false);
   const [nombre, setNombre] = useState("");
@@ -182,7 +185,17 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authState, children }) => {
     );
   }
 
-  if (!authState.esMunicipalOAdmin) {
+  // Correo sin verificar, sin solicitud, solicitud pendiente o rechazada, cuenta desactivada
+  if (!authState.user.emailVerified || !authState.aprobado) {
+    return <EstadoAcceso authState={authState} />;
+  }
+
+  const permitido =
+    requiere === "admin" ? authState.esAdmin
+      : requiere === "municipal" ? authState.esMunicipalOAdmin
+        : requiere === "campo" ? authState.puedeRegistrarCampo
+          : authState.puedeConsultar;
+  if (!permitido) {
     return (
       <div className="min-h-[calc(100dvh-10rem)] md:min-h-[calc(100dvh-5rem)] flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-sm">

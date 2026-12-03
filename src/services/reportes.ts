@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   onSnapshot,
@@ -247,6 +248,25 @@ export async function actualizarEstadoReporte(
   }
 }
 
+/** Moderación (administradores): cambia el estado aunque el reporte ya no esté en el mapa público. */
+export async function moderarEstadoReporte(reporteId: string, nuevoEstado: EstadoReporte, enMapa: boolean): Promise<void> {
+  if (enMapa) return actualizarEstadoReporte(reporteId, nuevoEstado);
+  try {
+    await updateDoc(doc(db, "reportes", reporteId), { estado: nuevoEstado });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `reportes/${reporteId}`);
+  }
+}
+
+/** Quita un reporte del mapa público (el reporte completo, con su foto, se conserva). */
+export async function ocultarReporteDelMapa(reporteId: string): Promise<void> {
+  try {
+    await deleteDoc(doc(db, "reportes_publicos", reporteId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `reportes_publicos/${reporteId}`);
+  }
+}
+
 /** Guarda una carga validada de brigadas (ovitrampas/encuestas larvarias). */
 export async function guardarCargaBrigadas(
   archivoNombre: string,
@@ -306,6 +326,7 @@ export async function listarUsuarios(): Promise<UsuarioPerfil[]> {
         nombre: String(data.nombre ?? ""),
         rol: (data.rol as RolUsuario) ?? "ciudadano",
         creado_en: timestampAFechaIso(data.creado_en),
+        municipios: Array.isArray(data.municipios) ? (data.municipios as string[]) : [],
       };
     });
   } catch (error) {

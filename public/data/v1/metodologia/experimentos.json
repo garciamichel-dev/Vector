@@ -1,0 +1,3249 @@
+{
+  "generado_en": "2026-12-02T23:33:45",
+  "regla": "(fijada antes de ver resultados de 2025):\n  1. Cada variante se evalúa con origen móvil en 2022, 2023 y 2024: para el año Y se entrena con\n     los años anteriores a Y-1, se calibra con Y-1 y se califica Y.\n  2. Las variables de casos de prueba son SIEMPRE las que existían en su momento (cortes de la DGE con\n     corrección por retraso). Así la variante \"base final\" se califica con datos realistas, no con la\n     base definitiva que se conoce meses después.\n  3. Puntuación = promedio de (AUC + MCC con alerta IRV >= 50) / 2 en los 4 horizontes y los 3 años.\n  4. Gana la mayor puntuación; si otra variante más simple está a menos de 0.005, se elige la simple.\n  5. 2025 (prueba) y 2026 (en vivo) se reportan para todas las variantes solo después de elegir.",
+  "anios_seleccion": [
+    2022,
+    2023,
+    2024
+  ],
+  "elegido": "B_tiempo_real",
+  "variantes": {
+    "A_base": {
+      "opciones": [],
+      "modo_casos": "final",
+      "puntaje_seleccion": 0.6028,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.15,
+            "precision": 0.223,
+            "especificidad": 0.967,
+            "auc": 0.815,
+            "f1": 0.179,
+            "mcc": 0.142,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.379,
+            "precision": 0.275,
+            "especificidad": 0.947,
+            "auc": 0.835,
+            "f1": 0.318,
+            "mcc": 0.28,
+            "brier_skill": -0.033,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.278,
+            "precision": 0.214,
+            "especificidad": 0.946,
+            "auc": 0.794,
+            "f1": 0.242,
+            "mcc": 0.198,
+            "brier_skill": -0.036,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.204,
+            "precision": 0.165,
+            "especificidad": 0.945,
+            "auc": 0.781,
+            "f1": 0.182,
+            "mcc": 0.135,
+            "brier_skill": -0.035,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 21,
+            "porcentaje_anticipado": 36.2,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.666,
+            "precision": 0.767,
+            "especificidad": 0.869,
+            "auc": 0.822,
+            "f1": 0.713,
+            "mcc": 0.55,
+            "brier_skill": 0.333,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.75,
+            "precision": 0.716,
+            "especificidad": 0.83,
+            "auc": 0.853,
+            "f1": 0.733,
+            "mcc": 0.575,
+            "brier_skill": 0.321,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.744,
+            "precision": 0.729,
+            "especificidad": 0.842,
+            "auc": 0.849,
+            "f1": 0.736,
+            "mcc": 0.583,
+            "brier_skill": 0.307,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.706,
+            "precision": 0.727,
+            "especificidad": 0.849,
+            "auc": 0.83,
+            "f1": 0.717,
+            "mcc": 0.559,
+            "brier_skill": 0.264,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 124,
+            "porcentaje_anticipado": 56.9,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.908,
+            "precision": 0.201,
+            "especificidad": 0.743,
+            "auc": 0.863,
+            "f1": 0.329,
+            "mcc": 0.354,
+            "brier_skill": -0.905,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.935,
+            "precision": 0.205,
+            "especificidad": 0.756,
+            "auc": 0.891,
+            "f1": 0.336,
+            "mcc": 0.371,
+            "brier_skill": -0.76,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.908,
+            "precision": 0.198,
+            "especificidad": 0.752,
+            "auc": 0.856,
+            "f1": 0.325,
+            "mcc": 0.354,
+            "brier_skill": -0.844,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.876,
+            "precision": 0.185,
+            "especificidad": 0.741,
+            "auc": 0.849,
+            "f1": 0.306,
+            "mcc": 0.328,
+            "brier_skill": -0.874,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 64,
+            "porcentaje_anticipado": 91.4,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.633,
+          "precision": 0.164,
+          "especificidad": 0.933,
+          "auc": 0.901,
+          "f1": 0.26,
+          "mcc": 0.297,
+          "brier_skill": 0.282,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.442,
+              0.767
+            ],
+            "precision": [
+              0.073,
+              0.255
+            ],
+            "especificidad": [
+              0.912,
+              0.952
+            ],
+            "f1": [
+              0.126,
+              0.374
+            ],
+            "mcc": [
+              0.168,
+              0.399
+            ],
+            "auc": [
+              0.835,
+              0.943
+            ],
+            "brier_skill": [
+              0.189,
+              0.385
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.693,
+          "precision": 0.155,
+          "especificidad": 0.935,
+          "auc": 0.917,
+          "f1": 0.253,
+          "mcc": 0.306,
+          "brier_skill": 0.311,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.522,
+              0.814
+            ],
+            "precision": [
+              0.077,
+              0.242
+            ],
+            "especificidad": [
+              0.915,
+              0.955
+            ],
+            "f1": [
+              0.135,
+              0.364
+            ],
+            "mcc": [
+              0.191,
+              0.407
+            ],
+            "auc": [
+              0.854,
+              0.957
+            ],
+            "brier_skill": [
+              0.209,
+              0.44
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.713,
+          "precision": 0.135,
+          "especificidad": 0.922,
+          "auc": 0.907,
+          "f1": 0.227,
+          "mcc": 0.287,
+          "brier_skill": 0.277,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.526,
+              0.837
+            ],
+            "precision": [
+              0.064,
+              0.208
+            ],
+            "especificidad": [
+              0.898,
+              0.943
+            ],
+            "f1": [
+              0.114,
+              0.329
+            ],
+            "mcc": [
+              0.168,
+              0.387
+            ],
+            "auc": [
+              0.841,
+              0.95
+            ],
+            "brier_skill": [
+              0.185,
+              0.386
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.713,
+          "precision": 0.122,
+          "especificidad": 0.912,
+          "auc": 0.89,
+          "f1": 0.208,
+          "mcc": 0.27,
+          "brier_skill": 0.269,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.521,
+              0.836
+            ],
+            "precision": [
+              0.057,
+              0.191
+            ],
+            "especificidad": [
+              0.887,
+              0.935
+            ],
+            "f1": [
+              0.104,
+              0.306
+            ],
+            "mcc": [
+              0.157,
+              0.36
+            ],
+            "auc": [
+              0.806,
+              0.942
+            ],
+            "brier_skill": [
+              0.189,
+              0.361
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.562,
+          "precision": 0.109,
+          "especificidad": 0.929,
+          "auc": 0.917,
+          "f1": 0.183,
+          "mcc": 0.224,
+          "brier_skill": 0.285,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.324,
+              0.75
+            ],
+            "precision": [
+              0.03,
+              0.204
+            ],
+            "especificidad": [
+              0.91,
+              0.948
+            ],
+            "f1": [
+              0.056,
+              0.308
+            ],
+            "mcc": [
+              0.087,
+              0.34
+            ],
+            "auc": [
+              0.881,
+              0.949
+            ],
+            "brier_skill": [
+              0.205,
+              0.408
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.661,
+          "precision": 0.109,
+          "especificidad": 0.942,
+          "auc": 0.939,
+          "f1": 0.187,
+          "mcc": 0.251,
+          "brier_skill": 0.336,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.522,
+              0.741
+            ],
+            "precision": [
+              0.034,
+              0.19
+            ],
+            "especificidad": [
+              0.924,
+              0.959
+            ],
+            "f1": [
+              0.065,
+              0.298
+            ],
+            "mcc": [
+              0.132,
+              0.342
+            ],
+            "auc": [
+              0.909,
+              0.962
+            ],
+            "brier_skill": [
+              0.251,
+              0.504
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.656,
+          "precision": 0.091,
+          "especificidad": 0.925,
+          "auc": 0.929,
+          "f1": 0.16,
+          "mcc": 0.225,
+          "brier_skill": 0.301,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.41,
+              0.846
+            ],
+            "precision": [
+              0.025,
+              0.171
+            ],
+            "especificidad": [
+              0.903,
+              0.945
+            ],
+            "f1": [
+              0.047,
+              0.277
+            ],
+            "mcc": [
+              0.092,
+              0.335
+            ],
+            "auc": [
+              0.894,
+              0.956
+            ],
+            "brier_skill": [
+              0.221,
+              0.44
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.647,
+          "precision": 0.084,
+          "especificidad": 0.912,
+          "auc": 0.91,
+          "f1": 0.149,
+          "mcc": 0.211,
+          "brier_skill": 0.287,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.482,
+              0.808
+            ],
+            "precision": [
+              0.03,
+              0.146
+            ],
+            "especificidad": [
+              0.89,
+              0.934
+            ],
+            "f1": [
+              0.057,
+              0.241
+            ],
+            "mcc": [
+              0.114,
+              0.295
+            ],
+            "auc": [
+              0.869,
+              0.949
+            ],
+            "brier_skill": [
+              0.21,
+              0.422
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 10,
+          "porcentaje_anticipado": 66.7,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "prueba_2025_con_base_final": {
+        "0": {
+          "sensibilidad": 0.625,
+          "precision": 0.159,
+          "especificidad": 0.93,
+          "auc": 0.899,
+          "f1": 0.253,
+          "mcc": 0.289,
+          "brier_skill": 0.27,
+          "canal_sensibilidad": 0.35,
+          "canal_precision": 0.114,
+          "canal_mcc": 0.17
+        },
+        "1": {
+          "sensibilidad": 0.69,
+          "precision": 0.15,
+          "especificidad": 0.933,
+          "auc": 0.923,
+          "f1": 0.247,
+          "mcc": 0.3,
+          "brier_skill": 0.301,
+          "canal_sensibilidad": 0.44,
+          "canal_precision": 0.117,
+          "canal_mcc": 0.202
+        },
+        "2": {
+          "sensibilidad": 0.693,
+          "precision": 0.128,
+          "especificidad": 0.918,
+          "auc": 0.905,
+          "f1": 0.216,
+          "mcc": 0.273,
+          "brier_skill": 0.273,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.094,
+          "canal_mcc": 0.156
+        },
+        "3": {
+          "sensibilidad": 0.703,
+          "precision": 0.12,
+          "especificidad": 0.91,
+          "auc": 0.888,
+          "f1": 0.205,
+          "mcc": 0.265,
+          "brier_skill": 0.259,
+          "canal_sensibilidad": 0.307,
+          "canal_precision": 0.079,
+          "canal_mcc": 0.128
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    },
+    "B_tiempo_real": {
+      "opciones": [
+        "tiempo_real"
+      ],
+      "modo_casos": "tiempo_real",
+      "puntaje_seleccion": 0.6165,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.167,
+            "precision": 0.212,
+            "especificidad": 0.961,
+            "auc": 0.812,
+            "f1": 0.187,
+            "mcc": 0.144,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.443,
+            "precision": 0.293,
+            "especificidad": 0.943,
+            "auc": 0.849,
+            "f1": 0.353,
+            "mcc": 0.319,
+            "brier_skill": -0.032,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.382,
+            "precision": 0.256,
+            "especificidad": 0.941,
+            "auc": 0.808,
+            "f1": 0.306,
+            "mcc": 0.268,
+            "brier_skill": -0.035,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.278,
+            "precision": 0.207,
+            "especificidad": 0.943,
+            "auc": 0.798,
+            "f1": 0.237,
+            "mcc": 0.193,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 23,
+            "porcentaje_anticipado": 39.7,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.714,
+            "precision": 0.759,
+            "especificidad": 0.852,
+            "auc": 0.84,
+            "f1": 0.736,
+            "mcc": 0.573,
+            "brier_skill": 0.259,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.88,
+            "precision": 0.693,
+            "especificidad": 0.778,
+            "auc": 0.884,
+            "f1": 0.775,
+            "mcc": 0.634,
+            "brier_skill": 0.279,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.778,
+            "precision": 0.697,
+            "especificidad": 0.807,
+            "auc": 0.854,
+            "f1": 0.735,
+            "mcc": 0.573,
+            "brier_skill": 0.251,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.709,
+            "precision": 0.707,
+            "especificidad": 0.832,
+            "auc": 0.831,
+            "f1": 0.708,
+            "mcc": 0.541,
+            "brier_skill": 0.226,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 138,
+            "porcentaje_anticipado": 63.3,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.877,
+            "precision": 0.21,
+            "especificidad": 0.766,
+            "auc": 0.863,
+            "f1": 0.339,
+            "mcc": 0.357,
+            "brier_skill": -0.809,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.919,
+            "precision": 0.216,
+            "especificidad": 0.776,
+            "auc": 0.893,
+            "f1": 0.35,
+            "mcc": 0.381,
+            "brier_skill": -0.625,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.9,
+            "precision": 0.195,
+            "especificidad": 0.751,
+            "auc": 0.855,
+            "f1": 0.321,
+            "mcc": 0.349,
+            "brier_skill": -0.733,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.841,
+            "precision": 0.196,
+            "especificidad": 0.769,
+            "auc": 0.843,
+            "f1": 0.319,
+            "mcc": 0.334,
+            "brier_skill": -0.751,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 63,
+            "porcentaje_anticipado": 90.0,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.683,
+          "precision": 0.191,
+          "especificidad": 0.94,
+          "auc": 0.919,
+          "f1": 0.298,
+          "mcc": 0.338,
+          "brier_skill": 0.323,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.529,
+              0.797
+            ],
+            "precision": [
+              0.099,
+              0.285
+            ],
+            "especificidad": [
+              0.919,
+              0.958
+            ],
+            "f1": [
+              0.168,
+              0.412
+            ],
+            "mcc": [
+              0.218,
+              0.441
+            ],
+            "auc": [
+              0.864,
+              0.954
+            ],
+            "brier_skill": [
+              0.236,
+              0.424
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.733,
+          "precision": 0.178,
+          "especificidad": 0.942,
+          "auc": 0.93,
+          "f1": 0.286,
+          "mcc": 0.342,
+          "brier_skill": 0.346,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.565,
+              0.855
+            ],
+            "precision": [
+              0.097,
+              0.262
+            ],
+            "especificidad": [
+              0.922,
+              0.961
+            ],
+            "f1": [
+              0.169,
+              0.394
+            ],
+            "mcc": [
+              0.228,
+              0.442
+            ],
+            "auc": [
+              0.87,
+              0.966
+            ],
+            "brier_skill": [
+              0.252,
+              0.467
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.723,
+          "precision": 0.145,
+          "especificidad": 0.927,
+          "auc": 0.916,
+          "f1": 0.241,
+          "mcc": 0.301,
+          "brier_skill": 0.312,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.556,
+              0.839
+            ],
+            "precision": [
+              0.074,
+              0.218
+            ],
+            "especificidad": [
+              0.903,
+              0.948
+            ],
+            "f1": [
+              0.132,
+              0.339
+            ],
+            "mcc": [
+              0.194,
+              0.393
+            ],
+            "auc": [
+              0.855,
+              0.955
+            ],
+            "brier_skill": [
+              0.218,
+              0.424
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.743,
+          "precision": 0.127,
+          "especificidad": 0.913,
+          "auc": 0.901,
+          "f1": 0.217,
+          "mcc": 0.283,
+          "brier_skill": 0.283,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.544,
+              0.87
+            ],
+            "precision": [
+              0.06,
+              0.197
+            ],
+            "especificidad": [
+              0.888,
+              0.936
+            ],
+            "f1": [
+              0.108,
+              0.318
+            ],
+            "mcc": [
+              0.168,
+              0.38
+            ],
+            "auc": [
+              0.821,
+              0.95
+            ],
+            "brier_skill": [
+              0.205,
+              0.378
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.512,
+          "precision": 0.115,
+          "especificidad": 0.939,
+          "auc": 0.923,
+          "f1": 0.188,
+          "mcc": 0.22,
+          "brier_skill": 0.322,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.31,
+              0.644
+            ],
+            "precision": [
+              0.034,
+              0.209
+            ],
+            "especificidad": [
+              0.921,
+              0.956
+            ],
+            "f1": [
+              0.062,
+              0.307
+            ],
+            "mcc": [
+              0.091,
+              0.322
+            ],
+            "auc": [
+              0.888,
+              0.954
+            ],
+            "brier_skill": [
+              0.233,
+              0.491
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.661,
+          "precision": 0.12,
+          "especificidad": 0.948,
+          "auc": 0.951,
+          "f1": 0.203,
+          "mcc": 0.266,
+          "brier_skill": 0.367,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.522,
+              0.741
+            ],
+            "precision": [
+              0.041,
+              0.207
+            ],
+            "especificidad": [
+              0.931,
+              0.963
+            ],
+            "f1": [
+              0.076,
+              0.317
+            ],
+            "mcc": [
+              0.141,
+              0.36
+            ],
+            "auc": [
+              0.925,
+              0.97
+            ],
+            "brier_skill": [
+              0.277,
+              0.537
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.607,
+          "precision": 0.087,
+          "especificidad": 0.927,
+          "auc": 0.934,
+          "f1": 0.153,
+          "mcc": 0.21,
+          "brier_skill": 0.324,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.419,
+              0.745
+            ],
+            "precision": [
+              0.029,
+              0.155
+            ],
+            "especificidad": [
+              0.908,
+              0.946
+            ],
+            "f1": [
+              0.055,
+              0.251
+            ],
+            "mcc": [
+              0.106,
+              0.296
+            ],
+            "auc": [
+              0.908,
+              0.956
+            ],
+            "brier_skill": [
+              0.237,
+              0.492
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.632,
+          "precision": 0.083,
+          "especificidad": 0.912,
+          "auc": 0.913,
+          "f1": 0.147,
+          "mcc": 0.206,
+          "brier_skill": 0.307,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.458,
+              0.787
+            ],
+            "precision": [
+              0.029,
+              0.143
+            ],
+            "especificidad": [
+              0.89,
+              0.934
+            ],
+            "f1": [
+              0.056,
+              0.237
+            ],
+            "mcc": [
+              0.108,
+              0.291
+            ],
+            "auc": [
+              0.874,
+              0.951
+            ],
+            "brier_skill": [
+              0.222,
+              0.467
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 9,
+          "porcentaje_anticipado": 60.0,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    },
+    "C_serotipo": {
+      "opciones": [
+        "tiempo_real",
+        "serotipo"
+      ],
+      "modo_casos": "tiempo_real",
+      "puntaje_seleccion": 0.6076,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.184,
+            "precision": 0.216,
+            "especificidad": 0.958,
+            "auc": 0.813,
+            "f1": 0.199,
+            "mcc": 0.154,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.398,
+            "precision": 0.28,
+            "especificidad": 0.946,
+            "auc": 0.844,
+            "f1": 0.329,
+            "mcc": 0.292,
+            "brier_skill": -0.031,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.291,
+            "precision": 0.22,
+            "especificidad": 0.945,
+            "auc": 0.798,
+            "f1": 0.251,
+            "mcc": 0.207,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.243,
+            "precision": 0.191,
+            "especificidad": 0.946,
+            "auc": 0.796,
+            "f1": 0.214,
+            "mcc": 0.168,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 21,
+            "porcentaje_anticipado": 36.2,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.701,
+            "precision": 0.767,
+            "especificidad": 0.861,
+            "auc": 0.836,
+            "f1": 0.732,
+            "mcc": 0.572,
+            "brier_skill": 0.192,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.841,
+            "precision": 0.692,
+            "especificidad": 0.786,
+            "auc": 0.857,
+            "f1": 0.759,
+            "mcc": 0.607,
+            "brier_skill": 0.158,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.792,
+            "precision": 0.692,
+            "especificidad": 0.798,
+            "auc": 0.845,
+            "f1": 0.738,
+            "mcc": 0.576,
+            "brier_skill": 0.167,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.74,
+            "precision": 0.688,
+            "especificidad": 0.808,
+            "auc": 0.827,
+            "f1": 0.713,
+            "mcc": 0.54,
+            "brier_skill": 0.178,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 133,
+            "porcentaje_anticipado": 61.0,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.791,
+            "precision": 0.223,
+            "especificidad": 0.804,
+            "auc": 0.843,
+            "f1": 0.347,
+            "mcc": 0.349,
+            "brier_skill": -0.378,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.879,
+            "precision": 0.231,
+            "especificidad": 0.803,
+            "auc": 0.879,
+            "f1": 0.365,
+            "mcc": 0.388,
+            "brier_skill": -0.381,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.838,
+            "precision": 0.221,
+            "especificidad": 0.801,
+            "auc": 0.858,
+            "f1": 0.35,
+            "mcc": 0.364,
+            "brier_skill": -0.391,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.803,
+            "precision": 0.203,
+            "especificidad": 0.788,
+            "auc": 0.838,
+            "f1": 0.324,
+            "mcc": 0.332,
+            "brier_skill": -0.483,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 59,
+            "porcentaje_anticipado": 84.3,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.592,
+          "precision": 0.215,
+          "especificidad": 0.955,
+          "auc": 0.932,
+          "f1": 0.315,
+          "mcc": 0.335,
+          "brier_skill": 0.323,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.397,
+              0.738
+            ],
+            "precision": [
+              0.106,
+              0.336
+            ],
+            "especificidad": [
+              0.939,
+              0.969
+            ],
+            "f1": [
+              0.17,
+              0.445
+            ],
+            "mcc": [
+              0.191,
+              0.456
+            ],
+            "auc": [
+              0.884,
+              0.964
+            ],
+            "brier_skill": [
+              0.24,
+              0.422
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.574,
+          "precision": 0.226,
+          "especificidad": 0.966,
+          "auc": 0.938,
+          "f1": 0.324,
+          "mcc": 0.343,
+          "brier_skill": 0.352,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.413,
+              0.714
+            ],
+            "precision": [
+              0.115,
+              0.338
+            ],
+            "especificidad": [
+              0.954,
+              0.978
+            ],
+            "f1": [
+              0.184,
+              0.443
+            ],
+            "mcc": [
+              0.215,
+              0.451
+            ],
+            "auc": [
+              0.894,
+              0.969
+            ],
+            "brier_skill": [
+              0.26,
+              0.464
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.673,
+          "precision": 0.173,
+          "especificidad": 0.945,
+          "auc": 0.934,
+          "f1": 0.276,
+          "mcc": 0.322,
+          "brier_skill": 0.317,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.511,
+              0.805
+            ],
+            "precision": [
+              0.085,
+              0.267
+            ],
+            "especificidad": [
+              0.927,
+              0.962
+            ],
+            "f1": [
+              0.147,
+              0.394
+            ],
+            "mcc": [
+              0.202,
+              0.425
+            ],
+            "auc": [
+              0.894,
+              0.963
+            ],
+            "brier_skill": [
+              0.236,
+              0.414
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.634,
+          "precision": 0.148,
+          "especificidad": 0.938,
+          "auc": 0.913,
+          "f1": 0.241,
+          "mcc": 0.285,
+          "brier_skill": 0.279,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.442,
+              0.771
+            ],
+            "precision": [
+              0.07,
+              0.234
+            ],
+            "especificidad": [
+              0.918,
+              0.956
+            ],
+            "f1": [
+              0.123,
+              0.353
+            ],
+            "mcc": [
+              0.164,
+              0.388
+            ],
+            "auc": [
+              0.847,
+              0.958
+            ],
+            "brier_skill": [
+              0.207,
+              0.376
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.475,
+          "precision": 0.156,
+          "especificidad": 0.96,
+          "auc": 0.94,
+          "f1": 0.235,
+          "mcc": 0.253,
+          "brier_skill": 0.339,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.34,
+              0.586
+            ],
+            "precision": [
+              0.059,
+              0.27
+            ],
+            "especificidad": [
+              0.943,
+              0.976
+            ],
+            "f1": [
+              0.101,
+              0.355
+            ],
+            "mcc": [
+              0.137,
+              0.357
+            ],
+            "auc": [
+              0.916,
+              0.967
+            ],
+            "brier_skill": [
+              0.238,
+              0.527
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.446,
+          "precision": 0.135,
+          "especificidad": 0.969,
+          "auc": 0.95,
+          "f1": 0.207,
+          "mcc": 0.232,
+          "brier_skill": 0.372,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.395,
+              0.5
+            ],
+            "precision": [
+              0.052,
+              0.227
+            ],
+            "especificidad": [
+              0.955,
+              0.981
+            ],
+            "f1": [
+              0.093,
+              0.301
+            ],
+            "mcc": [
+              0.143,
+              0.3
+            ],
+            "auc": [
+              0.931,
+              0.972
+            ],
+            "brier_skill": [
+              0.265,
+              0.583
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.492,
+          "precision": 0.103,
+          "especificidad": 0.951,
+          "auc": 0.938,
+          "f1": 0.171,
+          "mcc": 0.208,
+          "brier_skill": 0.333,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.357,
+              0.591
+            ],
+            "precision": [
+              0.035,
+              0.186
+            ],
+            "especificidad": [
+              0.933,
+              0.969
+            ],
+            "f1": [
+              0.064,
+              0.273
+            ],
+            "mcc": [
+              0.109,
+              0.296
+            ],
+            "auc": [
+              0.916,
+              0.963
+            ],
+            "brier_skill": [
+              0.232,
+              0.524
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.588,
+          "precision": 0.12,
+          "especificidad": 0.946,
+          "auc": 0.931,
+          "f1": 0.2,
+          "mcc": 0.248,
+          "brier_skill": 0.33,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.444,
+              0.744
+            ],
+            "precision": [
+              0.045,
+              0.206
+            ],
+            "especificidad": [
+              0.928,
+              0.965
+            ],
+            "f1": [
+              0.082,
+              0.312
+            ],
+            "mcc": [
+              0.136,
+              0.353
+            ],
+            "auc": [
+              0.906,
+              0.962
+            ],
+            "brier_skill": [
+              0.233,
+              0.519
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 9,
+          "porcentaje_anticipado": 60.0,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    },
+    "D_entorno": {
+      "opciones": [
+        "tiempo_real",
+        "serotipo",
+        "entorno"
+      ],
+      "modo_casos": "tiempo_real",
+      "puntaje_seleccion": 0.6058,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.108,
+            "precision": 0.233,
+            "especificidad": 0.978,
+            "auc": 0.797,
+            "f1": 0.147,
+            "mcc": 0.124,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.392,
+            "precision": 0.305,
+            "especificidad": 0.953,
+            "auc": 0.859,
+            "f1": 0.343,
+            "mcc": 0.306,
+            "brier_skill": -0.029,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.201,
+            "precision": 0.218,
+            "especificidad": 0.962,
+            "auc": 0.808,
+            "f1": 0.209,
+            "mcc": 0.169,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.194,
+            "precision": 0.172,
+            "especificidad": 0.95,
+            "auc": 0.787,
+            "f1": 0.182,
+            "mcc": 0.137,
+            "brier_skill": -0.033,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 16,
+            "porcentaje_anticipado": 27.6,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.729,
+            "precision": 0.752,
+            "especificidad": 0.843,
+            "auc": 0.831,
+            "f1": 0.74,
+            "mcc": 0.576,
+            "brier_skill": 0.201,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.788,
+            "precision": 0.7,
+            "especificidad": 0.807,
+            "auc": 0.824,
+            "f1": 0.741,
+            "mcc": 0.582,
+            "brier_skill": 0.151,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.814,
+            "precision": 0.689,
+            "especificidad": 0.79,
+            "auc": 0.855,
+            "f1": 0.746,
+            "mcc": 0.587,
+            "brier_skill": 0.178,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.734,
+            "precision": 0.703,
+            "especificidad": 0.823,
+            "auc": 0.833,
+            "f1": 0.718,
+            "mcc": 0.552,
+            "brier_skill": 0.197,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 142,
+            "porcentaje_anticipado": 65.1,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.798,
+            "precision": 0.223,
+            "especificidad": 0.803,
+            "auc": 0.84,
+            "f1": 0.349,
+            "mcc": 0.352,
+            "brier_skill": -0.431,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.819,
+            "precision": 0.252,
+            "especificidad": 0.836,
+            "auc": 0.874,
+            "f1": 0.385,
+            "mcc": 0.395,
+            "brier_skill": -0.293,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.852,
+            "precision": 0.219,
+            "especificidad": 0.795,
+            "auc": 0.863,
+            "f1": 0.348,
+            "mcc": 0.365,
+            "brier_skill": -0.43,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.854,
+            "precision": 0.21,
+            "especificidad": 0.783,
+            "auc": 0.868,
+            "f1": 0.337,
+            "mcc": 0.355,
+            "brier_skill": -0.401,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 60,
+            "porcentaje_anticipado": 85.7,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.617,
+          "precision": 0.201,
+          "especificidad": 0.949,
+          "auc": 0.929,
+          "f1": 0.303,
+          "mcc": 0.33,
+          "brier_skill": 0.33,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.425,
+              0.75
+            ],
+            "precision": [
+              0.102,
+              0.313
+            ],
+            "especificidad": [
+              0.931,
+              0.965
+            ],
+            "f1": [
+              0.167,
+              0.432
+            ],
+            "mcc": [
+              0.197,
+              0.446
+            ],
+            "auc": [
+              0.874,
+              0.963
+            ],
+            "brier_skill": [
+              0.247,
+              0.433
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.673,
+          "precision": 0.201,
+          "especificidad": 0.954,
+          "auc": 0.934,
+          "f1": 0.31,
+          "mcc": 0.35,
+          "brier_skill": 0.355,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.526,
+              0.8
+            ],
+            "precision": [
+              0.109,
+              0.297
+            ],
+            "especificidad": [
+              0.938,
+              0.97
+            ],
+            "f1": [
+              0.182,
+              0.424
+            ],
+            "mcc": [
+              0.232,
+              0.451
+            ],
+            "auc": [
+              0.885,
+              0.967
+            ],
+            "brier_skill": [
+              0.26,
+              0.472
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.713,
+          "precision": 0.171,
+          "especificidad": 0.941,
+          "auc": 0.938,
+          "f1": 0.276,
+          "mcc": 0.329,
+          "brier_skill": 0.323,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.558,
+              0.833
+            ],
+            "precision": [
+              0.088,
+              0.262
+            ],
+            "especificidad": [
+              0.921,
+              0.959
+            ],
+            "f1": [
+              0.153,
+              0.393
+            ],
+            "mcc": [
+              0.213,
+              0.428
+            ],
+            "auc": [
+              0.898,
+              0.965
+            ],
+            "brier_skill": [
+              0.252,
+              0.41
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.693,
+          "precision": 0.151,
+          "especificidad": 0.934,
+          "auc": 0.919,
+          "f1": 0.248,
+          "mcc": 0.302,
+          "brier_skill": 0.283,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.509,
+              0.828
+            ],
+            "precision": [
+              0.073,
+              0.24
+            ],
+            "especificidad": [
+              0.913,
+              0.953
+            ],
+            "f1": [
+              0.129,
+              0.363
+            ],
+            "mcc": [
+              0.184,
+              0.407
+            ],
+            "auc": [
+              0.858,
+              0.959
+            ],
+            "brier_skill": [
+              0.215,
+              0.379
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.5,
+          "precision": 0.149,
+          "especificidad": 0.956,
+          "auc": 0.933,
+          "f1": 0.229,
+          "mcc": 0.253,
+          "brier_skill": 0.34,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.408,
+              0.614
+            ],
+            "precision": [
+              0.06,
+              0.249
+            ],
+            "especificidad": [
+              0.938,
+              0.973
+            ],
+            "f1": [
+              0.106,
+              0.337
+            ],
+            "mcc": [
+              0.156,
+              0.343
+            ],
+            "auc": [
+              0.904,
+              0.965
+            ],
+            "brier_skill": [
+              0.242,
+              0.521
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.589,
+          "precision": 0.136,
+          "especificidad": 0.96,
+          "auc": 0.947,
+          "f1": 0.221,
+          "mcc": 0.269,
+          "brier_skill": 0.362,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.428,
+              0.714
+            ],
+            "precision": [
+              0.047,
+              0.239
+            ],
+            "especificidad": [
+              0.942,
+              0.976
+            ],
+            "f1": [
+              0.084,
+              0.342
+            ],
+            "mcc": [
+              0.136,
+              0.372
+            ],
+            "auc": [
+              0.927,
+              0.971
+            ],
+            "brier_skill": [
+              0.261,
+              0.555
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.59,
+          "precision": 0.106,
+          "especificidad": 0.943,
+          "auc": 0.937,
+          "f1": 0.179,
+          "mcc": 0.232,
+          "brier_skill": 0.331,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.432,
+              0.681
+            ],
+            "precision": [
+              0.035,
+              0.187
+            ],
+            "especificidad": [
+              0.922,
+              0.962
+            ],
+            "f1": [
+              0.066,
+              0.287
+            ],
+            "mcc": [
+              0.116,
+              0.323
+            ],
+            "auc": [
+              0.914,
+              0.963
+            ],
+            "brier_skill": [
+              0.238,
+              0.504
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.662,
+          "precision": 0.118,
+          "especificidad": 0.938,
+          "auc": 0.932,
+          "f1": 0.2,
+          "mcc": 0.261,
+          "brier_skill": 0.328,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.504,
+              0.828
+            ],
+            "precision": [
+              0.046,
+              0.198
+            ],
+            "especificidad": [
+              0.917,
+              0.958
+            ],
+            "f1": [
+              0.084,
+              0.311
+            ],
+            "mcc": [
+              0.15,
+              0.361
+            ],
+            "auc": [
+              0.904,
+              0.964
+            ],
+            "brier_skill": [
+              0.231,
+              0.507
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 9,
+          "porcentaje_anticipado": 60.0,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    },
+    "E_entidad": {
+      "opciones": [
+        "tiempo_real",
+        "serotipo",
+        "entorno",
+        "entidad"
+      ],
+      "modo_casos": "tiempo_real",
+      "puntaje_seleccion": 0.6057,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.11,
+            "precision": 0.228,
+            "especificidad": 0.977,
+            "auc": 0.794,
+            "f1": 0.149,
+            "mcc": 0.123,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.33,
+            "precision": 0.271,
+            "especificidad": 0.953,
+            "auc": 0.851,
+            "f1": 0.298,
+            "mcc": 0.258,
+            "brier_skill": -0.031,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.223,
+            "precision": 0.217,
+            "especificidad": 0.957,
+            "auc": 0.807,
+            "f1": 0.22,
+            "mcc": 0.178,
+            "brier_skill": -0.036,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.207,
+            "precision": 0.182,
+            "especificidad": 0.951,
+            "auc": 0.792,
+            "f1": 0.194,
+            "mcc": 0.149,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 17,
+            "porcentaje_anticipado": 29.3,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.743,
+            "precision": 0.751,
+            "especificidad": 0.839,
+            "auc": 0.846,
+            "f1": 0.747,
+            "mcc": 0.584,
+            "brier_skill": 0.227,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.79,
+            "precision": 0.7,
+            "especificidad": 0.806,
+            "auc": 0.831,
+            "f1": 0.742,
+            "mcc": 0.583,
+            "brier_skill": 0.148,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.83,
+            "precision": 0.674,
+            "especificidad": 0.771,
+            "auc": 0.849,
+            "f1": 0.744,
+            "mcc": 0.581,
+            "brier_skill": 0.172,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.749,
+            "precision": 0.691,
+            "especificidad": 0.809,
+            "auc": 0.829,
+            "f1": 0.719,
+            "mcc": 0.55,
+            "brier_skill": 0.179,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 146,
+            "porcentaje_anticipado": 67.0,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.793,
+            "precision": 0.226,
+            "especificidad": 0.808,
+            "auc": 0.846,
+            "f1": 0.352,
+            "mcc": 0.354,
+            "brier_skill": -0.41,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.849,
+            "precision": 0.238,
+            "especificidad": 0.817,
+            "auc": 0.879,
+            "f1": 0.372,
+            "mcc": 0.388,
+            "brier_skill": -0.343,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.863,
+            "precision": 0.221,
+            "especificidad": 0.796,
+            "auc": 0.869,
+            "f1": 0.352,
+            "mcc": 0.372,
+            "brier_skill": -0.415,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.876,
+            "precision": 0.205,
+            "especificidad": 0.771,
+            "auc": 0.869,
+            "f1": 0.332,
+            "mcc": 0.355,
+            "brier_skill": -0.472,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 62,
+            "porcentaje_anticipado": 88.6,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.625,
+          "precision": 0.197,
+          "especificidad": 0.947,
+          "auc": 0.926,
+          "f1": 0.3,
+          "mcc": 0.329,
+          "brier_skill": 0.323,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.453,
+              0.754
+            ],
+            "precision": [
+              0.102,
+              0.308
+            ],
+            "especificidad": [
+              0.928,
+              0.964
+            ],
+            "f1": [
+              0.175,
+              0.422
+            ],
+            "mcc": [
+              0.206,
+              0.434
+            ],
+            "auc": [
+              0.875,
+              0.96
+            ],
+            "brier_skill": [
+              0.237,
+              0.426
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.673,
+          "precision": 0.211,
+          "especificidad": 0.957,
+          "auc": 0.939,
+          "f1": 0.322,
+          "mcc": 0.36,
+          "brier_skill": 0.362,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.526,
+              0.8
+            ],
+            "precision": [
+              0.114,
+              0.316
+            ],
+            "especificidad": [
+              0.942,
+              0.972
+            ],
+            "f1": [
+              0.189,
+              0.439
+            ],
+            "mcc": [
+              0.238,
+              0.462
+            ],
+            "auc": [
+              0.898,
+              0.968
+            ],
+            "brier_skill": [
+              0.267,
+              0.473
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.713,
+          "precision": 0.162,
+          "especificidad": 0.937,
+          "auc": 0.933,
+          "f1": 0.264,
+          "mcc": 0.319,
+          "brier_skill": 0.317,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.559,
+              0.831
+            ],
+            "precision": [
+              0.084,
+              0.249
+            ],
+            "especificidad": [
+              0.916,
+              0.956
+            ],
+            "f1": [
+              0.146,
+              0.376
+            ],
+            "mcc": [
+              0.209,
+              0.417
+            ],
+            "auc": [
+              0.886,
+              0.964
+            ],
+            "brier_skill": [
+              0.238,
+              0.408
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.644,
+          "precision": 0.145,
+          "especificidad": 0.935,
+          "auc": 0.915,
+          "f1": 0.237,
+          "mcc": 0.283,
+          "brier_skill": 0.29,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.444,
+              0.791
+            ],
+            "precision": [
+              0.068,
+              0.231
+            ],
+            "especificidad": [
+              0.915,
+              0.954
+            ],
+            "f1": [
+              0.121,
+              0.352
+            ],
+            "mcc": [
+              0.161,
+              0.388
+            ],
+            "auc": [
+              0.849,
+              0.958
+            ],
+            "brier_skill": [
+              0.215,
+              0.386
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 17,
+          "porcentaje_anticipado": 77.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.525,
+          "precision": 0.153,
+          "especificidad": 0.955,
+          "auc": 0.936,
+          "f1": 0.237,
+          "mcc": 0.264,
+          "brier_skill": 0.344,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.44,
+              0.6
+            ],
+            "precision": [
+              0.062,
+              0.259
+            ],
+            "especificidad": [
+              0.937,
+              0.972
+            ],
+            "f1": [
+              0.111,
+              0.351
+            ],
+            "mcc": [
+              0.162,
+              0.355
+            ],
+            "auc": [
+              0.911,
+              0.963
+            ],
+            "brier_skill": [
+              0.248,
+              0.529
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.536,
+          "precision": 0.129,
+          "especificidad": 0.961,
+          "auc": 0.947,
+          "f1": 0.208,
+          "mcc": 0.248,
+          "brier_skill": 0.361,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.444,
+              0.607
+            ],
+            "precision": [
+              0.046,
+              0.229
+            ],
+            "especificidad": [
+              0.944,
+              0.976
+            ],
+            "f1": [
+              0.085,
+              0.321
+            ],
+            "mcc": [
+              0.141,
+              0.335
+            ],
+            "auc": [
+              0.928,
+              0.969
+            ],
+            "brier_skill": [
+              0.263,
+              0.555
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.656,
+          "precision": 0.11,
+          "especificidad": 0.939,
+          "auc": 0.942,
+          "f1": 0.189,
+          "mcc": 0.252,
+          "brier_skill": 0.347,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.478,
+              0.786
+            ],
+            "precision": [
+              0.037,
+              0.195
+            ],
+            "especificidad": [
+              0.919,
+              0.959
+            ],
+            "f1": [
+              0.069,
+              0.303
+            ],
+            "mcc": [
+              0.131,
+              0.35
+            ],
+            "auc": [
+              0.921,
+              0.966
+            ],
+            "brier_skill": [
+              0.251,
+              0.524
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.603,
+          "precision": 0.117,
+          "especificidad": 0.943,
+          "auc": 0.932,
+          "f1": 0.196,
+          "mcc": 0.247,
+          "brier_skill": 0.33,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.465,
+              0.75
+            ],
+            "precision": [
+              0.047,
+              0.198
+            ],
+            "especificidad": [
+              0.923,
+              0.962
+            ],
+            "f1": [
+              0.087,
+              0.299
+            ],
+            "mcc": [
+              0.146,
+              0.337
+            ],
+            "auc": [
+              0.905,
+              0.964
+            ],
+            "brier_skill": [
+              0.237,
+              0.512
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 10,
+          "porcentaje_anticipado": 66.7,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    },
+    "F_anclas_estado": {
+      "opciones": [
+        "tiempo_real",
+        "serotipo",
+        "entorno",
+        "anclas_entidad"
+      ],
+      "modo_casos": "tiempo_real",
+      "puntaje_seleccion": 0.5855,
+      "seleccion": {
+        "2022": {
+          "0": {
+            "sensibilidad": 0.108,
+            "precision": 0.233,
+            "especificidad": 0.978,
+            "auc": 0.797,
+            "f1": 0.147,
+            "mcc": 0.124,
+            "brier_skill": -0.04,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "1": {
+            "sensibilidad": 0.392,
+            "precision": 0.305,
+            "especificidad": 0.953,
+            "auc": 0.859,
+            "f1": 0.343,
+            "mcc": 0.306,
+            "brier_skill": -0.029,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "2": {
+            "sensibilidad": 0.201,
+            "precision": 0.218,
+            "especificidad": 0.962,
+            "auc": 0.808,
+            "f1": 0.209,
+            "mcc": 0.169,
+            "brier_skill": -0.034,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "3": {
+            "sensibilidad": 0.194,
+            "precision": 0.172,
+            "especificidad": 0.95,
+            "auc": 0.787,
+            "f1": 0.182,
+            "mcc": 0.137,
+            "brier_skill": -0.033,
+            "canal_sensibilidad": 0.0,
+            "canal_precision": null,
+            "canal_mcc": null
+          },
+          "brotes": {
+            "inicios": 58,
+            "anticipados_14_21_dias": 16,
+            "porcentaje_anticipado": 27.6,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2023": {
+          "0": {
+            "sensibilidad": 0.793,
+            "precision": 0.722,
+            "especificidad": 0.801,
+            "auc": 0.839,
+            "f1": 0.756,
+            "mcc": 0.587,
+            "brier_skill": 0.201,
+            "canal_sensibilidad": 0.774,
+            "canal_precision": 0.771,
+            "canal_mcc": 0.624
+          },
+          "1": {
+            "sensibilidad": 0.83,
+            "precision": 0.687,
+            "especificidad": 0.784,
+            "auc": 0.828,
+            "f1": 0.752,
+            "mcc": 0.595,
+            "brier_skill": 0.151,
+            "canal_sensibilidad": 0.835,
+            "canal_precision": 0.742,
+            "canal_mcc": 0.655
+          },
+          "2": {
+            "sensibilidad": 0.888,
+            "precision": 0.665,
+            "especificidad": 0.744,
+            "auc": 0.864,
+            "f1": 0.76,
+            "mcc": 0.608,
+            "brier_skill": 0.178,
+            "canal_sensibilidad": 0.803,
+            "canal_precision": 0.738,
+            "canal_mcc": 0.63
+          },
+          "3": {
+            "sensibilidad": 0.787,
+            "precision": 0.68,
+            "especificidad": 0.788,
+            "auc": 0.837,
+            "f1": 0.73,
+            "mcc": 0.561,
+            "brier_skill": 0.197,
+            "canal_sensibilidad": 0.765,
+            "canal_precision": 0.731,
+            "canal_mcc": 0.598
+          },
+          "brotes": {
+            "inicios": 218,
+            "anticipados_14_21_dias": 168,
+            "porcentaje_anticipado": 77.1,
+            "adelanto_mediano_dias": 21.0
+          }
+        },
+        "2024": {
+          "0": {
+            "sensibilidad": 0.668,
+            "precision": 0.198,
+            "especificidad": 0.808,
+            "auc": 0.779,
+            "f1": 0.305,
+            "mcc": 0.284,
+            "brier_skill": -0.431,
+            "canal_sensibilidad": 0.662,
+            "canal_precision": 0.268,
+            "canal_mcc": 0.359
+          },
+          "1": {
+            "sensibilidad": 0.679,
+            "precision": 0.225,
+            "especificidad": 0.842,
+            "auc": 0.804,
+            "f1": 0.338,
+            "mcc": 0.323,
+            "brier_skill": -0.293,
+            "canal_sensibilidad": 0.685,
+            "canal_precision": 0.265,
+            "canal_mcc": 0.367
+          },
+          "2": {
+            "sensibilidad": 0.682,
+            "precision": 0.186,
+            "especificidad": 0.8,
+            "auc": 0.779,
+            "f1": 0.293,
+            "mcc": 0.278,
+            "brier_skill": -0.43,
+            "canal_sensibilidad": 0.698,
+            "canal_precision": 0.261,
+            "canal_mcc": 0.367
+          },
+          "3": {
+            "sensibilidad": 0.739,
+            "precision": 0.192,
+            "especificidad": 0.791,
+            "auc": 0.799,
+            "f1": 0.305,
+            "mcc": 0.3,
+            "brier_skill": -0.401,
+            "canal_sensibilidad": 0.69,
+            "canal_precision": 0.246,
+            "canal_mcc": 0.349
+          },
+          "brotes": {
+            "inicios": 70,
+            "anticipados_14_21_dias": 56,
+            "porcentaje_anticipado": 80.0,
+            "adelanto_mediano_dias": 21.0
+          }
+        }
+      },
+      "prueba_2025": {
+        "0": {
+          "sensibilidad": 0.592,
+          "precision": 0.165,
+          "especificidad": 0.938,
+          "auc": 0.893,
+          "f1": 0.258,
+          "mcc": 0.288,
+          "brier_skill": 0.33,
+          "canal_sensibilidad": 0.392,
+          "canal_precision": 0.108,
+          "canal_mcc": 0.176,
+          "ic95": {
+            "sensibilidad": [
+              0.413,
+              0.764
+            ],
+            "precision": [
+              0.084,
+              0.264
+            ],
+            "especificidad": [
+              0.918,
+              0.956
+            ],
+            "f1": [
+              0.144,
+              0.377
+            ],
+            "mcc": [
+              0.173,
+              0.4
+            ],
+            "auc": [
+              0.81,
+              0.949
+            ],
+            "brier_skill": [
+              0.247,
+              0.433
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.644,
+          "precision": 0.173,
+          "especificidad": 0.947,
+          "auc": 0.921,
+          "f1": 0.273,
+          "mcc": 0.314,
+          "brier_skill": 0.355,
+          "canal_sensibilidad": 0.475,
+          "canal_precision": 0.109,
+          "canal_mcc": 0.202,
+          "ic95": {
+            "sensibilidad": [
+              0.473,
+              0.81
+            ],
+            "precision": [
+              0.089,
+              0.262
+            ],
+            "especificidad": [
+              0.93,
+              0.963
+            ],
+            "f1": [
+              0.155,
+              0.381
+            ],
+            "mcc": [
+              0.199,
+              0.416
+            ],
+            "auc": [
+              0.868,
+              0.962
+            ],
+            "brier_skill": [
+              0.26,
+              0.472
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.693,
+          "precision": 0.147,
+          "especificidad": 0.931,
+          "auc": 0.926,
+          "f1": 0.243,
+          "mcc": 0.297,
+          "brier_skill": 0.323,
+          "canal_sensibilidad": 0.396,
+          "canal_precision": 0.092,
+          "canal_mcc": 0.163,
+          "ic95": {
+            "sensibilidad": [
+              0.548,
+              0.831
+            ],
+            "precision": [
+              0.076,
+              0.223
+            ],
+            "especificidad": [
+              0.91,
+              0.95
+            ],
+            "f1": [
+              0.134,
+              0.344
+            ],
+            "mcc": [
+              0.194,
+              0.387
+            ],
+            "auc": [
+              0.876,
+              0.961
+            ],
+            "brier_skill": [
+              0.252,
+              0.41
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.644,
+          "precision": 0.112,
+          "especificidad": 0.913,
+          "auc": 0.885,
+          "f1": 0.191,
+          "mcc": 0.242,
+          "brier_skill": 0.283,
+          "canal_sensibilidad": 0.356,
+          "canal_precision": 0.083,
+          "canal_mcc": 0.143,
+          "ic95": {
+            "sensibilidad": [
+              0.427,
+              0.798
+            ],
+            "precision": [
+              0.055,
+              0.183
+            ],
+            "especificidad": [
+              0.89,
+              0.936
+            ],
+            "f1": [
+              0.097,
+              0.29
+            ],
+            "mcc": [
+              0.132,
+              0.34
+            ],
+            "auc": [
+              0.794,
+              0.944
+            ],
+            "brier_skill": [
+              0.215,
+              0.379
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 22,
+          "anticipados_14_21_dias": 15,
+          "porcentaje_anticipado": 68.2,
+          "adelanto_mediano_dias": 21.0
+        }
+      },
+      "en_vivo": {
+        "0": {
+          "sensibilidad": 0.5,
+          "precision": 0.131,
+          "especificidad": 0.949,
+          "auc": 0.885,
+          "f1": 0.208,
+          "mcc": 0.235,
+          "brier_skill": 0.34,
+          "canal_sensibilidad": 0.3,
+          "canal_precision": 0.102,
+          "canal_mcc": 0.154,
+          "ic95": {
+            "sensibilidad": [
+              0.369,
+              0.7
+            ],
+            "precision": [
+              0.049,
+              0.221
+            ],
+            "especificidad": [
+              0.931,
+              0.965
+            ],
+            "f1": [
+              0.087,
+              0.311
+            ],
+            "mcc": [
+              0.132,
+              0.329
+            ],
+            "auc": [
+              0.832,
+              0.952
+            ],
+            "brier_skill": [
+              0.242,
+              0.521
+            ]
+          }
+        },
+        "1": {
+          "sensibilidad": 0.482,
+          "precision": 0.103,
+          "especificidad": 0.955,
+          "auc": 0.929,
+          "f1": 0.169,
+          "mcc": 0.206,
+          "brier_skill": 0.362,
+          "canal_sensibilidad": 0.286,
+          "canal_precision": 0.068,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.385,
+              0.617
+            ],
+            "precision": [
+              0.037,
+              0.182
+            ],
+            "especificidad": [
+              0.937,
+              0.969
+            ],
+            "f1": [
+              0.068,
+              0.267
+            ],
+            "mcc": [
+              0.116,
+              0.283
+            ],
+            "auc": [
+              0.899,
+              0.967
+            ],
+            "brier_skill": [
+              0.261,
+              0.555
+            ]
+          }
+        },
+        "2": {
+          "sensibilidad": 0.574,
+          "precision": 0.09,
+          "especificidad": 0.933,
+          "auc": 0.916,
+          "f1": 0.155,
+          "mcc": 0.207,
+          "brier_skill": 0.331,
+          "canal_sensibilidad": 0.295,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.13,
+          "ic95": {
+            "sensibilidad": [
+              0.444,
+              0.733
+            ],
+            "precision": [
+              0.032,
+              0.158
+            ],
+            "especificidad": [
+              0.912,
+              0.953
+            ],
+            "f1": [
+              0.06,
+              0.248
+            ],
+            "mcc": [
+              0.117,
+              0.293
+            ],
+            "auc": [
+              0.883,
+              0.955
+            ],
+            "brier_skill": [
+              0.238,
+              0.504
+            ]
+          }
+        },
+        "3": {
+          "sensibilidad": 0.603,
+          "precision": 0.089,
+          "especificidad": 0.923,
+          "auc": 0.889,
+          "f1": 0.155,
+          "mcc": 0.209,
+          "brier_skill": 0.328,
+          "canal_sensibilidad": 0.265,
+          "canal_precision": 0.075,
+          "canal_mcc": 0.121,
+          "ic95": {
+            "sensibilidad": [
+              0.451,
+              0.784
+            ],
+            "precision": [
+              0.033,
+              0.152
+            ],
+            "especificidad": [
+              0.902,
+              0.943
+            ],
+            "f1": [
+              0.062,
+              0.246
+            ],
+            "mcc": [
+              0.114,
+              0.292
+            ],
+            "auc": [
+              0.841,
+              0.951
+            ],
+            "brier_skill": [
+              0.231,
+              0.507
+            ]
+          }
+        },
+        "brotes": {
+          "inicios": 15,
+          "anticipados_14_21_dias": 8,
+          "porcentaje_anticipado": 53.3,
+          "adelanto_mediano_dias": 21.0
+        }
+      }
+    }
+  }
+}

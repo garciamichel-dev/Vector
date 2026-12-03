@@ -21,7 +21,9 @@
     "simulador": "Simulator",
     "principalLabel": "Main navigation",
     "movilLabel": "Mobile navigation",
-    "conoceme": "About"
+    "conoceme": "About",
+    "administracion": "Administration",
+    "administracionCorto": "Admin"
   },
   "idioma": {
     "es": "ES",
@@ -225,7 +227,11 @@
       "bandeja": "Citizen Inbox",
       "brigadas": "Brigade Upload",
       "equipo": "Roles",
-      "historico": "Prediction vs Actual"
+      "historico": "Prediction vs Actual",
+      "comparar": "Compare",
+      "boletines": "Bulletins",
+      "avisos": "My alerts",
+      "publicacion": "Citation"
     },
     "rankingTitulo": "Neighborhood risk ranking (IRV)",
     "ordenarPor": "Sort by",

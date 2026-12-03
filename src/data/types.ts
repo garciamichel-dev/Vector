@@ -22,6 +22,8 @@ export interface RiskProps {
   es_estimacion: boolean; // true para colonias
   /** Solo colonias: diferencia de IRV respecto a su municipio (sirve para derivar su serie). */
   ajuste_irv?: number;
+  /** Solo colonias: AGEB sin datos del Censo 2020; su vulnerabilidad se estimó con las AGEB vecinas. */
+  estructura_imputada?: boolean;
   pronostico: { horizonte_dias: 7 | 14 | 21; irv: number; nivel: Nivel }[];
 }
 
@@ -53,6 +55,8 @@ export interface SeriePunto {
   irv: number;
   casos?: number;
   es_pronostico: boolean;
+  /** Canal endémico de esa semana: cuartiles 1, 2 y 3 de los casos de los 5 años previos. */
+  canal?: [number, number, number];
 }
 
 export interface GeoGeometry {
@@ -156,7 +160,10 @@ export interface ReportePublico {
   es_nuevo?: boolean;
 }
 
-export type RolUsuario = "ciudadano" | "municipio" | "admin";
+export type RolUsuario = "ciudadano" | "municipio" | "admin" | "brigadista" | "consulta";
+
+/** sin_solicitud: se registró pero no ha pedido acceso; pendiente: espera aprobación. */
+export type EstadoUsuario = "sin_solicitud" | "pendiente" | "aprobado" | "rechazado" | "suspendido" | "eliminado";
 
 export interface UsuarioPerfil {
   uid: string;
@@ -164,6 +171,66 @@ export interface UsuarioPerfil {
   nombre: string;
   rol: RolUsuario;
   creado_en: string;
+  /** Municipios que atiende un usuario municipal (reciben sus avisos). */
+  municipios?: string[];
+  avisos?: PreferenciasAvisos;
+  tokens_push?: string[];
+  telefono?: string;
+  estado?: EstadoUsuario;
+  institucion?: string;
+  cargo?: string;
+  /** Acceso que pidió al registrarse; el administrador lo confirma o lo cambia. */
+  solicitud?: { rol: Exclude<RolUsuario, "ciudadano">; municipios: string[] };
+  solicitado_en?: string;
+  decidido_por?: string;
+  decidido_en?: string;
+  notas_admin?: string;
+}
+
+export interface PreferenciasAvisos {
+  correo?: boolean;
+  push?: boolean;
+  whatsapp?: boolean;
+  boletin?: boolean;
+}
+
+export type TipoAccionBrigada =
+  | "descacharrizacion"
+  | "nebulizacion"
+  | "rociado_intradomiciliar"
+  | "control_larvario"
+  | "visita_casa"
+  | "promocion"
+  | "otro";
+
+export interface AccionBrigada {
+  id: string;
+  creado_en: string;
+  usuario_uid: string;
+  fecha: string;
+  municipio_id: string;
+  ageb_id?: string;
+  ageb_nombre?: string;
+  tipo: TipoAccionBrigada;
+  viviendas_visitadas?: number;
+  criaderos_eliminados?: number;
+  notas?: string;
+}
+
+export interface AutorPublicacion {
+  titulo?: string;
+  nombres: string;
+  apellidos: string;
+  institucion?: string;
+  orcid?: string;
+}
+
+export interface Publicacion {
+  titulo?: string;
+  descripcion?: string;
+  autores: AutorPublicacion[];
+  palabras_clave?: string[];
+  doi?: string;
 }
 
 export interface BrigadaRegistro {

@@ -1,3 +1,4 @@
+import { cabeceraAppCheck } from "./appcheck";
 import type { EvaluacionIA, TipoCriadero } from "../data/types";
 
 /**
@@ -12,7 +13,7 @@ export async function analizarFotoCriadero(params: {
 }): Promise<EvaluacionIA> {
   const response = await fetch("/api/gemini/analizar-criadero", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(await cabeceraAppCheck()) },
     body: JSON.stringify(params),
   });
 

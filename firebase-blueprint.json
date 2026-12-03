@@ -5,39 +5,97 @@
       "description": "Resultado estructurado devuelto por Gemini al analizar la fotografía del posible criadero.",
       "type": "object",
       "properties": {
-        "es_criadero": { "type": "boolean" },
-        "confianza": { "type": "number" },
-        "tipo_detectado": { "type": "string", "maxLength": 120 },
-        "explicacion": { "type": "string", "maxLength": 500 }
+        "es_criadero": {
+          "type": "boolean"
+        },
+        "confianza": {
+          "type": "number"
+        },
+        "tipo_detectado": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "explicacion": {
+          "type": "string",
+          "maxLength": 500
+        }
       },
-      "required": ["es_criadero", "confianza", "tipo_detectado", "explicacion"]
+      "required": [
+        "es_criadero",
+        "confianza",
+        "tipo_detectado",
+        "explicacion"
+      ]
     },
     "ReporteCiudadano": {
       "title": "ReporteCiudadano",
       "description": "Reporte completo enviado desde el portal ciudadano; contiene ubicación exacta restringida a municipio/admin.",
       "type": "object",
       "properties": {
-        "creado_en": { "type": "string", "format": "date-time" },
-        "lat": { "type": "number" },
-        "lng": { "type": "number" },
-        "lat_publica": { "type": "number" },
-        "lng_publica": { "type": "number" },
-        "foto_url": { "type": "string", "maxLength": 1000 },
+        "creado_en": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "lat_publica": {
+          "type": "number"
+        },
+        "lng_publica": {
+          "type": "number"
+        },
+        "foto_url": {
+          "type": "string",
+          "maxLength": 1000
+        },
         "tipo": {
           "type": "string",
-          "enum": ["llanta", "cubeta_tambo", "lote_baldio", "alcantarilla", "florero_panteon", "otro"],
+          "enum": [
+            "llanta",
+            "cubeta_tambo",
+            "lote_baldio",
+            "alcantarilla",
+            "florero_panteon",
+            "otro"
+          ],
           "maxLength": 40
         },
-        "comentario": { "type": "string", "maxLength": 500 },
+        "comentario": {
+          "type": "string",
+          "maxLength": 500
+        },
         "estado": {
           "type": "string",
-          "enum": ["pendiente", "validado_ia", "dudoso", "rechazado_ia", "atendido"],
+          "enum": [
+            "pendiente",
+            "validado_ia",
+            "dudoso",
+            "rechazado_ia",
+            "atendido"
+          ],
           "maxLength": 30
         },
-        "ia": { "$ref": "#/entities/EvaluacionIA" },
-        "municipio_id": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "colonia_id": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "colonia_nombre": { "type": "string", "maxLength": 120 }
+        "ia": {
+          "$ref": "#/entities/EvaluacionIA"
+        },
+        "municipio_id": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "colonia_id": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "colonia_nombre": {
+          "type": "string",
+          "maxLength": 120
+        }
       },
       "required": [
         "creado_en",
@@ -59,21 +117,49 @@
       "description": "Proyección pública del reporte ciudadano con coordenadas aproximadas (~100 m) sin datos sensibles.",
       "type": "object",
       "properties": {
-        "creado_en": { "type": "string", "format": "date-time" },
-        "lat_publica": { "type": "number" },
-        "lng_publica": { "type": "number" },
+        "creado_en": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lat_publica": {
+          "type": "number"
+        },
+        "lng_publica": {
+          "type": "number"
+        },
         "tipo": {
           "type": "string",
-          "enum": ["llanta", "cubeta_tambo", "lote_baldio", "alcantarilla", "florero_panteon", "otro"],
+          "enum": [
+            "llanta",
+            "cubeta_tambo",
+            "lote_baldio",
+            "alcantarilla",
+            "florero_panteon",
+            "otro"
+          ],
           "maxLength": 40
         },
         "estado": {
           "type": "string",
-          "enum": ["pendiente", "validado_ia", "dudoso", "rechazado_ia", "atendido"],
+          "enum": [
+            "pendiente",
+            "validado_ia",
+            "dudoso",
+            "rechazado_ia",
+            "atendido"
+          ],
           "maxLength": 30
         },
-        "municipio_id": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "colonia_id": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+        "municipio_id": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "colonia_id": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
       },
       "required": [
         "creado_en",
@@ -90,49 +176,255 @@
       "description": "Perfil y rol de acceso para usuarios del tablero municipal y administración.",
       "type": "object",
       "properties": {
-        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "email": { "type": "string", "maxLength": 200 },
-        "nombre": { "type": "string", "maxLength": 120 },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "nombre": {
+          "type": "string",
+          "maxLength": 120
+        },
         "rol": {
           "type": "string",
-          "enum": ["ciudadano", "municipio", "admin"],
+          "enum": [
+            "ciudadano",
+            "municipio",
+            "admin"
+          ],
           "maxLength": 20
         },
-        "creado_en": { "type": "string", "format": "date-time" }
+        "creado_en": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "municipios": {
+          "type": "array",
+          "maxItems": 130,
+          "items": {
+            "type": "string"
+          }
+        },
+        "avisos": {
+          "type": "object",
+          "properties": {
+            "correo": {
+              "type": "boolean"
+            },
+            "push": {
+              "type": "boolean"
+            },
+            "whatsapp": {
+              "type": "boolean"
+            },
+            "boletin": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tokens_push": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string"
+          }
+        },
+        "telefono": {
+          "type": "string",
+          "maxLength": 20
+        }
       },
-      "required": ["uid", "email", "nombre", "rol", "creado_en"]
+      "required": [
+        "uid",
+        "email",
+        "nombre",
+        "rol",
+        "creado_en"
+      ]
     },
     "BrigadaCarga": {
       "title": "BrigadaCarga",
       "description": "Lote de registros de ovitrampas y encuestas larvarias cargado por personal municipal.",
       "type": "object",
       "properties": {
-        "creado_en": { "type": "string", "format": "date-time" },
-        "usuario_uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "usuario_email": { "type": "string", "maxLength": 200 },
-        "archivo_nombre": { "type": "string", "maxLength": 180 },
-        "total_registros": { "type": "integer" },
-        "registros": { "type": "array" }
+        "creado_en": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "usuario_uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "usuario_email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "archivo_nombre": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "total_registros": {
+          "type": "integer"
+        },
+        "registros": {
+          "type": "array"
+        }
       },
-      "required": ["creado_en", "usuario_uid", "usuario_email", "archivo_nombre", "total_registros", "registros"]
+      "required": [
+        "creado_en",
+        "usuario_uid",
+        "usuario_email",
+        "archivo_nombre",
+        "total_registros",
+        "registros"
+      ]
+    },
+    "AccionBrigada": {
+      "title": "AccionBrigada",
+      "description": "Acción de campo de una brigada municipal (brigadas_acciones/{id}).",
+      "type": "object",
+      "properties": {
+        "creado_en": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "usuario_uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date"
+        },
+        "municipio_id": {
+          "type": "string",
+          "pattern": "^[0-9]{5}$"
+        },
+        "ageb_id": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "ageb_nombre": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "descacharrizacion",
+            "nebulizacion",
+            "rociado_intradomiciliar",
+            "control_larvario",
+            "visita_casa",
+            "promocion",
+            "otro"
+          ]
+        },
+        "viviendas_visitadas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "criaderos_eliminados": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notas": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "creado_en",
+        "usuario_uid",
+        "fecha",
+        "municipio_id",
+        "tipo"
+      ]
+    },
+    "Publicacion": {
+      "title": "Publicacion",
+      "description": "Metadatos de la cita oficial (config/publicacion): autores en orden y DOI.",
+      "type": "object",
+      "properties": {
+        "autores": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "properties": {
+              "titulo": {
+                "type": "string"
+              },
+              "nombres": {
+                "type": "string"
+              },
+              "apellidos": {
+                "type": "string"
+              },
+              "institucion": {
+                "type": "string"
+              },
+              "orcid": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "doi": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "actualizado_en": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actualizado_en"
+      ]
     }
   },
   "firestore": {
     "/reportes/{reporteId}": {
-      "schema": { "$ref": "#/entities/ReporteCiudadano" },
+      "schema": {
+        "$ref": "#/entities/ReporteCiudadano"
+      },
       "description": "Reportes ciudadanos completos con coordenadas exactas restringidas a roles municipio y admin."
     },
     "/reportes_publicos/{reporteId}": {
-      "schema": { "$ref": "#/entities/ReportePublico" },
+      "schema": {
+        "$ref": "#/entities/ReportePublico"
+      },
       "description": "Proyección pública con ubicación aproximada (~100 m) para el mapa ciudadano en tiempo real."
     },
     "/usuarios/{uid}": {
-      "schema": { "$ref": "#/entities/UsuarioPerfil" },
+      "schema": {
+        "$ref": "#/entities/UsuarioPerfil"
+      },
       "description": "Perfiles de usuario y asignación de rol (ciudadano, municipio, admin)."
     },
     "/brigadas_cargas/{cargaId}": {
-      "schema": { "$ref": "#/entities/BrigadaCarga" },
+      "schema": {
+        "$ref": "#/entities/BrigadaCarga"
+      },
       "description": "Cargas validadas de ovitrampas y encuestas larvarias de brigadas."
+    },
+    "/brigadas_acciones/{accionId}": {
+      "schema": {
+        "$ref": "#/entities/AccionBrigada"
+      },
+      "description": "Acciones de campo de brigadas (descacharrización, nebulización, control larvario...)."
+    },
+    "/config/publicacion": {
+      "schema": {
+        "$ref": "#/entities/Publicacion"
+      },
+      "description": "Autores y DOI de la cita oficial; lectura pública, escritura de administradores."
     }
   }
 }

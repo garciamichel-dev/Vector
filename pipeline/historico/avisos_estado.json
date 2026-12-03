@@ -1,0 +1,522 @@
+{
+ "04001": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "04002": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "04003": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "04004": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "04005": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "04006": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "04007": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "04008": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "04009": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "04010": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "04011": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "04012": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "04013": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "23001": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23002": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "23003": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23004": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23005": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23006": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "23007": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23008": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "23009": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "23010": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "23011": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31001": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31002": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31003": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31004": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31005": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31006": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31007": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31008": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31009": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31010": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31011": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31012": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31013": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31014": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31015": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31016": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31017": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31018": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31019": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "31020": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31021": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31022": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31023": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31024": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31025": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31026": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31027": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31028": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31029": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31030": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31031": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31032": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31033": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31034": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31035": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31036": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31037": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31038": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31039": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31040": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31041": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31042": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31043": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31044": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31045": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31046": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31047": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31048": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31049": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31050": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31051": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31052": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31053": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31054": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31055": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31056": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31057": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31058": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31059": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31060": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31061": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31062": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31063": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31064": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31065": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31066": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31067": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31068": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31069": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31070": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31071": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31072": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31073": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31074": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31075": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31076": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31077": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31078": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31079": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31080": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31081": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31082": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31083": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31084": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31085": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31086": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31087": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31088": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31089": {
+  "nivel": "rojo",
+  "semana": "2026-11-22"
+ },
+ "31090": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31091": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31092": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31093": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31094": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31095": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31096": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31097": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31098": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31099": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31100": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31101": {
+  "nivel": "amarillo",
+  "semana": "2026-11-22"
+ },
+ "31102": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31103": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31104": {
+  "nivel": "naranja",
+  "semana": "2026-11-22"
+ },
+ "31105": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ },
+ "31106": {
+  "nivel": "verde",
+  "semana": "2026-11-22"
+ }
+}

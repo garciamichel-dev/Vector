@@ -1,3 +1,4 @@
+import { cabeceraAppCheck } from "./appcheck";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { storage } from "./firebase";
 
@@ -29,7 +30,7 @@ export async function subirFotoReporte(
     // Respaldo automático al servidor local cuando Storage no está activado aún
     const response = await fetch("/api/uploads/reporte-foto", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await cabeceraAppCheck()) },
       body: JSON.stringify({
         imageBase64: base64SinPrefijo,
         mimeType,
