@@ -13,8 +13,9 @@ on:
     - cron: "17 11 * * *"
     - cron: "47 17 * * *"
     - cron: "47 23 * * *"
-    # Boletín semanal: viernes 7:53 de Mérida (el pipeline lo genera y envía si es viernes)
-    - cron: "53 13 * * 5"
+    # Revisión diaria del boletín a las 8:05 de Mérida (solo la etapa «boletin»: se genera y envía
+    # si es el día configurado en Administración → Boletín; las demás corridas también lo revisan)
+    - cron: "5 14 * * *"
 
 permissions:
   contents: write
@@ -63,7 +64,7 @@ jobs:
           restore-keys: vv-cache-
 
       - name: Correr pipeline
-        run: python -m vigivector ${{ github.event.inputs.etapas || 'todo' }}
+        run: python -m vigivector ${{ github.event.schedule == '5 14 * * *' && 'boletin' || github.event.inputs.etapas || 'todo' }}
 
       - name: Vigilancia (fallos y datos atrasados)
         if: always()

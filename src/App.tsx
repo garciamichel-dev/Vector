@@ -14,6 +14,7 @@ const ReportarPage = lazy(() => import("./pages/ReportarPage").then((m) => ({ de
 const TableroPage = lazy(() => import("./pages/TableroPage").then((m) => ({ default: m.TableroPage })));
 const SimuladorPage = lazy(() => import("./pages/SimuladorPage").then((m) => ({ default: m.SimuladorPage })));
 const ConocemePage = lazy(() => import("./pages/ConocemePage").then((m) => ({ default: m.ConocemePage })));
+const AdministracionPage = lazy(() => import("./pages/AdministracionPage").then((m) => ({ default: m.AdministracionPage })));
 
 const CargandoVista: React.FC = () => (
   <div className="flex items-center justify-center py-24" role="status" aria-live="polite">
@@ -23,13 +24,14 @@ const CargandoVista: React.FC = () => (
 import { suscribirReportesPublicos } from "./services/reportes";
 import { contarColaOffline, sincronizarColaOffline } from "./utils/offlineQueue";
 
-/** Cada vista tiene su dirección: /, /reportar, /tablero, /simulador y /conoceme. */
+/** Cada vista tiene su dirección: /, /reportar, /tablero, /simulador, /conoceme y /administracion. */
 const RUTAS: Record<VistaActiva, string> = {
   mapa: "/",
   reportar: "/reportar",
   tablero: "/tablero",
   simulador: "/simulador",
   conoceme: "/conoceme",
+  administracion: "/administracion",
 };
 
 function vistaDesdeRuta(pathname: string): VistaActiva {
@@ -237,6 +239,8 @@ const AppContent: React.FC = () => {
         )}
 
         {vista === "conoceme" && <ConocemePage meta={meta} />}
+
+        {vista === "administracion" && <AdministracionPage authState={authState} />}
         </Suspense>
       </Layout>
 

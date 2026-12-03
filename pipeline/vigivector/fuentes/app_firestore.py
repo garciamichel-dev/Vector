@@ -128,9 +128,16 @@ def ejecutar() -> None:
             "avisos": x.get("avisos", {}) or {},
             "tokens_push": x.get("tokens_push", []) or [],
             "telefono": x.get("telefono", ""),
+            # Sin estado = cuenta anterior al registro con aprobación (admins y municipales quedaron aprobados)
+            "estado": x.get("estado") or ("aprobado" if x.get("rol") in ("admin", "municipio") else "sin_solicitud"),
         })
     SALIDA_USUARIOS.parent.mkdir(parents=True, exist_ok=True)
     SALIDA_USUARIOS.write_text(json.dumps(usuarios, ensure_ascii=False))
+
+    # Configuración operativa (avisos, boletín, umbrales de campo) editada en Administración
+    from .. import operacion
+    op = db.collection("config").document("operacion").get()
+    operacion.guardar_copia(op.to_dict() if op.exists else None)
 
     # Autores de la cita (configurables desde el panel de administración)
     cita = db.collection("config").document("publicacion").get()

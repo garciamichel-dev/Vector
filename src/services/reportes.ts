@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   onSnapshot,
@@ -244,6 +245,25 @@ export async function actualizarEstadoReporte(
     await batch.commit();
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `reportes/${reporteId}`);
+  }
+}
+
+/** Moderación (administradores): cambia el estado aunque el reporte ya no esté en el mapa público. */
+export async function moderarEstadoReporte(reporteId: string, nuevoEstado: EstadoReporte, enMapa: boolean): Promise<void> {
+  if (enMapa) return actualizarEstadoReporte(reporteId, nuevoEstado);
+  try {
+    await updateDoc(doc(db, "reportes", reporteId), { estado: nuevoEstado });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `reportes/${reporteId}`);
+  }
+}
+
+/** Quita un reporte del mapa público (el reporte completo, con su foto, se conserva). */
+export async function ocultarReporteDelMapa(reporteId: string): Promise<void> {
+  try {
+    await deleteDoc(doc(db, "reportes_publicos", reporteId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `reportes_publicos/${reporteId}`);
   }
 }
 

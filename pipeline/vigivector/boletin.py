@@ -22,8 +22,7 @@ from . import config
 log = logging.getLogger("vigivector.boletin")
 
 COLORES = {"verde": "#2E9E5B", "amarillo": "#F2C230", "naranja": "#F07C1E", "rojo": "#D7263D"}
-DIA_ENVIO = 4  # viernes (lunes = 0)
-HORA_MINIMA = 7
+# Día y hora de envío: Administración → Boletín (predeterminado viernes a partir de las 8:00, Mérida)
 
 
 def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict, meta: dict) -> None:
@@ -114,7 +113,7 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
                 "Salud (corregidos por retraso de notificación), clima y lluvia satelital de la NASA, vulnerabilidad "
                 "del Censo 2020 y, cuando existen, reportes ciudadanos y datos entomológicos. Sin casos recientes el "
                 "IRV no pasa de amarillo." + (f" Metodología, validación y datos abiertos: {config_url('/conoceme')}"
-                                              if MOSTRAR_SITIO else ""))
+                                              if _mostrar_sitio() else ""))
         import textwrap
         for linea in textwrap.wrap(nota, 105):
             fig.text(0.06, y, linea, fontsize=8.8, color="#0f172a")
@@ -130,8 +129,11 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
 
 
 # El boletín no menciona ni enlaza el sitio web mientras no esté en su dirección definitiva.
-# Para incluirlo: variable VV_BOLETIN_CON_SITIO=1 (y VV_URL_APP con la dirección final).
-MOSTRAR_SITIO = os.environ.get("VV_BOLETIN_CON_SITIO") == "1"
+# Para incluirlo: Administración → Boletín → «Mostrar el sitio» (o la variable VV_BOLETIN_CON_SITIO=1),
+# con VV_URL_APP apuntando a la dirección final.
+def _mostrar_sitio() -> bool:
+    from . import operacion
+    return os.environ.get("VV_BOLETIN_CON_SITIO") == "1" or operacion.cargar()["boletin"]["mostrar_sitio"]
 
 
 def config_url(ruta: str) -> str:
@@ -145,9 +147,14 @@ def ejecutar(forzar: bool = False) -> None:
     vigente = idx["vigente"]
     carpeta = salida / "boletines"
     destino = carpeta / f"{vigente}.pdf"
-    toca = ahora.weekday() == DIA_ENVIO and ahora.hour >= HORA_MINIMA and not destino.exists()
+    from . import operacion
+    op = operacion.cargar()["boletin"]
+    if not op["activo"] and not forzar:
+        log.info("Boletín pausado desde Administración")
+        return
+    toca = ahora.weekday() == op["dia"] and ahora.hour >= op["hora"] and not destino.exists()
     if not (forzar or toca):
-        log.info("Boletín: no toca hoy (se genera los viernes; semana %s %s)", vigente,
+        log.info("Boletín: no toca ahora (día %d desde las %d h; semana %s %s)", op["dia"], op["hora"], vigente,
                  "ya generada" if destino.exists() else "pendiente")
         return
     munis = json.loads((salida / "riesgo" / vigente / "municipios.json").read_text())
@@ -166,14 +173,18 @@ def ejecutar(forzar: bool = False) -> None:
 
     if toca or os.environ.get("VV_BOLETIN_ENVIAR") == "1":
         from .avisos import _usuarios, enviar_correo
-        dest = [u["email"] for u in _usuarios() if u.get("rol") in ("municipio", "admin")
-                and (u.get("avisos") or {}).get("boletin", True)]
+        import html as _html
+        dest = [u["email"] for u in _usuarios() if u.get("rol") in ("municipio", "admin", "brigadista", "consulta")
+                and (u.get("avisos") or {}).get("boletin", True)] + op["correos_extra"]
+        sitio = _mostrar_sitio()
         enlace_html = (f"<p>También en la app: <a href=\"{config_url('/tablero')}\">Tablero → Boletines</a>.</p>"
-                       if MOSTRAR_SITIO else "")
-        enlace_txt = f" Tablero: {config_url('/tablero')}" if MOSTRAR_SITIO else ""
+                       if sitio else "")
+        enlace_txt = f" Tablero: {config_url('/tablero')}" if sitio else ""
+        intro = op["introduccion"].strip()
+        intro_html = "".join(f"<p>{_html.escape(p)}</p>" for p in intro.split("\n") if p.strip())
         n = enviar_correo(dest, f"VigiVector · Boletín semanal ({vigente})",
-                          f"<p>Adjuntamos el boletín semanal de riesgo de dengue de la Península de Yucatán "
+                          f"{intro_html}<p>Adjuntamos el boletín semanal de riesgo de dengue de la Península de Yucatán "
                           f"(semana del {vigente}).</p>{enlace_html}",
-                          f"Boletín semanal VigiVector ({vigente}).{enlace_txt}",
+                          f"{intro + chr(10) * 2 if intro else ''}Boletín semanal VigiVector ({vigente}).{enlace_txt}",
                           adjuntos=[(destino.name, destino.read_bytes(), "application/pdf")])
         log.info("Boletín enviado a %d destinatarios", n)

@@ -5,8 +5,9 @@ import {
   LayoutDashboard,
   LogOut,
   Map as MapIcon,
+  Settings,
 } from "lucide-react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { isMockDataMode } from "../data/DataProvider";
 import type { Meta } from "../data/types";
 import type { AuthState } from "../hooks/useAuth";
@@ -17,7 +18,7 @@ import { IndicadorActualizacion } from "./IndicadorActualizacion";
 import { LogoVigiVector } from "./LogoVigiVector";
 import { PWAInstallButton } from "./PWAInstallButton";
 
-export type VistaActiva = "mapa" | "reportar" | "tablero" | "simulador" | "conoceme";
+export type VistaActiva = "mapa" | "reportar" | "tablero" | "simulador" | "conoceme" | "administracion";
 
 interface LayoutProps {
   vista: VistaActiva;
@@ -47,7 +48,20 @@ export const Layout: React.FC<LayoutProps> = ({
     { id: "tablero", label: t("nav.tablero"), icon: <LayoutDashboard className="w-5 h-5" /> },
     { id: "simulador", label: t("nav.simulador"), icon: <Activity className="w-5 h-5" /> },
     { id: "conoceme", label: t("nav.conoceme"), icon: <BookOpen className="w-5 h-5" /> },
+    // Solo administradores aprobados ven el acceso a Administración (debajo de Conóceme)
+    ...(authState.esAdmin
+      ? [{ id: "administracion" as const, label: t("nav.administracion"), icon: <Settings className="w-5 h-5" /> }]
+      : []),
   ];
+
+  // Aviso legal configurable desde Administración → Contenido institucional
+  const [avisoLegal, setAvisoLegal] = useState<string | null>(null);
+  useEffect(() => {
+    void import("../services/configuracion")
+      .then((m) => m.leerConfigPublica())
+      .then((c) => setAvisoLegal(c?.aviso_legal?.trim() || null))
+      .catch(() => {});
+  }, []);
 
   const idiomas: { id: Idioma; label: string }[] = [
     { id: "es", label: t("idioma.es") },
@@ -202,7 +216,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </nav>
 
           <footer className="pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-1.5 px-1">
-            <p className="leading-snug">{t("app.avisoLegal")}</p>
+            <p className="leading-snug">{avisoLegal ?? t("app.avisoLegal")}</p>
             <p className="font-mono text-slate-600 font-semibold">
               {t("app.nombre")} {t("app.version", { version: APP_VERSION })}
             </p>
@@ -221,7 +235,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Navegación inferior en móvil */}
       <nav
         aria-label={t("nav.movilLabel")}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5 items-center"
+        className={`md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 pb-safe bg-white/95 backdrop-blur-md border-t border-slate-200 grid ${navItems.length > 5 ? "grid-cols-6" : "grid-cols-5"} items-center`}
       >
         {navItems.map((item) => {
           const activo = vista === item.id;
@@ -242,7 +256,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 />
               )}
               {item.icon}
-              <span className="truncate max-w-[70px] text-[10.5px]">{item.label}</span>
+              <span className="truncate max-w-[70px] text-[10.5px]">{item.id === "administracion" ? t("nav.administracionCorto") : item.label}</span>
             </button>
           );
         })}

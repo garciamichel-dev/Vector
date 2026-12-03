@@ -11,6 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
+import { leerConfigPublica, type ConfigPublica } from "../services/configuracion";
 import { SEMAFORO } from "../config/semaforo";
 import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
@@ -522,6 +523,11 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
   const [modelo, setModelo] = useState<ModeloInfo | null>(null);
   const [experimentos, setExperimentos] = useState<Experimentos | null>(null);
   const [cita, setCita] = useState<Cita | null>(null);
+  // Contacto e instituciones (Administración → Contenido institucional)
+  const [publico, setPublico] = useState<ConfigPublica | null>(null);
+  useEffect(() => {
+    leerConfigPublica().then(setPublico).catch(() => {});
+  }, []);
   const [MET, setMET] = useState("/data/v1/metodologia");
 
   useEffect(() => {
@@ -1033,6 +1039,35 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
               : "Dengue risk forecasting for the Yucatán Peninsula using open data from Mexico's Ministry of Health, NASA and INEGI."}{" "}
             {modelo ? `${l === "es" ? "Modelo del" : "Model of"} ${modelo.generado_en.slice(0, 10)}.` : ""}
           </p>
+        )}
+        {publico && (publico.contacto?.correo || publico.contacto?.responsable || (publico.instituciones?.length ?? 0) > 0) && (
+          <>
+            <h3 className="font-bold text-slate-900 mt-4">{l === "es" ? "Contacto e instituciones" : "Contact and institutions"}</h3>
+            {(publico.contacto?.responsable || publico.contacto?.correo || publico.contacto?.telefono) && (
+              <p className="text-sm text-slate-700">
+                {publico.contacto?.responsable}
+                {publico.contacto?.correo && <>{publico.contacto?.responsable ? " · " : ""}<a className="text-[#0E5A6B] underline" href={`mailto:${publico.contacto.correo}`}>{publico.contacto.correo}</a></>}
+                {publico.contacto?.telefono && <> · {publico.contacto.telefono}</>}
+              </p>
+            )}
+            {(publico.instituciones?.length ?? 0) > 0 && (
+              <ul className="flex flex-wrap items-center gap-4 mt-2">
+                {publico.instituciones!.map((i) => {
+                  const cuerpo = (
+                    <span className="flex items-center gap-2">
+                      {i.logo && /^https:\/\//.test(i.logo) && <img src={i.logo} alt="" referrerPolicy="no-referrer" className="h-10 w-auto object-contain" />}
+                      <span className="text-sm font-semibold text-slate-800">{i.nombre}</span>
+                    </span>
+                  );
+                  return (
+                    <li key={i.nombre}>
+                      {i.url && /^https:\/\//.test(i.url) ? <a href={i.url} target="_blank" rel="noopener noreferrer" className="hover:opacity-80">{cuerpo}</a> : cuerpo}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </>
         )}
       </Seccion>
     </div>

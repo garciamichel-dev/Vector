@@ -30,6 +30,26 @@ jobs:
       - name: Compilación (Vite)
         run: npx vite build
 
+  reglas:
+    name: Reglas de Firestore (emulador)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund @firebase/rules-unit-testing@4
+      - name: Pruebas de reglas
+        run: >
+          npx -y firebase-tools@14 emulators:exec --config pruebas_reglas/firebase.json --only firestore
+          --project demo-vigivector "node --test pruebas_reglas/reglas.mjs"
+
   pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 20

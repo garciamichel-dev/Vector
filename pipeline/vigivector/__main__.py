@@ -54,8 +54,51 @@ def _correr(nombre: str, fn) -> bool:
         return False
 
 
+def _publicar_sistema(etapas: list[str], fallos: list[str]) -> None:
+    """Estado del sistema para Administración (public/data/v1/sistema.json): sin secretos ni datos personales."""
+    import os
+
+    from . import __version__
+    ruta = config.SALIDA_WEB / "sistema.json"
+    try:
+        previo = json.loads(ruta.read_text()) if ruta.exists() else {}
+    except json.JSONDecodeError:
+        previo = {}
+    ahora = dt.datetime.now(ZoneInfo(config.ZONA_HORARIA)).isoformat(timespec="seconds")
+    estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
+    if etapas != ["vigilancia"]:
+        previo["corrida"] = {"fecha": ahora, "rama": os.environ.get("GITHUB_REF_NAME", "local"),
+                             "id": os.environ.get("GITHUB_RUN_ID", ""), "etapas": etapas, "fallos": fallos}
+    previo["version"] = __version__
+    previo["etapas"] = {
+        k: {"ok": bool(v.get("ok")), "omitida": str(v.get("detalle", "")).startswith("omitida"),
+            "ultimo_intento": v.get("ultimo_intento"), "ultima_actualizacion": v.get("ultima_actualizacion")}
+        for k, v in sorted(estado.items())}
+    hay = lambda *ks: all(os.environ.get(k) for k in ks)  # noqa: E731
+    previo["integraciones"] = {
+        "firebase_service_account": hay("FIREBASE_SERVICE_ACCOUNT"),
+        "gmail": hay("GMAIL_USER", "GMAIL_APP_PASSWORD"),
+        "earthdata": hay("EARTHDATA_USERNAME", "EARTHDATA_PASSWORD"),
+        "whatsapp": hay("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID", "WHATSAPP_PLANTILLA"),
+        "envio_avisos": os.environ.get("VV_ENVIAR_AVISOS") == "1",
+    }
+    vig = config.REPORTES / "vigilancia.json"
+    if vig.exists():
+        v = json.loads(vig.read_text())
+        # Solo el título de cada problema (sin trazas de error)
+        previo["vigilancia"] = {"fecha": v.get("fecha"), "problemas": [p.split(":")[0][:160] for p in v.get("problemas", [])]}
+    mc = config.RAIZ_PIPELINE / "modelo_config.json"
+    if mc.exists():
+        previo["modelo"] = json.loads(mc.read_text())
+    previo["generado_en"] = ahora
+    ruta.write_text(json.dumps(previo, ensure_ascii=False, indent=1))
+
+
 def main(etapas: list[str]) -> int:
+    from . import operacion
     from .fuentes import app_firestore, dge, dge_cortes, imerg, inegi, modis, osm, power
+
+    operacion.aplicar()  # umbrales de campo configurados en Administración (copia de la última corrida)
 
     descargas = {"inegi": inegi.ejecutar, "osm": osm.ejecutar, "dge": dge.ejecutar,
                  "dge_cortes": dge_cortes.ejecutar, "power": power.ejecutar, "imerg": imerg.ejecutar,
@@ -113,6 +156,10 @@ def main(etapas: list[str]) -> int:
         "detalle": {f: json.loads(ESTADO.read_text()).get(f, {}).get("detalle", "") for f in fallos}
         if ESTADO.exists() else {},
     }, ensure_ascii=False, indent=2))
+    try:
+        _publicar_sistema(etapas, fallos)
+    except Exception as e:  # noqa: BLE001
+        log.warning("No se pudo publicar sistema.json: %s", e)
     return 1 if fallos else 0
 
 

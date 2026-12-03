@@ -21,7 +21,9 @@
     "simulador": "Simulador",
     "principalLabel": "Navegación principal",
     "movilLabel": "Navegación móvil",
-    "conoceme": "Conóceme"
+    "conoceme": "Conóceme",
+    "administracion": "Administración",
+    "administracionCorto": "Admin"
   },
   "idioma": {
     "es": "ES",

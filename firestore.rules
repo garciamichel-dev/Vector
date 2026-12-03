@@ -28,24 +28,46 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    // Administradores principales: protegidos (nadie puede quitarles el rol ni suspenderlos desde la app)
+    function adminsProtegidos() {
+      return ['garcia.michel@gmail.com', 'gsegura.uady@gmail.com'];
+    }
+
     function isBootstrappedAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'garcia.michel@gmail.com';
+      return isVerifiedUser() && request.auth.token.email in adminsProtegidos();
+    }
+
+    function perfilPropio() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    // Cuenta aprobada por un administrador. Los perfiles anteriores sin "estado" conservan su acceso.
+    function aprobado(p) {
+      return !('estado' in p) || p.estado == 'aprobado';
+    }
+
+    function tieneRol(roles) {
+      return isVerifiedUser() &&
+        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+        perfilPropio().rol in roles && aprobado(perfilPropio());
     }
 
     function isAdmin() {
-      return isBootstrappedAdmin() || (
-        isVerifiedUser() &&
-        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
-        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin'
-      );
+      return isBootstrappedAdmin() || tieneRol(['admin']);
     }
 
     function isMunicipalOrAdmin() {
-      return isAdmin() || (
-        isVerifiedUser() &&
-        exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
-        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol in ['municipio', 'admin']
-      );
+      return isAdmin() || tieneRol(['municipio']);
+    }
+
+    // Brigadistas: registran ovitrampas, encuestas y acciones; no ven datos personales de reportes
+    function puedeRegistrarCampo() {
+      return isMunicipalOrAdmin() || tieneRol(['brigadista']);
+    }
+
+    // Consulta / investigación: solo lectura de información operativa no personal
+    function puedeConsultar() {
+      return puedeRegistrarCampo() || tieneRol(['consulta']);
     }
 
     function isValidTipoCriadero(tipo) {
@@ -140,16 +162,30 @@ service cloud.firestore {
     function isValidUsuarioPerfil(data, targetUid) {
       return data.keys().hasAll(['uid', 'email', 'nombre', 'rol', 'creado_en']) &&
         data.keys().hasOnly(['uid', 'email', 'nombre', 'rol', 'creado_en',
-                             'municipios', 'avisos', 'tokens_push', 'telefono']) &&
+                             'municipios', 'avisos', 'tokens_push', 'telefono',
+                             'estado', 'institucion', 'cargo', 'solicitud', 'solicitado_en',
+                             'decidido_por', 'decidido_en', 'notas_admin']) &&
         data.uid is string && data.uid == targetUid && data.uid.size() <= 128 &&
         data.email is string && data.email.size() <= 200 &&
         data.nombre is string && data.nombre.size() <= 120 &&
-        data.rol is string && data.rol in ['ciudadano', 'municipio', 'admin'] &&
+        data.rol is string && data.rol in ['ciudadano', 'municipio', 'admin', 'brigadista', 'consulta'] &&
         data.creado_en is timestamp &&
+        (!('estado' in data) || data.estado in ['sin_solicitud', 'pendiente', 'aprobado', 'rechazado',
+                                                'suspendido', 'eliminado']) &&
+        (!('institucion' in data) || (data.institucion is string && data.institucion.size() <= 200)) &&
+        (!('cargo' in data) || (data.cargo is string && data.cargo.size() <= 120)) &&
+        (!('solicitud' in data) || isValidSolicitud(data.solicitud)) &&
+        (!('notas_admin' in data) || (data.notas_admin is string && data.notas_admin.size() <= 1000)) &&
         (!('municipios' in data) || (data.municipios is list && data.municipios.size() <= 130)) &&
         (!('avisos' in data) || isValidAvisos(data.avisos)) &&
         (!('tokens_push' in data) || (data.tokens_push is list && data.tokens_push.size() <= 10)) &&
         (!('telefono' in data) || (data.telefono is string && data.telefono.size() <= 20));
+    }
+
+    function isValidSolicitud(s) {
+      return s is map && s.keys().hasOnly(['rol', 'municipios']) &&
+        s.rol in ['municipio', 'admin', 'brigadista', 'consulta'] &&
+        s.municipios is list && s.municipios.size() <= 130;
     }
 
     function isValidAvisos(a) {
@@ -239,6 +275,8 @@ service cloud.firestore {
     match /reportes_publicos/{reporteId} {
       allow get: if isValidId(reporteId);
       allow list: if true;
+      // Moderación: un administrador puede quitar un reporte del mapa público (el reporte privado se conserva)
+      allow delete: if isAdmin();
       allow create: if isValidId(reporteId) &&
         isValidReportePublico(incoming()) &&
         incoming().creado_en == request.time &&
@@ -260,30 +298,83 @@ service cloud.firestore {
     match /usuarios/{uid} {
       allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
+      // Alta del propio perfil: siempre sin acceso ("ciudadano", sin solicitud); los administradores
+      // principales se crean aprobados. Un administrador puede crear perfiles de otros.
       allow create: if isValidId(uid) &&
         isVerifiedUser() &&
         isValidUsuarioPerfil(incoming(), uid) &&
         incoming().creado_en == request.time && (
-          (request.auth.uid == uid && incoming().rol == 'ciudadano') ||
-          (request.auth.uid == uid && isBootstrappedAdmin() && incoming().rol == 'admin') ||
+          (request.auth.uid == uid && incoming().rol == 'ciudadano' &&
+           incoming().email == request.auth.token.email &&
+           (!('estado' in incoming()) || incoming().estado == 'sin_solicitud')) ||
+          (request.auth.uid == uid && isBootstrappedAdmin() && incoming().rol == 'admin' &&
+           incoming().email == request.auth.token.email) ||
           isAdmin()
         );
-      allow update: if (isValidId(uid) &&
-        isAdmin() &&
-        isValidUsuarioPerfil(incoming(), uid) &&
-        incoming().uid == existing().uid &&
-        incoming().creado_en == existing().creado_en &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'nombre', 'municipios'])) ||
-        // Cada usuario edita sus propias preferencias de avisos, teléfono y dispositivos para notificaciones
-        (isValidId(uid) && isSignedIn() && request.auth.uid == uid &&
-         isValidUsuarioPerfil(incoming(), uid) &&
-         incoming().diff(existing()).affectedKeys().hasOnly(['avisos', 'tokens_push', 'telefono']));
+      allow update: if isValidId(uid) && isValidUsuarioPerfil(incoming(), uid) &&
+        incoming().uid == existing().uid && incoming().creado_en == existing().creado_en && (
+          // Administrador: rol, estado, datos y municipios; nunca sobre los administradores protegidos
+          (isAdmin() && !(existing().email in adminsProtegidos()) &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'nombre', 'municipios', 'estado',
+             'institucion', 'cargo', 'telefono', 'decidido_por', 'decidido_en', 'notas_admin'])) ||
+          // Administrador protegido editando a otro protegido: solo nombre, datos y municipios
+          (isAdmin() && existing().email in adminsProtegidos() &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['nombre', 'municipios', 'institucion', 'cargo',
+             'telefono', 'notas_admin'])) ||
+          // Administrador principal: su propio perfil siempre queda como administrador aprobado
+          (request.auth.uid == uid && isBootstrappedAdmin() && existing().email == request.auth.token.email &&
+           incoming().rol == 'admin' && incoming().estado == 'aprobado' &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['rol', 'estado'])) ||
+          // El propio usuario: preferencias de avisos y dispositivos
+          (request.auth.uid == uid &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['avisos', 'tokens_push', 'telefono'])) ||
+          // El propio usuario: enviar o corregir su solicitud de acceso (queda "pendiente")
+          (request.auth.uid == uid && isVerifiedUser() &&
+           existing().get('estado', 'sin_solicitud') in ['sin_solicitud', 'pendiente', 'rechazado'] &&
+           incoming().estado == 'pendiente' && incoming().rol == existing().rol &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['nombre', 'institucion', 'cargo', 'telefono',
+             'solicitud', 'solicitado_en', 'estado']))
+        );
+    }
+
+    // Bitácora de auditoría (solo se agrega; nadie la edita ni la borra)
+    match /auditoria/{id} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(id) && isAdmin() &&
+        incoming().keys().hasOnly(['creado_en', 'admin_uid', 'admin_email', 'accion', 'objetivo', 'detalle']) &&
+        incoming().creado_en == request.time && incoming().admin_uid == request.auth.uid &&
+        incoming().accion is string && incoming().accion.size() <= 60 &&
+        incoming().objetivo is string && incoming().objetivo.size() <= 200 &&
+        incoming().detalle is string && incoming().detalle.size() <= 2000;
+    }
+
+    // Configuración de la plataforma
+    //   config/publico     aviso en el mapa, aviso legal, contacto e instituciones (lectura pública)
+    //   config/operacion   avisos, boletín y señal de campo (solo administradores: incluye correos)
+    //   config/municipios  puntos de salida de brigadas y contacto municipal (usuarios aprobados)
+    //   config/traduccion  textos en maya revisados por hablante nativo (lectura pública)
+    match /config/publico {
+      allow get: if true;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['aviso_mapa', 'aviso_legal', 'contacto', 'instituciones', 'actualizado_en']);
+    }
+    match /config/operacion {
+      allow get: if isAdmin();
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['avisos', 'boletin', 'campo', 'actualizado_en']);
+    }
+    match /config/municipios {
+      allow get: if puedeConsultar();
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['municipios', 'actualizado_en']);
+    }
+    match /config/traduccion {
+      allow get: if true;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['textos_json', 'archivo', 'total', 'actualizado_en']) &&
+        request.resource.data.textos_json is string;
     }
 
     // Acciones de campo de las brigadas (descacharrización, nebulización, control larvario...)
     match /brigadas_acciones/{accionId} {
-      allow get, list: if isMunicipalOrAdmin();
-      allow create: if isValidId(accionId) && isMunicipalOrAdmin() &&
+      allow get, list: if puedeConsultar();
+      allow create: if isValidId(accionId) && puedeRegistrarCampo() &&
         isValidAccionBrigada(incoming()) && incoming().creado_en == request.time;
       allow delete: if isAdmin();
     }
@@ -296,10 +387,10 @@ service cloud.firestore {
 
     // Cargas de ovitrampas y encuestas larvarias por brigadas
     match /brigadas_cargas/{cargaId} {
-      allow get: if isValidId(cargaId) && isMunicipalOrAdmin();
-      allow list: if isMunicipalOrAdmin();
+      allow get: if isValidId(cargaId) && puedeConsultar();
+      allow list: if puedeConsultar();
       allow create: if isValidId(cargaId) &&
-        isMunicipalOrAdmin() &&
+        puedeRegistrarCampo() &&
         isValidBrigadaCarga(incoming()) &&
         incoming().creado_en == request.time;
     }

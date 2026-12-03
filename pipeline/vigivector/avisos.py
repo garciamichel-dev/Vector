@@ -157,7 +157,9 @@ def _quitar_tokens(invalidos: dict[str, list[str]]) -> None:
 # ---------------------------------------------------------------- Alertas por municipio
 
 def _usuarios() -> list[dict]:
-    return json.loads(SALIDA_USUARIOS.read_text()) if SALIDA_USUARIOS.exists() else []
+    """Solo cuentas aprobadas por un administrador (las pendientes, suspendidas o desactivadas no reciben nada)."""
+    todos = json.loads(SALIDA_USUARIOS.read_text()) if SALIDA_USUARIOS.exists() else []
+    return [u for u in todos if u.get("estado", "aprobado") == "aprobado"]
 
 
 def _quiere(u: dict, canal: str) -> bool:
@@ -169,7 +171,7 @@ def _quiere(u: dict, canal: str) -> bool:
 
 def _destinatarios(mid: str, usuarios: list[dict]) -> list[dict]:
     return [u for u in usuarios if u.get("rol") == "admin"
-            or (u.get("rol") == "municipio" and mid in (u.get("municipios") or []))]
+            or (u.get("rol") in ("municipio", "brigadista") and mid in (u.get("municipios") or []))]
 
 
 def ejecutar() -> None:
@@ -180,14 +182,17 @@ def ejecutar() -> None:
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
     primera_vez = not estado
     usuarios = _usuarios()
+    from . import operacion
+    op = operacion.cargar()["avisos"]
+    umbral = RANGO[op["nivel_minimo"]]
     subidas = []
     for mid, z in actual.items():
         previo = estado.get(mid, {}).get("nivel", "verde")
         nivel = z["nivel"]
-        if RANGO[nivel] >= RANGO["naranja"] and RANGO[nivel] > RANGO[previo] and not primera_vez:
+        if RANGO[nivel] >= umbral and RANGO[nivel] > RANGO[previo] and not primera_vez:
             subidas.append((mid, z, previo))
-        # Se recuerda el nivel más alto avisado; si baja de naranja, se reinicia
-        if RANGO[nivel] < RANGO["naranja"]:
+        # Se recuerda el nivel más alto avisado; si baja del umbral, se reinicia
+        if RANGO[nivel] < umbral:
             estado[mid] = {"nivel": nivel, "semana": vigente}
         elif RANGO[nivel] > RANGO[previo]:
             estado[mid] = {"nivel": nivel, "semana": vigente}
@@ -197,7 +202,10 @@ def ejecutar() -> None:
         log.info("Avisos: estado inicial registrado (%d municipios); no se envía nada la primera vez", len(estado))
         return
     if not subidas:
-        log.info("Avisos: ningún municipio subió a naranja o rojo")
+        log.info("Avisos: ningún municipio subió a %s o más", op["nivel_minimo"])
+        return
+    if op["pausados"]:
+        log.info("Avisos pausados desde Administración: %d subidas registradas sin enviar", len(subidas))
         return
 
     invalidos: dict[str, list[str]] = {}
@@ -220,16 +228,18 @@ def ejecutar() -> None:
         dest = _destinatarios(mid, usuarios)
         if not dest:
             dest = [{"email": ADMIN_RESPALDO, "rol": "admin"}]
-        totales["correo"] += enviar_correo([u["email"] for u in dest if _quiere(u, "correo")], titulo, html,
-                                           f"{titulo}\n{cuerpo}\n{url}")
+        if op["correo"]:
+            totales["correo"] += enviar_correo([u["email"] for u in dest if _quiere(u, "correo")] + op["correos_extra"],
+                                               titulo, html, f"{titulo}\n{cuerpo}\n{url}")
         for u in dest:
-            if _quiere(u, "push") and u.get("tokens_push"):
+            if op["push"] and _quiere(u, "push") and u.get("tokens_push"):
                 n, inv = enviar_push(u["tokens_push"], titulo, cuerpo, url)
                 totales["push"] += n
                 if inv:
                     invalidos.setdefault(u["uid"], []).extend(inv)
-        totales["whatsapp"] += enviar_whatsapp([u.get("telefono", "") for u in dest if _quiere(u, "whatsapp")],
-                                               [z["nombre"], z["nivel"], str(z["irv"]), url])
+        if op["whatsapp"]:
+            totales["whatsapp"] += enviar_whatsapp([u.get("telefono", "") for u in dest if _quiere(u, "whatsapp")],
+                                                   [z["nombre"], z["nivel"], str(z["irv"]), url])
     _quitar_tokens(invalidos)
     log.info("Avisos: %d municipios subieron; enviados %s", len(subidas), totales)
 

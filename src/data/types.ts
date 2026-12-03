@@ -160,7 +160,10 @@ export interface ReportePublico {
   es_nuevo?: boolean;
 }
 
-export type RolUsuario = "ciudadano" | "municipio" | "admin";
+export type RolUsuario = "ciudadano" | "municipio" | "admin" | "brigadista" | "consulta";
+
+/** sin_solicitud: se registró pero no ha pedido acceso; pendiente: espera aprobación. */
+export type EstadoUsuario = "sin_solicitud" | "pendiente" | "aprobado" | "rechazado" | "suspendido" | "eliminado";
 
 export interface UsuarioPerfil {
   uid: string;
@@ -173,6 +176,15 @@ export interface UsuarioPerfil {
   avisos?: PreferenciasAvisos;
   tokens_push?: string[];
   telefono?: string;
+  estado?: EstadoUsuario;
+  institucion?: string;
+  cargo?: string;
+  /** Acceso que pidió al registrarse; el administrador lo confirma o lo cambia. */
+  solicitud?: { rol: Exclude<RolUsuario, "ciudadano">; municipios: string[] };
+  solicitado_en?: string;
+  decidido_por?: string;
+  decidido_en?: string;
+  notas_admin?: string;
 }
 
 export interface PreferenciasAvisos {

@@ -7,6 +7,7 @@ import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import { registrarCuentas } from "./server_cuentas";
 
 dotenv.config();
 
@@ -117,6 +118,9 @@ async function startServer() {
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, service: "vigivector-web" });
   });
+
+  // Cuentas (solicitudes, decisiones) y administración (integraciones, corridas de GitHub)
+  registrarCuentas(app, limitador("cuentas", n(process.env.LIMITE_CUENTAS_IP, 30), 10 * 60 * 1000, 2000));
 
   /** Respaldo de almacenamiento seguro cuando Firebase Storage no esté activo en el proyecto. */
   app.post("/api/uploads/reporte-foto", limiteFotos, verificarAppCheck, async (req, res) => {
@@ -320,7 +324,10 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, "dist");
     app.use(express.static(distDir));
-    app.get("/{*path}", (_req, res) => {
+    // Rutas de la app (/conoceme, /tablero, /administracion…): siempre index.html. Funciona con
+    // Express 4 y 5 (el patrón "/{*path}" solo existe en Express 5 y en 4 devolvía 404 al recargar).
+    app.use((req, res, next) => {
+      if ((req.method !== "GET" && req.method !== "HEAD") || req.path.startsWith("/api/") || /\.[a-z0-9]+$/i.test(req.path)) return next();
       res.sendFile(path.join(distDir, "index.html"));
     });
   }

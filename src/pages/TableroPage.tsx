@@ -7,7 +7,6 @@ import {
   MapPin,
   Navigation,
   Route,
-  Shield,
   Sparkles,
   Upload,
   X,
@@ -29,17 +28,13 @@ import type {
   Meta,
   ReporteCiudadano,
   RiskProps,
-  RolUsuario,
-  UsuarioPerfil,
 } from "../data/types";
 import type { AuthState } from "../hooks/useAuth";
 import { useI18n } from "../i18n";
 import {
   actualizarEstadoReporte,
-  actualizarRolUsuario,
   guardarCargaBrigadas,
   listarCargasBrigadas,
-  listarUsuarios,
   suscribirReportesCompletos,
 } from "../services/reportes";
 import { formatearFechaMerida, getHoyMeridaIso } from "../utils/fechas";
@@ -48,8 +43,7 @@ import { HistoricoPanel } from "../components/HistoricoPanel";
 import { AccionesBrigada } from "../components/tablero/AccionesBrigada";
 import { CompararMunicipios } from "../components/tablero/CompararMunicipios";
 import { ListaBoletines, MisAvisos } from "../components/tablero/MisAvisos";
-import { AsignarMunicipios, EditorPublicacion } from "../components/tablero/Publicacion";
-import { asignarMunicipios } from "../services/gestion";
+import { leerConfigMunicipios, type ConfigMunicipios } from "../services/configuracion";
 import { escucharPushEnPrimerPlano } from "../services/push";
 import { exportarRutaBrigadaPdf } from "../utils/pdf";
 import {
@@ -66,8 +60,15 @@ interface TableroPageProps {
   onVerEnMapa: (id: string, tipo: "municipio" | "colonia") => void;
 }
 
-type TabTablero = "rutas" | "bandeja" | "brigadas" | "comparar" | "historico" | "boletines" | "avisos" | "equipo" | "publicacion";
-const TABS_VALIDAS: TabTablero[] = ["rutas", "bandeja", "brigadas", "comparar", "historico", "boletines", "avisos", "equipo", "publicacion"];
+type TabTablero = "rutas" | "bandeja" | "brigadas" | "comparar" | "historico" | "boletines" | "avisos";
+const TABS_VALIDAS: TabTablero[] = ["rutas", "bandeja", "brigadas", "comparar", "historico", "boletines", "avisos"];
+
+/** Pestañas que ve cada rol (la gestión de usuarios y la configuración están en /administracion). */
+function tabsDelRol(rol: string): TabTablero[] {
+  if (rol === "brigadista") return ["rutas", "brigadas", "boletines", "avisos"];
+  if (rol === "consulta") return ["rutas", "comparar", "historico", "boletines", "avisos"];
+  return TABS_VALIDAS;
+}
 
 interface FilaValidada {
   filaNumero: number;
@@ -186,9 +187,11 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   } | null>(null);
   const [cargasRecientes, setCargasRecientes] = useState<BrigadaCarga[]>([]);
 
-  // Gestión de roles (admin)
-  const [usuarios, setUsuarios] = useState<UsuarioPerfil[]>([]);
-  const [errorRoles, setErrorRoles] = useState<string | null>(null);
+  // Puntos de salida y contactos configurados por la administración
+  const [configMunicipios, setConfigMunicipios] = useState<ConfigMunicipios>({});
+  useEffect(() => {
+    void leerConfigMunicipios().then(setConfigMunicipios).catch(() => {});
+  }, []);
 
   useEffect(() => {
     dataProvider
@@ -200,6 +203,23 @@ export const TableroPage: React.FC<TableroPageProps> = ({
       )
       .catch(() => setListaMunicipios([]));
   }, []);
+
+  // Municipales y brigadistas solo operan sus municipios asignados (si el administrador asignó alguno)
+  const asignados = authState.esAdmin ? [] : (authState.perfil?.municipios ?? []);
+  const municipiosPermitidos = useMemo(
+    () => (asignados.length ? listaMunicipios.filter((m) => asignados.includes(m.properties.id)) : listaMunicipios),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [listaMunicipios, asignados.join(",")]
+  );
+  useEffect(() => {
+    if (asignados.length && !asignados.includes(municipioSel)) setMunicipioSel(asignados[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asignados.join(","), municipioSel]);
+  useEffect(() => {
+    const permitidas = tabsDelRol(authState.rol);
+    if (!permitidas.includes(tab)) setTab(permitidas[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authState.rol, tab]);
 
   useEffect(() => {
     let activo = true;
@@ -222,6 +242,8 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
   /** Puntos de salida: bases de Mérida o, en otros municipios, el centro de su cabecera. */
   const puntosSalida = useMemo<PuntoSalidaBrigada[]>(() => {
+    const configurados = configMunicipios[municipioSel]?.puntos_salida ?? [];
+    if (configurados.length) return configurados;
     if (municipioSel === "31050") return PUNTOS_SALIDA_MERIDA;
     const urbanas = colonias.filter((c) => c.properties.id.length > 9);
     const base = [...(urbanas.length ? urbanas : colonias)].sort(
@@ -232,7 +254,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     if (!geom) return PUNTOS_SALIDA_MERIDA;
     const [lng, lat] = getCentroidePoligono(geom.coordinates);
     return [{ id: "cabecera", nombre: t("tablero.salidaCabecera"), lat, lng }];
-  }, [municipioSel, colonias, listaMunicipios, t]);
+  }, [municipioSel, colonias, listaMunicipios, t, configMunicipios]);
 
   useEffect(() => {
     setSalidaId(puntosSalida[0].id);
@@ -250,18 +272,18 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   );
 
   useEffect(() => {
-    if (!authState.esMunicipalOAdmin) return;
+    if (authState.puedeRegistrarCampo) void listarCargasBrigadas().then(setCargasRecientes).catch(() => {});
+    if (!authState.esMunicipalOAdmin) {
+      setCargandoReportes(false);
+      return;
+    }
     setCargandoReportes(true);
     const unsub = suscribirReportesCompletos((lista) => {
       setReportes(lista);
       setCargandoReportes(false);
     });
-    void listarCargasBrigadas().then(setCargasRecientes).catch(() => {});
-    if (authState.esAdmin) {
-      void listarUsuarios().then(setUsuarios).catch(() => {});
-    }
     return () => unsub();
-  }, [authState.esMunicipalOAdmin, authState.esAdmin]);
+  }, [authState.esMunicipalOAdmin, authState.puedeRegistrarCampo]);
 
   useEffect(() => {
     if (!fotoAmpliada) return;
@@ -589,16 +611,8 @@ export const TableroPage: React.FC<TableroPageProps> = ({
     }
   };
 
-  const cambiarRol = async (uid: string, rol: RolUsuario) => {
-    setErrorRoles(null);
-    try {
-      await actualizarRolUsuario(uid, rol);
-      setUsuarios((prev) => prev.map((u) => (u.uid === uid ? { ...u, rol } : u)));
-    } catch {
-      setErrorRoles(t("tablero.errorRoles"));
-    }
-  };
 
+  const tabsPermitidas = tabsDelRol(authState.rol);
   const labelTendencia = (tendencia: RiskProps["tendencia"]) => {
     if (tendencia === "sube") return t("ficha.tendenciaSube");
     if (tendencia === "baja") return t("ficha.tendenciaBaja");
@@ -606,7 +620,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   };
 
   return (
-    <AuthGate authState={authState}>
+    <AuthGate authState={authState} requiere="consultar">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-24 md:pb-10">
         {/* Encabezado */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -623,7 +637,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               className="mt-2 min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0E5A6B]"
             >
               {listaMunicipios.length === 0 && <option value={municipioSel}>Mérida (Yucatán)</option>}
-              {listaMunicipios.map((m) => (
+              {municipiosPermitidos.map((m) => (
                 <option key={m.properties.id} value={m.properties.id}>
                   {m.properties.nombre} ({ESTADOS_TABLERO[m.properties.id.slice(0, 2)] ?? ""})
                 </option>
@@ -640,14 +654,8 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 { id: "historico", label: t("tablero.tabs.historico") },
                 { id: "boletines", label: t("tablero.tabs.boletines") },
                 { id: "avisos", label: t("tablero.tabs.avisos") },
-                ...(authState.esAdmin
-                  ? [
-                      { id: "equipo" as const, label: t("tablero.tabs.equipo") },
-                      { id: "publicacion" as const, label: t("tablero.tabs.publicacion") },
-                    ]
-                  : []),
               ] as { id: TabTablero; label: string }[]
-            ).map((item) => (
+            ).filter((item) => tabsPermitidas.includes(item.id)).map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -1280,67 +1288,6 @@ export const TableroPage: React.FC<TableroPageProps> = ({
           />
         )}
 
-        {tab === "publicacion" && authState.esAdmin && <EditorPublicacion />}
-
-        {/* GESTIÓN DE ROLES Y MUNICIPIOS ASIGNADOS (ADMIN) */}
-
-        {tab === "equipo" && authState.esAdmin && (
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-[#0E5A6B]" />
-              {t("tablero.rolesTitulo")}
-            </h2>
-            {errorRoles && (
-              <div
-                role="alert"
-                className="rounded-xl bg-rose-50 border border-rose-300 text-rose-900 px-3.5 py-2 text-xs font-medium"
-              >
-                {errorRoles}
-              </div>
-            )}
-            {usuarios.length === 0 ? (
-              <div className="py-8 text-center text-sm text-slate-600">
-                {t("tablero.sinUsuarios")}
-              </div>
-            ) : (
-              <div className="divide-y divide-slate-100">
-                {usuarios.map((u) => (
-                  <div
-                    key={u.uid}
-                    className="py-3 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <div>
-                      <div className="text-sm font-semibold text-slate-900">
-                        {u.nombre}
-                      </div>
-                      <div className="text-xs text-slate-600 font-mono">{u.email}</div>
-                    </div>
-                    {u.rol === "municipio" && (
-                      <AsignarMunicipios
-                        valor={u.municipios ?? []}
-                        opciones={listaMunicipios.map((m) => ({ id: m.properties.id, nombre: m.properties.nombre }))}
-                        onGuardar={async (ids) => {
-                          await asignarMunicipios(u.uid, ids);
-                          setUsuarios((prev) => prev.map((x) => (x.uid === u.uid ? { ...x, municipios: ids } : x)));
-                        }}
-                      />
-                    )}
-                    <select
-                      aria-label={u.nombre}
-                      value={u.rol}
-                      onChange={(e) => void cambiarRol(u.uid, e.target.value as RolUsuario)}
-                      className="min-h-[44px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-900 bg-white"
-                    >
-                      <option value="ciudadano">{t("tablero.roles.ciudadano")}</option>
-                      <option value="municipio">{t("tablero.roles.municipio")}</option>
-                      <option value="admin">{t("tablero.roles.admin")}</option>
-                    </select>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Modal de vista previa ampliada de foto ciudadana */}
