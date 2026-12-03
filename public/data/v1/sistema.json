@@ -1,0 +1,157 @@
+{
+ "corrida": {
+  "fecha": "2026-12-03T07:58:23-06:00",
+  "rama": "main",
+  "id": "47116125971",
+  "etapas": [
+   "inegi",
+   "osm",
+   "dge",
+   "dge_cortes",
+   "power",
+   "imerg",
+   "modis",
+   "app",
+   "modelo",
+   "predecir",
+   "historico",
+   "validacion_colonias",
+   "publicacion",
+   "boletin",
+   "avisos"
+  ],
+  "fallos": []
+ },
+ "version": "0.2.0",
+ "etapas": {
+  "app": {
+   "ok": false,
+   "omitida": true,
+   "ultimo_intento": "2026-12-03T07:57:25-06:00",
+   "ultima_actualizacion": null
+  },
+  "avisos": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:23-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:23-06:00"
+  },
+  "boletin": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:23-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:23-06:00"
+  },
+  "dge": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:30:51-06:00",
+   "ultima_actualizacion": "2026-12-03T07:30:51-06:00"
+  },
+  "dge_cortes": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:31:35-06:00",
+   "ultima_actualizacion": "2026-12-03T07:31:35-06:00"
+  },
+  "diagnostico": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-02T17:00:37-06:00",
+   "ultima_actualizacion": "2026-12-02T17:00:37-06:00"
+  },
+  "experimentos": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-02T17:35:20-06:00",
+   "ultima_actualizacion": "2026-12-02T17:35:20-06:00"
+  },
+  "historico": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:23-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:23-06:00"
+  },
+  "imerg": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:32:13-06:00",
+   "ultima_actualizacion": "2026-12-03T07:32:13-06:00"
+  },
+  "inegi": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:29:57-06:00",
+   "ultima_actualizacion": "2026-12-03T07:29:57-06:00"
+  },
+  "modelo": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:00-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:00-06:00"
+  },
+  "modis": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:57:25-06:00",
+   "ultima_actualizacion": "2026-12-03T07:57:25-06:00"
+  },
+  "osm": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:30:48-06:00",
+   "ultima_actualizacion": "2026-12-03T07:30:48-06:00"
+  },
+  "power": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:31:51-06:00",
+   "ultima_actualizacion": "2026-12-03T07:31:51-06:00"
+  },
+  "predecir": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:15-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:15-06:00"
+  },
+  "publicacion": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:23-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:23-06:00"
+  },
+  "validacion_colonias": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:23-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:23-06:00"
+  },
+  "vigilancia": {
+   "ok": true,
+   "omitida": false,
+   "ultimo_intento": "2026-12-03T07:58:24-06:00",
+   "ultima_actualizacion": "2026-12-03T07:58:24-06:00"
+  }
+ },
+ "integraciones": {
+  "firebase_service_account": false,
+  "gmail": false,
+  "earthdata": true,
+  "whatsapp": false,
+  "envio_avisos": true
+ },
+ "vigilancia": {
+  "fecha": "2026-12-03T07:58:24-06:00",
+  "problemas": []
+ },
+ "modelo": {
+  "variante": "B_tiempo_real",
+  "opciones": [
+   "tiempo_real"
+  ],
+  "modo_casos": "tiempo_real",
+  "seleccionado_en": "2026-12-02",
+  "puntaje_seleccion": 0.6165
+ },
+ "generado_en": "2026-12-03T07:58:24-06:00"
+}
