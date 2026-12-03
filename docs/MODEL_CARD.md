@@ -1,5 +1,8 @@
 # Ficha del modelo — VigiVector
 
+> Existe un candidato **0.3 experimental** (no está en producción): ver `docs/V030_MODEL_CARD.md` y
+> `docs/V030_RESULTADOS_EJECUTIVOS.md`.
+
 > Documento vivo. Las cifras exactas del modelo vigente (métricas, intervalos de confianza, variante
 > elegida, anclas del IRV) se publican cada día en `public/data/v1/metodologia/` (`metricas.json`,
 > `modelo.json`, `experimentos.json`) y en la sección **Conóceme** de la app.

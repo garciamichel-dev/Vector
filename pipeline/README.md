@@ -88,3 +88,18 @@ GitHub certifica cuándo se emitió cada pronóstico):
 La etapa `historico` compara cada pronóstico con los casos reales más recientes y publica en
 `public/data/v1/historico/` los datos del panel "Predicción vs Real" del Tablero y las descargas
 para análisis científico (con `DICCIONARIO.md`).
+
+## Versión 0.3 experimental (`vigivector/v030/`)
+
+Marco de auditoría y experimentación que **no cambia la producción** (el pipeline sigue usando 0.2). Reconstruye
+variables y etiquetas con validación temporal progresiva y embargo, compara definiciones de brote, variables,
+nowcasting, algoritmos, calibración y umbrales, y registra cada experimento en `reports/v030/`.
+
+```bash
+pip install -r requirements-v030.txt
+PYTHONPATH=. python -m vigivector.v030 auditoria    # reproduce 0.2 y analiza falsas alarmas
+PYTHONPATH=. python -m vigivector.v030 desarrollo   # pliegues 2022–2024 → reports/v030/seleccion.json
+PYTHONPATH=. python -m vigivector.v030 final        # evaluación única 2025 + prospectiva 2026
+```
+
+Protocolo: `reports/v030/PREREGISTRO.md`. Resultados y dictamen: `docs/V030_RESULTADOS_EJECUTIVOS.md`.

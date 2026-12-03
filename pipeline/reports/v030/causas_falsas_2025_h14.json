@@ -1,0 +1,48 @@
+{
+ "final_baseline_v020": {
+  "falsas": 458,
+  "por_causa": {
+   "sin_actividad": 214,
+   "aumento_estacional": 90,
+   "desfase_temporal": 83,
+   "sobreestimacion_nowcast": 32,
+   "casi_brote": 25,
+   "cola_de_brote": 14
+  },
+  "por_municipio": {
+   "23003": 35,
+   "23005": 24,
+   "31019": 23,
+   "04007": 22,
+   "31101": 20,
+   "04003": 17,
+   "04008": 16,
+   "23010": 16,
+   "31052": 16,
+   "04011": 15
+  }
+ },
+ "final_v030": {
+  "falsas": 86,
+  "por_causa": {
+   "desfase_temporal": 44,
+   "cola_de_brote": 20,
+   "sin_actividad": 15,
+   "aumento_estacional": 3,
+   "casi_brote": 2,
+   "sobreestimacion_nowcast": 2
+  },
+  "por_municipio": {
+   "23001": 17,
+   "31052": 8,
+   "04001": 7,
+   "04004": 7,
+   "04007": 7,
+   "31019": 6,
+   "04002": 5,
+   "04006": 5,
+   "31050": 5,
+   "31038": 4
+  }
+ }
+}

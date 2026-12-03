@@ -124,7 +124,7 @@ def _figuras(curv: dict[str, dict]) -> list[str]:
     (SALIDA / "figuras").mkdir(parents=True, exist_ok=True)
     archivos = []
     for tipo in ("pr", "confiabilidad"):
-        fig, ejes = plt.subplots(1, 4, figsize=(16, 4), sharey=True)
+        fig, ejes = plt.subplots(1, 4, figsize=(16, 4), sharey=(tipo == "pr"))
         for i, h in enumerate(HORIZONTES):
             ax = ejes[i]
             for nombre, c in curv.items():
@@ -138,7 +138,11 @@ def _figuras(curv: dict[str, dict]) -> list[str]:
                     pts = c[str(h)]["confiabilidad"]
                     ax.plot([q["p_media"] for q in pts], [q["observado"] for q in pts], "o-", label=nombre)
                     ax.plot([0, 1], [0, 1], color="#999", lw=0.8, ls="--")
-                    ax.set_xlabel("probabilidad pronosticada")
+                    tope = max(max(q["p_media"], q["observado"]) for cc in curv.values() if str(h) in cc
+                               for q in cc[str(h)]["confiabilidad"]) * 1.15
+                    ax.set_xlim(0, tope)
+                    ax.set_ylim(0, tope)
+                    ax.set_xlabel("probabilidad pronosticada (deciles)")
             ax.set_title(f"{'próximo mes' if h == 0 else '+' + str(DIAS[h]) + ' días'}")
             ax.grid(alpha=0.25)
         ejes[0].set_ylabel("precisión" if tipo == "pr" else "frecuencia observada")
