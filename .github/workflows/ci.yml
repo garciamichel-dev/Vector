@@ -44,7 +44,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install --no-audit --no-fund
-      - run: npm install --no-save --no-audit --no-fund @firebase/rules-unit-testing@4
+      - run: npm install --no-save --no-audit --no-fund @firebase/rules-unit-testing@6
       - name: Pruebas de reglas
         run: >
           npx -y firebase-tools@14 emulators:exec --config pruebas_reglas/firebase.json --only firestore
