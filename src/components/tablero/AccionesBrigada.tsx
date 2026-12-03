@@ -4,6 +4,7 @@ import type { AccionBrigada, GeoFeature, RiskProps, TipoAccionBrigada } from "..
 import { useI18n } from "../../i18n";
 import { listarAccionesBrigada, registrarAccionBrigada } from "../../services/gestion";
 import { getHoyMeridaIso } from "../../utils/fechas";
+import { useAyuda } from "../../config/ayudas";
 
 /**
  * Registro de acciones de campo de las brigadas. Sirve para (1) llevar el control de lo realizado y
@@ -25,6 +26,7 @@ export const AccionesBrigada: React.FC<{ municipioId: string; colonias: GeoFeatu
   colonias,
 }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const l = idioma === "en" ? "en" : "es";
   const tx = (es: string, en: string) => (l === "es" ? es : en);
   const [fecha, setFecha] = useState(getHoyMeridaIso());
@@ -150,7 +152,7 @@ export const AccionesBrigada: React.FC<{ municipioId: string; colonias: GeoFeatu
           <textarea value={notas} maxLength={500} rows={2} onChange={(e) => setNotas(e.target.value)} className={`${campo} py-2`} />
         </label>
         <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
-          <button type="submit" disabled={guardando}
+          <button data-ayuda={ay("tablero.registrarAccion")} type="submit" disabled={guardando}
             className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-60">
             {guardando && <Loader2 className="w-4 h-4 animate-spin" />}
             {tx("Registrar acción", "Record action")}

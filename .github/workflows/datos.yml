@@ -1,4 +1,6 @@
 name: VigiVector — datos y modelo
+# El nombre de cada corrida lleva sus etapas: el panel lo usa para estimar cuánto tardará
+run-name: "Datos · ${{ github.event_name == 'schedule' && (github.event.schedule == '5 14 * * *' && 'boletin' || 'todo') || inputs.etapas || 'todo' }} · ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}"
 
 on:
   workflow_dispatch:
@@ -46,15 +48,18 @@ jobs:
       VV_ENVIAR_AVISOS: ${{ github.ref_name == 'main' && '1' || '0' }}
       VV_REGISTRAR_EMISION: ${{ github.ref_name == 'main' && '1' || '0' }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Obtener el código
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Preparar Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
 
-      - run: pip install -r requirements.txt
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
 
       - name: Restaurar descargas previas
         uses: actions/cache/restore@v4

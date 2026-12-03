@@ -36,21 +36,26 @@ def _registrar(fuente: str, ok: bool, detalle: str = "") -> None:
     ESTADO.write_text(json.dumps(estado, indent=2, ensure_ascii=False))
 
 
-def _correr(nombre: str, fn) -> bool:
+def _correr_base(nombre: str, fn, indice: int = 1, total: int = 1) -> bool:
+    from .progreso import PROGRESO
     t0 = time.time()
     log.info("==== %s ====", nombre)
+    PROGRESO.etapa(nombre, indice, total)
     try:
         fn()
         _registrar(nombre, True)
         log.info("==== %s OK (%.0f s) ====", nombre, time.time() - t0)
+        PROGRESO.fin_etapa(nombre, "ok", time.time() - t0)
         return True
     except config.EtapaOmitida as e:
         log.warning("==== %s OMITIDA: %s ====", nombre, e)
         _registrar(nombre, False, f"omitida: {e}")
+        PROGRESO.fin_etapa(nombre, "omitida", time.time() - t0, str(e))
         return True
     except Exception as e:
         log.error("==== %s FALLÓ: %s ====\n%s", nombre, e, traceback.format_exc())
         _registrar(nombre, False, f"{type(e).__name__}: {e}")
+        PROGRESO.fin_etapa(nombre, "fallo", time.time() - t0, f"{type(e).__name__}: {str(e)[:160]}")
         return False
 
 
@@ -108,8 +113,14 @@ def main(etapas: list[str]) -> int:
         etapas = [e for e in etapas if e not in ("descargar", "todo")] + list(descargas) + (
             ["modelo", "predecir", "historico", "validacion_colonias", "publicacion", "boletin", "avisos"]
             if "todo" in etapas else [])
+    from . import progreso
+    progreso.instalar()
+    progreso.PROGRESO.iniciar(etapas, sorted(explicitas))
+    total = len(etapas)
     fallos = []
-    for e in etapas:
+    for i, e in enumerate(etapas, start=1):
+        def _correr(nombre, fn, _i=i):  # noqa: E306 — numera la etapa para el progreso en vivo
+            return _correr_base(nombre, fn, _i, total)
         if e in descargas:
             ok = _correr(e, descargas[e])
         elif e == "modelo":
@@ -160,6 +171,7 @@ def main(etapas: list[str]) -> int:
         _publicar_sistema(etapas, fallos)
     except Exception as e:  # noqa: BLE001
         log.warning("No se pudo publicar sistema.json: %s", e)
+    progreso.PROGRESO.terminar(fallos)
     return 1 if fallos else 0
 
 

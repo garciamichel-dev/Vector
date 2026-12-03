@@ -120,7 +120,12 @@ async function startServer() {
   });
 
   // Cuentas (solicitudes, decisiones) y administración (integraciones, corridas de GitHub)
-  registrarCuentas(app, limitador("cuentas", n(process.env.LIMITE_CUENTAS_IP, 30), 10 * 60 * 1000, 2000));
+  registrarCuentas(
+    app,
+    limitador("cuentas", n(process.env.LIMITE_CUENTAS_IP, 30), 10 * 60 * 1000, 2000),
+    // El seguimiento de corridas se consulta cada pocos segundos (el servidor guarda en caché la respuesta de GitHub)
+    limitador("corridas", n(process.env.LIMITE_CORRIDAS_IP, 400), 10 * 60 * 1000, 200000),
+  );
 
   /** Respaldo de almacenamiento seguro cuando Firebase Storage no esté activo en el proyecto. */
   app.post("/api/uploads/reporte-foto", limiteFotos, verificarAppCheck, async (req, res) => {

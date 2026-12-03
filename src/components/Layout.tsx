@@ -15,8 +15,10 @@ import { useI18n, type Idioma } from "../i18n";
 import { cerrarSesion } from "../services/firebase";
 import { APP_VERSION } from "../version";
 import { IndicadorActualizacion } from "./IndicadorActualizacion";
+import { IndicadorCorrida } from "./corridas/IndicadorCorrida";
 import { LogoVigiVector } from "./LogoVigiVector";
 import { PWAInstallButton } from "./PWAInstallButton";
+import { useAyuda } from "../config/ayudas";
 
 export type VistaActiva = "mapa" | "reportar" | "tablero" | "simulador" | "conoceme" | "administracion";
 
@@ -40,6 +42,7 @@ export const Layout: React.FC<LayoutProps> = ({
   children,
 }) => {
   const { idioma, setIdioma, t } = useI18n();
+  const ay = useAyuda();
   const mockMode = isMockDataMode();
 
   const navItems: { id: VistaActiva; label: string; icon: React.ReactNode }[] = [
@@ -78,7 +81,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Barra superior compacta */}
       <header className="sticky top-0 z-40 h-14 shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <button
+          <button data-ayuda={ay("barra.logo")}
             type="button"
             onClick={() => onChangeVista("mapa")}
             aria-label={t("app.nombre")}
@@ -87,21 +90,23 @@ export const Layout: React.FC<LayoutProps> = ({
             <LogoVigiVector />
           </button>
 
-          <div className="hidden lg:block min-w-0">
+          <div className="hidden lg:flex items-center gap-2 min-w-0">
             <IndicadorActualizacion
               meta={meta}
               metaError={metaError}
               onRetry={onRetryMeta}
             />
+            <IndicadorCorrida esAdmin={authState.esAdmin} onIrAdmin={() => onChangeVista("administracion")} />
           </div>
           {/* Celular y tableta: indicador compacto dentro de la barra (ahorra una franja completa) */}
-          <div className="lg:hidden min-w-0">
+          <div className="lg:hidden flex items-center gap-1.5 min-w-0">
             <IndicadorActualizacion
               meta={meta}
               metaError={metaError}
               onRetry={onRetryMeta}
               compacto
             />
+            <IndicadorCorrida esAdmin={authState.esAdmin} onIrAdmin={() => onChangeVista("administracion")} compacto />
           </div>
         </div>
 
@@ -139,7 +144,7 @@ export const Layout: React.FC<LayoutProps> = ({
             className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300"
           >
             {idiomas.map((lang) => (
-              <button
+              <button data-ayuda={ay("barra.idioma", { idioma: ({ es: "español", en: "English", yua: "maya yucateco" } as Record<string, string>)[lang.id] ?? lang.label })}
                 key={lang.id}
                 type="button"
                 onClick={() => setIdioma(lang.id)}
@@ -159,19 +164,17 @@ export const Layout: React.FC<LayoutProps> = ({
 
           {authState.user && (
             <>
-              <button
+              <button data-ayuda={ay("barra.cerrarSesion")}
                 type="button"
                 onClick={() => void cerrarSesion()}
-                title={t("auth.cerrarSesion")}
                 aria-label={t("auth.cerrarSesion")}
                 className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-50"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
               </button>
-              <button
+              <button data-ayuda={ay("barra.cerrarSesion")}
                 type="button"
                 onClick={() => void cerrarSesion()}
-                title={t("auth.cerrarSesion")}
                 aria-label={t("auth.cerrarSesion")}
                 className="hidden md:inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap"
               >
@@ -197,7 +200,7 @@ export const Layout: React.FC<LayoutProps> = ({
             {navItems.map((item) => {
               const activo = vista === item.id;
               return (
-                <button
+                <button data-ayuda={ay(`nav.${item.id}`)}
                   key={item.id}
                   type="button"
                   onClick={() => onChangeVista(item.id)}
@@ -240,7 +243,7 @@ export const Layout: React.FC<LayoutProps> = ({
         {navItems.map((item) => {
           const activo = vista === item.id;
           return (
-            <button
+            <button data-ayuda={ay(`nav.${item.id}`)}
               key={item.id}
               type="button"
               onClick={() => onChangeVista(item.id)}

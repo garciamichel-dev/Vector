@@ -2,17 +2,19 @@ import { Download, Share, X } from "lucide-react";
 import React, { useState } from "react";
 import { usePWAInstall } from "../hooks/usePWAInstall";
 import { useI18n } from "../i18n";
+import { useAyuda } from "../config/ayudas";
 
 export const PWAInstallButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const { t } = useI18n();
+  const ay = useAyuda();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
   if (isInstalled) return null;
 
   if (isInstallable) {
     return (
-      <button
+      <button data-ayuda={ay("barra.instalar")}
         type="button"
         onClick={() => void install()}
         aria-label={t("pwa.instalar")}
@@ -27,7 +29,7 @@ export const PWAInstallButton: React.FC = () => {
   if (isIOS) {
     return (
       <>
-        <button
+        <button data-ayuda={ay("barra.instalarIOS")}
           type="button"
           onClick={() => setShowIOSGuide(true)}
           aria-label={t("pwa.instalarIOS")}
@@ -51,7 +53,7 @@ export const PWAInstallButton: React.FC = () => {
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-base font-bold text-slate-900">{t("pwa.iosTitulo")}</h3>
-                <button
+                <button data-ayuda={ay("general.cerrar")}
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   className="min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 -mt-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
@@ -72,7 +74,7 @@ export const PWAInstallButton: React.FC = () => {
                   <span>{t("pwa.iosPaso2")}</span>
                 </li>
               </ol>
-              <button
+              <button data-ayuda={ay("general.cerrar")}
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
                 className="mt-5 w-full min-h-[44px] rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold hover:bg-[#0b4856] transition-colors"

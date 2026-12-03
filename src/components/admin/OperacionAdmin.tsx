@@ -72,7 +72,7 @@ export const AvisosAdmin: React.FC = () => {
         <textarea className={`${estiloCampo} min-h-[88px] py-2 font-mono text-xs`} value={extra} onChange={(e) => setExtra(e.target.value)} />
       </Campo>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Guarda la configuración de avisos. El proceso la aplica en la siguiente actualización automática.", "Saves alert settings. The pipeline applies them on the next automatic update.")} onClick={async () => {
           setGuardando(true);
           const nuevo = { ...a, correos_extra: listaCorreos(extra) };
           setAviso(await intentar(() => guardar({ avisos: nuevo }, "avisos"), tx("Configuración de avisos guardada.", "Alert settings saved.")));
@@ -136,7 +136,7 @@ export const BoletinAdmin: React.FC = () => {
         <textarea className={`${estiloCampo} min-h-[88px] py-2 font-mono text-xs`} value={extra} onChange={(e) => setExtra(e.target.value)} />
       </Campo>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Guarda la configuración del boletín: se usa desde el próximo boletín.", "Saves bulletin settings: used from the next bulletin on.")} onClick={async () => {
           setGuardando(true);
           setAviso(await intentar(() => guardar({ boletin: { ...b, correos_extra: listaCorreos(extra) } }, "boletin"),
             tx("Configuración del boletín guardada.", "Bulletin settings saved.")));
@@ -186,7 +186,7 @@ export const CampoAdmin: React.FC = () => {
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Guarda los umbrales. La señal de campo se recalcula en la siguiente actualización automática.", "Saves thresholds. The field signal is recomputed on the next automatic update.")} onClick={async () => {
           if (Object.values(c).some((v) => !Number.isFinite(v) || v < 0 || v > 100)) {
             setAviso({ ok: false, texto: tx("Todos los valores deben estar entre 0 y 100.", "All values must be between 0 and 100.") });
             return;
@@ -195,7 +195,7 @@ export const CampoAdmin: React.FC = () => {
           setAviso(await intentar(() => guardar({ campo: c }, "campo"), tx("Umbrales guardados.", "Thresholds saved.")));
           setGuardando(false);
         }} />
-        <button type="button" onClick={() => setC(OPERACION_PREDETERMINADA.campo)}
+        <button type="button" onClick={() => setC(OPERACION_PREDETERMINADA.campo)} data-ayuda={tx("Vuelve a poner los valores originales en el formulario (no se guardan hasta pulsar Guardar).", "Puts the original values back in the form (not saved until you press Save).")}
           className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800">
           {tx("Restaurar valores originales", "Restore defaults")}
         </button>
@@ -257,18 +257,18 @@ export const MunicipiosAdmin: React.FC = () => {
             <Campo etiqueta={tx("Nombre", "Name")}><input className={estiloCampo} maxLength={80} value={p.nombre} onChange={(e) => setPunto(i, { nombre: e.target.value })} /></Campo>
             <Campo etiqueta={tx("Latitud", "Latitude")}><input type="number" step="0.00001" className={estiloCampo} value={p.lat} onChange={(e) => setPunto(i, { lat: Number(e.target.value) })} /></Campo>
             <Campo etiqueta={tx("Longitud", "Longitude")}><input type="number" step="0.00001" className={estiloCampo} value={p.lng} onChange={(e) => setPunto(i, { lng: Number(e.target.value) })} /></Campo>
-            <button type="button" aria-label={tx("Quitar punto", "Remove point")} onClick={() => setD({ ...d, puntos_salida: puntos.filter((_, k) => k !== i) })}
+            <button type="button" aria-label={tx("Quitar punto", "Remove point")} data-ayuda={tx("Quita este punto de salida.", "Removes this departure point.")} onClick={() => setD({ ...d, puntos_salida: puntos.filter((_, k) => k !== i) })}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-300 text-rose-700"><Trash2 className="w-4 h-4" /></button>
           </div>
         ))}
-        <button type="button" onClick={() => setD({ ...d, puntos_salida: [...puntos, { id: `p${Date.now().toString(36)}`, nombre: "", lat: 20.97, lng: -89.62 }] })}
+        <button type="button" data-ayuda={tx("Agrega un lugar desde donde salen las brigadas (base, centro de salud…).", "Adds a place where brigades start from (base, health centre…).")} onClick={() => setD({ ...d, puntos_salida: [...puntos, { id: `p${Date.now().toString(36)}`, nombre: "", lat: 20.97, lng: -89.62 }] })}
           className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-dashed border-slate-400 text-xs font-semibold text-slate-700">
           <Plus className="w-4 h-4" /> {tx("Agregar punto de salida", "Add departure point")}
         </button>
         <p className="text-[11px] text-slate-500">{tx("Para obtener las coordenadas: en Google Maps, clic derecho sobre el lugar y copie los dos números.", "To get coordinates: right-click the place in Google Maps and copy both numbers.")}</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Guarda los puntos de salida y el contacto de este municipio. El Tablero los usa de inmediato.", "Saves this municipality's departure points and contact. The Dashboard uses them right away.")} onClick={async () => {
           const malos = puntos.filter((p) => !p.nombre.trim() || !(p.lat > 14 && p.lat < 23) || !(p.lng > -93 && p.lng < -86));
           if (malos.length) {
             setAviso({ ok: false, texto: tx("Cada punto necesita nombre y coordenadas dentro de la Península.", "Each point needs a name and coordinates inside the Peninsula.") });

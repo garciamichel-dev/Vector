@@ -7,6 +7,7 @@ import { useI18n } from "../i18n";
 import { cerrarSesion, recargarUsuario, reenviarVerificacion } from "../services/firebase";
 import { enviarSolicitudAcceso } from "../services/usuarios";
 import { getHoyMeridaIso } from "../utils/fechas";
+import { useAyuda } from "../config/ayudas";
 
 type RolSolicitable = Exclude<RolUsuario, "ciudadano">;
 
@@ -22,7 +23,7 @@ const tarjeta = "w-full max-w-lg bg-white rounded-2xl border border-slate-200 p-
 const contenedor = "min-h-[calc(100dvh-10rem)] md:min-h-[calc(100dvh-5rem)] flex items-center justify-center p-4";
 
 const BotonSalir: React.FC<{ texto: string }> = ({ texto }) => (
-  <button type="button" onClick={() => void cerrarSesion()}
+  <button type="button" onClick={() => void cerrarSesion()} data-ayuda={texto}
     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-50">
     <LogOut className="w-4 h-4" /> {texto}
   </button>
@@ -31,6 +32,7 @@ const BotonSalir: React.FC<{ texto: string }> = ({ texto }) => (
 /** Pantallas previas al acceso: verificar correo, solicitar acceso, solicitud en revisión o cuenta suspendida. */
 export const EstadoAcceso: React.FC<{ authState: AuthState }> = ({ authState }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const [editando, setEditando] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -48,11 +50,11 @@ export const EstadoAcceso: React.FC<{ authState: AuthState }> = ({ authState }) 
                 `We sent a verification link to ${user.email}. Open it and then come back here.`)}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <button type="button" className="min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold"
+            <button data-ayuda={ay("acceso.yaVerifique")} type="button" className="min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold"
               onClick={async () => { if (await recargarUsuario()) { await authState.recargar(); window.location.reload(); } else setMsg(tx("Aún no aparece verificado.", "Not verified yet.")); }}>
               {tx("Ya lo verifiqué", "I verified it")}
             </button>
-            <button type="button" className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold"
+            <button data-ayuda={ay("acceso.reenviar")} type="button" className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold"
               onClick={async () => { await reenviarVerificacion(); setMsg(tx("Correo reenviado.", "Email resent.")); }}>
               {tx("Reenviar correo", "Resend email")}
             </button>
@@ -71,7 +73,7 @@ export const EstadoAcceso: React.FC<{ authState: AuthState }> = ({ authState }) 
           <ShieldAlert className="w-10 h-10 mx-auto text-amber-700" />
           <p className="text-sm text-slate-700">{tx("No se pudo cargar tu perfil. Revisa tu conexión.", "Your profile could not be loaded. Check your connection.")}</p>
           <div className="flex justify-center gap-2">
-            <button type="button" onClick={() => void authState.recargar()} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">{tx("Reintentar", "Retry")}</button>
+            <button data-ayuda={ay("acceso.reintentar")} type="button" onClick={() => void authState.recargar()} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">{tx("Reintentar", "Retry")}</button>
             <BotonSalir texto={tx("Cerrar sesión", "Sign out")} />
           </div>
         </div>
@@ -105,10 +107,10 @@ export const EstadoAcceso: React.FC<{ authState: AuthState }> = ({ authState }) 
                 `You requested ${NOMBRES_ROL[perfil?.solicitud?.rol ?? "consulta"].en} access. An administrator will review it and you will receive an email with the decision.`)}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <button type="button" onClick={() => setEditando(true)} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">
+            <button data-ayuda={ay("acceso.corregir")} type="button" onClick={() => setEditando(true)} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">
               {tx("Corregir mi solicitud", "Edit my request")}
             </button>
-            <button type="button" onClick={() => void authState.recargar()} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">
+            <button data-ayuda={ay("acceso.actualizar")} type="button" onClick={() => void authState.recargar()} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">
               {tx("Actualizar", "Refresh")}
             </button>
             <BotonSalir texto={tx("Cerrar sesión", "Sign out")} />
@@ -133,6 +135,7 @@ const FormularioSolicitud: React.FC<{ perfil: UsuarioPerfil | null; rechazada: b
   onEnviada,
 }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const l = idioma === "en" ? "en" : "es";
   const tx = (es: string, en: string) => (l === "es" ? es : en);
   const [nombre, setNombre] = useState(perfil?.nombre ?? "");
@@ -221,7 +224,7 @@ const FormularioSolicitud: React.FC<{ perfil: UsuarioPerfil | null; rechazada: b
         )}
         {error && <p role="alert" className="text-xs font-semibold text-rose-800">{error}</p>}
         <div className="flex flex-wrap gap-2 pt-1">
-          <button type="submit" disabled={enviando} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-60">
+          <button data-ayuda={ay("acceso.enviarSolicitud")} type="submit" disabled={enviando} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-60">
             {enviando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} {tx("Enviar solicitud", "Send request")}
           </button>
           <BotonSalir texto={tx("Cerrar sesión", "Sign out")} />

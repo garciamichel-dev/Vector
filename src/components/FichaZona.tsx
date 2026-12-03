@@ -29,6 +29,7 @@ import { dataProvider } from "../data/DataProvider";
 import type { RiskProps, SeriePunto } from "../data/types";
 import { useI18n } from "../i18n";
 import { NivelBadge, NivelIcon } from "./NivelBadge";
+import { useAyuda } from "../config/ayudas";
 
 /** Entidades de la Península según la clave INEGI del municipio. */
 const ESTADOS: Record<string, string> = { "04": "Campeche", "23": "Quintana Roo", "31": "Yucatán" };
@@ -51,6 +52,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
   onReportarAqui,
 }) => {
   const { t, idioma } = useI18n();
+  const ay = useAyuda();
   const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const [serie, setSerie] = useState<SeriePunto[]>([]);
   const [copiado, setCopiado] = useState(false);
@@ -170,16 +172,15 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             </h2>
           </div>
           <div className="flex items-center -mr-2 -mt-2">
-            <button
+            <button data-ayuda={ay("ficha.compartir")}
               type="button"
               onClick={() => void compartir()}
               className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               aria-label={tx("Compartir enlace a esta zona", "Share a link to this area")}
-              title={copiado ? tx("Enlace copiado", "Link copied") : tx("Compartir", "Share")}
             >
               <Share2 className="w-5 h-5" />
             </button>
-            <button
+            <button data-ayuda={ay("general.cerrar")}
               type="button"
               onClick={onClose}
               className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
@@ -432,7 +433,7 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
 
       {/* Acción principal */}
       <div className="p-4 border-t border-slate-100 bg-white shrink-0">
-        <button
+        <button data-ayuda={ay("ficha.reportarAqui")}
           type="button"
           onClick={() => onReportarAqui(zona, centroZona)}
           className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0E5A6B] text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#0b4856] transition-colors shadow-sm"

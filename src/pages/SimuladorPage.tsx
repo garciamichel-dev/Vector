@@ -28,6 +28,7 @@ import { suscribirReportesCompletos } from "../services/reportes";
 import { getHoyMeridaIso } from "../utils/fechas";
 import { generarReporteMensualPdf } from "../utils/pdf";
 import { calcularBounds } from "../utils/geo";
+import { useAyuda } from "../config/ayudas";
 
 const ESTADOS_SIM: Record<string, string> = { "04": "Campeche", "23": "Quintana Roo", "31": "Yucatán" };
 
@@ -38,6 +39,7 @@ interface SimuladorPageProps {
 
 export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta }) => {
   const { t } = useI18n();
+  const ay = useAyuda();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -313,14 +315,14 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
                 {t("simulador.zonasSeleccionadas", { count: seleccionadas.length })}
               </span>
               <div className="flex flex-wrap gap-2">
-                <button
+                <button data-ayuda={ay("simulador.criticas")}
                   type="button"
                   onClick={elegir10MasCriticas}
                   className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E5A6B] text-white text-xs font-bold hover:bg-[#0b4856]"
                 >
                   {t("simulador.diezMasCriticas")}
                 </button>
-                <button
+                <button data-ayuda={ay("simulador.limpiar")}
                   type="button"
                   onClick={() => setSeleccionadas([])}
                   className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50"
@@ -368,7 +370,7 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {([1, 2, 3] as const).map((sem) => (
-                    <button
+                    <button data-ayuda={ay("simulador.semana")}
                       key={sem}
                       type="button"
                       onClick={() => setSemanaIntervencion(sem)}
@@ -468,7 +470,7 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ authState, meta })
                 </div>
               </div>
 
-              <button
+              <button data-ayuda={ay("simulador.pdf")}
                 type="button"
                 disabled={generandoPdf}
                 onClick={() => void descargarPdf()}

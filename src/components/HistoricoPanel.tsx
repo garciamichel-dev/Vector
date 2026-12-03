@@ -16,6 +16,7 @@ import { baseDatos } from "../config/datos";
 import type { ClaveGlosario } from "../config/glosario";
 import { Termino } from "./Termino";
 import { useI18n } from "../i18n";
+import { useAyuda } from "../config/ayudas";
 import {
   type Agregacion,
   type ArchivoEvaluacion,
@@ -85,6 +86,7 @@ const Kpi: React.FC<{ etiqueta: string; valor: string; ayuda?: React.ReactNode; 
 
 export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municipioInicial }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const l: L = idioma === "en" ? "en" : "es";
   const tx = (es: string, en: string) => (l === "es" ? es : en);
 
@@ -582,7 +584,7 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
           <h3 className="text-sm font-bold text-slate-900">
             {tx("Métricas por periodo", "Metrics by period")} ({{ dia: tx("día de emisión", "issue day"), semana: tx("semana", "week"), mes: tx("mes", "month"), anio: tx("año", "year") }[ag]})
           </h3>
-          <button type="button" onClick={descargarTablaPeriodos} className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
+          <button data-ayuda={ay("tablero.descargarPeriodos")} type="button" onClick={descargarTablaPeriodos} className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
             <Download className="w-4 h-4" /> CSV
           </button>
         </div>

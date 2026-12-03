@@ -46,6 +46,7 @@ import { ListaBoletines, MisAvisos } from "../components/tablero/MisAvisos";
 import { leerConfigMunicipios, type ConfigMunicipios } from "../services/configuracion";
 import { escucharPushEnPrimerPlano } from "../services/push";
 import { exportarRutaBrigadaPdf } from "../utils/pdf";
+import { useAyuda } from "../config/ayudas";
 import {
   optimizarRutaBrigadas,
   PUNTOS_SALIDA_MERIDA,
@@ -128,6 +129,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
   onVerEnMapa,
 }) => {
   const { idioma, t } = useI18n();
+  const ay = useAyuda();
   // Los avisos por correo enlazan a /tablero?municipio=31050&tab=historico
   const parametros = new URLSearchParams(window.location.search);
   const [tab, setTabEstado] = useState<TabTablero>(() => {
@@ -656,7 +658,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 { id: "avisos", label: t("tablero.tabs.avisos") },
               ] as { id: TabTablero; label: string }[]
             ).filter((item) => tabsPermitidas.includes(item.id)).map((item) => (
-              <button
+              <button data-ayuda={ay(`tablero.tab.${item.id}`)}
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
@@ -706,7 +708,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 <h2 className="text-base font-bold text-slate-900">
                   {t("tablero.rankingTitulo")}
                 </h2>
-                <button
+                <button data-ayuda={ay("tablero.ordenar")}
                   type="button"
                   onClick={() => setOrdenDesc((v) => !v)}
                   aria-label={t("tablero.ordenarPor")}
@@ -752,7 +754,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
                         <div className="flex items-center gap-2 shrink-0">
                           <NivelBadge nivel={p.nivel} size="sm" short irv={p.irv} />
-                          <button
+                          <button data-ayuda={ay("tablero.verEnMapa")}
                             type="button"
                             onClick={() => onVerEnMapa(p.id, "colonia")}
                             className="min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-[#0E5A6B]/5 whitespace-nowrap"
@@ -783,7 +785,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                   </p>
                 </div>
 
-                <button
+                <button data-ayuda={ay("tablero.rutaPdf")}
                   type="button"
                   disabled={rutaOptimizada.paradas.length === 0}
                   onClick={() =>
@@ -899,7 +901,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                     "atendido",
                   ] as const
                 ).map((est) => (
-                  <button
+                  <button data-ayuda={ay("tablero.filtroEstado")}
                     key={est}
                     type="button"
                     onClick={() => setFiltroEstado(est)}
@@ -923,7 +925,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 className="rounded-xl bg-rose-50 border border-rose-300 text-rose-900 px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2"
               >
                 <span>{errorBandeja}</span>
-                <button
+                <button data-ayuda={ay("general.cerrarMensaje")}
                   type="button"
                   onClick={() => setErrorBandeja(null)}
                   className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-rose-800 hover:text-rose-950 rounded-xl"
@@ -973,7 +975,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                                 }
                                 className="w-full h-full object-cover"
                               />
-                              <button
+                              <button data-ayuda={ay("tablero.ampliarFoto")}
                                 type="button"
                                 onClick={() =>
                                   setFotoAmpliada({
@@ -1047,7 +1049,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
                       {/* Acciones */}
                       <div className="grid grid-cols-3 gap-2">
-                        <button
+                        <button data-ayuda={ay("tablero.validar")}
                           type="button"
                           disabled={
                             guardandoEste ||
@@ -1064,7 +1066,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#1D6B3C]" />
                           {t("tablero.validar")}
                         </button>
-                        <button
+                        <button data-ayuda={ay("tablero.rechazar")}
                           type="button"
                           disabled={
                             guardandoEste ||
@@ -1081,7 +1083,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                           <XCircle className="w-3.5 h-3.5 text-[#D7263D]" />
                           {t("tablero.rechazar")}
                         </button>
-                        <button
+                        <button data-ayuda={ay("tablero.atendido")}
                           type="button"
                           disabled={guardandoEste || rep.estado === "atendido"}
                           onClick={() => void cambiarEstado(rep.id, "atendido")}
@@ -1111,7 +1113,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button
+                <button data-ayuda={ay("tablero.plantillaExcel")}
                   type="button"
                   onClick={descargarPlantilla}
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50"
@@ -1119,7 +1121,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                   <FileSpreadsheet className="w-4 h-4 text-[#0E5A6B]" />
                   {t("tablero.descargarPlantilla")}
                 </button>
-                <button
+                <button data-ayuda={ay("tablero.plantillaCsv")}
                   type="button"
                   onClick={descargarPlantillaCsv}
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50"
@@ -1162,7 +1164,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
                       errores: filasConError.length,
                     })}
                   </span>
-                  <button
+                  <button data-ayuda={ay("tablero.confirmarCarga")}
                     type="button"
                     disabled={guardandoBrigadas || filasValidas.length === 0}
                     onClick={() => void confirmarGuardarBrigadas()}
@@ -1307,7 +1309,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
               <span className="text-sm font-bold text-slate-900 truncate">
                 {fotoAmpliada.titulo}
               </span>
-              <button
+              <button data-ayuda={ay("general.cerrar")}
                 type="button"
                 onClick={() => setFotoAmpliada(null)}
                 className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"

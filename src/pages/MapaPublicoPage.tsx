@@ -34,6 +34,7 @@ import type {
   RiskProps,
 } from "../data/types";
 import { useI18n } from "../i18n";
+import { useAyuda } from "../config/ayudas";
 import {
   construirPasosLineaTiempo,
   formatearFechaMerida,
@@ -61,6 +62,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
   onReportarEnZona,
 }) => {
   const { idioma, t } = useI18n();
+  const ay = useAyuda();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
@@ -1081,7 +1083,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 className="w-full px-2.5 py-2 text-sm bg-transparent text-slate-900 placeholder:text-slate-500 focus:outline-none"
               />
               {busqueda && (
-                <button
+                <button data-ayuda={ay("mapa.borrarBusqueda")}
                   type="button"
                   onClick={() => {
                     setBusqueda("");
@@ -1103,7 +1105,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                   </div>
                 ) : (
                   resultadosBusqueda.map((feat) => (
-                    <button
+                    <button data-ayuda={ay("mapa.resultado")}
                       key={feat.properties.id}
                       type="button"
                       onClick={() => seleccionarResultado(feat)}
@@ -1129,7 +1131,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                   ))
                 )}
                 {resultadosIndice.map((z) => (
-                  <button
+                  <button data-ayuda={ay("mapa.resultado")}
                     key={z.id}
                     type="button"
                     onClick={() => seleccionarDelIndice(z)}
@@ -1150,11 +1152,10 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Botón Mi ubicación */}
-            <button
+            <button data-ayuda={ay("mapa.miUbicacion")}
               type="button"
               onClick={manejarMiUbicacion}
               aria-label={t("mapa.miUbicacion")}
-              title={t("mapa.miUbicacion")}
               className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-[#0E5A6B] hover:bg-slate-50 transition-colors whitespace-nowrap"
             >
               <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1163,11 +1164,10 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
             {/* Selector de capas */}
             <div ref={layersBoxRef} className="relative pointer-events-auto">
-              <button
+              <button data-ayuda={ay("mapa.capas")}
                 type="button"
                 onClick={() => setCapasAbiertas((v) => !v)}
                 aria-label={t("mapa.capas")}
-                title={t("mapa.capas")}
                 className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-white border border-slate-300 shadow-md text-xs font-bold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
                 aria-expanded={capasAbiertas}
               >
@@ -1219,7 +1219,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             </>
           ) : (
             <>
-              <button
+              <button data-ayuda={ay("mapa.nivelRojo")}
                 type="button"
                 onClick={() => enfocarNivel("rojo")}
                 className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl backdrop-blur-xs border shadow-md text-xs font-extrabold transition-all whitespace-nowrap shrink-0 ${
@@ -1237,7 +1237,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 </span>
               </button>
 
-              <button
+              <button data-ayuda={ay("mapa.nivelNaranja")}
                 type="button"
                 onClick={() => enfocarNivel("naranja")}
                 className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#7C3503] hover:bg-[#FFF1E6] transition-all whitespace-nowrap shrink-0 ${
@@ -1252,7 +1252,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 </span>
               </button>
 
-              <button
+              <button data-ayuda={ay("mapa.nivelAmarillo")}
                 type="button"
                 onClick={() => enfocarNivel("amarillo")}
                 className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border shadow-sm text-xs font-bold text-[#664B02] hover:bg-[#FEF9E3] transition-all whitespace-nowrap shrink-0 ${
@@ -1269,15 +1269,11 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             </>
           )}
 
-          <button
+          <button data-ayuda={ay(mostrandoColonias ? "mapa.escalaMunicipios" : "mapa.escalaColonias")}
             type="button"
             onClick={alternarEscala}
             className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] text-xs font-semibold text-[#0E5A6B] bg-white/95 hover:bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-300 shadow-2xs transition-colors whitespace-nowrap shrink-0"
-            title={
-              mostrandoColonias
-                ? t("mapa.cambiarAMunicipios")
-                : t("mapa.cambiarAColonias")
-            }
+            aria-label={mostrandoColonias ? t("mapa.cambiarAMunicipios") : t("mapa.cambiarAColonias")}
           >
             {mostrandoColonias ? (
               <ZoomOut className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
@@ -1316,7 +1312,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 </div>
               )}
             </div>
-            <button
+            <button data-ayuda={ay("general.cerrarMensaje")}
               type="button"
               onClick={() => setMiUbicacionMsg(null)}
               className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
@@ -1356,7 +1352,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             className="pointer-events-auto self-start bg-rose-50 border border-rose-300 text-rose-900 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-md flex items-center gap-3"
           >
             <span>{errorDatos}</span>
-            <button
+            <button data-ayuda={ay("barra.reintentarDatos")}
               type="button"
               onClick={() => setReloadNonce((n) => n + 1)}
               className="min-h-[36px] px-3 py-1 rounded-lg bg-[#D7263D] text-white text-xs font-bold hover:bg-[#b51d31] shrink-0"
@@ -1409,7 +1405,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                   {pasoActual.esPronostico ? t("semaforo.significadoHorizonte") : t("semaforo.significadoMes")}
                 </span>
               </span>
-              <button
+              <button data-ayuda={ay("general.cerrar")}
                 type="button"
                 onClick={() => setLeyendaMovilAbierta(false)}
                 className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-xl"
@@ -1441,7 +1437,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
             </div>
           </div>
         ) : (
-          <button
+          <button data-ayuda={ay("mapa.leyenda")}
             type="button"
             onClick={() => setLeyendaMovilAbierta(true)}
             className="min-h-[44px] bg-white/95 backdrop-blur-xs rounded-xl border border-slate-300 shadow-md px-3 py-2 flex items-center gap-1.5 text-xs font-bold text-slate-800"
@@ -1496,12 +1492,11 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
 
           {/* Controles de reproducción + pasos históricos y bloque tramado de pronóstico */}
           <div className="flex items-center gap-2">
-            <button
+            <button data-ayuda={ay(reproduciendo ? "mapa.pausar" : "mapa.reproducir")}
               type="button"
               onClick={() => setReproduciendo((v) => !v)}
               className="min-w-[44px] min-h-[44px] rounded-xl bg-[#0E5A6B] text-white flex items-center justify-center hover:bg-[#0b4856] transition-colors shrink-0"
               aria-label={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
-              title={reproduciendo ? t("mapa.pausar") : t("mapa.reproducir")}
             >
               {reproduciendo ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
@@ -1510,7 +1505,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
               {pasosHistoricos.map((paso) => {
                 const activo = paso.indice === pasoIdx;
                 return (
-                  <button
+                  <button data-ayuda={ay("mapa.semana")}
                     key={paso.fechaIso}
                     ref={(el) => {
                       timelineBtnRefs.current[paso.indice] = el;
@@ -1548,7 +1543,7 @@ export const MapaPublicoPage: React.FC<MapaPublicoPageProps> = ({
                 {pasosPronostico.map((paso) => {
                   const activo = paso.indice === pasoIdx;
                   return (
-                    <button
+                    <button data-ayuda={ay("mapa.semana")}
                       key={paso.fechaIso}
                       ref={(el) => {
                         timelineBtnRefs.current[paso.indice] = el;

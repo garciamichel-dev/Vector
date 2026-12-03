@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import type { AuthState } from "../hooks/useAuth";
 import { EstadoAcceso } from "./SolicitudAcceso";
 import { useI18n } from "../i18n";
+import { useAyuda } from "../config/ayudas";
 import {
   cerrarSesion,
   loginConCorreo,
@@ -19,6 +20,7 @@ interface AuthGateProps {
 
 export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requiere = "consultar" }) => {
   const { t } = useI18n();
+  const ay = useAyuda();
   const [modoRegistro, setModoRegistro] = useState(false);
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
@@ -92,7 +94,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requier
           <h1 className="text-xl font-bold text-slate-900">{t("auth.titulo")}</h1>
           <p className="mt-1.5 text-sm text-slate-700">{t("auth.subtitulo")}</p>
 
-          <button
+          <button data-ayuda={ay("acceso.google")}
             type="button"
             disabled={enviando}
             onClick={() => void handleGoogle()}
@@ -157,7 +159,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requier
               </div>
             )}
 
-            <button
+            <button data-ayuda={ay(modoRegistro ? "acceso.crear" : "acceso.entrar")}
               type="submit"
               disabled={enviando}
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-semibold hover:bg-slate-50 disabled:opacity-60 transition-colors"
@@ -166,7 +168,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requier
             </button>
           </form>
 
-          <button
+          <button data-ayuda={ay("acceso.alternar")}
             type="button"
             onClick={() => {
               setModoRegistro((v) => !v);
@@ -208,7 +210,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authState, children, requier
           <p className="mt-2 text-sm text-slate-700">
             {t("auth.sinPermisosDesc", { email: authState.user.email ?? "" })}
           </p>
-          <button
+          <button data-ayuda={ay("barra.cerrarSesion")}
             type="button"
             onClick={() => void cerrarSesion()}
             className="mt-5 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-50"

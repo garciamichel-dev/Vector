@@ -90,11 +90,11 @@ export const UsuariosAdmin: React.FC<{ onPendientes?: (n: number) => void }> = (
         )}
         acciones={
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setNuevo((v) => !v)}
+            <button type="button" onClick={() => setNuevo((v) => !v)} data-ayuda={tx("Da de alta a una persona directamente, ya aprobada. Le llega un correo para elegir su contraseña.", "Registers someone directly, already approved. They get an email to choose a password.")}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold">
               <UserPlus className="w-4 h-4" /> {tx("Agregar usuario", "Add user")}
             </button>
-            <button type="button" onClick={() => descargarArchivo(`usuarios_${new Date().toISOString().slice(0, 10)}.csv`, usuariosACsv(lista, nombres))}
+            <button type="button" data-ayuda={tx("Descarga la lista completa de usuarios en CSV.", "Downloads the full user list as CSV.")} onClick={() => descargarArchivo(`usuarios_${new Date().toISOString().slice(0, 10)}.csv`, usuariosACsv(lista, nombres))}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800">
               <Download className="w-4 h-4" /> CSV
             </button>
@@ -113,7 +113,7 @@ export const UsuariosAdmin: React.FC<{ onPendientes?: (n: number) => void }> = (
 
         <div className="flex flex-wrap gap-2">
           {(["pendiente", "aprobado", "suspendido", "rechazado", "eliminado", "sin_solicitud"] as EstadoUsuario[]).map((e) => (
-            <button key={e} type="button" onClick={() => setFiltroEstado(filtroEstado === e ? "todos" : e)}
+            <button key={e} type="button" onClick={() => setFiltroEstado(filtroEstado === e ? "todos" : e)} data-ayuda={tx("Muestra solo los usuarios en este estado (clic otra vez para ver todos).", "Shows only users in this status (click again for all).")}
               className={`min-h-[36px] px-3 rounded-full border text-xs font-bold ${ESTADOS[e].color} ${filtroEstado === e ? "ring-2 ring-[#0E5A6B]" : ""}`}>
               {tx(ESTADOS[e].es, ESTADOS[e].en)}: {conteo[e] ?? 0}
             </button>
@@ -194,7 +194,7 @@ const FilaUsuario: React.FC<{
 
   return (
     <li className={estado === "pendiente" ? "bg-amber-50/50" : ""}>
-      <button type="button" onClick={onAbrir} className="w-full text-left px-3 py-3 flex flex-wrap items-center gap-3 hover:bg-slate-50">
+      <button type="button" onClick={onAbrir} data-ayuda={tx("Abre los datos de esta persona para aprobar, editar, suspender o desactivar.", "Opens this person's details to approve, edit, suspend or deactivate.")} className="w-full text-left px-3 py-3 flex flex-wrap items-center gap-3 hover:bg-slate-50">
         <div className="flex-1 min-w-[200px]">
           <div className="text-sm font-semibold text-slate-900">
             {u.nombre || "—"} {protegido && <span className="ml-1 text-[10px] font-bold text-[#0E5A6B]">★ {tx("principal", "principal")}</span>}
@@ -255,13 +255,13 @@ const FilaUsuario: React.FC<{
           <div className="flex flex-wrap gap-2">
             {estado === "pendiente" || estado === "sin_solicitud" || estado === "rechazado" ? (
               <>
-                <button type="button" disabled={ocupado || protegido}
+                <button type="button" disabled={ocupado || protegido} data-ayuda={tx("Da acceso con el rol y los municipios elegidos arriba. La persona recibe un correo.", "Grants access with the role and municipalities chosen above. The person gets an email.")}
                   onClick={() => void aplicar({ ...datos, rol, municipios: muns, estado: "aprobado" }, "aprobar", tx("Acceso aprobado. Se avisó por correo.", "Access approved. Email sent."))}
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-emerald-700 text-white text-sm font-semibold disabled:opacity-60">
                   <Check className="w-4 h-4" /> {tx("Aprobar", "Approve")}
                 </button>
                 {estado === "pendiente" && (
-                  <button type="button" disabled={ocupado || protegido}
+                  <button type="button" disabled={ocupado || protegido} data-ayuda={tx("Rechaza la solicitud. La persona recibe un correo y puede corregirla y volver a enviarla.", "Rejects the request. The person gets an email and can correct and resend it.")}
                     onClick={() => confirmar(tx("¿Rechazar esta solicitud? La persona recibirá un correo y podrá corregirla.", "Reject this request? The person will be emailed and can correct it.")) &&
                       void aplicar({ estado: "rechazado", notas_admin: datos.notas_admin }, "rechazar", tx("Solicitud rechazada.", "Request rejected."))}
                     className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-rose-300 text-rose-800 text-sm font-semibold disabled:opacity-60">
@@ -272,11 +272,11 @@ const FilaUsuario: React.FC<{
             ) : (
               <BotonGuardar guardando={ocupado}
                 onClick={() => void aplicar(protegido ? { ...datos, municipios: muns } : { ...datos, rol, municipios: muns }, "editar", tx("Cambios guardados.", "Changes saved."))}
-                texto={tx("Guardar cambios", "Save changes")} />
+                texto={tx("Guardar cambios", "Save changes")} ayuda={tx("Guarda el rol, los municipios y los datos de esta persona. Queda en la bitácora.", "Saves this person's role, municipalities and details. Recorded in the audit log.")} />
             )}
 
             {!protegido && estado === "aprobado" && (
-              <button type="button" disabled={ocupado}
+              <button type="button" disabled={ocupado} data-ayuda={tx("Quita el acceso temporalmente (por ejemplo, vacaciones o cambio de cargo). Se puede reactivar.", "Removes access temporarily (e.g. leave or role change). Can be reactivated.")}
                 onClick={() => confirmar(tx("¿Suspender temporalmente este acceso?", "Temporarily suspend this access?")) &&
                   void aplicar({ estado: "suspendido" }, "suspender", tx("Acceso suspendido.", "Access suspended."))}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-orange-300 text-orange-800 text-sm font-semibold">
@@ -284,14 +284,14 @@ const FilaUsuario: React.FC<{
               </button>
             )}
             {!protegido && (estado === "suspendido" || estado === "eliminado") && (
-              <button type="button" disabled={ocupado}
+              <button type="button" disabled={ocupado} data-ayuda={tx("Devuelve el acceso con el rol y los municipios de arriba.", "Restores access with the role and municipalities above.")}
                 onClick={() => void aplicar({ estado: "aprobado", rol, municipios: muns }, "reactivar", tx("Acceso reactivado.", "Access reactivated."))}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-emerald-300 text-emerald-800 text-sm font-semibold">
                 <RotateCcw className="w-4 h-4" /> {tx("Reactivar", "Reactivate")}
               </button>
             )}
             {!protegido && estado !== "eliminado" && (
-              <button type="button" disabled={ocupado}
+              <button type="button" disabled={ocupado} data-ayuda={tx("Equivale a borrar: la cuenta pierde todo acceso y deja de recibir avisos, pero no se elimina ningún dato y se puede reactivar.", "Equivalent to deleting: the account loses all access and alerts, but no data is removed and it can be reactivated.")}
                 onClick={() => confirmar(tx("¿Desactivar esta cuenta? No se borra nada y se puede reactivar después.", "Deactivate this account? Nothing is deleted and it can be reactivated later.")) &&
                   void aplicar({ estado: "eliminado" }, "desactivar", tx("Cuenta desactivada.", "Account deactivated."))}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">
@@ -355,7 +355,7 @@ const AltaDirecta: React.FC<{ municipios: { id: string; nombre: string }[]; onCr
       </div>
       {(necesitaMunicipios(rol) || rol === "consulta") && <SelectorMunicipios opciones={municipios} valor={muns} onCambio={setMuns} />}
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={ocupado} onClick={() => void crear()} texto={tx("Crear cuenta", "Create account")} />
+        <BotonGuardar guardando={ocupado} onClick={() => void crear()} texto={tx("Crear cuenta", "Create account")} ayuda={tx("Crea la cuenta ya aprobada y envía a la persona el correo para elegir su contraseña.", "Creates the approved account and emails the person to choose a password.")} />
         <Mensaje aviso={aviso} />
       </div>
     </div>

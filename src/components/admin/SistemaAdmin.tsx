@@ -1,5 +1,5 @@
 /** Estado del sistema, integraciones y modelo (con botones para lanzar corridas en GitHub Actions). */
-import { CheckCircle2, ExternalLink, MinusCircle, Play, RefreshCw, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, MinusCircle, RefreshCw, XCircle } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 import { VAPID_KEY } from "../../config/push";
 import { baseDatos } from "../../config/datos";
@@ -7,8 +7,8 @@ import { dataProvider } from "../../data/DataProvider";
 import type { Meta } from "../../data/types";
 import { cabeceraAppCheck } from "../../services/appcheck";
 import { appCheck, auth } from "../../services/firebase";
-import { registrarAuditoria } from "../../services/usuarios";
-import { Cargando, formatoFecha, Mensaje, Tarjeta, useTx, type Aviso } from "./ui";
+import { CorridasAdmin } from "./CorridasAdmin";
+import { Cargando, formatoFecha, Tarjeta, useTx } from "./ui";
 
 const REPO = "garciamichel-dev/Vector";
 
@@ -90,7 +90,7 @@ export const EstadoSistemaAdmin: React.FC = () => {
     <div className="space-y-4">
       <Tarjeta titulo={tx("Estado del sistema", "System status")}
         descripcion={tx("Última actualización automática, estado de cada fuente y problemas detectados por la vigilancia.", "Latest automatic update, status of each source and problems found by monitoring.")}
-        acciones={<button type="button" onClick={cargar} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold"><RefreshCw className="w-4 h-4" />{tx("Actualizar", "Refresh")}</button>}>
+        acciones={<button type="button" onClick={cargar} data-ayuda={tx("Vuelve a consultar el estado del sistema y las corridas de GitHub.", "Re-checks system status and GitHub runs.")} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold"><RefreshCw className="w-4 h-4" />{tx("Actualizar", "Refresh")}</button>}>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="rounded-xl border border-slate-200 p-3">
             <div className="text-xs text-slate-600">{tx("Datos del mapa", "Map data")}</div>
@@ -247,35 +247,13 @@ export const ModeloAdmin: React.FC = () => {
   const tx = useTx();
   const [sis, setSis] = useState<Sistema | null | undefined>(undefined);
   const [exp, setExp] = useState<Experimentos | null>(null);
-  const [ocupado, setOcupado] = useState<string | null>(null);
-  const [aviso, setAviso] = useState<Aviso>(null);
   useEffect(() => {
     void leerJson<Sistema>("sistema.json").then(setSis);
     void leerJson<Experimentos>("metodologia/experimentos.json").then(setExp);
   }, []);
   if (sis === undefined) return <Cargando />;
 
-  const lanzar = async (tipo: string, texto: string) => {
-    if (!window.confirm(texto)) return;
-    setOcupado(tipo);
-    try {
-      const r = await llamarAdmin<{ etapas: string }>("/api/admin/workflow", { tipo });
-      await registrarAuditoria("corrida", tipo, r.etapas);
-      setAviso({ ok: true, texto: tx("Corrida lanzada. Aparecerá en «Corridas recientes» en un minuto (Estado del sistema).", "Run started. It will show in «Recent runs» within a minute (System status).") });
-    } catch (e) {
-      setAviso({ ok: false, texto: e instanceof Error ? e.message : String(e) });
-    } finally {
-      setOcupado(null);
-    }
-  };
-
   const m = sis?.modelo;
-  const botones: { tipo: string; es: string; en: string; conf: [string, string] }[] = [
-    { tipo: "actualizar", es: "Actualizar datos y pronóstico ahora", en: "Update data and forecast now", conf: ["Descarga todas las fuentes, reentrena y publica (tarda 20–60 min). ¿Continuar?", "Downloads all sources, retrains and publishes (20–60 min). Continue?"] },
-    { tipo: "boletin", es: "Generar el boletín de esta semana", en: "Generate this week's bulletin", conf: ["Genera el PDF de la semana vigente (no se envía por correo fuera del día configurado). ¿Continuar?", "Generates the current week's PDF (not emailed outside the configured day). Continue?"] },
-    { tipo: "experimentos", es: "Repetir la selección de variables", en: "Re-run variable selection", conf: ["Vuelve a correr los experimentos pre-registrados y puede cambiar la variante del modelo (tarda ~1 h). ¿Continuar?", "Re-runs the pre-registered experiments and may change the model variant (~1 h). Continue?"] },
-    { tipo: "retrospectivo", es: "Regenerar el histórico retrospectivo", en: "Regenerate retrospective history", conf: ["Recalcula los pronósticos simulados de años anteriores (tarda ~30 min). ¿Continuar?", "Recomputes simulated forecasts for past years (~30 min). Continue?"] },
-  ];
 
   return (
     <div className="space-y-4">
@@ -322,18 +300,7 @@ export const ModeloAdmin: React.FC = () => {
         )}
       </Tarjeta>
 
-      <Tarjeta titulo={tx("Lanzar corridas", "Start runs")}
-        descripcion={tx("Lanza el proceso en GitHub Actions sobre la rama principal. Requiere el secreto GITHUB_TOKEN_WORKFLOW en AI Studio (ver Integraciones).", "Starts the GitHub Actions pipeline on the main branch. Requires the GITHUB_TOKEN_WORKFLOW secret in AI Studio (see Integrations).")}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {botones.map((b) => (
-            <button key={b.tipo} type="button" disabled={ocupado !== null} onClick={() => void lanzar(b.tipo, tx(...b.conf))}
-              className="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 text-left">
-              <Play className="w-4 h-4 text-[#0E5A6B] shrink-0" /> {ocupado === b.tipo ? tx("Lanzando…", "Starting…") : tx(b.es, b.en)}
-            </button>
-          ))}
-        </div>
-        <Mensaje aviso={aviso} />
-      </Tarjeta>
+      <CorridasAdmin />
     </div>
   );
 };

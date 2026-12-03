@@ -2,6 +2,9 @@ import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Layout, type VistaActiva } from "./components/Layout";
 import { OfflineIndicator } from "./components/OfflineIndicator";
+import { AyudaFlotante } from "./components/AyudaFlotante";
+import { AvisoTerminoCorrida } from "./components/corridas/IndicadorCorrida";
+import { CorridasProvider } from "./hooks/useCorridas";
 import { dataProvider } from "./data/DataProvider";
 import type { Meta, ReportePublico, RiskProps } from "./data/types";
 import { useAuth } from "./hooks/useAuth";
@@ -191,7 +194,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <>
+    <CorridasProvider esAdmin={authState.esAdmin}>
       <Layout
         vista={vista}
         onChangeVista={(v) => {
@@ -251,7 +254,10 @@ const AppContent: React.FC = () => {
         sincronizando={sincronizandoOffline}
         onSincronizar={ejecutarSincronizacionOffline}
       />
-    </>
+
+      {/* Aviso al terminar una corrida del proceso de datos */}
+      <AvisoTerminoCorrida esAdmin={authState.esAdmin} onIrAdmin={() => setVista("administracion")} />
+    </CorridasProvider>
   );
 };
 
@@ -260,6 +266,7 @@ export default function App() {
     <ErrorBoundary>
       <I18nProvider>
         <AppContent />
+        <AyudaFlotante />
       </I18nProvider>
     </ErrorBoundary>
   );

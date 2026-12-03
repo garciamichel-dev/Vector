@@ -19,7 +19,7 @@ export const BannerMapa: React.FC<{ aviso: AvisoConfig; onCerrar?: () => void }>
   }`}>
     <span className="flex-1">{aviso.texto}</span>
     {onCerrar && (
-      <button type="button" onClick={onCerrar} aria-label="Cerrar aviso" className="-mr-1.5 -my-1 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg hover:bg-black/5">
+      <button type="button" onClick={onCerrar} aria-label="Cerrar aviso" data-ayuda="Oculta este aviso mientras navegas." className="-mr-1.5 -my-1 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg hover:bg-black/5">
         <X className="w-4 h-4" />
       </button>
     )}

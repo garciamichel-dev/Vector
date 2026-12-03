@@ -31,6 +31,7 @@ import { getHoyMeridaIso } from "../utils/fechas";
 import { encontrarZonaPorCoordenada, redondearUbicacionPublica } from "../utils/geo";
 import { comprimirYLimpiarExif, type ImagenProcesada } from "../utils/imagen";
 import { encolarReporteOffline } from "../utils/offlineQueue";
+import { useAyuda } from "../config/ayudas";
 
 interface ReportarPageProps {
   isOnline: boolean;
@@ -68,6 +69,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
   onVolverMapa,
 }) => {
   const { idioma, t } = useI18n();
+  const ay = useAyuda();
   const [paso, setPaso] = useState<1 | 2 | 3 | 4>(1);
 
   // Paso 1: Foto
@@ -426,7 +428,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
                 <span className="font-mono tabular-nums">
                   {foto.width}×{foto.height} px · {t("reportar.exifEliminado")}
                 </span>
-                <button
+                <button data-ayuda={ay("reportar.cambiarFoto")}
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-slate-800 font-semibold hover:bg-slate-50"
@@ -437,7 +439,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               </div>
             </div>
           ) : (
-            <button
+            <button data-ayuda={ay("reportar.tomarFoto")}
               type="button"
               disabled={procesandoFoto}
               onClick={() => fileInputRef.current?.click()}
@@ -455,7 +457,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
             </button>
           )}
 
-          <button
+          <button data-ayuda={ay("reportar.siguiente")}
             type="button"
             onClick={() => {
               if (!foto) {
@@ -480,7 +482,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
             <h2 className="text-base font-bold text-slate-900">
               {t("reportar.ubicacionTitulo")}
             </h2>
-            <button
+            <button data-ayuda={ay("reportar.gps")}
               type="button"
               onClick={obtenerGps}
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0E5A6B] hover:bg-slate-50"
@@ -514,7 +516,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
-            <button
+            <button data-ayuda={ay("reportar.atras")}
               type="button"
               onClick={() => setPaso(1)}
               className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-50"
@@ -522,7 +524,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               <ChevronLeft className="w-4 h-4" />
               {t("reportar.atras")}
             </button>
-            <button
+            <button data-ayuda={ay("reportar.siguiente")}
               type="button"
               onClick={() => setPaso(3)}
               className="min-h-[48px] px-4 py-3 rounded-xl bg-[#0E5A6B] text-white text-sm font-bold flex items-center justify-center gap-1.5 hover:bg-[#0b4856]"
@@ -545,7 +547,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
             {TIPOS_CRIADERO.map((item) => {
               const seleccionado = tipo === item.id;
               return (
-                <button
+                <button data-ayuda={ay("reportar.tipo")}
                   key={item.id}
                   type="button"
                   onClick={() => setTipo(item.id)}
@@ -588,7 +590,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <button
+            <button data-ayuda={ay("reportar.atras")}
               type="button"
               disabled={enviando}
               onClick={() => setPaso(2)}
@@ -597,7 +599,7 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
               <ChevronLeft className="w-4 h-4" />
               {t("reportar.atras")}
             </button>
-            <button
+            <button data-ayuda={ay("reportar.enviar")}
               type="button"
               disabled={enviando}
               onClick={() => void manejarEnvio()}
@@ -679,14 +681,14 @@ export const ReportarPage: React.FC<ReportarPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button
+            <button data-ayuda={ay("reportar.nuevo")}
               type="button"
               onClick={reiniciar}
               className="min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 text-slate-800 text-sm font-bold hover:bg-slate-50"
             >
               {t("reportar.nuevoReporte")}
             </button>
-            <button
+            <button data-ayuda={ay("reportar.volverMapa")}
               type="button"
               onClick={onVolverMapa}
               className="min-h-[48px] px-4 py-3 rounded-xl bg-[#0E5A6B] text-white text-sm font-bold hover:bg-[#0b4856]"

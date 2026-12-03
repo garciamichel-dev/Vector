@@ -1,3 +1,4 @@
+import { AYUDAS } from "../config/ayudas";
 import React from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { traducirEstatico } from "../i18n";
@@ -41,7 +42,7 @@ export class ErrorBoundary extends React.Component<
               {traducirEstatico("app.errorBoundaryTitulo")}
             </h2>
             <p className="text-sm text-slate-700 mb-5 break-words">{this.state.message}</p>
-            <button
+            <button data-ayuda={AYUDAS["general.recargar"][0]}
               type="button"
               onClick={() => window.location.reload()}
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold hover:bg-[#0b4856] transition-colors"

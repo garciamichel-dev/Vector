@@ -5,6 +5,7 @@ import type { PreferenciasAvisos, UsuarioPerfil } from "../../data/types";
 import { useI18n } from "../../i18n";
 import { guardarPreferenciasAvisos } from "../../services/gestion";
 import { activarPush, estadoPush, type EstadoPush } from "../../services/push";
+import { useAyuda } from "../../config/ayudas";
 
 /**
  * Preferencias de avisos del usuario: correo, notificaciones push en este dispositivo, WhatsApp
@@ -16,6 +17,7 @@ export const MisAvisos: React.FC<{ perfil: UsuarioPerfil; nombresMunicipios: Map
   nombresMunicipios,
 }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const esGestor = perfil.rol === "municipio" || perfil.rol === "admin";
   const [pref, setPref] = useState<PreferenciasAvisos>({
@@ -71,7 +73,7 @@ export const MisAvisos: React.FC<{ perfil: UsuarioPerfil; nombresMunicipios: Map
   const municipios = (perfil.municipios ?? []).map((m) => nombresMunicipios.get(m) ?? m);
   const fila = "flex items-start justify-between gap-3 py-3";
   const interruptor = (activo: boolean, onChange: (v: boolean) => void, deshabilitado = false) => (
-    <button
+    <button data-ayuda={ay("tablero.avisoCanal")}
       type="button"
       role="switch"
       aria-checked={activo}
@@ -110,7 +112,7 @@ export const MisAvisos: React.FC<{ perfil: UsuarioPerfil; nombresMunicipios: Map
               <div className="text-xs text-slate-600">{textoPush[push]}</div></div></div>
           {push === "activo" || push === "inactivo" ? (
             push === "activo" ? interruptor(!!pref.push, (v) => void guardar({ ...pref, push: v })) : (
-              <button type="button" onClick={() => void activar()} disabled={guardando}
+              <button data-ayuda={ay("tablero.activarPush")} type="button" onClick={() => void activar()} disabled={guardando}
                 className="shrink-0 min-h-[40px] px-3 rounded-xl bg-[#0E5A6B] text-white text-xs font-semibold">
                 {tx("Activar", "Enable")}
               </button>

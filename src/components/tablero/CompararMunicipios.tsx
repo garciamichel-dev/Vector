@@ -17,6 +17,7 @@ import { dataProvider } from "../../data/DataProvider";
 import type { GeoFeature, RiskProps, SeriePunto } from "../../data/types";
 import { useI18n } from "../../i18n";
 import { Termino } from "../Termino";
+import { useAyuda } from "../../config/ayudas";
 
 const COLORES = ["#0E5A6B", "#D7263D", "#7C3AED"];
 
@@ -29,6 +30,7 @@ export const CompararMunicipios: React.FC<{ municipios: GeoFeature<RiskProps>[];
   inicial,
 }) => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const [sel, setSel] = useState<string[]>([inicial]);
   const [series, setSeries] = useState<Record<string, SeriePunto[]>>({});
@@ -80,7 +82,7 @@ export const CompararMunicipios: React.FC<{ municipios: GeoFeature<RiskProps>[];
             style={{ backgroundColor: COLORES[k] }}>
             {nombre.get(id) ?? id} · IRV {props.get(id)?.irv ?? "—"}
             {sel.length > 1 && (
-              <button type="button" aria-label={tx("Quitar", "Remove")} onClick={() => setSel((s) => s.filter((x) => x !== id))}
+              <button data-ayuda={ay("tablero.quitarMunicipio")} type="button" aria-label={tx("Quitar", "Remove")} onClick={() => setSel((s) => s.filter((x) => x !== id))}
                 className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/20"><X className="w-3.5 h-3.5" /></button>
             )}
           </span>

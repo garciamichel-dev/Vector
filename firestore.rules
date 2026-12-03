@@ -338,6 +338,12 @@ service cloud.firestore {
     }
 
     // Bitácora de auditoría (solo se agrega; nadie la edita ni la borra)
+    // Progreso en vivo de las corridas del proceso de datos (lo escribe la cuenta de servicio)
+    match /corridas/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /auditoria/{id} {
       allow get, list: if isAdmin();
       allow create: if isValidId(id) && isAdmin() &&

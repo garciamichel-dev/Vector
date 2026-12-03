@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import type { AutorPublicacion, Publicacion } from "../../data/types";
 import { useI18n } from "../../i18n";
 import { guardarPublicacion, leerPublicacion } from "../../services/gestion";
+import { useAyuda } from "../../config/ayudas";
 
 /** Autores predeterminados (los mismos de pipeline/publicacion_default.json). */
 const PREDETERMINADOS: AutorPublicacion[] = [
@@ -18,6 +19,7 @@ const ORCID = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
  */
 export const EditorPublicacion: React.FC = () => {
   const { idioma } = useI18n();
+  const ay = useAyuda();
   const tx = (es: string, en: string) => (idioma === "en" ? en : es);
   const [autores, setAutores] = useState<AutorPublicacion[] | null>(null);
   const [doi, setDoi] = useState("");
@@ -87,14 +89,14 @@ export const EditorPublicacion: React.FC = () => {
               <input className={`${campo} font-mono text-xs ${a.orcid && !ORCID.test(a.orcid.trim()) ? "border-rose-500" : ""}`} value={a.orcid ?? ""}
                 placeholder="0000-0000-0000-0000" onChange={(e) => cambiar(i, "orcid", e.target.value)} /></label>
             <div className="sm:col-span-12 flex gap-1 justify-end">
-              <button type="button" onClick={() => mover(i, -1)} aria-label={tx("Subir", "Move up")} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100"><ArrowUp className="w-4 h-4" /></button>
-              <button type="button" onClick={() => mover(i, 1)} aria-label={tx("Bajar", "Move down")} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100"><ArrowDown className="w-4 h-4" /></button>
-              <button type="button" onClick={() => setAutores(autores.filter((_, k) => k !== i))} aria-label={tx("Quitar autor", "Remove author")}
+              <button data-ayuda={ay("admin.subirAutor")} type="button" onClick={() => mover(i, -1)} aria-label={tx("Subir", "Move up")} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100"><ArrowUp className="w-4 h-4" /></button>
+              <button data-ayuda={ay("admin.bajarAutor")} type="button" onClick={() => mover(i, 1)} aria-label={tx("Bajar", "Move down")} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-100"><ArrowDown className="w-4 h-4" /></button>
+              <button data-ayuda={ay("admin.quitarAutor")} type="button" onClick={() => setAutores(autores.filter((_, k) => k !== i))} aria-label={tx("Quitar autor", "Remove author")}
                 className="w-9 h-9 flex items-center justify-center rounded-lg text-rose-700 hover:bg-rose-50"><Trash2 className="w-4 h-4" /></button>
             </div>
           </div>
         ))}
-        <button type="button" onClick={() => setAutores([...autores, { nombres: "", apellidos: "", institucion: "", orcid: "" }])}
+        <button data-ayuda={ay("admin.agregarAutor")} type="button" onClick={() => setAutores([...autores, { nombres: "", apellidos: "", institucion: "", orcid: "" }])}
           className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-dashed border-slate-400 text-xs font-semibold text-slate-700">
           <Plus className="w-4 h-4" /> {tx("Agregar autor", "Add author")}
         </button>
@@ -104,7 +106,7 @@ export const EditorPublicacion: React.FC = () => {
         <input className={campo} value={doi} placeholder="10.5281/zenodo.0000000" onChange={(e) => setDoi(e.target.value)} />
       </label>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => void guardar()} disabled={guardando || invalidos.length > 0 || autores.length === 0}
+        <button data-ayuda={ay("admin.guardarCita")} type="button" onClick={() => void guardar()} disabled={guardando || invalidos.length > 0 || autores.length === 0}
           className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-50">
           {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} {tx("Guardar", "Save")}
         </button>
@@ -113,51 +115,6 @@ export const EditorPublicacion: React.FC = () => {
         )}
         {mensaje && <span role="status" className={`text-xs font-semibold ${mensaje.ok ? "text-emerald-800" : "text-rose-800"}`}>{mensaje.texto}</span>}
       </div>
-    </div>
-  );
-};
-
-/** Selector de municipios asignados a un usuario municipal (reciben sus avisos). */
-export const AsignarMunicipios: React.FC<{
-  valor: string[];
-  opciones: { id: string; nombre: string }[];
-  onGuardar: (ids: string[]) => Promise<void>;
-}> = ({ valor, opciones, onGuardar }) => {
-  const { idioma } = useI18n();
-  const tx = (es: string, en: string) => (idioma === "en" ? en : es);
-  const [abierto, setAbierto] = useState(false);
-  const [sel, setSel] = useState<string[]>(valor);
-  const [filtro, setFiltro] = useState("");
-  const [guardando, setGuardando] = useState(false);
-  useEffect(() => setSel(valor), [valor]);
-  const nombres = new Map(opciones.map((o) => [o.id, o.nombre]));
-  return (
-    <div className="w-full sm:w-auto">
-      <button type="button" onClick={() => setAbierto(!abierto)}
-        className="min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 bg-white max-w-[320px] truncate">
-        {sel.length ? `${tx("Municipios", "Municipalities")}: ${sel.map((s) => nombres.get(s) ?? s).join(", ")}` : tx("Asignar municipios", "Assign municipalities")}
-      </button>
-      {abierto && (
-        <div className="mt-2 rounded-xl border border-slate-200 p-2 bg-white shadow-sm w-full sm:w-[320px]">
-          <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder={tx("Buscar…", "Search…")}
-            className="w-full min-h-[36px] px-2 rounded-lg border border-slate-300 text-xs mb-2" />
-          <div className="max-h-48 overflow-y-auto">
-            {opciones.filter((o) => o.nombre.toLowerCase().includes(filtro.toLowerCase())).map((o) => (
-              <label key={o.id} className="flex items-center gap-2 py-1 text-xs">
-                <input type="checkbox" checked={sel.includes(o.id)}
-                  onChange={(e) => setSel(e.target.checked ? [...sel, o.id] : sel.filter((x) => x !== o.id))} />
-                {o.nombre}
-              </label>
-            ))}
-          </div>
-          <div className="flex justify-end gap-2 mt-2">
-            <button type="button" onClick={() => setAbierto(false)} className="min-h-[36px] px-3 text-xs">{tx("Cancelar", "Cancel")}</button>
-            <button type="button" disabled={guardando}
-              onClick={async () => { setGuardando(true); try { await onGuardar(sel); setAbierto(false); } finally { setGuardando(false); } }}
-              className="min-h-[36px] px-3 rounded-lg bg-[#0E5A6B] text-white text-xs font-semibold">{tx("Guardar", "Save")}</button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

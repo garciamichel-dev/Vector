@@ -73,7 +73,7 @@ export const ModeracionAdmin: React.FC = () => {
       )}>
       <div className="flex flex-wrap gap-2">
         {(["revisar", "todos", "pendiente", "dudoso", "validado_ia", "rechazado_ia", "atendido"] as const).map((e) => (
-          <button key={e} type="button" onClick={() => setFiltro(e)}
+          <button key={e} type="button" onClick={() => setFiltro(e)} data-ayuda={e === "revisar" ? tx("Reportes pendientes o que la IA marcó como dudosos: los que conviene revisar.", "Pending reports or ones AI marked as doubtful: the ones worth reviewing.") : tx("Muestra solo los reportes en este estado.", "Shows only reports in this status.")}
             className={`min-h-[36px] px-3 rounded-full border text-xs font-bold ${filtro === e ? "bg-[#0E5A6B] text-white border-[#0E5A6B]" : "bg-white text-slate-700 border-slate-300"}`}>
             {e === "revisar" ? tx("Por revisar", "To review") : e === "todos" ? tx("Todos", "All") : t(`tablero.estados.${e}`)}
             {" "}({e === "todos" ? reportes.length : e === "revisar" ? reportes.filter((r) => r.estado === "dudoso" || r.estado === "pendiente").length : reportes.filter((r) => r.estado === e).length})
@@ -88,7 +88,7 @@ export const ModeracionAdmin: React.FC = () => {
           {visibles.slice(0, 200).map((r) => (
             <li key={r.id} className="rounded-xl border border-slate-200 overflow-hidden flex">
               {r.foto_url ? (
-                <button type="button" onClick={() => setFoto(r.foto_url)} className="w-28 shrink-0 bg-slate-100" aria-label={tx("Ampliar foto", "Enlarge photo")}>
+                <button type="button" onClick={() => setFoto(r.foto_url)} data-ayuda={tx("Ve la foto en grande.", "Shows the photo full size.")} className="w-28 shrink-0 bg-slate-100" aria-label={tx("Ampliar foto", "Enlarge photo")}>
                   <img src={r.foto_url} alt="" referrerPolicy="no-referrer" loading="lazy" className="w-28 h-full object-cover" />
                 </button>
               ) : <div className="w-28 shrink-0 bg-slate-100" />}
@@ -102,12 +102,12 @@ export const ModeracionAdmin: React.FC = () => {
                 {r.ia.explicacion && <div className="text-[11px] text-slate-600 line-clamp-2">IA ({Math.round(r.ia.confianza * 100)}%): {r.ia.explicacion}</div>}
                 {r.comentario && <div className="text-[11px] text-slate-800 line-clamp-2">“{r.comentario}”</div>}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button type="button" disabled={ocupado === r.id || r.estado === "validado_ia"} onClick={() => void accion(r, "confirmar")}
+                  <button type="button" disabled={ocupado === r.id || r.estado === "validado_ia"} onClick={() => void accion(r, "confirmar")} data-ayuda={tx("Confirma que es un criadero real: cuenta en la señal de campo del municipio.", "Confirms it is a real breeding site: counts in the municipality's field signal.")}
                     className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg bg-emerald-700 text-white text-[11px] font-semibold disabled:opacity-40"><Check className="w-3.5 h-3.5" />{tx("Confirmar", "Confirm")}</button>
-                  <button type="button" disabled={ocupado === r.id || r.estado === "rechazado_ia"} onClick={() => void accion(r, "descartar")}
+                  <button type="button" disabled={ocupado === r.id || r.estado === "rechazado_ia"} onClick={() => void accion(r, "descartar")} data-ayuda={tx("Descarta el reporte: deja de contar en la señal de campo (sigue visible en el mapa salvo que lo quites).", "Discards the report: it stops counting in the field signal (still on the map unless removed).")}
                     className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg border border-rose-300 text-rose-800 text-[11px] font-semibold disabled:opacity-40"><X className="w-3.5 h-3.5" />{tx("Descartar", "Discard")}</button>
                   {publicos.has(r.id) && (
-                    <button type="button" disabled={ocupado === r.id} onClick={() => void accion(r, "ocultar")}
+                    <button type="button" disabled={ocupado === r.id} onClick={() => void accion(r, "ocultar")} data-ayuda={tx("Quita el reporte del mapa público (fotos de personas, datos personales o contenido falso). El reporte completo se conserva.", "Removes the report from the public map (photos of people, personal data or fake content). The full report is kept.")}
                       className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg border border-slate-300 text-slate-700 text-[11px] font-semibold"><EyeOff className="w-3.5 h-3.5" />{tx("Quitar del mapa", "Remove from map")}</button>
                   )}
                 </div>
@@ -153,7 +153,7 @@ export const AuditoriaAdmin: React.FC = () => {
     <Tarjeta titulo={tx("Bitácora de auditoría", "Audit log")}
       descripcion={tx("Registro de cada acción de los administradores (quién, cuándo y qué). Nadie puede editarla ni borrarla.", "Record of every administrator action (who, when, what). Nobody can edit or delete it.")}
       acciones={
-        <button type="button" onClick={() => descargarArchivo("bitacora.csv", aCsv(["fecha", "administrador", "accion", "objetivo", "detalle"],
+        <button type="button" data-ayuda={tx("Descarga en CSV las entradas visibles de la bitácora.", "Downloads the visible audit entries as CSV.")} onClick={() => descargarArchivo("bitacora.csv", aCsv(["fecha", "administrador", "accion", "objetivo", "detalle"],
           visibles.map((e) => [e.creado_en, e.admin_email, e.accion, e.objetivo, e.detalle])))}
           className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800"><Download className="w-4 h-4" /> CSV</button>
       }>
@@ -241,7 +241,7 @@ export const TraduccionAdmin: React.FC = () => {
         "Upload the CSV reviewed by native speakers (template at docs/traduccion_maya.csv; fill the «maya_revisado» column). Reviewed texts apply instantly in the app without publishing a new version. Anything without a review keeps the current translation."
       )}>
       <p className="text-sm text-slate-700">{tx("Textos revisados en uso", "Reviewed texts in use")}: <b>{Object.keys(actuales).length}</b></p>
-      <label className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 cursor-pointer w-fit">
+      <label data-ayuda={tx("Elige el CSV con la columna «maya_revisado» llena. Antes de aplicarlo verás un resumen.", "Pick the CSV with the «maya_revisado» column filled in. You will see a summary before applying it.")} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 cursor-pointer w-fit">
         <FileUp className="w-4 h-4" /> {tx("Elegir CSV revisado", "Choose reviewed CSV")}
         <input type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => e.target.files?.[0] && void leerArchivo(e.target.files[0])} />
       </label>
@@ -257,7 +257,7 @@ export const TraduccionAdmin: React.FC = () => {
             ))}
           </ul>
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={guardando || !Object.keys(propuesta.textos).length} onClick={async () => {
+            <button type="button" data-ayuda={tx("Aplica estos textos en maya en toda la app de inmediato. Reemplaza la revisión cargada antes.", "Applies these Maya texts across the app right away. Replaces the previously loaded review.")} disabled={guardando || !Object.keys(propuesta.textos).length} onClick={async () => {
               setGuardando(true);
               const r = await intentar(() => guardarTraduccion(propuesta.textos, propuesta.archivo), tx("Traducción aplicada.", "Translation applied."));
               if (r?.ok) { setActuales(propuesta.textos); setPropuesta(null); }
@@ -266,12 +266,12 @@ export const TraduccionAdmin: React.FC = () => {
             }} className="min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-60">
               {tx("Aplicar (reemplaza la revisión anterior)", "Apply (replaces previous review)")}
             </button>
-            <button type="button" onClick={() => setPropuesta(null)} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">{tx("Cancelar", "Cancel")}</button>
+            <button type="button" data-ayuda={tx("Descarta el archivo elegido sin aplicar nada.", "Discards the chosen file without applying anything.")} onClick={() => setPropuesta(null)} className="min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold">{tx("Cancelar", "Cancel")}</button>
           </div>
         </div>
       )}
       {Object.keys(actuales).length > 0 && !propuesta && (
-        <button type="button" onClick={() => descargarArchivo("traduccion_maya_revisada.csv",
+        <button type="button" data-ayuda={tx("Descarga en CSV los textos en maya que están en uso.", "Downloads the Maya texts in use as CSV.")} onClick={() => descargarArchivo("traduccion_maya_revisada.csv",
           aCsv(["clave", "maya_revisado"], Object.entries(actuales).sort().map(([k, v]) => [k, v])))}
           className="inline-flex items-center gap-2 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 w-fit">
           <Download className="w-4 h-4" /> {tx("Descargar la revisión en uso", "Download the review in use")}
@@ -342,7 +342,7 @@ export const ExportacionesAdmin: React.FC = () => {
               <div className="text-sm font-semibold text-slate-900">{tx(o.es, o.en)}</div>
               <div className="text-xs text-slate-600">{tx(...o.desc)}</div>
             </div>
-            <button type="button" disabled={ocupado !== null} onClick={() => void exportar(o.id, o.fn)}
+            <button type="button" disabled={ocupado !== null} onClick={() => void exportar(o.id, o.fn)} data-ayuda={tx(`Descarga «${o.es}» en CSV. Queda registrado en la bitácora.`, `Downloads «${o.en}» as CSV. Recorded in the audit log.`)}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 disabled:opacity-60">
               <Download className="w-4 h-4" /> {ocupado === o.id ? tx("Preparando…", "Preparing…") : "CSV"}
             </button>

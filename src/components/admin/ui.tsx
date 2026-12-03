@@ -58,12 +58,13 @@ export const Mensaje: React.FC<{ aviso: Aviso }> = ({ aviso }) =>
     </p>
   ) : null;
 
-export const BotonGuardar: React.FC<{ guardando: boolean; onClick: () => void; texto?: string; disabled?: boolean }> = ({
-  guardando, onClick, texto, disabled,
+export const BotonGuardar: React.FC<{ guardando: boolean; onClick: () => void; texto?: string; disabled?: boolean; ayuda?: string }> = ({
+  guardando, onClick, texto, disabled, ayuda,
 }) => {
   const tx = useTx();
   return (
     <button type="button" onClick={onClick} disabled={guardando || disabled}
+      data-ayuda={ayuda ?? tx("Guarda los cambios de esta sección. Queda registrado en la bitácora.", "Saves this section's changes. It is recorded in the audit log.")}
       className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#0E5A6B] text-white text-sm font-semibold disabled:opacity-60">
       {guardando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
       {texto ?? tx("Guardar", "Save")}

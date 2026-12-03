@@ -1,6 +1,7 @@
 import { CloudOff, RefreshCw } from "lucide-react";
 import React from "react";
 import { useI18n } from "../i18n";
+import { useAyuda } from "../config/ayudas";
 
 interface OfflineIndicatorProps {
   isOnline: boolean;
@@ -18,6 +19,7 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({
   onSincronizar,
 }) => {
   const { t } = useI18n();
+  const ay = useAyuda();
 
   if (isOnline && pendientesCount === 0 && !mensajeSync) return null;
 
@@ -45,7 +47,7 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({
             </span>
           </div>
           {isOnline && onSincronizar && (
-            <button
+            <button data-ayuda={ay("general.sincronizar")}
               type="button"
               disabled={sincronizando}
               onClick={onSincronizar}

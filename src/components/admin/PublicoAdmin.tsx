@@ -55,7 +55,7 @@ export const AvisoMapaAdmin: React.FC = () => {
       </div>
       {a.activo && a.texto.trim() && <BannerMapa aviso={a} />}
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Publica o retira el aviso. Lo ven al instante quienes abran el mapa.", "Publishes or removes the banner. Visible right away to anyone opening the map.")} onClick={async () => {
           if (a.activo && !a.texto.trim()) {
             setAviso({ ok: false, texto: tx("Escribe el texto del aviso.", "Write the banner text.") });
             return;
@@ -114,17 +114,17 @@ export const ContenidoAdmin: React.FC = () => {
             <Campo etiqueta={tx("Nombre", "Name")}><input className={estiloCampo} maxLength={160} value={x.nombre} onChange={(e) => setInst(inst.map((y, k) => (k === i ? { ...y, nombre: e.target.value } : y)))} /></Campo>
             <Campo etiqueta={tx("Sitio web (https://…)", "Website (https://…)")}><input className={estiloCampo} maxLength={300} value={x.url ?? ""} onChange={(e) => setInst(inst.map((y, k) => (k === i ? { ...y, url: e.target.value } : y)))} /></Campo>
             <Campo etiqueta={tx("Logotipo (URL https de la imagen)", "Logo (https image URL)")}><input className={estiloCampo} maxLength={500} value={x.logo ?? ""} onChange={(e) => setInst(inst.map((y, k) => (k === i ? { ...y, logo: e.target.value } : y)))} /></Campo>
-            <button type="button" aria-label={tx("Quitar", "Remove")} onClick={() => setInst(inst.filter((_, k) => k !== i))}
+            <button type="button" aria-label={tx("Quitar", "Remove")} data-ayuda={tx("Quita esta institución de la lista.", "Removes this institution.")} onClick={() => setInst(inst.filter((_, k) => k !== i))}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-slate-300 text-rose-700"><Trash2 className="w-4 h-4" /></button>
           </div>
         ))}
-        <button type="button" onClick={() => setInst([...inst, { nombre: "", url: "", logo: "" }])}
+        <button type="button" data-ayuda={tx("Agrega una institución participante con su sitio web y logotipo.", "Adds a participating institution with its website and logo.")} onClick={() => setInst([...inst, { nombre: "", url: "", logo: "" }])}
           className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-dashed border-slate-400 text-xs font-semibold text-slate-700">
           <Plus className="w-4 h-4" /> {tx("Agregar institución", "Add institution")}
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <BotonGuardar guardando={guardando} onClick={async () => {
+        <BotonGuardar guardando={guardando} ayuda={tx("Guarda el aviso legal, el contacto y las instituciones. Se ven al instante en la barra lateral y en Conóceme.", "Saves the legal notice, contact and institutions. They show right away in the sidebar and About.")} onClick={async () => {
           if (inst.some((x) => !x.nombre.trim() || !urlValida(x.url ?? "") || !urlValida(x.logo ?? ""))) {
             setAviso({ ok: false, texto: tx("Cada institución necesita nombre; las direcciones deben empezar con https://", "Each institution needs a name; addresses must start with https://") });
             return;

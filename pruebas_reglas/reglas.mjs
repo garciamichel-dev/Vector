@@ -142,6 +142,16 @@ describe("accesos por rol y estado", () => {
   });
 });
 
+describe("progreso de corridas", () => {
+  test("solo administradores leen el progreso; nadie lo escribe desde la app", async () => {
+    await sembrar({ "corridas/123": { etapa_actual: "dge", mensajes: [] } });
+    await assertSucceeds(getDoc(doc(ctx("admin1", "admin1@ejemplo.mx"), "corridas/123")));
+    await assertFails(getDoc(doc(ctx("muni1", "muni1@ejemplo.mx"), "corridas/123")));
+    await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), "corridas/123")));
+    await assertFails(setDoc(doc(ctx("admin1", "admin1@ejemplo.mx"), "corridas/124"), { etapa_actual: "x" }));
+  });
+});
+
 describe("bitácora y configuración", () => {
   const entrada = (uid) => ({ creado_en: serverTimestamp(), admin_uid: uid, admin_email: `${uid}@ejemplo.mx`, accion: "aprobar", objetivo: "x", detalle: "" });
   test("la bitácora solo se agrega (por administradores)", async () => {

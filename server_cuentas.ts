@@ -19,6 +19,7 @@ import fs from "fs";
 import path from "path";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import nodemailer from "nodemailer";
+import { limpiarCacheCorridas, registrarCorridas } from "./server_corridas.ts";
 
 const REPO = "garciamichel-dev/Vector";
 const ETAPAS_PERMITIDAS: Record<string, string> = {
@@ -117,7 +118,7 @@ const pie = () => {
   return `<p style="color:#64748b;font-size:12px">VigiVector · ${url ? `<a href="${esc(url)}">${esc(url)}</a>` : "sección Administración de la plataforma"}</p>`;
 };
 
-export function registrarCuentas(app: express.Express, limite: express.RequestHandler): void {
+export function registrarCuentas(app: express.Express, limite: express.RequestHandler, limiteCorridas: express.RequestHandler = limite): void {
   const recientes = new Map<string, number>();
 
   app.post("/api/cuentas/solicitud", limite, async (req, res) => {
@@ -193,6 +194,13 @@ export function registrarCuentas(app: express.Express, limite: express.RequestHa
     });
     if (!r.ok) return void res.status(502).json({ error: `GitHub respondió ${r.status}.` });
     console.log(`[admin] ${u.uid} lanzó la corrida "${tipo}" (${etapas})`);
-    res.json({ ok: true, etapas });
+    limpiarCacheCorridas();
+    res.json({ ok: true, etapas, lanzada: new Date().toISOString() });
+  });
+
+  // Seguimiento en vivo de las corridas (pasos de GitHub, historial, tiempo estimado, cancelar)
+  registrarCorridas(app, limiteCorridas, async (req) => {
+    const u = await verificar(req);
+    return !!u && (await esAdmin(u));
   });
 }

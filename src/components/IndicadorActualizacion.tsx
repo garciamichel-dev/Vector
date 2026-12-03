@@ -4,6 +4,7 @@ import type { Meta } from "../data/types";
 import { useI18n } from "../i18n";
 import { formatearFechaMerida, formatearTiempoRelativo } from "../utils/fechas";
 import { APP_VERSION } from "../version";
+import { useAyuda } from "../config/ayudas";
 
 interface IndicadorActualizacionProps {
   meta: Meta | null;
@@ -21,6 +22,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
   compacto = false,
 }) => {
   const { idioma, t } = useI18n();
+  const ay = useAyuda();
   const [abierto, setAbierto] = useState(false);
   const [, setTick] = useState(0);
 
@@ -47,7 +49,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span className="truncate">{t("app.sinConexionMeta")}</span>
           {onRetry && (
-            <button
+            <button data-ayuda={ay("barra.reintentarDatos")}
               type="button"
               onClick={onRetry}
               className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-900 text-white hover:bg-amber-800 text-[11px] font-bold shrink-0"
@@ -111,7 +113,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
   return (
     <div className="relative">
       {compacto ? (
-        <button
+        <button data-ayuda={ay("barra.actualizacion")}
           type="button"
           onClick={() => setAbierto((v) => !v)}
           className="flex items-center gap-1.5 min-h-[44px] px-2 py-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left"
@@ -128,7 +130,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
           </span>
         </button>
       ) : (
-      <button
+      <button data-ayuda={ay("barra.actualizacion")}
         type="button"
         onClick={() => setAbierto((v) => !v)}
         className="flex items-center justify-between gap-2 min-h-[44px] sm:min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition-colors text-left shadow-2xs w-full sm:w-auto max-w-full"
@@ -172,7 +174,7 @@ export const IndicadorActualizacion: React.FC<IndicadorActualizacionProps> = ({
                   {t("actualizacion.fuentesTitulo")}
                 </h3>
               </div>
-              <button
+              <button data-ayuda={ay("general.cerrar")}
                 type="button"
                 onClick={() => setAbierto(false)}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 -mt-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl"
