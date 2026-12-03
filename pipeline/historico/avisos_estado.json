@@ -32,11 +32,11 @@
   "semana": "2026-11-22"
  },
  "04009": {
-  "nivel": "naranja",
+  "nivel": "amarillo",
   "semana": "2026-11-22"
  },
  "04010": {
-  "nivel": "naranja",
+  "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "04011": {
@@ -44,7 +44,7 @@
   "semana": "2026-11-22"
  },
  "04012": {
-  "nivel": "naranja",
+  "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "04013": {
@@ -68,7 +68,7 @@
   "semana": "2026-11-22"
  },
  "23005": {
-  "nivel": "naranja",
+  "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "23006": {
@@ -80,7 +80,7 @@
   "semana": "2026-11-22"
  },
  "23008": {
-  "nivel": "naranja",
+  "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "23009": {
@@ -152,7 +152,7 @@
   "semana": "2026-11-22"
  },
  "31015": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-22"
  },
  "31016": {
@@ -312,7 +312,7 @@
   "semana": "2026-11-22"
  },
  "31055": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-22"
  },
  "31056": {
@@ -324,11 +324,11 @@
   "semana": "2026-11-22"
  },
  "31058": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-11-22"
  },
  "31059": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-22"
  },
  "31060": {
@@ -392,11 +392,11 @@
   "semana": "2026-11-22"
  },
  "31075": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-11-22"
  },
  "31076": {
-  "nivel": "naranja",
+  "nivel": "amarillo",
   "semana": "2026-11-22"
  },
  "31077": {
@@ -472,7 +472,7 @@
   "semana": "2026-11-22"
  },
  "31095": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-22"
  },
  "31096": {
@@ -484,7 +484,7 @@
   "semana": "2026-11-22"
  },
  "31098": {
-  "nivel": "naranja",
+  "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "31099": {
@@ -496,7 +496,7 @@
   "semana": "2026-11-22"
  },
  "31101": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-22"
  },
  "31102": {
@@ -508,7 +508,7 @@
   "semana": "2026-11-22"
  },
  "31104": {
-  "nivel": "naranja",
+  "nivel": "amarillo",
   "semana": "2026-11-22"
  },
  "31105": {
