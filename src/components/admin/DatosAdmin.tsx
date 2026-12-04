@@ -213,7 +213,7 @@ export const TraduccionAdmin: React.FC = () => {
 
   const leerArchivo = async (f: File) => {
     setAviso(null);
-    const filas = leerCsv(await f.text());
+    const filas = leerCsv((await f.text()).replace(/^\uFEFF/, ""));
     const enc = (filas[0] ?? []).map((x) => x.trim().toLowerCase());
     const iClave = enc.indexOf("clave");
     const iRev = enc.indexOf("maya_revisado");
