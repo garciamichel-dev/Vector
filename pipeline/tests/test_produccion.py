@@ -276,3 +276,23 @@ def test_vigilancia_reporta_fallos(tmp_path, monkeypatch):
     (tmp_path / "fallos.json").write_text(json.dumps({"fallos": ["dge"], "detalle": {"dge": "ValueError: 40 %"}}))
     res = avisos.vigilancia()
     assert any("dge" in p for p in res["problemas"])
+
+
+# ---------------------------------------------------------------- metodología publicada = reportes
+
+def test_metodologia_publicada_sincronizada_con_reportes():
+    """public/data/v1/metodologia debe ser copia exacta de pipeline/reports (la etapa «predecir» la copia)."""
+    reportes = config.RAIZ_PIPELINE / "reports"
+    publicada = config.RAIZ_REPO / "public" / "data" / "v1" / "metodologia"
+    assert avisos.revisar_metodologia(reportes, publicada) == []
+
+
+def test_revisar_metodologia_detecta_diferencias(tmp_path):
+    r, p = tmp_path / "r", tmp_path / "p"
+    r.mkdir()
+    p.mkdir()
+    (r / "metricas.json").write_text("{\"v\": 2}")
+    (p / "metricas.json").write_text("{\"v\": 1}")
+    assert "metricas.json" in avisos.revisar_metodologia(r, p)[0]
+    (p / "metricas.json").write_text("{\"v\": 2}")
+    assert avisos.revisar_metodologia(r, p) == []

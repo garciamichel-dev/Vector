@@ -251,6 +251,20 @@ SALTO_ALERTAS = 25       # municipios en naranja o rojo: cambio semana a semana 
 FACTOR_ANCLA = 3.0       # el ancla del naranja (a50) se multiplica o divide por más de 3 entre reentrenamientos
 
 
+ARCHIVOS_METODOLOGIA = ("metricas.json", "backtesting_merida.png", "backtesting_peninsula.png", "experimentos.json")
+
+
+def revisar_metodologia(reportes=None, salida=None) -> list[str]:
+    """Lo publicado en Conóceme (public/data/v1/metodologia) debe ser idéntico a pipeline/reports."""
+    reportes = reportes or config.REPORTES
+    salida = salida or config.SALIDA_WEB / "metodologia"
+    distintos = [n for n in ARCHIVOS_METODOLOGIA
+                 if (reportes / n).exists() and (not (salida / n).exists()
+                                                 or (reportes / n).read_bytes() != (salida / n).read_bytes())]
+    return [f"Conóceme desincronizado con pipeline/reports: {', '.join(distintos)} (correr la etapa «predecir»)"] \
+        if distintos else []
+
+
 def revisar_saltos(salida=None, ruta_estado=None) -> list[str]:
     """Saltos anómalos que no son fallos pero conviene revisar (plan 2.4): número de municipios en alerta y
     anclas de calibración del IRV. Guarda lo visto para compararlo en la siguiente corrida."""
@@ -296,7 +310,7 @@ def vigilancia() -> dict:
         for etapa in f.get("fallos", []):
             problemas.append(f"Falló la etapa «{etapa}»: {f.get('detalle', {}).get(etapa, '')[:300]}")
     try:
-        problemas += revisar_saltos()
+        problemas += revisar_metodologia() + revisar_saltos()
     except Exception as e:  # noqa: BLE001 — la vigilancia nunca debe fallar por esta revisión
         log.warning("No se pudo revisar saltos anómalos: %s", e)
     meta = config.SALIDA_WEB / "meta.json"
