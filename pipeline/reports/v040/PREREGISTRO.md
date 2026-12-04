@@ -90,3 +90,11 @@ Todas deben cumplirse a +14 días (horizonte principal), comparando con la regla
 
 ## Desviaciones
 (ninguna al fijar este documento)
+
+- 2026-12-04, antes de evaluar (aclaraciones al escribir el código, sin haber visto métricas):
+  1. En M0.2 las reglas ordenan y comparan con la **puntuación cruda** (como la regla del IRV en producción);
+     la isotónica es monótona, así que el orden es el mismo y solo se evitan empates. En M0.3 se usa la
+     probabilidad calibrada.
+  2. El criterio de calibración (E4) se evalúa en el horizonte principal (+14 días), como el de las reglas;
+     los demás horizontes se reportan.
+  3. La habilidad de Brier usa como referencia la prevalencia del año de calibración (Y−1).

@@ -1,0 +1,24 @@
+{
+ "version": "0.4.0-exp",
+ "fecha": "2026-12-04T12:34:06",
+ "commit_predicciones": "9092408",
+ "huella_datos": "e82608a777e5cf52",
+ "semilla": 20250303,
+ "preregistro": "pipeline/reports/v040/PREREGISTRO.md",
+ "figuras": [
+  "figuras/dca_14d.png",
+  "figuras/reglas_14d.png",
+  "figuras/calibracion_14d.png",
+  "figuras/bandas_cobertura.png"
+ ],
+ "reglas_que_pasan": [
+  "m02:confirmacion_o_alto(referencia)"
+ ],
+ "calibraciones_que_pasan": [],
+ "bandas": {
+  "elegibles_puntuacion_dev": {},
+  "elegido": null,
+  "cobertura_14d_verificacion": {},
+  "publicar": false
+ }
+}

@@ -1,0 +1,574 @@
+{
+ "version": "0.4.0-exp",
+ "fecha": "2026-12-04T12:34:06",
+ "commit_predicciones": "9092408",
+ "huella_datos": "e82608a777e5cf52",
+ "semilla": 20250303,
+ "preregistro": "pipeline/reports/v040/PREREGISTRO.md",
+ "criterio_produccion": {
+  "horizonte_dias": 14,
+  "referencia": "m02:referencia (regla 0.2, IRV ≥ 50)",
+  "referencia_valores": {
+   "2022": {
+    "mcc": 0.4895,
+    "sensibilidad": 0.9061,
+    "precision": 0.306,
+    "alertas_por_100": 14.89
+   },
+   "2023": {
+    "mcc": 0.5458,
+    "sensibilidad": 0.7645,
+    "precision": 0.6789,
+    "alertas_por_100": 40.95
+   },
+   "2024": {
+    "mcc": 0.3276,
+    "sensibilidad": 0.938,
+    "precision": 0.174,
+    "alertas_por_100": 33.97
+   },
+   "2025": {
+    "mcc": 0.288,
+    "sensibilidad": 0.7129,
+    "precision": 0.1358,
+    "alertas_por_100": 8.81
+   },
+   "2026": {
+    "mcc": 0.1915,
+    "sensibilidad": 0.74,
+    "precision": 0.0619,
+    "alertas_por_100": 12.29
+   }
+  },
+  "candidatas": {
+   "m02:confirmacion(presupuesto_5)": {
+    "mcc_desarrollo": 0.2336,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2764,
+    "mcc_2026": 0.2606,
+    "sens_2025": 0.4059,
+    "sens_2026": 0.5,
+    "prec_2025": 0.2113,
+    "prec_2026": 0.1497,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.027,
+     "ic95": [
+      -0.0644,
+      0.1047
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:confirmacion(referencia)": {
+    "mcc_desarrollo": 0.4579,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2992,
+    "mcc_2026": 0.1897,
+    "sens_2025": 0.6436,
+    "sens_2026": 0.64,
+    "prec_2025": 0.1593,
+    "prec_2026": 0.0694,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0056,
+     "ic95": [
+      -0.0161,
+      0.0252
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": false,
+     "3_sens_060": true,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:confirmacion_o_alto(presupuesto_5)": {
+    "mcc_desarrollo": 0.356,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2934,
+    "mcc_2026": 0.2625,
+    "sens_2025": 0.5644,
+    "sens_2026": 0.72,
+    "prec_2025": 0.1738,
+    "prec_2026": 0.1078,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0349,
+     "ic95": [
+      -0.0119,
+      0.0813
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": true,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:confirmacion_o_alto(referencia)": {
+    "mcc_desarrollo": 0.4623,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.3066,
+    "mcc_2026": 0.2032,
+    "sens_2025": 0.6832,
+    "sens_2026": 0.7,
+    "prec_2025": 0.1572,
+    "prec_2026": 0.0716,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0157,
+     "ic95": [
+      0.005,
+      0.0274
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": true,
+     "3_sens_060": true,
+     "4_ic_excluye_0": true
+    },
+    "pasa": true
+   },
+   "m02:estrato_presupuesto_5": {
+    "mcc_desarrollo": 0.1812,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2258,
+    "mcc_2026": 0.1747,
+    "sens_2025": 0.4752,
+    "sens_2026": 0.44,
+    "prec_2025": 0.1304,
+    "prec_2026": 0.0843,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0343,
+     "ic95": [
+      -0.1077,
+      0.0309
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:estrato_v020": {
+    "mcc_desarrollo": 0.4645,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2945,
+    "mcc_2026": 0.181,
+    "sens_2025": 0.703,
+    "sens_2026": 0.7,
+    "prec_2025": 0.1429,
+    "prec_2026": 0.0595,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0021,
+     "ic95": [
+      -0.0156,
+      0.0138
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": false,
+     "3_sens_060": true,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:precision_30": {
+    "mcc_desarrollo": 0.2867,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2735,
+    "mcc_2026": 0.1588,
+    "sens_2025": 0.3762,
+    "sens_2026": 0.2,
+    "prec_2025": 0.2222,
+    "prec_2026": 0.1429,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0022,
+     "ic95": [
+      -0.0871,
+      0.1104
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:presupuesto_3": {
+    "mcc_desarrollo": 0.2143,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2665,
+    "mcc_2026": 0.216,
+    "sens_2025": 0.3861,
+    "sens_2026": 0.4,
+    "prec_2025": 0.2074,
+    "prec_2026": 0.1316,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0045,
+     "ic95": [
+      -0.0783,
+      0.0851
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:presupuesto_5": {
+    "mcc_desarrollo": 0.2734,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2588,
+    "mcc_2026": 0.2534,
+    "sens_2025": 0.505,
+    "sens_2026": 0.62,
+    "prec_2025": 0.155,
+    "prec_2026": 0.1165,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0142,
+     "ic95": [
+      -0.0489,
+      0.0664
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m02:presupuesto_8": {
+    "mcc_desarrollo": 0.3185,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2369,
+    "mcc_2026": 0.2087,
+    "sens_2025": 0.5941,
+    "sens_2026": 0.66,
+    "prec_2025": 0.1161,
+    "prec_2026": 0.0789,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0163,
+     "ic95": [
+      -0.0563,
+      0.0224
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:confirmacion(presupuesto_5)": {
+    "mcc_desarrollo": 0.3603,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.224,
+    "mcc_2026": 0.2666,
+    "sens_2025": 0.3762,
+    "sens_2026": 0.54,
+    "prec_2025": 0.1577,
+    "prec_2026": 0.1452,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0016,
+     "ic95": [
+      -0.07,
+      0.0843
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:confirmacion(referencia)": {
+    "mcc_desarrollo": 0.5546,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2626,
+    "mcc_2026": 0.2597,
+    "sens_2025": 0.2574,
+    "sens_2026": 0.54,
+    "prec_2025": 0.2921,
+    "prec_2026": 0.1385,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0012,
+     "ic95": [
+      -0.0934,
+      0.1191
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:confirmacion_o_alto(presupuesto_5)": {
+    "mcc_desarrollo": 0.5787,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2338,
+    "mcc_2026": 0.2678,
+    "sens_2025": 0.396,
+    "sens_2026": 0.56,
+    "prec_2025": 0.1619,
+    "prec_2026": 0.1414,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0047,
+     "ic95": [
+      -0.063,
+      0.0907
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:confirmacion_o_alto(referencia)": {
+    "mcc_desarrollo": 0.5665,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2882,
+    "mcc_2026": 0.2641,
+    "sens_2025": 0.297,
+    "sens_2026": 0.56,
+    "prec_2025": 0.303,
+    "prec_2026": 0.1379,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0168,
+     "ic95": [
+      -0.0714,
+      0.1271
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": true,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:estrato_presupuesto_5": {
+    "mcc_desarrollo": 0.2379,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.242,
+    "mcc_2026": 0.2561,
+    "sens_2025": 0.505,
+    "sens_2026": 0.62,
+    "prec_2025": 0.1386,
+    "prec_2026": 0.1188,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0061,
+     "ic95": [
+      -0.0619,
+      0.084
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:estrato_v020": {
+    "mcc_desarrollo": 0.5427,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2678,
+    "mcc_2026": 0.2129,
+    "sens_2025": 0.5347,
+    "sens_2026": 0.72,
+    "prec_2025": 0.1561,
+    "prec_2026": 0.0753,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0073,
+     "ic95": [
+      -0.0621,
+      0.0422
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:precision_30": {
+    "mcc_desarrollo": 0.4703,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.3178,
+    "mcc_2026": 0.2721,
+    "sens_2025": 0.4455,
+    "sens_2026": 0.2,
+    "prec_2025": 0.2486,
+    "prec_2026": 0.3846,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0592,
+     "ic95": [
+      -0.0694,
+      0.1809
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": true,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:presupuesto_3": {
+    "mcc_desarrollo": 0.3297,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.274,
+    "mcc_2026": 0.298,
+    "sens_2025": 0.396,
+    "sens_2026": 0.54,
+    "prec_2025": 0.2128,
+    "prec_2026": 0.1776,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0407,
+     "ic95": [
+      -0.0421,
+      0.1443
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:presupuesto_5": {
+    "mcc_desarrollo": 0.3872,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2531,
+    "mcc_2026": 0.2444,
+    "sens_2025": 0.495,
+    "sens_2026": 0.6,
+    "prec_2025": 0.152,
+    "prec_2026": 0.1128,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0073,
+     "ic95": [
+      -0.0534,
+      0.0742
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:presupuesto_8": {
+    "mcc_desarrollo": 0.4455,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2369,
+    "mcc_2026": 0.216,
+    "sens_2025": 0.5941,
+    "sens_2026": 0.68,
+    "prec_2025": 0.1161,
+    "prec_2026": 0.0813,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0135,
+     "ic95": [
+      -0.0546,
+      0.0299
+     ]
+    },
+    "criterios": {
+     "1_dev": false,
+     "2_no_peor": false,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:referencia": {
+    "mcc_desarrollo": 0.5765,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.3116,
+    "mcc_2026": 0.2702,
+    "sens_2025": 0.3564,
+    "sens_2026": 0.66,
+    "prec_2025": 0.2951,
+    "prec_2026": 0.1231,
+    "delta_mcc_2025_2026": {
+     "d_mcc": 0.0282,
+     "ic95": [
+      -0.0457,
+      0.1123
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": true,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   },
+   "m03:v020": {
+    "mcc_desarrollo": 0.5627,
+    "mcc_desarrollo_referencia": 0.4543,
+    "mcc_2025": 0.2982,
+    "mcc_2026": 0.1963,
+    "sens_2025": 0.5644,
+    "sens_2026": 0.74,
+    "prec_2025": 0.1787,
+    "prec_2026": 0.0643,
+    "delta_mcc_2025_2026": {
+     "d_mcc": -0.0072,
+     "ic95": [
+      -0.0479,
+      0.0334
+     ]
+    },
+    "criterios": {
+     "1_dev": true,
+     "2_no_peor": true,
+     "3_sens_060": false,
+     "4_ic_excluye_0": false
+    },
+    "pasa": false
+   }
+  }
+ }
+}
