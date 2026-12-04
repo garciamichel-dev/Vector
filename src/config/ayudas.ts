@@ -15,7 +15,7 @@ export const AYUDAS: Record<string, Texto> = {
   "barra.instalarIOS": ["Muestra cómo agregar VigiVector a la pantalla de inicio del iPhone o iPad.", "Shows how to add VigiVector to the iPhone or iPad home screen."],
   "barra.actualizacion": ["Fecha de la última actualización de los datos. Clic para ver el estado de cada fuente (casos, clima, lluvia…).", "When the data was last updated. Click to see the status of each source (cases, weather, rainfall…)."],
   "barra.reintentarDatos": ["Vuelve a intentar descargar los datos del mapa.", "Tries to download the map data again."],
-  "nav.mapa": ["Mapa de riesgo de dengue por municipio y colonia, con el pronóstico de las próximas semanas.", "Dengue risk map by municipality and neighbourhood, with the forecast for the coming weeks."],
+  "nav.mapa": ["Mapa de riesgo de brote de dengue por municipio, con el pronóstico de las próximas semanas y la prioridad estructural de cada colonia.", "Dengue outbreak risk map by municipality, with the forecast for the coming weeks and each neighbourhood's structural priority."],
   "nav.reportar": ["Reporta un posible criadero de mosquitos con una foto. Ayuda a las brigadas a encontrar focos.", "Report a possible mosquito breeding site with a photo. Helps brigades find hotspots."],
   "nav.tablero": ["Herramientas para municipios y brigadas: rutas, reportes, cargas de campo, comparaciones, histórico y avisos. Requiere acceso aprobado.", "Tools for municipalities and brigades: routes, reports, field uploads, comparisons, history and alerts. Requires approved access."],
   "nav.simulador": ["Simula cuánto bajaría el riesgo si se eliminan criaderos en ciertas colonias, y genera el reporte mensual en PDF.", "Simulates how much risk would drop by removing breeding sites in chosen neighbourhoods, and builds the monthly PDF report."],
@@ -34,7 +34,7 @@ export const AYUDAS: Record<string, Texto> = {
   "mapa.nivelRojo": ["Acerca el mapa a las zonas en alerta (rojo).", "Zooms to the areas on alert (red)."],
   "mapa.nivelNaranja": ["Acerca el mapa a las zonas en precaución (naranja).", "Zooms to the areas on caution (orange)."],
   "mapa.nivelAmarillo": ["Acerca el mapa a las zonas en vigilancia (amarillo).", "Zooms to the areas under watch (yellow)."],
-  "mapa.escalaColonias": ["Cambia a ver el riesgo por colonia (más detalle).", "Switches to risk by neighbourhood (more detail)."],
+  "mapa.escalaColonias": ["Cambia a la priorización por colonia: ordena las colonias de cada municipio por vulnerabilidad estructural para decidir dónde actuar primero. No es un pronóstico por colonia.", "Switches to neighbourhood prioritisation: ranks each municipality's neighbourhoods by structural vulnerability to decide where to act first. It is not a neighbourhood forecast."],
   "mapa.escalaMunicipios": ["Cambia a ver el riesgo por municipio.", "Switches to risk by municipality."],
   "mapa.leyenda": ["Muestra qué significa cada color del semáforo de riesgo.", "Shows what each risk colour means."],
   "mapa.reproducir": ["Reproduce el pronóstico semana por semana como animación.", "Plays the forecast week by week as an animation."],
@@ -92,7 +92,7 @@ export const AYUDAS: Record<string, Texto> = {
   "tablero.activarPush": ["Permite que este navegador reciba notificaciones de VigiVector cuando suba el riesgo.", "Lets this browser receive VigiVector notifications when risk rises."],
 
   // ---------------------------------------------------------------- Simulador
-  "simulador.criticas": ["Selecciona las 10 colonias con mayor riesgo del pronóstico vigente.", "Selects the 10 highest-risk neighbourhoods in the current forecast."],
+  "simulador.criticas": ["Selecciona las 10 colonias de mayor prioridad estructural en los municipios en alerta.", "Selects the 10 highest structural-priority neighbourhoods in municipalities on alert."],
   "simulador.limpiar": ["Quita todas las colonias seleccionadas.", "Clears all selected neighbourhoods."],
   "simulador.semana": ["Elige cuándo se haría la intervención; mientras más pronto, mayor el efecto estimado.", "Choose when the intervention happens; the sooner, the larger the estimated effect."],
   "simulador.pdf": ["Genera el reporte mensual en PDF con el pronóstico y el escenario simulado.", "Generates the monthly PDF report with the forecast and the simulated scenario."],

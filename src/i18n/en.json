@@ -91,8 +91,8 @@
     "subtipoColonia": "Neighborhood",
     "subtipoMunicipio": "Municipality · Yucatán",
     "vistaMunicipios": "State view by municipality · Zoom in for neighborhoods",
-    "vistaColonias": "Detailed view by neighborhood (AGEB)",
-    "cambiarAColonias": "Zoom to neighborhoods",
+    "vistaColonias": "Neighbourhood (AGEB) prioritisation within each municipality",
+    "cambiarAColonias": "Show neighbourhood priority",
     "cambiarAMunicipios": "View municipalities",
     "capas": "Layers",
     "hoy": "Today",
@@ -108,7 +108,7 @@
   },
   "capas": {
     "riesgo": "Vector risk (IRV)",
-    "riesgoDesc": "Outbreak risk level by municipality and neighborhood",
+    "riesgoDesc": "Outbreak traffic light by municipality; structural priority by neighbourhood",
     "reportes": "Citizen reports (~100 m)",
     "reportesDesc": "Rounded coordinates to protect household privacy",
     "infraestructura": "Schools & clinics",
@@ -120,7 +120,7 @@
     "lluviaFecha": "Rainfall on {{fecha}} (UTC)"
   },
   "ficha": {
-    "subtituloColonia": "Neighborhood / AGEB",
+    "subtituloColonia": "Neighbourhood / AGEB · structural prioritisation",
     "subtituloMunicipio": "{{estado}} · Municipality",
     "tendenciaSube": "Rising trend",
     "tendenciaEstable": "Stable trend",
@@ -140,7 +140,7 @@
     "casosSemana": "Weekly cases",
     "escuelas": "Nearby schools",
     "clinicas": "Nearby clinics",
-    "notaEstimacion": "Neighborhood estimate derived from satellite and municipal records.",
+    "notaEstimacion": "Not a neighbourhood forecast: outbreak risk is the municipality's. Neighbourhoods are ranked by structural vulnerability (housing, water, density) to decide where to act first when the municipality is on alert.",
     "recomendacionesTitulo": "Weekly prevention: Wash, Cover, Flip & Discard",
     "lava": "Wash buckets, basins and pet bowls with soap and brush.",
     "tapa": "Cover water tanks, cisterns and drums tightly.",
@@ -217,8 +217,8 @@
   "tablero": {
     "titulo": "Municipal Dashboard",
     "subtitulo": "Yucatán Peninsula · Epidemiological operations",
-    "kpiAlerta": "Neighborhoods on alert",
-    "kpiPrecaucion": "Neighborhoods on caution",
+    "kpiAlerta": "High-priority neighbourhoods",
+    "kpiPrecaucion": "Medium-priority neighbourhoods",
     "kpiReportes24h": "New reports (24h)",
     "kpiAtendidos": "Resolved reports",
     "kpiPoblacionRoja": "Population in red zones",
@@ -233,7 +233,7 @@
       "avisos": "My alerts",
       "publicacion": "Citation"
     },
-    "rankingTitulo": "Neighborhood risk ranking (IRV)",
+    "rankingTitulo": "Neighbourhoods by structural priority (within the municipality)",
     "ordenarPor": "Sort by",
     "verEnMapa": "View on map",
     "resumenZona": "{{escuelas}} sch. · {{clinicas}} clin. · {{tendencia}}",

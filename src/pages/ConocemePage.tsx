@@ -125,8 +125,8 @@ const ic = (r?: [number, number], fmt: (x: number) => string = (x) => `${Math.ro
 const T = {
   titulo: { es: "Conóceme: cómo funciona VigiVector", en: "About: how VigiVector works" },
   intro: {
-    es: "VigiVector estima, cada día, el riesgo de brotes de dengue en los 130 municipios de la Península de Yucatán (Campeche, Quintana Roo y Yucatán) y en sus ~3,900 colonias y zonas rurales (AGEB). Combina casos oficiales, clima y lluvia de satélites de la NASA, el Censo 2020 del INEGI y reportes ciudadanos. Aquí explicamos de dónde sale cada dato, qué fórmulas usamos y qué tan bien ha funcionado, para que cualquier persona o equipo científico pueda revisarlo y reproducirlo.",
-    en: "Every day VigiVector estimates the risk of dengue outbreaks in the 130 municipalities of the Yucatán Peninsula (Campeche, Quintana Roo and Yucatán) and in their ~3,900 neighborhoods and rural areas (AGEB). It combines official case data, NASA satellite weather and rainfall, INEGI's 2020 Census and citizen reports. This page explains where each piece of data comes from, which formulas we use and how well the model has performed, so anyone — including scientific teams — can review and reproduce it.",
+    es: "VigiVector estima, cada día, el riesgo de brotes de dengue en los 130 municipios de la Península de Yucatán (Campeche, Quintana Roo y Yucatán) y prioriza sus ~3,900 colonias y zonas rurales (AGEB) según su vulnerabilidad estructural. Combina casos oficiales, clima y lluvia de satélites de la NASA, el Censo 2020 del INEGI y reportes ciudadanos. Aquí explicamos de dónde sale cada dato, qué fórmulas usamos y qué tan bien ha funcionado, para que cualquier persona o equipo científico pueda revisarlo y reproducirlo.",
+    en: "Every day VigiVector estimates the risk of dengue outbreaks in the 130 municipalities of the Yucatán Peninsula (Campeche, Quintana Roo and Yucatán) and prioritizes their ~3,900 neighborhoods and rural areas (AGEB) by structural vulnerability. It combines official case data, NASA satellite weather and rainfall, INEGI's 2020 Census and citizen reports. This page explains where each piece of data comes from, which formulas we use and how well the model has performed, so anyone — including scientific teams — can review and reproduce it.",
   },
   aviso: {
     es: "Herramienta de apoyo preventivo. No sustituye la información oficial de la Secretaría de Salud ni el juicio de las autoridades sanitarias.",
@@ -141,7 +141,7 @@ const SECCIONES: { id: string; icono: React.ReactNode; titulo: Txt }[] = [
   { id: "definiciones", icono: <BookOpen className="w-4 h-4" />, titulo: { es: "Definiciones", en: "Definitions" } },
   { id: "variables", icono: <Layers className="w-4 h-4" />, titulo: { es: "Variables", en: "Variables" } },
   { id: "modelo", icono: <Sigma className="w-4 h-4" />, titulo: { es: "Modelo y fórmulas", en: "Model and formulas" } },
-  { id: "colonias", icono: <Layers className="w-4 h-4" />, titulo: { es: "Colonias (AGEB)", en: "Neighborhoods (AGEB)" } },
+  { id: "colonias", icono: <Layers className="w-4 h-4" />, titulo: { es: "Colonias (AGEB): priorización estructural", en: "Neighborhoods (AGEB): structural prioritization" } },
   { id: "validacion", icono: <LineChart className="w-4 h-4" />, titulo: { es: "Validación", en: "Validation" } },
   { id: "limitaciones", icono: <ShieldAlert className="w-4 h-4" />, titulo: { es: "Limitaciones", en: "Limitations" } },
   { id: "reproducir", icono: <FlaskConical className="w-4 h-4" />, titulo: { es: "Datos abiertos y descargas", en: "Open data and downloads" } },
@@ -149,7 +149,7 @@ const SECCIONES: { id: string; icono: React.ReactNode; titulo: Txt }[] = [
 
 const QUE_HACE: Txt[] = [
   {
-    es: "Muestra en un mapa el riesgo de brote de dengue por municipio y por colonia con un semáforo de 4 colores, para hoy y a +7, +14 y +21 días.",
+    es: "Muestra en un mapa el riesgo de brote de dengue por municipio con un semáforo de 4 colores, para hoy y a +7, +14 y +21 días, y la prioridad estructural de cada colonia dentro de su municipio.",
     en: "Maps dengue outbreak risk by municipality and neighborhood with a 4-color traffic light, for today and +7, +14 and +21 days.",
   },
   {
@@ -191,7 +191,7 @@ const PASOS: { titulo: Txt; texto: Txt }[] = [
   {
     titulo: { es: "4. Índice de Riesgo Vectorial (IRV)", en: "4. Vector Risk Index (IRV)" },
     texto: {
-      es: "La probabilidad se convierte en una escala 0–100 anclada a puntos de operación medidos (ver fórmulas) y se asigna un color. Las colonias ajustan el valor municipal según su vulnerabilidad.",
+      es: "La probabilidad se convierte en una escala 0–100 anclada a puntos de operación medidos (ver fórmulas) y se asigna un color. En las colonias el valor municipal se ajusta por vulnerabilidad para ordenar dónde actuar primero (priorización estructural, no pronóstico).",
       en: "The probability is mapped to a 0–100 scale anchored to measured operating points (see formulas) and assigned a color. Neighborhoods adjust the municipal value by their vulnerability.",
     },
   },
@@ -833,8 +833,8 @@ log(1 + ĉ(m,t+h)) = log(1 + c̄(m,t)) + f_h( x(m,t) )`}</Formula>
       <Seccion id="colonias" titulo={tituloSeccion("colonias").titulo[l]} icono={tituloSeccion("colonias").icono}>
         <p>
           {l === "es"
-            ? "Las colonias son las Áreas Geoestadísticas Básicas (AGEB) del INEGI: urbanas (dentro de ciudades y pueblos) y rurales (el resto del territorio). Como no hay casos públicos por colonia, su IRV es el del municipio ajustado por su vulnerabilidad estructural frente a las demás AGEB del mismo municipio. Para las AGEB rurales, los indicadores se obtienen sumando las localidades del Censo que caen dentro de cada una."
-            : "Neighborhoods are INEGI's Basic Geostatistical Areas (AGEB): urban (within cities and towns) and rural (the rest of the territory). Since there are no public cases by neighborhood, their IRV is the municipal one adjusted by structural vulnerability relative to other AGEBs in the same municipality. For rural AGEBs, indicators are obtained by summing the Census localities inside each one."}
+            ? "La capa de colonias es una priorización estructural dentro del municipio en alerta, no un pronóstico por colonia. Las colonias son las Áreas Geoestadísticas Básicas (AGEB) del INEGI: urbanas (dentro de ciudades y pueblos) y rurales (el resto del territorio). Como no hay casos públicos por colonia, su valor es el IRV del municipio ajustado por su vulnerabilidad estructural frente a las demás AGEB del mismo municipio: sirve para decidir dónde actuar primero cuando el municipio está en naranja o rojo, y no se ha validado contra casos por colonia. Para las AGEB rurales, los indicadores se obtienen sumando las localidades del Censo que caen dentro de cada una."
+            : "The neighborhood layer is a structural prioritization within a municipality on alert, not a neighborhood forecast. Neighborhoods are INEGI's Basic Geostatistical Areas (AGEB): urban (within cities and towns) and rural (the rest of the territory). Since there are no public cases by neighborhood, their value is the municipal IRV adjusted by structural vulnerability relative to other AGEBs in the same municipality: it helps decide where to act first when the municipality is orange or red, and it has not been validated against neighborhood cases. For rural AGEBs, indicators are obtained by summing the Census localities inside each one."}
         </p>
         <Formula>{`z(v) = ( v − media_municipio(v) ) / desv.est._municipio(v)
 V = [ z(sin agua dentro) + z(sin drenaje) + z(piso de tierra) − z(escolaridad) + 0.5·z(log densidad) ] / 4.5

@@ -1,0 +1,10 @@
+[
+ "capas.riesgoDesc",
+ "ficha.notaEstimacion",
+ "ficha.subtituloColonia",
+ "mapa.cambiarAColonias",
+ "mapa.vistaColonias",
+ "tablero.kpiAlerta",
+ "tablero.kpiPrecaucion",
+ "tablero.rankingTitulo"
+]

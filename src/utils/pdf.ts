@@ -140,9 +140,9 @@ export async function generarReporteMensualPdf(params: {
   doc.text("Resumen Ejecutivo de Indicadores", 18, 86);
 
   const kpis = [
-    { label: "Colonias en alerta roja", val: String(enAlerta) },
-    { label: "Colonias en precaución", val: String(enPrecaucion) },
-    { label: "Población en zonas rojas", val: poblacionRoja.toLocaleString("es-MX") },
+    { label: "Colonias de prioridad alta (rojo)", val: String(enAlerta) },
+    { label: "Colonias de prioridad media (naranja)", val: String(enPrecaucion) },
+    { label: "Población en colonias de prioridad alta", val: poblacionRoja.toLocaleString("es-MX") },
     { label: "Reportes ciudadanos atendidos", val: `${atendidos} / ${reportes.length}` },
   ];
 
@@ -207,9 +207,13 @@ export async function generarReporteMensualPdf(params: {
   doc.setTextColor(15, 23, 42);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
-  doc.text("Ranking de Colonias por Índice de Riesgo Vectorial (Top 20)", 18, 20);
+  doc.text("Colonias por prioridad estructural dentro del municipio (Top 20)", 18, 20);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.text("No es un pronóstico por colonia: el riesgo de brote es el del municipio; la colonia se ordena por su vulnerabilidad.", 18, 25);
+  doc.setFont("helvetica", "bold");
 
-  let y = 30;
+  let y = 33;
   doc.setFillColor(241, 245, 249);
   doc.rect(18, y - 5, 180, 8, "F");
   doc.setFontSize(9);

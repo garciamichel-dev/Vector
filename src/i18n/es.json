@@ -91,8 +91,8 @@
     "subtipoColonia": "Colonia",
     "subtipoMunicipio": "Municipio · Yucatán",
     "vistaMunicipios": "Vista estatal por municipios · Acerca para ver colonias",
-    "vistaColonias": "Vista detallada por colonias (AGEB)",
-    "cambiarAColonias": "Acercar a colonias",
+    "vistaColonias": "Priorización por colonia (AGEB) dentro de cada municipio",
+    "cambiarAColonias": "Ver prioridad por colonia",
     "cambiarAMunicipios": "Ver municipios",
     "capas": "Capas",
     "hoy": "Hoy",
@@ -108,7 +108,7 @@
   },
   "capas": {
     "riesgo": "Riesgo vectorial (IRV)",
-    "riesgoDesc": "Semáforo de brote por municipio y colonia",
+    "riesgoDesc": "Semáforo de brote por municipio; prioridad estructural por colonia",
     "reportes": "Reportes ciudadanos (~100 m)",
     "reportesDesc": "Ubicación aproximada para proteger viviendas",
     "infraestructura": "Escuelas y clínicas",
@@ -120,7 +120,7 @@
     "lluviaFecha": "Lluvia del {{fecha}} (UTC)"
   },
   "ficha": {
-    "subtituloColonia": "Colonia / AGEB",
+    "subtituloColonia": "Colonia / AGEB · priorización estructural",
     "subtituloMunicipio": "{{estado}} · Municipio",
     "tendenciaSube": "Tendencia al alza",
     "tendenciaEstable": "Tendencia estable",
@@ -140,7 +140,7 @@
     "casosSemana": "Casos semana",
     "escuelas": "Escuelas cercanas",
     "clinicas": "Clínicas cercanas",
-    "notaEstimacion": "Estimación por colonia a partir de datos satelitales y municipales.",
+    "notaEstimacion": "No es un pronóstico por colonia: el riesgo de brote es el del municipio. Las colonias se ordenan por su vulnerabilidad estructural (vivienda, agua, densidad) para decidir dónde actuar primero cuando el municipio está en alerta.",
     "recomendacionesTitulo": "Prevención semanal: Lava, Tapa, Voltea y Tira",
     "lava": "Lava con jabón y cepillo cubetas, pilas y bebederos.",
     "tapa": "Tapa tinacos, cisternas y tambos donde guardas agua.",
@@ -217,8 +217,8 @@
   "tablero": {
     "titulo": "Tablero Municipal",
     "subtitulo": "Península de Yucatán · Operación epidemiológica",
-    "kpiAlerta": "Colonias en alerta",
-    "kpiPrecaucion": "Colonias en precaución",
+    "kpiAlerta": "Colonias de prioridad alta",
+    "kpiPrecaucion": "Colonias de prioridad media",
     "kpiReportes24h": "Reportes nuevos (24 h)",
     "kpiAtendidos": "Reportes atendidos",
     "kpiPoblacionRoja": "Población en zonas rojas",
@@ -233,7 +233,7 @@
       "avisos": "Mis avisos",
       "publicacion": "Cita y autores"
     },
-    "rankingTitulo": "Ranking de colonias por riesgo (IRV)",
+    "rankingTitulo": "Colonias por prioridad estructural (dentro del municipio)",
     "ordenarPor": "Ordenar por",
     "verEnMapa": "Ver en mapa",
     "resumenZona": "{{escuelas}} esc. · {{clinicas}} clín. · {{tendencia}}",
