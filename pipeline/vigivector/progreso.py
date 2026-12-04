@@ -23,7 +23,8 @@ INTERVALO_S = 3.0
 NOMBRES = {
     "inegi": "Censo y cartografía (INEGI)", "osm": "Infraestructura (OpenStreetMap)",
     "dge": "Casos de dengue (Secretaría de Salud, DGE)", "dge_cortes": "Cortes semanales de la DGE (retraso de notificación)",
-    "power": "Clima (NASA POWER)", "imerg": "Lluvia satelital (NASA IMERG)", "modis": "Vegetación (MODIS)",
+    "power": "Clima (NASA POWER)", "imerg": "Lluvia satelital (NASA IMERG)", "modis": "Vegetación (MODIS, experimental)",
+    "osm_hospedaje": "Hospedajes de OpenStreetMap (experimental)", "serotipos": "Serotipos (experimental)",
     "app": "Reportes ciudadanos, brigadas y configuración (app)", "modelo": "Entrenamiento y validación del modelo",
     "predecir": "Pronóstico vigente y archivos del mapa", "historico": "Predicción vs. casos reales",
     "validacion_colonias": "Validación por colonia", "publicacion": "Cita del proyecto (CITATION.cff)",

@@ -88,7 +88,7 @@ def construir_panel(usar_cache: bool = True) -> pd.DataFrame:
     casos = pd.read_csv(config.PROCESADOS / "casos_semanales.csv", dtype={"municipio_id": str}, parse_dates=["semana"])
     semana_max = casos["semana"].max() + pd.Timedelta(weeks=1)   # fija: el panel no depende de la fecha de hoy
     panel.configurar(["tiempo_real"], "tiempo_real")
-    p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real")
+    p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real", extra=True)
     p = _agregar_v3(p)
     p.attrs["huella_datos"] = huella
     p.to_pickle(ruta)
@@ -121,16 +121,16 @@ def construir_panel_modo(modo: str = "tiempo_real") -> pd.DataFrame:
                     r = r.assign(fraccion_registrada=1.0)
                 return c, r
             tiempo_real._leer = _sin_correccion
-            p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real")
+            p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real", extra=True)
         elif modo == "tiempo_real_v3":
             curva = curva_retraso_v3()
             def _curva_v3():
                 c, _r = original()
                 return c, curva
             tiempo_real._leer = _curva_v3
-            p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real")
+            p = panel.construir(semana_max=semana_max, modo_casos="tiempo_real", extra=True)
         elif modo == "final":
-            p = panel.construir(semana_max=semana_max, modo_casos="final")
+            p = panel.construir(semana_max=semana_max, modo_casos="final", extra=True)
             tiempo_real._leer = lambda: (None, None)   # las variables v3_ también con la base definitiva
         else:
             raise ValueError(modo)

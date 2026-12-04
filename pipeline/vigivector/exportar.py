@@ -310,7 +310,7 @@ def ejecutar() -> None:
     fechas = [vigente - pd.Timedelta(weeks=k) for k in range(SEMANAS_HISTORIA_MAPA, -1, -1)]
     ventana = p[p["semana"] >= vigente - pd.Timedelta(weeks=max(SEMANAS_SERIE, SEMANAS_HISTORIA_MAPA) + 1)].copy()
     for h in HORIZONTES:
-        ventana[f"irv_h{h}"] = modelos[h].irv(ventana)
+        ventana[f"irv_h{h}"] = modelos[h].irv(ventana, contexto=p)
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
     ventana = _aplicar_campo(ventana, fechas)
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
@@ -423,7 +423,8 @@ def ejecutar() -> None:
     # Histórico permanente: lo que el sistema pronosticó hoy (para compararlo después con lo real)
     from . import historico
     if os.environ.get("VV_REGISTRAR_EMISION", "1") == "1":   # las ramas de prueba no registran emisiones
-        historico.registrar_emision(ventana[ventana["semana"] == vigente], modelos, ultimo_anio_completo, colonias)
+        historico.registrar_emision(ventana[ventana["semana"] == vigente], modelos, ultimo_anio_completo, colonias,
+                                    contexto=ventana)
     else:
         log.info("Emisión no registrada en el histórico (VV_REGISTRAR_EMISION=0)")
     _escribir(salida / "meta.json", _meta(p))
@@ -459,12 +460,8 @@ def _metodologia(salida, p: pd.DataFrame, modelos, anio_calib: int) -> None:
         "umbral_alerta_irv": UMBRAL_ALERTA,
     }
     _escribir(met / "modelo.json", modelo)
-    desc = met / "datos"
-    desc.mkdir(parents=True, exist_ok=True)
-    for nombre in ("casos_semanales.csv", "clima_semanal.csv", "lluvia_semanal.csv", "censo_municipios.csv",
-                   "dge_fuentes.json", "retraso_dge.csv", "serotipos_semanales.csv", "modis_semanal.csv",
-                   "hospedaje_osm.csv"):
-        origen = config.PROCESADOS / nombre
-        if origen.exists():
-            shutil.copy(origen, desc / nombre)
-    umbrales.rename("umbral_brote_casos_semana").reset_index().to_csv(desc / "umbrales_brote.csv", index=False)
+    # Datos descargables: una sola copia, en pipeline/data/processed (Conóceme enlaza a GitHub).
+    # Antes se duplicaban en public/data/v1/metodologia/datos (6 MB por corrida).
+    shutil.rmtree(met / "datos", ignore_errors=True)
+    umbrales.rename("umbral_brote_casos_semana").reset_index().to_csv(
+        config.PROCESADOS / "umbrales_brote.csv", index=False)

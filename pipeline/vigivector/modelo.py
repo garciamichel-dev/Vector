@@ -12,6 +12,11 @@ calibración (los brotes de ese año que el modelo habría detectado):
   IRV 50 (naranja, precaución)   → umbral que detecta el 80 %  ← "alerta" en el backtesting
   IRV 70 (rojo, alerta)          → umbral que detecta el 50 % (los casos más claros)
 Así los colores significan lo mismo cada año, aunque cambie la proporción de brotes.
+
+Regla de confirmación (0.4, experimento E2 pre-registrado; ver pipeline/reports/v040): el naranja necesita
+dos semanas seguidas con IRV ≥ 50 para el mismo horizonte; con una sola semana se muestra amarillo (IRV 49),
+salvo que el IRV llegue al rojo (≥ 70), que se emite de inmediato. Fue la única regla que cumplió los cuatro
+criterios fijados antes de correr los experimentos (ΔMCC +0.016, IC 95 % 0.005 a 0.027, en 2025–2026).
 """
 from __future__ import annotations
 
@@ -39,6 +44,8 @@ PARAMS_REG = dict(n_estimators=300, max_depth=2, learning_rate=0.03, subsample=0
 SENSIBILIDAD_ANCLAS = {25: 0.95, 50: 0.80, 70: 0.50}
 IRV_MAX_SIN_CASOS = 49  # amarillo
 UMBRAL_ALERTA = 50  # IRV >= 50 (naranja o rojo) se considera alerta emitida
+UMBRAL_ROJO = 70
+CONFIRMACION = True  # naranja solo con 2 semanas seguidas >= 50 (o rojo directo)
 
 
 def nivel_reciente(X: pd.DataFrame) -> np.ndarray:
@@ -63,7 +70,8 @@ class ModeloHorizonte:
         prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
         return self.iso.predict(prob) if self.iso is not None else prob
 
-    def irv(self, X: pd.DataFrame) -> np.ndarray:
+    def irv_base(self, X: pd.DataFrame) -> np.ndarray:
+        """IRV de la semana sin la regla de confirmación."""
         prob = self.clf.predict_proba(X[VARIABLES])[:, 1]
         if self.anclas_ent:
             ent = X["municipio_id"].str[:2].values
@@ -76,6 +84,28 @@ class ModeloHorizonte:
         # Sin casos en las 4 semanas con datos más recientes no se emite alerta: como máximo vigilancia
         sin_casos = (X["casos_4s_log"] == 0).values
         return np.where(sin_casos, np.minimum(irv, IRV_MAX_SIN_CASOS), irv)
+
+    def irv(self, X: pd.DataFrame, contexto: pd.DataFrame | None = None) -> np.ndarray:
+        """IRV emitido: IRV de la semana con la regla de confirmación.
+
+        contexto: filas donde buscar la semana anterior de cada municipio (por omisión, las mismas X).
+        Si la semana anterior no está, el naranja no se confirma (solo el rojo pasa)."""
+        irv = self.irv_base(X)
+        if not CONFIRMACION or len(X) == 0:
+            return irv
+        ctx = X if contexto is None else contexto
+        clave = pd.MultiIndex.from_arrays([X["municipio_id"].values,
+                                           pd.DatetimeIndex(X["semana"]) - pd.Timedelta(weeks=1)],
+                                          names=["municipio_id", "semana"])
+        ctx = (ctx.drop_duplicates(["municipio_id", "semana"]).assign(_presente=1)
+               .set_index(["municipio_id", "semana"]))
+        previas = ctx.reindex(clave)
+        hay = (previas["_presente"] == 1).values
+        previo = np.full(len(X), -1.0)
+        if hay.any():
+            previo[hay] = self.irv_base(previas[hay].reset_index())
+        confirmado = (irv >= UMBRAL_ROJO) | ((irv >= UMBRAL_ALERTA) & (previo >= UMBRAL_ALERTA))
+        return np.where((irv >= UMBRAL_ALERTA) & ~confirmado, UMBRAL_ALERTA - 1, irv)
 
     def casos(self, X: pd.DataFrame) -> np.ndarray:
         return np.clip(np.expm1(np.log1p(nivel_reciente(X)) + self.reg.predict(X[VARIABLES])), 0, None)
@@ -145,6 +175,38 @@ def entrenar(p: pd.DataFrame, anio_calib: int, incluir_posteriores: bool = False
     return modelos
 
 
+ESTRATOS = ((100_000, "grande (≥ 100 mil hab.)"), (20_000, "intermedio (20–100 mil)"), (0, "pequeño (< 20 mil)"))
+
+
+def estrato_poblacion(poblacion: float) -> str:
+    """Estrato por población del Censo 2020 (mismo corte que el experimento E3 de la 0.4)."""
+    for corte, nombre in ESTRATOS:
+        if poblacion >= corte:
+            return nombre
+    return ESTRATOS[-1][1]
+
+
+def _desglose(sel: pd.DataFrame, y: np.ndarray, irv: np.ndarray, rank: np.ndarray) -> dict:
+    """Desempeño por estado y por tamaño de municipio (plan 3.3). Con menos de 15 brotes: poco fiable."""
+    grupos = {"estado": sel["municipio_id"].str[:2].map(config.ENTIDADES).values,
+              "estrato": sel["poblacion"].map(estrato_poblacion).values}
+    out = {}
+    for nombre, g in grupos.items():
+        out[nombre] = {}
+        for k in pd.unique(g):
+            i = g == k
+            b = estadistica.binarias(y[i], irv[i] >= UMBRAL_ALERTA)
+            out[nombre][str(k)] = {
+                "municipios": int(sel.loc[i, "municipio_id"].nunique()), "filas": int(i.sum()),
+                "brotes": int(y[i].sum()), "poco_fiable": bool(y[i].sum() < 15),
+                "pr_auc": None if not 0 < y[i].sum() < i.sum() else round(estadistica.pr_auc(y[i], rank[i]), 3),
+                "auc": None if not 0 < y[i].sum() < i.sum() else round(estadistica.auc(y[i], rank[i]), 3),
+                **{c: v for c, v in estadistica.redondear(b).items()
+                   if c in ("sensibilidad", "precision", "especificidad", "mcc", "vp", "fp", "fn")},
+            }
+    return out
+
+
 def _inicios_brote(df: pd.DataFrame) -> pd.DataFrame:
     """Semanas donde inicia un brote (brote ahora y no en las 2 semanas previas)."""
     df = df.sort_values(["municipio_id", "semana"])
@@ -172,7 +234,8 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
         sel = p[(_anio_objetivo(p, h) == anio) & p[f"y_h{h}"].notna() & p["inc_l4"].notna()]
         y = sel[f"y_h{h}"].values
         real_casos = sel[f"casos_h{h}"]
-        irv = m.irv(sel)
+        irv = m.irv(sel, contexto=p)          # IRV emitido (con confirmación): decide la alerta
+        irv_rank = m.irv_base(sel)            # IRV de la semana: ordena el riesgo (AUC y PR-AUC)
         prob = m.probabilidad(sel)
         alerta = irv >= UMBRAL_ALERTA
         # Línea base ingenua: "habrá brote si la última semana con datos completos (t-2) ya era brote"
@@ -192,7 +255,11 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
             "rojo_precision": round(int((rojo & (y == 1)).sum()) / max(1, int(rojo.sum())), 3),
             "filas": int(len(sel)),
             "semanas_brote": int(y.sum()),
-            "auc": round(float(roc_auc_score(y, irv)), 3) if 0 < y.sum() < len(y) else None,
+            # Métricas principales (0.4): PR-AUC y MCC; con brotes raros el AUC se ve bien aunque haya muchas
+            # falsas alarmas. La referencia de la PR-AUC es la prevalencia (un modelo sin información la iguala).
+            "pr_auc": round(float(estadistica.pr_auc(y, irv_rank)), 3) if 0 < y.sum() < len(y) else None,
+            "prevalencia": round(float(y.mean()), 4),
+            "auc": round(float(roc_auc_score(y, irv_rank)), 3) if 0 < y.sum() < len(y) else None,
             "sensibilidad": round(tp / max(1, tp + fn), 3),
             "especificidad": round(tn / max(1, tn + fp), 3),
             "precision": round(tp / max(1, tp + fp), 3),
@@ -216,16 +283,21 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
             "r2_casos_merida": None,
             "casos_en_tiempo_real": round(float(sel["casos_en_tiempo_real"].mean()), 3)
             if "casos_en_tiempo_real" in sel else 0.0,
+            # La misma evaluación sin la regla de confirmación (como en la 0.2), para comparar
+            "sin_confirmacion": {k: v for k, v in estadistica.redondear(
+                estadistica.binarias(y, m.irv_base(sel) >= UMBRAL_ALERTA)).items()
+                if k in ("sensibilidad", "precision", "especificidad", "mcc", "vp", "fp")},
+            "desglose": _desglose(sel, y, irv, irv_rank),
         }
         if ic and 0 < y.sum() < len(y):
             def metr(a):
                 b = estadistica.binarias(a["y"], a["irv"] >= UMBRAL_ALERTA)
                 return {"sensibilidad": b["sensibilidad"], "precision": b["precision"],
                         "especificidad": b["especificidad"], "f1": b["f1"], "mcc": b["mcc"],
-                        "auc": estadistica.auc(a["y"], a["irv"]),
+                        "auc": estadistica.auc(a["y"], a["rank"]), "pr_auc": estadistica.pr_auc(a["y"], a["rank"]),
                         "brier_skill": estadistica.brier(a["y"], a["p"], m.prevalencia)["brier_skill"]}
             res["horizontes"][str(h)]["ic95"] = estadistica.bootstrap(
-                sel["municipio_id"].values, {"y": y, "irv": irv, "p": prob}, metr)
+                sel["municipio_id"].values, {"y": y, "irv": irv, "rank": irv_rank, "p": prob}, metr)
         mer = sel["municipio_id"] == config.MUNICIPIO_PILOTO
         if mer.sum() > 10:
             ok = mer & real_casos.notna()
@@ -242,7 +314,7 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
             t = r["semana"] - pd.Timedelta(weeks=antes)
             if (r["municipio_id"], t) in clave.index:
                 fila = clave.loc[[(r["municipio_id"], t)]].reset_index()
-                if fila["inc_l4"].notna().all() and modelos[h].irv(fila)[0] >= UMBRAL_ALERTA:
+                if fila["inc_l4"].notna().all() and modelos[h].irv(fila, contexto=p)[0] >= UMBRAL_ALERTA:
                     mejor = 7 * antes
                     break
         if mejor:
@@ -274,7 +346,7 @@ def _graficas(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -
     archivos = []
     sel = p[(p["semana"].dt.year >= anio - 1) & p["inc_l4"].notna()].copy()
     h = 2
-    sel["irv_h2"] = modelos[h].irv(sel)
+    sel["irv_h2"] = modelos[h].irv(sel, contexto=p)
     sel["pred_h2"] = modelos[h].casos(sel)
     sel["semana_obj"] = sel["semana"] + pd.Timedelta(weeks=h)
     for nombre, filtro in (("merida", sel["municipio_id"] == config.MUNICIPIO_PILOTO), ("peninsula", slice(None))):
@@ -314,13 +386,35 @@ def _reporte_md(m: dict) -> str:
         "**Qué cuenta como acierto:** *hoy* = brote en algún momento del próximo mes (7 a 28 días); "
         "*+7, +14 y +21 días* = brote en esa semana con tolerancia de ±7 días.",
         "",
-        "| Horizonte | Brotes detectados (naranja) | Alertas naranja que aciertan | Brotes detectados (roja) | Alertas rojas que aciertan | Especificidad | AUC | Línea base: detecta / acierta |",
-        "|---|---|---|---|---|---|---|---|",
+        f"**Naranja confirmado (0.4):** se necesita IRV ≥ {UMBRAL_ALERTA} dos semanas seguidas, o IRV ≥ {UMBRAL_ROJO} "
+        "(rojo) en una sola. **Métricas principales: PR-AUC y MCC** (con brotes raros el AUC se ve alto aunque haya "
+        "muchas falsas alarmas; la PR-AUC de un modelo sin información es igual a la prevalencia).",
+        "",
+        "| Horizonte | PR-AUC (prevalencia) | MCC (IC 95 %) | Detecta (sensibilidad) | Acierta (precisión) | Rojas que aciertan | "
+        "Especificidad | AUC | Sin confirmación: detecta / acierta / MCC | Línea base: detecta / acierta |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
+
+    def ic(r, k):
+        v = r.get("ic95", {}).get(k)
+        return f" ({v[0]:.2f}–{v[1]:.2f})" if v else ""
+
     for h, r in t["horizontes"].items():
-        lineas.append(f"| {'hoy (próximo mes)' if r['dias'] == 0 else '+' + str(r['dias']) + ' días'} | {r['sensibilidad']:.0%} | "
-                      f"{r['precision']:.0%} | {r['rojo_sensibilidad']:.0%} | {r['rojo_precision']:.0%} | "
-                      f"{r['especificidad']:.0%} | {r['auc']} | {r['base_sensibilidad']:.0%} / {r['base_precision']:.0%} |")
+        sc = r.get("sin_confirmacion", {})
+        lineas.append(f"| {'hoy (próximo mes)' if r['dias'] == 0 else '+' + str(r['dias']) + ' días'} | "
+                      f"{r.get('pr_auc')} ({r.get('prevalencia', 0):.1%}) | {r['mcc']}{ic(r, 'mcc')} | {r['sensibilidad']:.0%} | "
+                      f"{r['precision']:.0%} | {r['rojo_precision']:.0%} | {r['especificidad']:.0%} | {r['auc']} | "
+                      f"{(sc.get('sensibilidad') or 0):.0%} / {(sc.get('precision') or 0):.0%} / {sc.get('mcc')} | "
+                      f"{r['base_sensibilidad']:.0%} / {r['base_precision']:.0%} |")
+    d = t["horizontes"].get("2", {}).get("desglose", {})
+    if d:
+        lineas += ["", "**Desglose a +14 días** (con menos de 15 brotes el resultado es poco fiable, marcado con *):", "",
+                   "| Grupo | Municipios | Brotes | PR-AUC | MCC | Detecta | Acierta |", "|---|---|---|---|---|---|---|"]
+        for tipo in ("estado", "estrato"):
+            for k, v in d.get(tipo, {}).items():
+                lineas.append(f"| {k}{' *' if v['poco_fiable'] else ''} | {v['municipios']} | {v['brotes']} | {v['pr_auc']} | "
+                              f"{v['mcc']} | {'—' if v['sensibilidad'] is None else format(v['sensibilidad'], '.0%')} | "
+                              f"{'—' if v['precision'] is None else format(v['precision'], '.0%')} |")
     b = t["brotes"]
     lineas += [
         "",

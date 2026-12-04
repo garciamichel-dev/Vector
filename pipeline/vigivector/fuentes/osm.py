@@ -1,4 +1,8 @@
-"""OpenStreetMap (Overpass API): escuelas, clínicas y nombres de colonias en la zona de Mérida.
+"""OpenStreetMap (Overpass API): escuelas, clínicas y nombres de colonias de la Península.
+
+Producción (etapa «osm») descarga solo escuelas, clínicas y nombres de colonia (el mapa los usa). Los
+hospedajes son una variable experimental que no entró al modelo: se descargan solo con la etapa
+«osm_hospedaje» (plan 2.3).
 
 Salidas: data/processed/infraestructura.csv (tipo, nombre, lat, lon)
          data/processed/colonias_osm.csv     (nombre, lat, lon)
@@ -53,16 +57,17 @@ def _punto(e: dict) -> tuple[float, float] | None:
     return None
 
 
-def ejecutar() -> None:
+def ejecutar(hospedajes: bool = False) -> None:
     s = sesion()
     bb = _bbox_agebs()
+    turismo = f'nwr["tourism"~"^(hotel|hostel|guest_house|motel|apartment|resort)$"]({bb});' if hospedajes else ""
     q = f"""[out:json][timeout:240];
 (
   nwr["amenity"~"^(school|kindergarten|college|university)$"]({bb});
   nwr["amenity"~"^(hospital|clinic|doctors)$"]({bb});
   nwr["healthcare"~"^(hospital|clinic|centre|doctor)$"]({bb});
   node["place"~"^(neighbourhood|suburb|quarter)$"]({bb});
-  nwr["tourism"~"^(hotel|hostel|guest_house|motel|apartment|resort)$"]({bb});
+  {turismo}
 );
 out center tags;"""
     infra, colonias, hospedaje = [], [], []
@@ -83,7 +88,10 @@ out center tags;"""
             infra.append({"tipo": "clinica", "nombre": nombre, "lat": pt[0], "lon": pt[1]})
     pd.DataFrame(infra).drop_duplicates().round(6).to_csv(config.PROCESADOS / "infraestructura.csv", index=False)
     pd.DataFrame(colonias).drop_duplicates("nombre").round(6).to_csv(config.PROCESADOS / "colonias_osm.csv", index=False)
-    # Hospedajes por municipio
+    if not hospedajes:
+        log.info("OSM: %d escuelas/clínicas, %d nombres de colonia", len(infra), len(colonias))
+        return
+    # Hospedajes por municipio (experimental)
     from shapely.geometry import Point
     from shapely.strtree import STRtree
     feats = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]

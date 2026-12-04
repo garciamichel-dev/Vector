@@ -31,10 +31,24 @@ import { APP_VERSION } from "../version";
 type L = "es" | "en";
 type Txt = Record<L, string>;
 
+interface DesgloseGrupo {
+  municipios: number;
+  filas: number;
+  brotes: number;
+  poco_fiable: boolean;
+  pr_auc: number | null;
+  mcc: number | null;
+  sensibilidad: number | null;
+  precision: number | null;
+}
 interface MetricaHorizonte {
   dias: number;
   filas: number;
   semanas_brote: number;
+  pr_auc?: number | null;
+  prevalencia?: number;
+  sin_confirmacion?: { sensibilidad: number | null; precision: number | null; mcc: number | null };
+  desglose?: { estado: Record<string, DesgloseGrupo>; estrato: Record<string, DesgloseGrupo> };
   auc: number | null;
   sensibilidad: number;
   especificidad: number;
@@ -475,12 +489,15 @@ const LIMITACIONES: Txt[] = [
   },
 ];
 
+// Los datos procesados tienen una sola copia, en el repositorio (pipeline/data/processed): no se duplican
+// en el sitio. Los archivos del modelo (metricas.json, modelo.json…) sí se sirven desde /data/v1/metodologia.
+const DATOS_REPO = "https://raw.githubusercontent.com/garciamichel-dev/Vector/main/pipeline/data/processed";
+const urlDescarga = (archivo: string, met: string) =>
+  archivo.startsWith("datos/") ? `${DATOS_REPO}/${archivo.slice("datos/".length)}` : `${met}/${archivo}`;
+
 const DESCARGAS: { archivo: string; desc: Txt }[] = [
   { archivo: "experimentos.json", desc: { es: "Selección pre-registrada de variables: resultados de cada variante", en: "Pre-registered variable selection: results for each variant" } },
   { archivo: "datos/retraso_dge.csv", desc: { es: "Curva de retraso de notificación por estado (fracción registrada por semana)", en: "Reporting delay curve by state (fraction reported by week)" } },
-  { archivo: "datos/serotipos_semanales.csv", desc: { es: "PCR positivos por serotipo, estado y semana", en: "Positive PCRs by serotype, state and week" } },
-  { archivo: "datos/modis_semanal.csv", desc: { es: "Vegetación y temperatura nocturna (MODIS) por municipio y semana", en: "Vegetation and night temperature (MODIS) by municipality and week" } },
-  { archivo: "datos/hospedaje_osm.csv", desc: { es: "Hospedajes por municipio (OpenStreetMap)", en: "Lodgings by municipality (OpenStreetMap)" } },
   { archivo: "datos/casos_semanales.csv", desc: { es: "Casos de dengue por municipio y semana (Península, desde 2020)", en: "Dengue cases by municipality and week (Peninsula, since 2020)" } },
   { archivo: "datos/clima_semanal.csv", desc: { es: "Clima semanal por municipio (NASA POWER)", en: "Weekly weather by municipality (NASA POWER)" } },
   { archivo: "datos/lluvia_semanal.csv", desc: { es: "Lluvia semanal por municipio (NASA GPM IMERG)", en: "Weekly rainfall by municipality (NASA GPM IMERG)" } },
@@ -750,7 +767,14 @@ scale_pos_weight = min( N(y=0) / N(y=1) , 20 )`}</Formula>
         </p>
         <Formula>{`a_k = Q_{1 − s_k}( p̂ | brote, año de calibración ),   s₂₅ = 0.95,  s₅₀ = 0.80,  s₇₀ = 0.50
 IRV = interp( p̂ ;  [0, a₂₅, a₅₀, a₇₀, 1]  →  [0, 25, 50, 70, 100] )
-Regla: si casos(t−2 … t−5) = 0  ⇒  IRV = min(IRV, 49)     (sin casos recientes no hay alerta)`}</Formula>
+Regla: si casos(t−2 … t−5) = 0  ⇒  IRV = min(IRV, 49)     (sin casos recientes no hay alerta)
+Confirmación (0.4): si 50 ≤ IRV(t) < 70 y IRV(t−1) < 50  ⇒  IRV = 49   (el naranja necesita 2 semanas;
+                    el rojo se emite de inmediato)`}</Formula>
+        <p className="text-xs">
+          {l === "es"
+            ? "La regla de confirmación se adoptó en la versión 0.4 porque fue la única, entre 22 combinaciones de modelo y regla de alerta comparadas con un protocolo fijado antes de correrlas, que mejoró el MCC con un intervalo de confianza que excluye el cero en 2025–2026 (+0.016; IC 95 %: 0.005 a 0.027), a costa de detectar algunos brotes una semana más tarde."
+            : "The confirmation rule was adopted in version 0.4 because it was the only one, among 22 model–alert-rule combinations compared under a protocol fixed before running them, that improved MCC with a confidence interval excluding zero in 2025–2026 (+0.016; 95% CI: 0.005 to 0.027), at the cost of flagging some outbreaks one week later."}
+        </p>
         {anclas && (
           <p className="text-xs">
             {l === "es" ? "Anclas vigentes del modelo 'hoy' (calibración " : "Current anchors of the 'today' model (calibration "}
@@ -826,12 +850,15 @@ IRV_AGEB = clip( IRV_municipio + 15 · clip(V, −2, 2) , 0 , 100 )`}</Formula>
             ? "Backtesting sin fuga de información: el modelo se entrena con semanas de 2020 a 2023, se calibra con 2024 y se califica con 2025, un año que nunca vio. 2026 se reporta como validación en vivo (excluyendo las 7 semanas más recientes, aún incompletas)."
             : "Leak-free backtesting: the model is trained on weeks from 2020 to 2023, calibrated on 2024 and scored on 2025, a year it never saw. 2026 is reported as live validation (excluding the 7 most recent, still incomplete weeks)."}
         </p>
-        <Formula>{`Sensibilidad (brotes detectados)   = VP / (VP + FN)
+        <Formula>{`Métricas principales (desde la 0.4):
+PR-AUC = Σ (Sensibilidadₖ − Sensibilidadₖ₋₁) · Precisiónₖ   (referencia sin información = prevalencia)
+MCC    = (VP·VN − FP·FN) / √((VP+FP)(VP+FN)(VN+FP)(VN+FN))   (0 = azar, 1 = perfecto)
+Sensibilidad (brotes detectados)   = VP / (VP + FN)
 Precisión (alertas que aciertan)   = VP / (VP + FP)
 Especificidad                      = VN / (VN + FP)
 AUC: probabilidad de que una semana con brote tenga IRV mayor que una sin brote
 R² = 1 − Σ (y − ŷ)² / Σ (y − ȳ)²,  con y = log(1 + casos)
-Alerta = IRV ≥ 50 (naranja o rojo);  alerta roja = IRV ≥ 70
+Alerta = naranja confirmado: IRV ≥ 50 dos semanas seguidas, o IRV ≥ 70 (rojo) en una
 Línea base: "habrá brote si la última semana completa (t−2) ya era de brote"`}</Formula>
 
         <p className="text-xs">
@@ -846,6 +873,8 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                 <thead>
                   <tr className="text-left text-slate-600 border-b border-slate-200">
                     <th className="py-2 pr-2"><Termino id="horizonte">{l === "es" ? `Prueba ${metricas.prueba.anio}` : `Test ${metricas.prueba.anio}`}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="prAuc">{l === "es" ? "PR-AUC (prevalencia)" : "PR-AUC (prevalence)"}</Termino></th>
+                    <th className="py-2 pr-2"><Termino id="mcc">MCC</Termino></th>
                     <th className="py-2 pr-2"><Termino id="sensibilidad">{l === "es" ? "Brotes detectados (naranja)" : "Outbreaks detected (orange)"}</Termino></th>
                     <th className="py-2 pr-2"><Termino id="precision">{l === "es" ? "Alertas naranja que aciertan" : "Orange alerts correct"}</Termino></th>
                     <th className="py-2 pr-2"><Termino id="sensibilidad">{l === "es" ? "Detectados (rojo)" : "Detected (red)"}</Termino></th>
@@ -862,6 +891,11 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                   {Object.values(metricas.prueba.horizontes).map((h) => (
                     <tr key={h.dias} className="border-b border-slate-100">
                       <td className="py-2 pr-2 font-semibold text-slate-900">{horizonteLabel(h.dias)}</td>
+                      <td className="py-2 pr-2 font-semibold">
+                        {h.pr_auc ?? "—"}
+                        <span className="text-slate-500 font-normal">{h.prevalencia !== undefined ? ` (${(h.prevalencia * 100).toFixed(1)} %)` : ""}</span>
+                      </td>
+                      <td className="py-2 pr-2 font-semibold">{h.mcc ?? "—"}<span className="text-slate-500 font-normal">{ic(h.ic95?.mcc, (x) => x.toFixed(2))}</span></td>
                       <td className="py-2 pr-2">{pct(h.sensibilidad)}<span className="text-slate-500">{ic(h.ic95?.sensibilidad)}</span></td>
                       <td className="py-2 pr-2">{pct(h.precision)}<span className="text-slate-500">{ic(h.ic95?.precision)}</span></td>
                       <td className="py-2 pr-2">{pct(h.rojo_sensibilidad)}</td>
@@ -891,6 +925,43 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
                   : `${Math.round((metricas.prueba.horizontes["0"].casos_en_tiempo_real ?? 0) * 100)}% of test weeks were scored with cases as known at the time (delay-corrected).`
                 : ""}
             </p>
+            {metricas.prueba.horizontes["2"]?.desglose && (
+              <div className="overflow-x-auto -mx-1">
+                <p className="text-xs font-semibold text-slate-800 mb-1">
+                  {l === "es"
+                    ? `Desglose a +14 días (${metricas.prueba.anio}) por estado y por tamaño de municipio. * = menos de 15 brotes: poco fiable.`
+                    : `Breakdown at +14 days (${metricas.prueba.anio}) by state and municipality size. * = fewer than 15 outbreaks: unreliable.`}
+                </p>
+                <table className="w-full min-w-[520px] text-xs border-collapse">
+                  <thead>
+                    <tr className="text-left text-slate-600 border-b border-slate-200">
+                      <th className="py-1.5 pr-2">{l === "es" ? "Grupo" : "Group"}</th>
+                      <th className="py-1.5 pr-2">{l === "es" ? "Municipios" : "Municipalities"}</th>
+                      <th className="py-1.5 pr-2"><Termino id="brotes">{l === "es" ? "Brotes" : "Outbreaks"}</Termino></th>
+                      <th className="py-1.5 pr-2"><Termino id="prAuc">PR-AUC</Termino></th>
+                      <th className="py-1.5 pr-2"><Termino id="mcc">MCC</Termino></th>
+                      <th className="py-1.5 pr-2"><Termino id="sensibilidad">{l === "es" ? "Detecta" : "Detects"}</Termino></th>
+                      <th className="py-1.5"><Termino id="precision">{l === "es" ? "Acierta" : "Correct"}</Termino></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(["estado", "estrato"] as const).flatMap((tipo) =>
+                      Object.entries(metricas.prueba.horizontes["2"].desglose![tipo]).map(([k, v]) => (
+                        <tr key={`${tipo}-${k}`} className="border-b border-slate-100">
+                          <td className="py-1.5 pr-2">{k}{v.poco_fiable ? " *" : ""}</td>
+                          <td className="py-1.5 pr-2 tabular-nums">{v.municipios}</td>
+                          <td className="py-1.5 pr-2 tabular-nums">{v.brotes}</td>
+                          <td className="py-1.5 pr-2">{v.pr_auc ?? "—"}</td>
+                          <td className="py-1.5 pr-2">{v.mcc ?? "—"}</td>
+                          <td className="py-1.5 pr-2">{pct(v.sensibilidad)}</td>
+                          <td className="py-1.5">{pct(v.precision)}</td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
             <p>
               <strong><Termino id="anticipacion">{l === "es" ? "Anticipación" : "Lead time"}</Termino>: </strong>
               {l === "es"
@@ -984,8 +1055,8 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
           {DESCARGAS.map((d) => (
             <li key={d.archivo}>
               <a
-                href={`${MET}/${d.archivo}`}
-                download
+                href={urlDescarga(d.archivo, MET)}
+                {...(d.archivo.startsWith("datos/") ? { target: "_blank", rel: "noopener noreferrer" } : { download: true })}
                 className="flex items-start gap-2 rounded-xl border border-slate-200 p-3 hover:bg-slate-50"
               >
                 <Download className="w-4 h-4 text-[#0E5A6B] mt-0.5 shrink-0" />

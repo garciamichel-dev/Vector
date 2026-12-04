@@ -82,6 +82,7 @@ export interface Metricas {
   f1: number | null;
   mcc: number | null; // coeficiente de correlación de Matthews
   auc: number | null; // área bajo la curva ROC (Mann-Whitney)
+  prAuc: number | null; // área bajo la curva precisión-sensibilidad (precisión promedio)
   prevalencia: number | null;
   mae: number | null; // error absoluto medio de casos (semana t+h)
   r2Log: number | null; // R² de log(1 + casos)
@@ -108,6 +109,31 @@ export function auc(puntajes: number[], y: number[]): number | null {
     i = j + 1;
   }
   return (sumaRangosPos - (pos * (pos + 1)) / 2) / (pos * neg);
+}
+
+/**
+ * PR-AUC como precisión promedio (igual que sklearn.metrics.average_precision_score):
+ * Σ (Rₖ − Rₖ₋₁) · Pₖ recorriendo los umbrales de mayor a menor; los empates se tratan como un solo umbral.
+ */
+export function prAuc(puntajes: number[], y: number[]): number | null {
+  const pos = y.filter((v) => v === 1).length;
+  if (pos === 0 || pos === y.length) return null;
+  const orden = puntajes.map((s, i) => [s, y[i]] as const).sort((a, b) => b[0] - a[0]);
+  let vp = 0, fp = 0, recallPrevio = 0, area = 0;
+  let i = 0;
+  while (i < orden.length) {
+    let j = i;
+    while (j + 1 < orden.length && orden[j + 1][0] === orden[i][0]) j++;
+    for (let k = i; k <= j; k++) {
+      if (orden[k][1] === 1) vp++;
+      else fp++;
+    }
+    const recall = vp / pos;
+    area += (recall - recallPrevio) * (vp / (vp + fp));
+    recallPrevio = recall;
+    i = j + 1;
+  }
+  return area;
 }
 
 export function calcularMetricas(filas: FilaHistorico[], umbralAlerta: number): Metricas {
@@ -164,6 +190,7 @@ export function calcularMetricas(filas: FilaHistorico[], umbralAlerta: number): 
     f1: sens !== null && prec !== null && sens + prec > 0 ? (2 * sens * prec) / (sens + prec) : null,
     mcc: denomMcc > 0 ? (vp * vn - fp * fn) / denomMcc : null,
     auc: auc(puntajes, ys),
+    prAuc: prAuc(puntajes, ys),
     prevalencia: div(vp + fn, n),
     mae: nCasos ? sumaAbs / nCasos : null,
     r2Log: r2,
@@ -196,7 +223,7 @@ export function confiabilidad(filas: FilaHistorico[], grupos = 10): { p: number;
   return salida;
 }
 
-export type IntervalosConfianza = Partial<Record<"sensibilidad" | "precision" | "especificidad" | "auc" | "f1" | "mcc", [number, number]>>;
+export type IntervalosConfianza = Partial<Record<"sensibilidad" | "precision" | "especificidad" | "auc" | "prAuc" | "f1" | "mcc", [number, number]>>;
 
 /**
  * Intervalos de confianza del 95 % por bootstrap por conglomerados: se remuestrean municipios
@@ -217,7 +244,7 @@ export function bootstrapIC(filas: FilaHistorico[], umbralAlerta: number, replic
     x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
     return x / 4294967296;
   };
-  const claves = ["sensibilidad", "precision", "especificidad", "auc", "f1", "mcc"] as const;
+  const claves = ["sensibilidad", "precision", "especificidad", "auc", "prAuc", "f1", "mcc"] as const;
   const reps: Record<string, number[]> = Object.fromEntries(claves.map((k) => [k, []]));
   for (let r = 0; r < replicas; r++) {
     const muestra: FilaHistorico[] = [];

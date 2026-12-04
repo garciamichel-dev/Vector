@@ -1,6 +1,7 @@
 """Uso: python -m vigivector <etapa> [<etapa> ...]
 
-Etapas: inegi, osm, dge, dge_cortes, power, imerg, modis, descargar (todas las anteriores),
+Etapas: inegi, osm, dge, dge_cortes, power, imerg, app, descargar (todas las anteriores),
+        experimentales (fuera de «todo»): modis, osm_hospedaje, serotipos,
         modelo (entrena + backtesting), predecir (pronóstico vigente + JSON de la app),
         historico (Predicción vs Real), retrospectivo (regenera los pronósticos simulados),
         experimentos (selección pre-registrada de variables), diagnostico, todo
@@ -107,7 +108,10 @@ def main(etapas: list[str]) -> int:
 
     descargas = {"inegi": inegi.ejecutar, "osm": osm.ejecutar, "dge": dge.ejecutar,
                  "dge_cortes": dge_cortes.ejecutar, "power": power.ejecutar, "imerg": imerg.ejecutar,
-                 "modis": modis.ejecutar, "app": app_firestore.ejecutar}
+                 "app": app_firestore.ejecutar}
+    # Fuentes experimentales: no entraron al modelo; solo corren si se piden explícitamente (plan 2.3)
+    experimentales = {"modis": modis.ejecutar, "osm_hospedaje": lambda: osm.ejecutar(hospedajes=True),
+                      "serotipos": lambda: dge_cortes.ejecutar(serotipos=True)}
     explicitas = set(etapas)
     if "descargar" in etapas or "todo" in etapas:
         etapas = [e for e in etapas if e not in ("descargar", "todo")] + list(descargas) + (
@@ -123,6 +127,8 @@ def main(etapas: list[str]) -> int:
             return _correr_base(nombre, fn, _i, total)
         if e in descargas:
             ok = _correr(e, descargas[e])
+        elif e in experimentales:
+            ok = _correr(e, experimentales[e])
         elif e == "modelo":
             from . import modelo
             ok = _correr(e, modelo.entrenar_y_evaluar)

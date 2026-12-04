@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 B_BOOTSTRAP = 1000
 
@@ -38,6 +38,13 @@ def binarias(y: np.ndarray, alerta: np.ndarray) -> dict:
 def auc(y: np.ndarray, score: np.ndarray) -> float:
     y = np.asarray(y)
     return float(roc_auc_score(y, score)) if 0 < y.sum() < len(y) else np.nan
+
+
+def pr_auc(y: np.ndarray, score: np.ndarray) -> float:
+    """Área bajo la curva precisión-sensibilidad (precisión promedio). Con eventos raros es más
+    informativa que el AUC: su referencia es la prevalencia, no 0.5."""
+    y = np.asarray(y)
+    return float(average_precision_score(y, score)) if 0 < y.sum() < len(y) else np.nan
 
 
 def brier(y: np.ndarray, p: np.ndarray, referencia: float | None = None) -> dict:

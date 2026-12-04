@@ -162,6 +162,21 @@ export const GLOSARIO = {
       en: "Measures how well the IRV ranks risk, regardless of the alert level chosen. It is the standard metric for comparing models in publications.",
     },
   },
+  prAuc: {
+    titulo: { es: "PR-AUC — Área bajo la curva precisión-sensibilidad", en: "PR-AUC — Area under the precision-recall curve" },
+    que: {
+      es: "Precisión promedio del IRV al recorrer todos los niveles de alerta posibles, de más estricto a más permisivo. Es la métrica principal de VigiVector desde la versión 0.4.",
+      en: "Average precision of the IRV across every possible alert level, from strictest to most lenient. VigiVector's main metric since version 0.4.",
+    },
+    formula: {
+      es: "PR-AUC = Σ (Sensibilidadₖ − Sensibilidadₖ₋₁) · Precisiónₖ, recorriendo el IRV de mayor a menor",
+      en: "PR-AUC = Σ (Recallₖ − Recallₖ₋₁) · Precisionₖ, sweeping the IRV from high to low",
+    },
+    lectura: {
+      es: "Va de 0 a 1; más alto es mejor. Un modelo sin información obtiene la prevalencia (la proporción de brotes), no 0.5: compárala siempre con ella. Con brotes raros es más exigente que el AUC, que puede verse alto aunque haya muchas falsas alarmas.",
+      en: "Ranges 0–1; higher is better. An uninformative model scores the prevalence (share of outbreaks), not 0.5: always compare against it. With rare outbreaks it is stricter than AUC, which can look high despite many false alarms.",
+    },
+  },
   f1: {
     titulo: { es: "F1", en: "F1" },
     que: {
@@ -280,8 +295,8 @@ export const GLOSARIO = {
       en: "0–100 score summarizing the outbreak probability computed by the model. 0–24 green, 25–49 yellow, 50–69 orange, 70–100 red.",
     },
     lectura: {
-      es: "Los cortes están calibrados: con IRV ≥ 50 se habría detectado el 80 % de los brotes del año de calibración y con IRV ≥ 70 el 50 %. Sin casos recientes, el IRV no pasa de 49.",
-      en: "Cut-offs are calibrated: IRV ≥ 50 would have caught 80% of outbreaks in the calibration year, and IRV ≥ 70, 50%. With no recent cases the IRV is capped at 49.",
+      es: "Los cortes están calibrados: con IRV ≥ 50 se habría detectado el 80 % de los brotes del año de calibración y con IRV ≥ 70 el 50 %. Sin casos recientes, el IRV no pasa de 49. Desde la versión 0.4 el naranja se confirma: necesita dos semanas seguidas con IRV ≥ 50 (el rojo se emite de inmediato); con una sola semana se muestra amarillo.",
+      en: "Cut-offs are calibrated: IRV ≥ 50 would have caught 80% of outbreaks in the calibration year, and IRV ≥ 70, 50%. With no recent cases the IRV is capped at 49. Since version 0.4 orange is confirmed: it needs two consecutive weeks with IRV ≥ 50 (red is issued immediately); with only one week it shows as yellow.",
     },
   },
   umbral: {

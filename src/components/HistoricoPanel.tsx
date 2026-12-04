@@ -252,13 +252,13 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
 
   const descargarTablaPeriodos = () => {
     const encabezado = ["periodo", "pronosticos", "brotes", "alertas", "VP", "FP", "FN", "VN", "sensibilidad", "precision",
-      "especificidad", "VPN", "F1", "MCC", "AUC", "MAE_casos", "R2_log_casos"];
+      "especificidad", "VPN", "F1", "MCC", "PR_AUC", "AUC", "MAE_casos", "R2_log_casos"];
     descargarCsv(
       `vigivector_metricas_${tipo}_h${h}_irv${umbral}_${ag}.csv`,
       aCsv([
         encabezado,
         ...porPeriodo.map(({ periodo, m }) => [periodo, m.n, m.brotes, m.alertas, m.vp, m.fp, m.fn, m.vn, m.sensibilidad,
-          m.precision, m.especificidad, m.vpn, m.f1, m.mcc, m.auc, m.mae, m.r2Log]),
+          m.precision, m.especificidad, m.vpn, m.f1, m.mcc, m.prAuc, m.auc, m.mae, m.r2Log]),
       ])
     );
   };
@@ -399,13 +399,14 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <Kpi termino="n" etiqueta={tx("Pronósticos evaluados", "Forecasts scored")} valor={global.n.toLocaleString("es-MX")} />
         <Kpi termino="brotes" etiqueta={tx("Brotes reales", "Actual outbreaks")} valor={global.brotes.toLocaleString("es-MX")} ayuda={<Termino id="prevalencia">{tx(`Prevalencia ${pct(global.prevalencia)}`, `Prevalence ${pct(global.prevalencia)}`)}</Termino>} />
+        <Kpi termino="prAuc" etiqueta={tx("PR-AUC (principal)", "PR-AUC (main)")} valor={num(global.prAuc)} ayuda={[conIc("prAuc", (x) => num(x)), tx(`sin información: ${num(global.prevalencia)}`, `uninformed: ${num(global.prevalencia)}`)].filter(Boolean).join(" · ")} />
+        <Kpi termino="mcc" etiqueta={tx("MCC (principal)", "MCC (main)")} valor={num(global.mcc)} ayuda={conIc("mcc", (x) => num(x))} />
         <Kpi termino="sensibilidad" etiqueta={tx("Detecta (sensibilidad)", "Detects (sensitivity)")} valor={pct(global.sensibilidad)} ayuda={conIc("sensibilidad", (x) => pct(x))} />
         <Kpi termino="precision" etiqueta={tx("Acierta (precisión)", "Correct (precision)")} valor={pct(global.precision)} ayuda={conIc("precision", (x) => pct(x))} />
         <Kpi termino="especificidad" etiqueta={tx("Especificidad", "Specificity")} valor={pct(global.especificidad)} ayuda={conIc("especificidad", (x) => pct(x))} />
         <Kpi termino="auc" etiqueta="AUC" valor={num(global.auc)} ayuda={conIc("auc", (x) => num(x))} />
         <Kpi termino="vpn" etiqueta={tx("Valor predictivo negativo", "Negative predictive value")} valor={pct(global.vpn)} />
         <Kpi termino="f1" etiqueta="F1" valor={num(global.f1)} ayuda={conIc("f1", (x) => num(x))} />
-        <Kpi termino="mcc" etiqueta={tx("MCC (Matthews)", "MCC (Matthews)")} valor={num(global.mcc)} ayuda={conIc("mcc", (x) => num(x))} />
         <Kpi termino="brier" etiqueta="Brier" valor={num(global.brier, 4)} ayuda={tx("0 = perfecto", "0 = perfect")} />
         <Kpi termino="brierSkill" etiqueta={tx("Habilidad de Brier", "Brier skill")} valor={num(global.brierSkill)} ayuda={tx("> 0 = mejor que la climatología", "> 0 = better than climatology")} />
         <Kpi termino="fpAccion" etiqueta={tx("Falsas alarmas con acción", "False alarms with action")} valor={global.fp ? `${global.fpConAccion} / ${global.fp}` : "—"} ayuda={tx("Posibles brotes evitados", "Possible prevented outbreaks")} />
@@ -456,6 +457,8 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
                 <th className="py-1.5 pr-2"><Termino id="sensibilidad">{tx("Detecta", "Detects")}</Termino></th>
                 <th className="py-1.5 pr-2"><Termino id="precision">{tx("Acierta", "Correct")}</Termino></th>
                 <th className="py-1.5 pr-2"><Termino id="especificidad">{tx("Especif.", "Specif.")}</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="prAuc">PR-AUC</Termino></th>
+                <th className="py-1.5 pr-2"><Termino id="mcc">MCC</Termino></th>
                 <th className="py-1.5 pr-2"><Termino id="auc">AUC</Termino></th>
                 <th className="py-1.5"><Termino id="r2log">R² log</Termino></th>
               </tr>
@@ -469,6 +472,8 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
                   <td className="py-1.5 pr-2">{pct(m.sensibilidad)}</td>
                   <td className="py-1.5 pr-2">{pct(m.precision)}</td>
                   <td className="py-1.5 pr-2">{pct(m.especificidad)}</td>
+                  <td className="py-1.5 pr-2">{num(m.prAuc)}</td>
+                  <td className="py-1.5 pr-2">{num(m.mcc)}</td>
                   <td className="py-1.5 pr-2">{num(m.auc)}</td>
                   <td className="py-1.5">{num(m.r2Log)}</td>
                 </tr>

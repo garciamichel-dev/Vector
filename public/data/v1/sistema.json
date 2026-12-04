@@ -1,28 +1,14 @@
 {
  "corrida": {
-  "fecha": "2026-12-04T05:55:01-06:00",
-  "rama": "main",
-  "id": "47327489342",
+  "fecha": "2026-12-04T12:37:48-06:00",
+  "rama": "local",
+  "id": "",
   "etapas": [
-   "inegi",
-   "osm",
-   "dge",
-   "dge_cortes",
-   "power",
-   "imerg",
-   "modis",
-   "app",
-   "modelo",
-   "predecir",
-   "historico",
-   "validacion_colonias",
-   "publicacion",
-   "boletin",
-   "avisos"
+   "modelo"
   ],
   "fallos": []
  },
- "version": "0.2.0",
+ "version": "0.4.0",
  "etapas": {
   "app": {
    "ok": false,
@@ -87,8 +73,8 @@
   "modelo": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T05:54:48-06:00",
-   "ultima_actualizacion": "2026-12-04T05:54:48-06:00"
+   "ultimo_intento": "2026-12-04T12:37:48-06:00",
+   "ultima_actualizacion": "2026-12-04T12:37:48-06:00"
   },
   "modis": {
    "ok": true,
@@ -136,9 +122,9 @@
  "integraciones": {
   "firebase_service_account": false,
   "gmail": false,
-  "earthdata": true,
+  "earthdata": false,
   "whatsapp": false,
-  "envio_avisos": true
+  "envio_avisos": false
  },
  "vigilancia": {
   "fecha": "2026-12-04T05:55:02-06:00",
@@ -153,5 +139,5 @@
   "seleccionado_en": "2026-12-02",
   "puntaje_seleccion": 0.6165
  },
- "generado_en": "2026-12-04T05:55:02-06:00"
+ "generado_en": "2026-12-04T12:37:48-06:00"
 }

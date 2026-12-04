@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 from . import __version__, config
-from .modelo import (IRV_MAX_SIN_CASOS, PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, UMBRAL_ALERTA,
+from .modelo import (CONFIRMACION, IRV_MAX_SIN_CASOS, PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, UMBRAL_ALERTA,
                      ModeloHorizonte, entrenar)
 from .panel import HORIZONTES, MODO_CASOS, OPCIONES, VARIABLES, VENTANAS, construir, etiquetar
 
@@ -47,6 +47,7 @@ def version_modelo() -> str:
     firma = json.dumps({
         "variables": VARIABLES, "clf": PARAMS_CLF, "reg": PARAMS_REG, "anclas": SENSIBILIDAD_ANCLAS,
         "ventanas": {str(k): v for k, v in VENTANAS.items()}, "irv_max_sin_casos": IRV_MAX_SIN_CASOS,
+        "confirmacion_naranja": CONFIRMACION,
         **({"opciones": OPCIONES, "modo_casos": MODO_CASOS[0]} if OPCIONES or MODO_CASOS[0] != "final" else {}),
     }, sort_keys=True, default=str)
     return f"vv{__version__}-{hashlib.sha1(firma.encode()).hexdigest()[:8]}"
@@ -64,14 +65,17 @@ def _csv_gz(df: pd.DataFrame, ruta) -> None:
 
 
 def tabla_pronosticos(filas: pd.DataFrame, modelos: dict[int, ModeloHorizonte], tipo: str,
-                      fecha_emision: pd.Series, version: str, anio_calib: int) -> pd.DataFrame:
-    """Una fila por municipio × semana de referencia × horizonte, con todo lo que el modelo dijo."""
+                      fecha_emision: pd.Series, version: str, anio_calib: int,
+                      contexto: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Una fila por municipio × semana de referencia × horizonte, con todo lo que el modelo dijo.
+
+    contexto: panel con la semana anterior de cada fila (para la regla de confirmación del naranja)."""
     comp = modelos[0].componentes(filas)
     partes = []
     for h in HORIZONTES:
         m = modelos[h]
         prob = m.clf.predict_proba(filas[VARIABLES])[:, 1]
-        irv = m.irv(filas)
+        irv = m.irv(filas, contexto=contexto)
         # Señal de campo (reportes y entomología) sumada al IRV en la emisión en vivo
         ajuste = filas["ajuste_campo"].fillna(0).values if "ajuste_campo" in filas else np.zeros(len(filas))
         if ajuste.any():
@@ -114,13 +118,13 @@ def tabla_pronosticos(filas: pd.DataFrame, modelos: dict[int, ModeloHorizonte], 
 # ---------------------------------------------------------------- Prospectivo (en vivo)
 
 def registrar_emision(filas_vigentes: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio_calib: int,
-                      colonias: pd.DataFrame) -> None:
+                      colonias: pd.DataFrame, contexto: pd.DataFrame | None = None) -> None:
     """Guarda los pronósticos emitidos hoy (se llama desde exportar.ejecutar)."""
     ahora = _ahora()
     hoy = ahora.date()
     version = version_modelo()
     t = tabla_pronosticos(filas_vigentes, modelos, "prospectivo",
-                          pd.Series([hoy] * len(filas_vigentes)), version, anio_calib)
+                          pd.Series([hoy] * len(filas_vigentes)), version, anio_calib, contexto=contexto)
     t.insert(2, "hora_emision", ahora.strftime("%H:%M"))
     _csv_gz(t, HIST / "prospectivo" / "municipios" / str(hoy.year) / f"{hoy}.csv.gz")
 
@@ -177,7 +181,7 @@ def generar_retrospectivo(forzar: bool = False) -> None:
         if filas.empty:
             continue
         emision = (filas["semana"] + pd.Timedelta(days=7)).dt.date   # domingo siguiente a la semana de referencia
-        t = tabla_pronosticos(filas, modelos, "retrospectivo", emision, version, anio - 1)
+        t = tabla_pronosticos(filas, modelos, "retrospectivo", emision, version, anio - 1, contexto=pp)
         t.insert(2, "hora_emision", "")
         _csv_gz(t, HIST / "retrospectivo" / f"municipios_{anio}.csv.gz")
         log.info("Retrospectivo %d: %d pronósticos (entrenado < %d, calibrado %d)", anio, len(t), anio - 1, anio - 1)

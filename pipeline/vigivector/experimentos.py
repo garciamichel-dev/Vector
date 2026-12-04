@@ -55,7 +55,7 @@ def _resumen(res: dict) -> dict:
 
 
 def ejecutar() -> dict:
-    base = {"final": construir(modo_casos="final"), "tiempo_real": construir(modo_casos="tiempo_real")}
+    base = {"final": construir(modo_casos="final", extra=True), "tiempo_real": construir(modo_casos="tiempo_real", extra=True)}
     rt_ok = base["tiempo_real"]["casos_en_tiempo_real"].sum() > 0
     variantes = VARIANTES if rt_ok else [v for v in VARIANTES if v[2] == "final"]
     resultados = {}

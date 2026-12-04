@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-04T11:54:35",
+  "generado_en": "2026-12-04T12:37:16",
   "municipios": 130,
   "prueba": {
     "anio": 2025,
@@ -10,17 +10,19 @@
         "rojo_precision": 0.29,
         "filas": 5888,
         "semanas_brote": 120,
+        "pr_auc": 0.312,
+        "prevalencia": 0.0204,
         "auc": 0.919,
-        "sensibilidad": 0.683,
-        "especificidad": 0.94,
-        "precision": 0.191,
-        "vpn": 0.993,
-        "f1": 0.298,
-        "mcc": 0.338,
-        "vp": 82,
-        "fp": 348,
-        "fn": 38,
-        "vn": 5420,
+        "sensibilidad": 0.625,
+        "especificidad": 0.954,
+        "precision": 0.221,
+        "vpn": 0.992,
+        "f1": 0.326,
+        "mcc": 0.351,
+        "vp": 75,
+        "fp": 265,
+        "fn": 45,
+        "vn": 5503,
         "brier": 0.0169,
         "brier_referencia": 0.025,
         "brier_skill": 0.323,
@@ -28,32 +30,27 @@
           {
             "p_media": 0.0,
             "observado": 0.0004,
-            "n": 2305
+            "n": 2276
           },
           {
             "p_media": 0.0013,
-            "observado": 0.0049,
-            "n": 409
+            "observado": 0.0038,
+            "n": 1041
           },
           {
-            "p_media": 0.0014,
-            "observado": 0.0032,
-            "n": 622
+            "p_media": 0.0052,
+            "observado": 0.0056,
+            "n": 1080
           },
           {
-            "p_media": 0.0056,
-            "observado": 0.0055,
-            "n": 1097
+            "p_media": 0.0269,
+            "observado": 0.0218,
+            "n": 735
           },
           {
-            "p_media": 0.0279,
-            "observado": 0.0227,
-            "n": 706
-          },
-          {
-            "p_media": 0.1556,
-            "observado": 0.1242,
-            "n": 749
+            "p_media": 0.1549,
+            "observado": 0.123,
+            "n": 756
           }
         ],
         "base_sensibilidad": 0.15,
@@ -67,30 +64,138 @@
         "r2_log_casos": 0.776,
         "r2_casos_merida": 0.212,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 82,
+          "fp": 348,
+          "sensibilidad": 0.683,
+          "precision": 0.191,
+          "especificidad": 0.94,
+          "mcc": 0.338
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 506,
+              "brotes": 49,
+              "poco_fiable": false,
+              "pr_auc": 0.331,
+              "auc": 0.85,
+              "vp": 36,
+              "fp": 68,
+              "fn": 13,
+              "sensibilidad": 0.735,
+              "precision": 0.346,
+              "especificidad": 0.851,
+              "mcc": 0.429
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 506,
+              "brotes": 26,
+              "poco_fiable": false,
+              "pr_auc": 0.668,
+              "auc": 0.926,
+              "vp": 22,
+              "fp": 91,
+              "fn": 4,
+              "sensibilidad": 0.846,
+              "precision": 0.195,
+              "especificidad": 0.81,
+              "mcc": 0.348
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4876,
+              "brotes": 45,
+              "poco_fiable": false,
+              "pr_auc": 0.111,
+              "auc": 0.893,
+              "vp": 17,
+              "fp": 106,
+              "fn": 28,
+              "sensibilidad": 0.378,
+              "precision": 0.138,
+              "especificidad": 0.978,
+              "mcc": 0.217
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1334,
+              "brotes": 67,
+              "poco_fiable": false,
+              "pr_auc": 0.369,
+              "auc": 0.852,
+              "vp": 45,
+              "fp": 161,
+              "fn": 22,
+              "sensibilidad": 0.672,
+              "precision": 0.218,
+              "especificidad": 0.873,
+              "mcc": 0.329
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 322,
+              "brotes": 15,
+              "poco_fiable": false,
+              "pr_auc": 0.266,
+              "auc": 0.85,
+              "vp": 8,
+              "fp": 48,
+              "fn": 7,
+              "sensibilidad": 0.533,
+              "precision": 0.143,
+              "especificidad": 0.844,
+              "mcc": 0.21
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 4232,
+              "brotes": 38,
+              "poco_fiable": false,
+              "pr_auc": 0.25,
+              "auc": 0.92,
+              "vp": 22,
+              "fp": 56,
+              "fn": 16,
+              "sensibilidad": 0.579,
+              "precision": 0.282,
+              "especificidad": 0.987,
+              "mcc": 0.397
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.529,
-            0.797
+            0.456,
+            0.748
           ],
           "precision": [
-            0.099,
-            0.285
+            0.11,
+            0.331
           ],
           "especificidad": [
-            0.919,
-            0.958
+            0.938,
+            0.969
           ],
           "f1": [
-            0.168,
-            0.412
+            0.183,
+            0.447
           ],
           "mcc": [
-            0.218,
-            0.441
+            0.216,
+            0.459
           ],
           "auc": [
             0.864,
             0.954
+          ],
+          "pr_auc": [
+            0.094,
+            0.537
           ],
           "brier_skill": [
             0.236,
@@ -104,45 +209,47 @@
         "rojo_precision": 0.237,
         "filas": 6016,
         "semanas_brote": 101,
+        "pr_auc": 0.339,
+        "prevalencia": 0.0168,
         "auc": 0.93,
-        "sensibilidad": 0.733,
-        "especificidad": 0.942,
-        "precision": 0.178,
-        "vpn": 0.995,
-        "f1": 0.286,
-        "mcc": 0.342,
-        "vp": 74,
-        "fp": 342,
-        "fn": 27,
-        "vn": 5573,
+        "sensibilidad": 0.653,
+        "especificidad": 0.954,
+        "precision": 0.195,
+        "vpn": 0.994,
+        "f1": 0.301,
+        "mcc": 0.339,
+        "vp": 66,
+        "fp": 272,
+        "fn": 35,
+        "vn": 5643,
         "brier": 0.0136,
         "brier_referencia": 0.0208,
         "brier_skill": 0.346,
         "confiabilidad": [
           {
             "p_media": 0.0,
-            "observado": 0.0011,
-            "n": 3522
+            "observado": 0.0012,
+            "n": 3476
           },
           {
-            "p_media": 0.0024,
-            "observado": 0.0041,
-            "n": 486
+            "p_media": 0.0023,
+            "observado": 0.0039,
+            "n": 518
           },
           {
-            "p_media": 0.006,
-            "observado": 0.0038,
-            "n": 790
+            "p_media": 0.0041,
+            "observado": 0.0,
+            "n": 259
           },
           {
-            "p_media": 0.0331,
-            "observado": 0.0106,
-            "n": 568
+            "p_media": 0.02,
+            "observado": 0.0081,
+            "n": 1105
           },
           {
-            "p_media": 0.1705,
-            "observado": 0.1323,
-            "n": 650
+            "p_media": 0.1691,
+            "observado": 0.1307,
+            "n": 658
           }
         ],
         "base_sensibilidad": 0.228,
@@ -156,30 +263,138 @@
         "r2_log_casos": 0.756,
         "r2_casos_merida": -0.334,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 74,
+          "fp": 342,
+          "sensibilidad": 0.733,
+          "precision": 0.178,
+          "especificidad": 0.942,
+          "mcc": 0.342
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 42,
+              "poco_fiable": false,
+              "pr_auc": 0.378,
+              "auc": 0.874,
+              "vp": 34,
+              "fp": 81,
+              "fn": 8,
+              "sensibilidad": 0.81,
+              "precision": 0.296,
+              "especificidad": 0.829,
+              "mcc": 0.42
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 22,
+              "poco_fiable": false,
+              "pr_auc": 0.712,
+              "auc": 0.955,
+              "vp": 21,
+              "fp": 90,
+              "fn": 1,
+              "sensibilidad": 0.955,
+              "precision": 0.189,
+              "especificidad": 0.818,
+              "mcc": 0.38
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4982,
+              "brotes": 37,
+              "poco_fiable": false,
+              "pr_auc": 0.12,
+              "auc": 0.898,
+              "vp": 11,
+              "fp": 101,
+              "fn": 26,
+              "sensibilidad": 0.297,
+              "precision": 0.098,
+              "especificidad": 0.98,
+              "mcc": 0.16
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1363,
+              "brotes": 57,
+              "poco_fiable": false,
+              "pr_auc": 0.389,
+              "auc": 0.88,
+              "vp": 38,
+              "fp": 179,
+              "fn": 19,
+              "sensibilidad": 0.667,
+              "precision": 0.175,
+              "especificidad": 0.863,
+              "mcc": 0.29
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 329,
+              "brotes": 13,
+              "poco_fiable": true,
+              "pr_auc": 0.643,
+              "auc": 0.927,
+              "vp": 10,
+              "fp": 34,
+              "fn": 3,
+              "sensibilidad": 0.769,
+              "precision": 0.227,
+              "especificidad": 0.892,
+              "mcc": 0.379
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 4324,
+              "brotes": 31,
+              "poco_fiable": false,
+              "pr_auc": 0.172,
+              "auc": 0.913,
+              "vp": 18,
+              "fp": 59,
+              "fn": 13,
+              "sensibilidad": 0.581,
+              "precision": 0.234,
+              "especificidad": 0.986,
+              "mcc": 0.362
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.565,
-            0.855
+            0.444,
+            0.816
           ],
           "precision": [
-            0.097,
-            0.262
+            0.095,
+            0.301
           ],
           "especificidad": [
-            0.922,
-            0.961
+            0.936,
+            0.971
           ],
           "f1": [
-            0.169,
-            0.394
+            0.16,
+            0.43
           ],
           "mcc": [
-            0.228,
-            0.442
+            0.197,
+            0.458
           ],
           "auc": [
             0.87,
             0.966
+          ],
+          "pr_auc": [
+            0.091,
+            0.569
           ],
           "brier_skill": [
             0.252,
@@ -193,50 +408,52 @@
         "rojo_precision": 0.202,
         "filas": 6016,
         "semanas_brote": 101,
+        "pr_auc": 0.287,
+        "prevalencia": 0.0168,
         "auc": 0.916,
-        "sensibilidad": 0.723,
-        "especificidad": 0.927,
-        "precision": 0.145,
-        "vpn": 0.995,
-        "f1": 0.241,
-        "mcc": 0.301,
-        "vp": 73,
-        "fp": 432,
-        "fn": 28,
-        "vn": 5483,
+        "sensibilidad": 0.673,
+        "especificidad": 0.942,
+        "precision": 0.165,
+        "vpn": 0.994,
+        "f1": 0.265,
+        "mcc": 0.313,
+        "vp": 68,
+        "fp": 344,
+        "fn": 33,
+        "vn": 5571,
         "brier": 0.0143,
         "brier_referencia": 0.0208,
         "brier_skill": 0.312,
         "confiabilidad": [
           {
-            "p_media": 0.0002,
-            "observado": 0.0007,
-            "n": 3001
+            "p_media": 0.0,
+            "observado": 0.0008,
+            "n": 2441
           },
           {
-            "p_media": 0.0019,
-            "observado": 0.0088,
-            "n": 455
-          },
-          {
-            "p_media": 0.0071,
+            "p_media": 0.0013,
             "observado": 0.0032,
+            "n": 943
+          },
+          {
+            "p_media": 0.0067,
+            "observado": 0.003,
+            "n": 663
+          },
+          {
+            "p_media": 0.0136,
+            "observado": 0.0063,
             "n": 634
           },
           {
-            "p_media": 0.0141,
-            "observado": 0.005,
-            "n": 596
+            "p_media": 0.0465,
+            "observado": 0.0182,
+            "n": 716
           },
           {
-            "p_media": 0.0466,
-            "observado": 0.0183,
-            "n": 712
-          },
-          {
-            "p_media": 0.1697,
-            "observado": 0.1246,
-            "n": 618
+            "p_media": 0.1695,
+            "observado": 0.1244,
+            "n": 619
           }
         ],
         "base_sensibilidad": 0.158,
@@ -250,30 +467,138 @@
         "r2_log_casos": 0.723,
         "r2_casos_merida": -0.89,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 73,
+          "fp": 432,
+          "sensibilidad": 0.723,
+          "precision": 0.145,
+          "especificidad": 0.927,
+          "mcc": 0.301
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 42,
+              "poco_fiable": false,
+              "pr_auc": 0.259,
+              "auc": 0.836,
+              "vp": 34,
+              "fp": 94,
+              "fn": 8,
+              "sensibilidad": 0.81,
+              "precision": 0.266,
+              "especificidad": 0.802,
+              "mcc": 0.387
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 22,
+              "poco_fiable": false,
+              "pr_auc": 0.696,
+              "auc": 0.944,
+              "vp": 19,
+              "fp": 121,
+              "fn": 3,
+              "sensibilidad": 0.864,
+              "precision": 0.136,
+              "especificidad": 0.756,
+              "mcc": 0.281
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4982,
+              "brotes": 37,
+              "poco_fiable": false,
+              "pr_auc": 0.078,
+              "auc": 0.884,
+              "vp": 15,
+              "fp": 129,
+              "fn": 22,
+              "sensibilidad": 0.405,
+              "precision": 0.104,
+              "especificidad": 0.974,
+              "mcc": 0.194
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1363,
+              "brotes": 57,
+              "poco_fiable": false,
+              "pr_auc": 0.356,
+              "auc": 0.852,
+              "vp": 40,
+              "fp": 213,
+              "fn": 17,
+              "sensibilidad": 0.702,
+              "precision": 0.158,
+              "especificidad": 0.837,
+              "mcc": 0.277
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 329,
+              "brotes": 13,
+              "poco_fiable": true,
+              "pr_auc": 0.376,
+              "auc": 0.895,
+              "vp": 9,
+              "fp": 62,
+              "fn": 4,
+              "sensibilidad": 0.692,
+              "precision": 0.127,
+              "especificidad": 0.804,
+              "mcc": 0.235
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 4324,
+              "brotes": 31,
+              "poco_fiable": false,
+              "pr_auc": 0.169,
+              "auc": 0.905,
+              "vp": 19,
+              "fp": 69,
+              "fn": 12,
+              "sensibilidad": 0.613,
+              "precision": 0.216,
+              "especificidad": 0.984,
+              "mcc": 0.357
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.556,
-            0.839
+            0.5,
+            0.796
           ],
           "precision": [
-            0.074,
-            0.218
+            0.082,
+            0.249
           ],
           "especificidad": [
-            0.903,
-            0.948
+            0.921,
+            0.96
           ],
           "f1": [
-            0.132,
-            0.339
+            0.141,
+            0.37
           ],
           "mcc": [
             0.194,
-            0.393
+            0.409
           ],
           "auc": [
             0.855,
             0.955
+          ],
+          "pr_auc": [
+            0.073,
+            0.524
           ],
           "brier_skill": [
             0.218,
@@ -287,17 +612,19 @@
         "rojo_precision": 0.192,
         "filas": 6016,
         "semanas_brote": 101,
+        "pr_auc": 0.265,
+        "prevalencia": 0.0168,
         "auc": 0.901,
-        "sensibilidad": 0.743,
-        "especificidad": 0.913,
-        "precision": 0.127,
-        "vpn": 0.995,
-        "f1": 0.217,
-        "mcc": 0.283,
-        "vp": 75,
-        "fp": 515,
-        "fn": 26,
-        "vn": 5400,
+        "sensibilidad": 0.693,
+        "especificidad": 0.929,
+        "precision": 0.143,
+        "vpn": 0.994,
+        "f1": 0.238,
+        "mcc": 0.293,
+        "vp": 70,
+        "fp": 418,
+        "fn": 31,
+        "vn": 5497,
         "brier": 0.015,
         "brier_referencia": 0.0209,
         "brier_skill": 0.283,
@@ -309,23 +636,18 @@
           },
           {
             "p_media": 0.0114,
-            "observado": 0.0055,
-            "n": 181
-          },
-          {
-            "p_media": 0.0115,
-            "observado": 0.0026,
-            "n": 771
-          },
-          {
-            "p_media": 0.0131,
-            "observado": 0.0084,
-            "n": 595
-          },
-          {
-            "p_media": 0.0535,
-            "observado": 0.0175,
+            "observado": 0.0033,
             "n": 915
+          },
+          {
+            "p_media": 0.0128,
+            "observado": 0.008,
+            "n": 624
+          },
+          {
+            "p_media": 0.0534,
+            "observado": 0.0173,
+            "n": 923
           },
           {
             "p_media": 0.1512,
@@ -344,30 +666,138 @@
         "r2_log_casos": 0.69,
         "r2_casos_merida": -1.296,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 75,
+          "fp": 515,
+          "sensibilidad": 0.743,
+          "precision": 0.127,
+          "especificidad": 0.913,
+          "mcc": 0.283
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 42,
+              "poco_fiable": false,
+              "pr_auc": 0.258,
+              "auc": 0.841,
+              "vp": 34,
+              "fp": 113,
+              "fn": 8,
+              "sensibilidad": 0.81,
+              "precision": 0.231,
+              "especificidad": 0.762,
+              "mcc": 0.346
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 517,
+              "brotes": 22,
+              "poco_fiable": false,
+              "pr_auc": 0.608,
+              "auc": 0.939,
+              "vp": 19,
+              "fp": 134,
+              "fn": 3,
+              "sensibilidad": 0.864,
+              "precision": 0.124,
+              "especificidad": 0.729,
+              "mcc": 0.262
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4982,
+              "brotes": 37,
+              "poco_fiable": false,
+              "pr_auc": 0.085,
+              "auc": 0.843,
+              "vp": 17,
+              "fp": 171,
+              "fn": 20,
+              "sensibilidad": 0.459,
+              "precision": 0.09,
+              "especificidad": 0.965,
+              "mcc": 0.191
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1363,
+              "brotes": 57,
+              "poco_fiable": false,
+              "pr_auc": 0.325,
+              "auc": 0.843,
+              "vp": 40,
+              "fp": 246,
+              "fn": 17,
+              "sensibilidad": 0.702,
+              "precision": 0.14,
+              "especificidad": 0.812,
+              "mcc": 0.252
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 329,
+              "brotes": 13,
+              "poco_fiable": true,
+              "pr_auc": 0.157,
+              "auc": 0.835,
+              "vp": 11,
+              "fp": 82,
+              "fn": 2,
+              "sensibilidad": 0.846,
+              "precision": 0.118,
+              "especificidad": 0.741,
+              "mcc": 0.254
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 4324,
+              "brotes": 31,
+              "poco_fiable": false,
+              "pr_auc": 0.202,
+              "auc": 0.87,
+              "vp": 19,
+              "fp": 90,
+              "fn": 12,
+              "sensibilidad": 0.613,
+              "precision": 0.174,
+              "especificidad": 0.979,
+              "mcc": 0.319
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.544,
-            0.87
+            0.506,
+            0.826
           ],
           "precision": [
-            0.06,
-            0.197
+            0.067,
+            0.223
           ],
           "especificidad": [
-            0.888,
-            0.936
+            0.908,
+            0.95
           ],
           "f1": [
-            0.108,
-            0.318
+            0.12,
+            0.344
           ],
           "mcc": [
-            0.168,
-            0.38
+            0.169,
+            0.389
           ],
           "auc": [
             0.821,
             0.95
+          ],
+          "pr_auc": [
+            0.068,
+            0.484
           ],
           "brier_skill": [
             0.205,
@@ -378,8 +808,8 @@
     },
     "brotes": {
       "inicios": 22,
-      "anticipados_14_21_dias": 17,
-      "porcentaje_anticipado": 77.3,
+      "anticipados_14_21_dias": 16,
+      "porcentaje_anticipado": 72.7,
       "adelanto_mediano_dias": 21.0
     }
   },
@@ -414,17 +844,19 @@
         "rojo_precision": 0.22,
         "filas": 5248,
         "semanas_brote": 79,
+        "pr_auc": 0.148,
+        "prevalencia": 0.0151,
         "auc": 0.921,
-        "sensibilidad": 0.506,
-        "especificidad": 0.939,
-        "precision": 0.112,
+        "sensibilidad": 0.494,
+        "especificidad": 0.956,
+        "precision": 0.147,
         "vpn": 0.992,
-        "f1": 0.184,
-        "mcc": 0.216,
-        "vp": 40,
-        "fp": 316,
-        "fn": 39,
-        "vn": 4853,
+        "f1": 0.226,
+        "mcc": 0.25,
+        "vp": 39,
+        "fp": 227,
+        "fn": 40,
+        "vn": 4942,
         "brier": 0.014,
         "brier_referencia": 0.0206,
         "brier_skill": 0.321,
@@ -432,32 +864,27 @@
           {
             "p_media": 0.0,
             "observado": 0.0,
-            "n": 2454
+            "n": 2436
           },
           {
             "p_media": 0.0013,
-            "observado": 0.003,
-            "n": 332
+            "observado": 0.0012,
+            "n": 825
           },
           {
-            "p_media": 0.0015,
-            "observado": 0.0,
-            "n": 498
+            "p_media": 0.0052,
+            "observado": 0.0051,
+            "n": 791
           },
           {
-            "p_media": 0.0055,
-            "observado": 0.0064,
-            "n": 785
+            "p_media": 0.0273,
+            "observado": 0.0308,
+            "n": 552
           },
           {
-            "p_media": 0.0281,
-            "observado": 0.0296,
-            "n": 540
-          },
-          {
-            "p_media": 0.1426,
-            "observado": 0.0892,
-            "n": 639
+            "p_media": 0.1421,
+            "observado": 0.0885,
+            "n": 644
           }
         ],
         "base_sensibilidad": 0.076,
@@ -471,30 +898,138 @@
         "r2_log_casos": 0.798,
         "r2_casos_merida": 0.091,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 40,
+          "fp": 316,
+          "sensibilidad": 0.506,
+          "precision": 0.112,
+          "especificidad": 0.939,
+          "mcc": 0.216
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 451,
+              "brotes": 47,
+              "poco_fiable": false,
+              "pr_auc": 0.307,
+              "auc": 0.81,
+              "vp": 26,
+              "fp": 50,
+              "fn": 21,
+              "sensibilidad": 0.553,
+              "precision": 0.342,
+              "especificidad": 0.876,
+              "mcc": 0.351
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 451,
+              "brotes": 11,
+              "poco_fiable": true,
+              "pr_auc": 0.047,
+              "auc": 0.701,
+              "vp": 2,
+              "fp": 71,
+              "fn": 9,
+              "sensibilidad": 0.182,
+              "precision": 0.027,
+              "especificidad": 0.839,
+              "mcc": 0.009
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4346,
+              "brotes": 21,
+              "poco_fiable": false,
+              "pr_auc": 0.14,
+              "auc": 0.969,
+              "vp": 11,
+              "fp": 106,
+              "fn": 10,
+              "sensibilidad": 0.524,
+              "precision": 0.094,
+              "especificidad": 0.975,
+              "mcc": 0.214
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1189,
+              "brotes": 54,
+              "poco_fiable": false,
+              "pr_auc": 0.149,
+              "auc": 0.813,
+              "vp": 21,
+              "fp": 120,
+              "fn": 33,
+              "sensibilidad": 0.389,
+              "precision": 0.149,
+              "especificidad": 0.894,
+              "mcc": 0.182
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 287,
+              "brotes": 0,
+              "poco_fiable": true,
+              "pr_auc": null,
+              "auc": null,
+              "vp": 0,
+              "fp": 50,
+              "fn": 0,
+              "sensibilidad": null,
+              "precision": 0.0,
+              "especificidad": 0.826,
+              "mcc": null
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 3772,
+              "brotes": 25,
+              "poco_fiable": false,
+              "pr_auc": 0.28,
+              "auc": 0.979,
+              "vp": 18,
+              "fp": 57,
+              "fn": 7,
+              "sensibilidad": 0.72,
+              "precision": 0.24,
+              "especificidad": 0.985,
+              "mcc": 0.41
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.289,
-            0.64
+            0.255,
+            0.638
           ],
           "precision": [
-            0.03,
-            0.206
+            0.039,
+            0.266
           ],
           "especificidad": [
-            0.921,
-            0.956
+            0.941,
+            0.97
           ],
           "f1": [
-            0.055,
-            0.302
+            0.069,
+            0.363
           ],
           "mcc": [
-            0.078,
-            0.32
+            0.092,
+            0.369
           ],
           "auc": [
             0.886,
             0.953
+          ],
+          "pr_auc": [
+            0.048,
+            0.268
           ],
           "brier_skill": [
             0.232,
@@ -508,17 +1043,19 @@
         "rojo_precision": 0.18,
         "filas": 5248,
         "semanas_brote": 56,
+        "pr_auc": 0.174,
+        "prevalencia": 0.0107,
         "auc": 0.951,
-        "sensibilidad": 0.661,
-        "especificidad": 0.948,
-        "precision": 0.12,
-        "vpn": 0.996,
-        "f1": 0.203,
-        "mcc": 0.266,
-        "vp": 37,
-        "fp": 271,
-        "fn": 19,
-        "vn": 4921,
+        "sensibilidad": 0.589,
+        "especificidad": 0.963,
+        "precision": 0.147,
+        "vpn": 0.995,
+        "f1": 0.236,
+        "mcc": 0.281,
+        "vp": 33,
+        "fp": 191,
+        "fn": 23,
+        "vn": 5001,
         "brier": 0.0099,
         "brier_referencia": 0.0157,
         "brier_skill": 0.367,
@@ -526,22 +1063,22 @@
           {
             "p_media": 0.0,
             "observado": 0.0,
-            "n": 3459
+            "n": 3423
           },
           {
-            "p_media": 0.0032,
-            "observado": 0.0038,
-            "n": 529
+            "p_media": 0.0029,
+            "observado": 0.0019,
+            "n": 532
           },
           {
-            "p_media": 0.0156,
-            "observado": 0.0072,
-            "n": 695
+            "p_media": 0.0148,
+            "observado": 0.0083,
+            "n": 720
           },
           {
-            "p_media": 0.1403,
-            "observado": 0.0867,
-            "n": 565
+            "p_media": 0.1391,
+            "observado": 0.0855,
+            "n": 573
           }
         ],
         "base_sensibilidad": 0.125,
@@ -555,30 +1092,138 @@
         "r2_log_casos": 0.779,
         "r2_casos_merida": 0.076,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 37,
+          "fp": 271,
+          "sensibilidad": 0.661,
+          "precision": 0.12,
+          "especificidad": 0.948,
+          "mcc": 0.266
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 451,
+              "brotes": 36,
+              "poco_fiable": false,
+              "pr_auc": 0.316,
+              "auc": 0.862,
+              "vp": 22,
+              "fp": 53,
+              "fn": 14,
+              "sensibilidad": 0.611,
+              "precision": 0.293,
+              "especificidad": 0.872,
+              "mcc": 0.352
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 451,
+              "brotes": 6,
+              "poco_fiable": true,
+              "pr_auc": 0.051,
+              "auc": 0.842,
+              "vp": 2,
+              "fp": 56,
+              "fn": 4,
+              "sensibilidad": 0.333,
+              "precision": 0.034,
+              "especificidad": 0.874,
+              "mcc": 0.071
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4346,
+              "brotes": 14,
+              "poco_fiable": true,
+              "pr_auc": 0.13,
+              "auc": 0.976,
+              "vp": 9,
+              "fp": 82,
+              "fn": 5,
+              "sensibilidad": 0.643,
+              "precision": 0.099,
+              "especificidad": 0.981,
+              "mcc": 0.247
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1189,
+              "brotes": 38,
+              "poco_fiable": false,
+              "pr_auc": 0.163,
+              "auc": 0.874,
+              "vp": 20,
+              "fp": 117,
+              "fn": 18,
+              "sensibilidad": 0.526,
+              "precision": 0.146,
+              "especificidad": 0.898,
+              "mcc": 0.234
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 287,
+              "brotes": 0,
+              "poco_fiable": true,
+              "pr_auc": null,
+              "auc": null,
+              "vp": 0,
+              "fp": 26,
+              "fn": 0,
+              "sensibilidad": null,
+              "precision": 0.0,
+              "especificidad": 0.909,
+              "mcc": null
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 3772,
+              "brotes": 18,
+              "poco_fiable": false,
+              "pr_auc": 0.264,
+              "auc": 0.984,
+              "vp": 13,
+              "fp": 48,
+              "fn": 5,
+              "sensibilidad": 0.722,
+              "precision": 0.213,
+              "especificidad": 0.987,
+              "mcc": 0.388
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.522,
-            0.741
+            0.444,
+            0.667
           ],
           "precision": [
-            0.041,
-            0.207
+            0.05,
+            0.253
           ],
           "especificidad": [
-            0.931,
-            0.963
+            0.949,
+            0.976
           ],
           "f1": [
-            0.076,
-            0.317
+            0.091,
+            0.362
           ],
           "mcc": [
-            0.141,
-            0.36
+            0.149,
+            0.381
           ],
           "auc": [
             0.925,
             0.97
+          ],
+          "pr_auc": [
+            0.089,
+            0.276
           ],
           "brier_skill": [
             0.277,
@@ -592,17 +1237,19 @@
         "rojo_precision": 0.154,
         "filas": 5376,
         "semanas_brote": 61,
+        "pr_auc": 0.119,
+        "prevalencia": 0.0113,
         "auc": 0.934,
-        "sensibilidad": 0.607,
-        "especificidad": 0.927,
-        "precision": 0.087,
-        "vpn": 0.995,
-        "f1": 0.153,
-        "mcc": 0.21,
-        "vp": 37,
-        "fp": 386,
-        "fn": 24,
-        "vn": 4929,
+        "sensibilidad": 0.541,
+        "especificidad": 0.946,
+        "precision": 0.103,
+        "vpn": 0.994,
+        "f1": 0.173,
+        "mcc": 0.218,
+        "vp": 33,
+        "fp": 288,
+        "fn": 28,
+        "vn": 5027,
         "brier": 0.011,
         "brier_referencia": 0.0163,
         "brier_skill": 0.324,
@@ -610,32 +1257,27 @@
           {
             "p_media": 0.0,
             "observado": 0.0,
-            "n": 2563
+            "n": 2559
           },
           {
-            "p_media": 0.0013,
+            "p_media": 0.0024,
             "observado": 0.0,
-            "n": 488
+            "n": 1124
           },
           {
-            "p_media": 0.0035,
-            "observado": 0.0,
-            "n": 652
+            "p_media": 0.0125,
+            "observado": 0.005,
+            "n": 601
           },
           {
-            "p_media": 0.0131,
-            "observado": 0.0051,
-            "n": 592
+            "p_media": 0.0432,
+            "observado": 0.0249,
+            "n": 481
           },
           {
-            "p_media": 0.0435,
-            "observado": 0.0253,
-            "n": 475
-          },
-          {
-            "p_media": 0.1397,
-            "observado": 0.0759,
-            "n": 606
+            "p_media": 0.1391,
+            "observado": 0.0753,
+            "n": 611
           }
         ],
         "base_sensibilidad": 0.082,
@@ -649,30 +1291,138 @@
         "r2_log_casos": 0.759,
         "r2_casos_merida": -0.411,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 37,
+          "fp": 386,
+          "sensibilidad": 0.607,
+          "precision": 0.087,
+          "especificidad": 0.927,
+          "mcc": 0.21
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 462,
+              "brotes": 37,
+              "poco_fiable": false,
+              "pr_auc": 0.258,
+              "auc": 0.83,
+              "vp": 21,
+              "fp": 69,
+              "fn": 16,
+              "sensibilidad": 0.568,
+              "precision": 0.233,
+              "especificidad": 0.838,
+              "mcc": 0.278
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 462,
+              "brotes": 7,
+              "poco_fiable": true,
+              "pr_auc": 0.038,
+              "auc": 0.775,
+              "vp": 3,
+              "fp": 81,
+              "fn": 4,
+              "sensibilidad": 0.429,
+              "precision": 0.036,
+              "especificidad": 0.822,
+              "mcc": 0.079
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4452,
+              "brotes": 17,
+              "poco_fiable": false,
+              "pr_auc": 0.083,
+              "auc": 0.965,
+              "vp": 9,
+              "fp": 138,
+              "fn": 8,
+              "sensibilidad": 0.529,
+              "precision": 0.061,
+              "especificidad": 0.969,
+              "mcc": 0.172
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1218,
+              "brotes": 41,
+              "poco_fiable": false,
+              "pr_auc": 0.122,
+              "auc": 0.838,
+              "vp": 18,
+              "fp": 155,
+              "fn": 23,
+              "sensibilidad": 0.439,
+              "precision": 0.104,
+              "especificidad": 0.868,
+              "mcc": 0.159
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 294,
+              "brotes": 0,
+              "poco_fiable": true,
+              "pr_auc": null,
+              "auc": null,
+              "vp": 0,
+              "fp": 58,
+              "fn": 0,
+              "sensibilidad": null,
+              "precision": 0.0,
+              "especificidad": 0.803,
+              "mcc": null
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 3864,
+              "brotes": 20,
+              "poco_fiable": false,
+              "pr_auc": 0.19,
+              "auc": 0.98,
+              "vp": 15,
+              "fp": 75,
+              "fn": 5,
+              "sensibilidad": 0.75,
+              "precision": 0.167,
+              "especificidad": 0.98,
+              "mcc": 0.348
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.419,
-            0.745
+            0.326,
+            0.678
           ],
           "precision": [
-            0.029,
-            0.155
+            0.032,
+            0.183
           ],
           "especificidad": [
-            0.908,
-            0.946
+            0.928,
+            0.962
           ],
           "f1": [
-            0.055,
-            0.251
+            0.06,
+            0.281
           ],
           "mcc": [
-            0.106,
-            0.296
+            0.093,
+            0.316
           ],
           "auc": [
             0.908,
             0.956
+          ],
+          "pr_auc": [
+            0.037,
+            0.216
           ],
           "brier_skill": [
             0.237,
@@ -686,40 +1436,42 @@
         "rojo_precision": 0.142,
         "filas": 5504,
         "semanas_brote": 67,
+        "pr_auc": 0.115,
+        "prevalencia": 0.0122,
         "auc": 0.912,
-        "sensibilidad": 0.627,
-        "especificidad": 0.912,
-        "precision": 0.081,
+        "sensibilidad": 0.612,
+        "especificidad": 0.93,
+        "precision": 0.097,
         "vpn": 0.995,
-        "f1": 0.143,
-        "mcc": 0.202,
-        "vp": 42,
-        "fp": 477,
-        "fn": 25,
-        "vn": 4960,
+        "f1": 0.167,
+        "mcc": 0.223,
+        "vp": 41,
+        "fp": 383,
+        "fn": 26,
+        "vn": 5054,
         "brier": 0.0118,
         "brier_referencia": 0.017,
         "brier_skill": 0.309,
         "confiabilidad": [
           {
-            "p_media": 0.001,
+            "p_media": 0.0006,
             "observado": 0.0003,
-            "n": 3205
+            "n": 3065
           },
           {
-            "p_media": 0.0115,
-            "observado": 0.0033,
-            "n": 612
+            "p_media": 0.0114,
+            "observado": 0.0028,
+            "n": 726
           },
           {
-            "p_media": 0.0131,
-            "observado": 0.0073,
-            "n": 410
+            "p_media": 0.0128,
+            "observado": 0.0069,
+            "n": 432
           },
           {
-            "p_media": 0.0557,
-            "observado": 0.0235,
-            "n": 722
+            "p_media": 0.0556,
+            "observado": 0.0234,
+            "n": 726
           },
           {
             "p_media": 0.139,
@@ -738,30 +1490,138 @@
         "r2_log_casos": 0.737,
         "r2_casos_merida": -0.777,
         "casos_en_tiempo_real": 1.0,
+        "sin_confirmacion": {
+          "vp": 42,
+          "fp": 477,
+          "sensibilidad": 0.627,
+          "precision": 0.081,
+          "especificidad": 0.912,
+          "mcc": 0.202
+        },
+        "desglose": {
+          "estado": {
+            "Campeche": {
+              "municipios": 11,
+              "filas": 473,
+              "brotes": 39,
+              "poco_fiable": false,
+              "pr_auc": 0.228,
+              "auc": 0.777,
+              "vp": 23,
+              "fp": 83,
+              "fn": 16,
+              "sensibilidad": 0.59,
+              "precision": 0.217,
+              "especificidad": 0.809,
+              "mcc": 0.263
+            },
+            "Quintana Roo": {
+              "municipios": 11,
+              "filas": 473,
+              "brotes": 9,
+              "poco_fiable": true,
+              "pr_auc": 0.04,
+              "auc": 0.724,
+              "vp": 5,
+              "fp": 120,
+              "fn": 4,
+              "sensibilidad": 0.556,
+              "precision": 0.04,
+              "especificidad": 0.741,
+              "mcc": 0.092
+            },
+            "Yucatán": {
+              "municipios": 106,
+              "filas": 4558,
+              "brotes": 19,
+              "poco_fiable": false,
+              "pr_auc": 0.1,
+              "auc": 0.967,
+              "vp": 13,
+              "fp": 180,
+              "fn": 6,
+              "sensibilidad": 0.684,
+              "precision": 0.067,
+              "especificidad": 0.96,
+              "mcc": 0.206
+            }
+          },
+          "estrato": {
+            "intermedio (20–100 mil)": {
+              "municipios": 29,
+              "filas": 1247,
+              "brotes": 46,
+              "poco_fiable": false,
+              "pr_auc": 0.111,
+              "auc": 0.793,
+              "vp": 25,
+              "fp": 212,
+              "fn": 21,
+              "sensibilidad": 0.543,
+              "precision": 0.105,
+              "especificidad": 0.823,
+              "mcc": 0.176
+            },
+            "grande (≥ 100 mil hab.)": {
+              "municipios": 7,
+              "filas": 301,
+              "brotes": 0,
+              "poco_fiable": true,
+              "pr_auc": null,
+              "auc": null,
+              "vp": 0,
+              "fp": 80,
+              "fn": 0,
+              "sensibilidad": null,
+              "precision": 0.0,
+              "especificidad": 0.734,
+              "mcc": null
+            },
+            "pequeño (< 20 mil)": {
+              "municipios": 92,
+              "filas": 3956,
+              "brotes": 21,
+              "poco_fiable": false,
+              "pr_auc": 0.221,
+              "auc": 0.974,
+              "vp": 16,
+              "fp": 91,
+              "fn": 5,
+              "sensibilidad": 0.762,
+              "precision": 0.15,
+              "especificidad": 0.977,
+              "mcc": 0.331
+            }
+          }
+        },
         "ic95": {
           "sensibilidad": [
-            0.446,
-            0.786
+            0.412,
+            0.776
           ],
           "precision": [
-            0.027,
-            0.143
+            0.033,
+            0.17
           ],
           "especificidad": [
-            0.89,
-            0.934
+            0.91,
+            0.948
           ],
           "f1": [
-            0.053,
-            0.235
+            0.061,
+            0.27
           ],
           "mcc": [
-            0.101,
-            0.288
+            0.111,
+            0.317
           ],
           "auc": [
             0.872,
             0.95
+          ],
+          "pr_auc": [
+            0.036,
+            0.212
           ],
           "brier_skill": [
             0.222,

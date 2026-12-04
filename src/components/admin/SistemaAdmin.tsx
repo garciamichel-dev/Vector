@@ -57,7 +57,7 @@ const Estado: React.FC<{ v: boolean | "omitida" | undefined; si: string; no: str
 
 const NOMBRES_ETAPA: Record<string, string> = {
   inegi: "INEGI (censo y cartografía)", osm: "OpenStreetMap", dge: "Casos DGE (Salud)", dge_cortes: "Cortes semanales DGE",
-  power: "NASA POWER (clima)", imerg: "NASA IMERG (lluvia)", modis: "MODIS (vegetación)", app: "App (reportes y brigadas)",
+  power: "NASA POWER (clima)", imerg: "NASA IMERG (lluvia)", modis: "MODIS (experimental)", osm_hospedaje: "Hospedajes OSM (experimental)", serotipos: "Serotipos (experimental)", app: "App (reportes y brigadas)",
   modelo: "Entrenamiento del modelo", predecir: "Pronóstico vigente", historico: "Predicción vs real", validacion_colonias: "Validación por colonia",
   publicacion: "Cita (CITATION.cff)", boletin: "Boletín", avisos: "Avisos", vigilancia: "Vigilancia", experimentos: "Experimentos",
   retrospectivo: "Retrospectivo", diagnostico: "Diagnóstico",

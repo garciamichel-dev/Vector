@@ -103,8 +103,22 @@ def umbral_brote(casos: pd.DataFrame, hasta_anio: int) -> pd.Series:
     return np.maximum(3, np.ceil(q90))
 
 
-def construir(semana_max: pd.Timestamp | None = None, modo_casos: str | None = None) -> pd.DataFrame:
+# Opciones que necesitan las fuentes experimentales (serotipos, MODIS, hospedajes de OSM, entidad)
+OPCIONES_EXTRA = ("serotipo", "entorno", "entidad")
+COLUMNAS_EXTRA = ("ent_campeche", "ent_quintana_roo", "pcr_positivos_8s_log", "serotipo_nuevo", "ndvi",
+                  "lst_noche_4s", "log_hospedajes_1000hab")
+
+
+def construir(semana_max: pd.Timestamp | None = None, modo_casos: str | None = None,
+              extra: bool | None = None) -> pd.DataFrame:
+    """Panel municipio × semana.
+
+    extra: agrega las variables de fuentes experimentales (serotipos, MODIS, hospedajes, entidad). Por omisión
+    solo si el modelo vigente las usa (modelo_config.json); producción no las usa desde la 0.4 (plan 2.3).
+    """
     modo_casos = modo_casos or MODO_CASOS[0]
+    if extra is None:
+        extra = any(o in OPCIONES for o in OPCIONES_EXTRA)
     munis = json.loads((config.PROCESADOS / "municipios.geojson").read_text())["features"]
     base = pd.DataFrame([f["properties"] for f in munis]).rename(columns={"id": "municipio_id"})
     censo = _leer("censo_municipios.csv").rename(columns={"id": "municipio_id"})
@@ -216,7 +230,12 @@ def construir(semana_max: pd.Timestamp | None = None, modo_casos: str | None = N
     p["log_poblacion"] = np.log10(p["poblacion"].clip(lower=1))
     p["log_densidad"] = np.log10((p["poblacion"] / p["area_km2"].clip(lower=0.1)).clip(lower=0.01))
 
-    p = _variables_extra(p)
+    if extra:
+        p = _variables_extra(p)
+    else:
+        for c in COLUMNAS_EXTRA:
+            p[c] = np.nan
+    p = p.sort_values(["municipio_id", "semana"]).reset_index(drop=True)
     g = p.groupby("municipio_id", sort=False)   # el orden de filas pudo cambiar al unir tablas
 
     # Objetivos

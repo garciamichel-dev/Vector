@@ -7,3 +7,9 @@ coverage/
 .env*
 !.env.example
 uploads/
+
+# Artefactos generados (no se versionan)
+dev-dist/
+public/assets/aistudio/
+.aistudio/
+pipeline/.cache/

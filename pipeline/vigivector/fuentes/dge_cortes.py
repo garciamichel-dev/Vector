@@ -22,6 +22,7 @@ import datetime as dt
 import io
 import json
 import logging
+import os
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
@@ -177,7 +178,8 @@ def _serotipos_finales() -> None:
              df[list(SEROTIPOS.values())].sum().to_dict())
 
 
-def ejecutar(hoy: dt.date | None = None) -> None:
+def ejecutar(hoy: dt.date | None = None, serotipos: bool | None = None) -> None:
+    """serotipos: también regenera serotipos_semanales.csv (variable experimental, fuera de producción desde la 0.4)."""
     hoy = hoy or dt.date.today()
     s = sesion()
     cortes = _listar(s, hoy)
@@ -205,7 +207,8 @@ def ejecutar(hoy: dt.date | None = None) -> None:
              len(tablas), int(curva["anio_uso"].max()),
              {e: ult[ult["entidad"] == e].set_index("d")["fraccion_registrada"].round(2).tolist()[:6]
               for e in config.ENTIDADES})
-    _serotipos_finales()
+    if serotipos if serotipos is not None else os.environ.get("VV_EXPERIMENTAL") == "1":
+        _serotipos_finales()
     _diccionario(s)
 
 
