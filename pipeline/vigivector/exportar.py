@@ -203,6 +203,7 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
         "casos_pronostico": casos_pron,
         # Señal de aumento: IRV a +14 días más de 5 puntos sobre el de hoy. Validada en el backtesting (en 2025–2026
         # esas semanas tuvieron 2.8 a 5.5 veces más brotes que las demás). La «baja» no se publica: no anticipa descensos.
+        "irv_14_orden": None if pd.isna(fila.get("irvb_h2", np.nan)) else int(round(fila["irvb_h2"])),
         "riesgo_sube_14d": bool(direccion_riesgo(np.array([irv[2]]), np.array([irv[0]]))[0] == "ascenso"),
     }
 
@@ -362,6 +363,9 @@ def ejecutar() -> None:
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
     for h in (1, 2, 3):
         ventana[f"casos_pred_h{h}"] = modelos[h].casos(ventana) * ventana["fraccion_poblacion"].values
+    # Puntuación +14 días sin la regla de confirmación: ordena la vista «Top municipios de la semana»
+    # (el presupuesto semanal del experimento E1 ordenaba con esta misma puntuación)
+    ventana["irvb_h2"] = modelos[2].irv_base(ventana)
     ventana = _aplicar_campo(ventana, fechas)
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
     ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill() * ventana["fraccion_poblacion"]

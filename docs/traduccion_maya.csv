@@ -103,6 +103,7 @@
 "mapa.cambiarAColonias","normal","v0.4","Ver prioridad por colonia","Show neighbourhood priority","Il coloniao'ob","actualizar","",""
 "tablero.kpiAlerta","normal","v0.4","Colonias de prioridad alta","High-priority neighbourhoods","Coloniao'ob ich alerta","actualizar","",""
 "tablero.kpiPrecaucion","normal","v0.4","Colonias de prioridad media","Medium-priority neighbourhoods","Coloniao'ob ich kanáantabáa","actualizar","",""
+"tablero.tabs.prioridades","normal","v0.4","Prioridades semana","Weekly priorities","","falta","",""
 "tablero.rankingTitulo","normal","v0.4","Colonias por prioridad estructural (dentro del municipio)","Neighbourhoods by structural priority (within the municipality)","U tsoolil coloniao'ob tumen sajbe'entsil (IRV)","actualizar","",""
 "app.nombre","normal","","VigiVector","VigiVector","VigiVector","revisar","",""
 "app.subtitulo","normal","","Vigilancia epidemiológica","Epidemiological surveillance","U kanáantajil k'oja'anil k'oxol","revisar","",""

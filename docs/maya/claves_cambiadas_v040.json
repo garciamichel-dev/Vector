@@ -11,5 +11,6 @@
  "mapa.vistaColonias",
  "tablero.kpiAlerta",
  "tablero.kpiPrecaucion",
- "tablero.rankingTitulo"
+ "tablero.rankingTitulo",
+ "tablero.tabs.prioridades"
 ]

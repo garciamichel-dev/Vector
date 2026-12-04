@@ -67,6 +67,8 @@ export const AYUDAS: Record<string, Texto> = {
   "acceso.actualizar": ["Revisa si tu solicitud ya fue aprobada.", "Checks whether your request has been approved."],
 
   // ---------------------------------------------------------------- Tablero
+  "tablero.tab.prioridades": ["Los municipios con mayor riesgo a +14 días de toda la Península, para repartir un número fijo de visitas de brigada cada semana.", "The highest +14-day risk municipalities across the Peninsula, to allocate a fixed number of brigade visits each week."],
+  "tablero.prioridades.mapa": ["Abre este municipio en el mapa con su ficha de riesgo.", "Opens this municipality on the map with its risk card."],
   "tablero.tab.rutas": ["Colonias prioritarias del municipio y ruta optimizada para la brigada, con PDF para imprimir.", "Priority neighbourhoods and an optimised brigade route, with a printable PDF."],
   "tablero.tab.bandeja": ["Reportes ciudadanos del municipio: confirmar, descartar o marcar como atendidos.", "Citizen reports for the municipality: confirm, discard or mark as handled."],
   "tablero.tab.brigadas": ["Carga de ovitrampas y encuestas larvarias (Excel o CSV) y registro de acciones de brigada.", "Upload ovitraps and larval surveys (Excel or CSV) and record brigade actions."],

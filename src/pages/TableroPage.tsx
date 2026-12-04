@@ -42,6 +42,7 @@ import { getCentroidePoligono } from "../utils/geo";
 import { HistoricoPanel } from "../components/HistoricoPanel";
 import { AccionesBrigada } from "../components/tablero/AccionesBrigada";
 import { CompararMunicipios } from "../components/tablero/CompararMunicipios";
+import { PrioridadesSemana } from "../components/tablero/PrioridadesSemana";
 import { ListaBoletines, MisAvisos } from "../components/tablero/MisAvisos";
 import { leerConfigMunicipios, type ConfigMunicipios } from "../services/configuracion";
 import { escucharPushEnPrimerPlano } from "../services/push";
@@ -61,13 +62,13 @@ interface TableroPageProps {
   onVerEnMapa: (id: string, tipo: "municipio" | "colonia") => void;
 }
 
-type TabTablero = "rutas" | "bandeja" | "brigadas" | "comparar" | "historico" | "boletines" | "avisos";
-const TABS_VALIDAS: TabTablero[] = ["rutas", "bandeja", "brigadas", "comparar", "historico", "boletines", "avisos"];
+type TabTablero = "prioridades" | "rutas" | "bandeja" | "brigadas" | "comparar" | "historico" | "boletines" | "avisos";
+const TABS_VALIDAS: TabTablero[] = ["prioridades", "rutas", "bandeja", "brigadas", "comparar", "historico", "boletines", "avisos"];
 
 /** Pestañas que ve cada rol (la gestión de usuarios y la configuración están en /administracion). */
 function tabsDelRol(rol: string): TabTablero[] {
-  if (rol === "brigadista") return ["rutas", "brigadas", "boletines", "avisos"];
-  if (rol === "consulta") return ["rutas", "comparar", "historico", "boletines", "avisos"];
+  if (rol === "brigadista") return ["prioridades", "rutas", "brigadas", "boletines", "avisos"];
+  if (rol === "consulta") return ["prioridades", "rutas", "comparar", "historico", "boletines", "avisos"];
   return TABS_VALIDAS;
 }
 
@@ -649,6 +650,7 @@ export const TableroPage: React.FC<TableroPageProps> = ({
           <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
             {(
               [
+                { id: "prioridades", label: t("tablero.tabs.prioridades") },
                 { id: "rutas", label: t("tablero.tabs.rutas") },
                 { id: "bandeja", label: t("tablero.tabs.bandeja") },
                 { id: "brigadas", label: t("tablero.tabs.brigadas") },
@@ -1277,6 +1279,9 @@ export const TableroPage: React.FC<TableroPageProps> = ({
 
         {tab === "brigadas" && <AccionesBrigada municipioId={municipioSel} colonias={colonias} />}
 
+        {tab === "prioridades" && (
+          <PrioridadesSemana municipios={listaMunicipios} asignados={asignados} onVerEnMapa={onVerEnMapa} />
+        )}
         {tab === "comparar" && <CompararMunicipios municipios={listaMunicipios} inicial={municipioSel} />}
 
         {tab === "historico" && <HistoricoPanel municipioInicial={municipioSel} />}

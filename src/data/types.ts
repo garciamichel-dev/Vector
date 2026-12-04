@@ -29,6 +29,8 @@ export interface RiskProps {
   casos_pronostico?: { horizonte_dias: 7 | 14 | 21; casos: number }[];
   /** Solo municipios (0.4): el IRV a +14 días supera en más de 5 puntos al de hoy (señal validada). */
   riesgo_sube_14d?: boolean;
+  /** Solo municipios (0.4): IRV a +14 días sin la regla de confirmación; ordena «Top municipios de la semana». */
+  irv_14_orden?: number | null;
 }
 
 /** Entrada del índice de búsqueda de colonias (AGEB) de toda la región. */
