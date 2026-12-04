@@ -107,3 +107,8 @@ Todas deben cumplirse a +14 días (horizonte principal), comparando con la regla
   por año y agrupadas (desarrollo; 2025–2026), con diferencias frente a `asof` e IC 95 % por bootstrap pareado
   de municipios (1000 réplicas). Hallazgo 1 = `final` vs `asof`; hallazgo 2 = `tiempo_real` y `tiempo_real_v3`
   vs `asof`.
+- 2026-12-04, **desviación del addendum** (tras ver el primer resultado): la ΔPR-AUC "agrupada" se reporta como
+  la media de las diferencias de cada año y no como una PR-AUC sobre los años juntos, porque esta última mezcla
+  puntuaciones de modelos de distintos pliegues (escalas distintas) y dio un resultado opuesto al de cada año
+  (+0.069 para la base definitiva en desarrollo, con diferencias por año de −0.001, −0.014 y −0.038). La ΔMCC
+  agrupada no cambia (las alertas son binarias y sus conteos se suman).

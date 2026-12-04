@@ -1,0 +1,11 @@
+estrategia,anio,sensibilidad,precision,mcc,alertas_por_100,falsas_por_acierto
+Canal endémico (cuartil 3),2025,0.396,0.0917,0.1631,7.25,9.9
+"M0.2, naranja confirmado (producción 0.4)",2025,0.6832,0.1572,0.3066,7.3,5.36
+"M0.2, presupuesto 5 %",2025,0.505,0.155,0.2588,5.47,5.45
+"M0.2, regla 0.2 (IRV ≥ 50)",2025,0.7129,0.1358,0.288,8.81,6.36
+"M0.3, umbral pre-registrado",2025,0.3564,0.2951,0.3116,2.03,2.39
+Canal endémico (cuartil 3),2026,0.32,0.0762,0.1388,4.32,12.12
+"M0.2, naranja confirmado (producción 0.4)",2026,0.7,0.0716,0.2032,10.05,12.97
+"M0.2, presupuesto 5 %",2026,0.62,0.1165,0.2534,5.47,7.58
+"M0.2, regla 0.2 (IRV ≥ 50)",2026,0.74,0.0619,0.1915,12.29,15.16
+"M0.3, umbral pre-registrado",2026,0.66,0.1231,0.2702,5.51,7.12

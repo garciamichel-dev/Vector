@@ -1,7 +1,9 @@
 # Ficha del modelo — VigiVector
 
-> Existe un candidato **0.3 experimental** (no está en producción): ver `docs/V030_MODEL_CARD.md` y
-> `docs/V030_RESULTADOS_EJECUTIVOS.md`.
+> **Versión 0.4 (diciembre de 2026):** naranja confirmado (dos semanas), PR-AUC y MCC como métricas principales,
+> reentrenamiento semanal, fuentes experimentales fuera de producción y capa de colonias como priorización
+> estructural. Resultados y decisiones en `docs/V040_RESULTADOS.md`. El candidato **0.3** sigue siendo
+> experimental (`docs/V030_MODEL_CARD.md`).
 
 > Documento vivo. Las cifras exactas del modelo vigente (métricas, intervalos de confianza, variante
 > elegida, anclas del IRV) se publican cada día en `public/data/v1/metodologia/` (`metricas.json`,
@@ -15,8 +17,8 @@
 | Versión | Ver `src/version.ts` y `version_modelo` en el histórico |
 | Autores | Ver `CITATION.cff` (configurable desde el panel de administración) |
 | Tipo | Clasificación binaria (brote / no brote) por municipio y semana, con 4 horizontes, y regresión de casos |
-| Algoritmo | XGBoost (árboles potenciados) por horizonte; IRV anclado a puntos de operación; probabilidad calibrada con regresión isotónica |
-| Unidad de predicción | Municipio × semana epidemiológica (domingo a sábado). Las colonias (AGEB) heredan el IRV municipal ajustado por vulnerabilidad (estimación no validada) |
+| Algoritmo | XGBoost (árboles potenciados) por horizonte; IRV anclado a puntos de operación; probabilidad calibrada con regresión isotónica; naranja confirmado (IRV ≥ 50 dos semanas seguidas, o ≥ 70) |
+| Unidad de predicción | Municipio × semana epidemiológica (domingo a sábado). La capa de colonias (AGEB) es una **priorización estructural dentro del municipio en alerta**, no un pronóstico: IRV municipal ajustado por vulnerabilidad (no validado contra casos por colonia) |
 | Región | Península de Yucatán: Campeche, Quintana Roo y Yucatán (130 municipios, ~3 900 AGEB) |
 | Licencias | Código Apache-2.0; datos CC BY 4.0 |
 
@@ -41,12 +43,12 @@
 
 | Fuente | Uso | Frecuencia |
 |---|---|---|
-| Secretaría de Salud — DGE, datos abiertos de dengue (base anual y **cortes semanales**) | Casos, curva de retraso de notificación, serotipo (RESULTADO_PCR) | Semanal |
+| Secretaría de Salud — DGE, datos abiertos de dengue (base anual y **cortes semanales**) | Casos y curva de retraso de notificación (serotipos solo en experimentos) | Semanal |
 | NASA POWER (MERRA-2) | Temperatura y humedad | Diaria |
 | NASA GPM IMERG (Final hasta sep-2025; Late después) | Lluvia | Diaria |
-| NASA MODIS (ORNL DAAC) | Vegetación (NDVI) y temperatura nocturna de superficie | 8–16 días |
+| NASA MODIS (ORNL DAAC) | Solo experimentos (no entró al modelo; fuera de producción desde la 0.4) | — |
 | INEGI — Censo 2020 y Marco Geoestadístico | Población y vulnerabilidad de vivienda | Estática |
-| OpenStreetMap | Escuelas, clínicas, nombres de colonia y hospedajes (turismo) | Diaria |
+| OpenStreetMap | Escuelas, clínicas y nombres de colonia (hospedajes solo en experimentos) | Semanal |
 | App VigiVector (Firestore) | Reportes ciudadanos, ovitrampas, encuestas larvarias, acciones de brigada | Continua |
 
 Periodo: 2020 en adelante. Detalle de variables: sección **Variables** de Conóceme y `modelo.json`.
@@ -58,7 +60,8 @@ Periodo: 2020 en adelante. Detalle de variables: sección **Variables** de Conó
   día de la decisión (cortes semanales de la DGE corregidos por retraso), no la base definitiva.
 - **Selección pre-registrada de variables** (`experimentos.py`): variantes calificadas en 2022–2024;
   regla fijada antes de ver 2025.
-- **Métricas:** sensibilidad, precisión, especificidad, VPN, F1, MCC, AUC, puntuación de Brier y su
+- **Métricas principales (desde la 0.4): PR-AUC y MCC**, más el desglose por estado y por tamaño de
+  municipio. También: sensibilidad, precisión, especificidad, VPN, F1, AUC, puntuación de Brier y su
   habilidad frente a la climatología, curva de confiabilidad, R² de log(casos), anticipación de 14–21
   días. Intervalos de confianza del 95 % por bootstrap por conglomerados (municipios, 1 000 réplicas).
 - **Comparadores:** (1) persistencia (brote si la última semana conocida ya era brote); (2) canal
@@ -73,11 +76,15 @@ Ver `metricas.json`, `experimentos.json` y `pipeline/reports/BACKTESTING.md` (se
 ## 7. Limitaciones y riesgos
 
 - Subregistro y retraso de notificación; las semanas recientes pueden cambiar.
-- Brotes poco frecuentes (< 5 % de las semanas-municipio): la precisión es baja aunque el AUC sea alto;
-  hay falsas alarmas.
+- Brotes poco frecuentes (< 5 % de las semanas-municipio; 1–2 % en 2025–2026): la precisión es baja aunque el
+  AUC sea alto; hay falsas alarmas. Por eso se reportan PR-AUC y MCC.
+- El desempeño es mucho menor en Yucatán (muchos municipios pequeños con pocos casos) que en Quintana Roo y
+  Campeche (ver el desglose en `metricas.json`).
+- La corrección por retraso de notificación no mejoró al modelo frente a usar los datos tal como se publican
+  (análisis de la 0.4); se mantiene mientras no se decida lo contrario con un protocolo prospectivo.
+- No se publica un intervalo para los casos pronosticados: ningún método alcanzó la cobertura pre-registrada.
 - El riesgo por colonia es una estimación no validada (no hay casos públicos por colonia; el módulo
   `validacion_colonias.py` la evaluará cuando existan datos).
-- Serotipo solo por estado y con muestra parcial (PCR). Turismo como indicador fijo.
 - La epidemia de 2023 domina los datos de entrenamiento.
 - La señal de reportes y entomología es una regla experta provisional (umbrales a validar con el
   programa estatal de vectores).
@@ -94,6 +101,9 @@ Ver `metricas.json`, `experimentos.json` y `pipeline/reports/BACKTESTING.md` (se
 
 ## 9. Mantenimiento
 
-- Actualización automática 3 veces al día (GitHub Actions) y vigilancia con avisos ante fallas.
-- El modelo se reentrena cada día con todos los años completos; la configuración solo cambia si se
-  vuelve a correr la selección pre-registrada (`python -m vigivector experimentos`).
+- Reentrenamiento semanal (viernes, tras el corte de la DGE de los jueves) con todos los años completos; dos
+  corridas diarias ligeras actualizan datos y pronóstico con el modelo de la semana (si tiene más de 8 días, se
+  reentrena). Vigilancia con avisos ante fallas, cambios de codificación de la DGE y saltos anómalos en el
+  número de municipios en alerta o en las anclas del IRV.
+- La configuración solo cambia si se vuelve a correr la selección pre-registrada
+  (`python -m vigivector experimentos`) o por un experimento pre-registrado como los de la 0.4.

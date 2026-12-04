@@ -7,8 +7,8 @@ manuscrito.
 
 | # | Tema | Dónde está / cómo se cumple |
 |---|---|---|
-| 1 | Título: identifica desarrollo/validación, población y resultado | Manuscrito (pendiente). Sugerido: "Desarrollo y validación prospectiva de un sistema de alerta temprana de brotes de dengue por municipio en la Península de Yucatán" |
-| 2 | Resumen estructurado | Manuscrito (pendiente) |
+| 1 | Título: identifica desarrollo/validación, población y resultado | Borrador en `docs/ARTICULO_BORRADOR.md`. Sugerido: "Desarrollo y validación prospectiva de un sistema de alerta temprana de brotes de dengue por municipio en la Península de Yucatán" |
+| 2 | Resumen estructurado | `docs/ARTICULO_BORRADOR.md` |
 | 3a | Contexto médico y justificación | `docs/MODEL_CARD.md` §2; Conóceme → Qué hace |
 | 3b | Uso previsto y usuarios | `docs/MODEL_CARD.md` §2 |
 | 3c | Desigualdades conocidas en salud entre grupos | Variables de vulnerabilidad (Censo 2020); §8 de la ficha |
@@ -28,10 +28,10 @@ manuscrito.
 | 12a | Uso de los datos (entrenamiento/prueba) | Origen móvil: entrenamiento < Y−1, calibración Y−1, prueba Y; `modelo.entrenar` |
 | 12b | Cómo se manejaron los predictores | Rezagos, sumas móviles, incidencia por 100 000 hab.; Conóceme → Variables |
 | 12c | Tipo de modelo, construcción, hiperparámetros | `modelo.PARAMS_CLF`, `PARAMS_REG`; `modelo.json` |
-| 12d | Heterogeneidad entre centros | Métricas por municipio (panel Histórico); variante con anclas por estado (`experimentos.py`) |
-| 12e | Medidas de desempeño | Sensibilidad, precisión, especificidad, VPN, F1, MCC, AUC, Brier, BSS, confiabilidad, R²; `estadistica.py` |
+| 12d | Heterogeneidad entre centros | Desglose por estado y por tamaño de municipio en `metricas.json` (0.4); métricas por municipio (panel Histórico) |
+| 12e | Medidas de desempeño | Principales: PR-AUC y MCC (0.4). También sensibilidad, precisión, especificidad, VPN, F1, AUC, Brier, BSS, confiabilidad, R², beneficio neto (curvas de decisión, `v040/evaluar.py`); `estadistica.py` |
 | 12f | Calibración | Regresión isotónica en año de calibración; curva de confiabilidad |
-| 12g | Actualización del modelo | Reentrenamiento diario; selección de variables solo por regla pre-registrada |
+| 12g | Actualización del modelo | Reentrenamiento semanal (viernes) y corridas diarias sin reentrenar; cambios solo por protocolos pre-registrados (`pipeline/reports/v040/PREREGISTRO.md`) |
 | 12h | Desbalance de clases | `scale_pos_weight` (máx. 20); anclas del IRV por sensibilidad |
 | 12i | Equidad | Métricas por municipio y estado; limitación documentada |
 | 13 | Comparación con métodos existentes | Persistencia y canal endémico por cuartiles (`modelo.evaluar`) |

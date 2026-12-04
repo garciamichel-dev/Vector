@@ -25,11 +25,17 @@ En el perfil de Earthdata debe estar autorizada la aplicación **NASA GESDISC DA
 ```bash
 cd pipeline
 pip install -r requirements.txt
-python -m vigivector descargar          # inegi osm dge power imerg
+python -m vigivector descargar          # inegi osm dge dge_cortes power imerg app
 python -m vigivector modelo             # backtesting → reports/BACKTESTING.md
 python -m vigivector predecir           # pronóstico vigente → public/data/v1/
-python -m vigivector todo               # todo lo anterior
+python -m vigivector todo               # corrida semanal: todo lo anterior, reentrenando el modelo
+python -m vigivector diario             # corrida diaria ligera: datos y pronóstico con el modelo de la semana
+python -m vigivector modis osm_hospedaje serotipos   # fuentes experimentales (fuera de «todo» desde la 0.4)
 ```
+
+**Cadencia (0.4):** el viernes a las 11:47 de Mérida corre `todo` (la DGE publica su corte casi siempre los
+jueves) y reentrena; a las 05:17 y 17:47 corre `diario`, que reutiliza el modelo guardado en la caché
+(`.cache/modelos_vigentes.pkl`) y lo reentrena solo si tiene más de 8 días o cambió la versión del modelo.
 
 Cada etapa es independiente: si una fuente falla, las demás continúan y el estado queda en
 `data/processed/estado_fuentes.json` (de ahí sale el panel "Fuentes de datos" de la app).
@@ -103,3 +109,19 @@ PYTHONPATH=. python -m vigivector.v030 final        # evaluación única 2025 + 
 ```
 
 Protocolo: `reports/v030/PREREGISTRO.md`. Resultados y dictamen: `docs/V030_RESULTADOS_EJECUTIVOS.md`.
+
+## Versión 0.4 (`vigivector/v040/`)
+
+Experimentos pre-registrados sobre reglas de alerta (presupuesto semanal, precisión mínima, confirmación, umbral
+por estrato), calibración (Platt, beta, ventanas, pesos por recencia), bandas para el pronóstico de casos y
+curvas de decisión, más el análisis de nowcasting del artículo. Solo pasa a producción lo que cumple el criterio
+fijado antes de correr (en esta versión: el naranja confirmado).
+
+```bash
+pip install -r requirements-v030.txt
+PYTHONPATH=. python -m vigivector.v040            # generar predicciones + evaluar (≈ 3 min)
+PYTHONPATH=. python -m vigivector.v040.articulo   # tablas y figuras del borrador del artículo
+```
+
+Protocolo: `reports/v040/PREREGISTRO.md`. Resultados: `docs/V040_RESULTADOS.md`; borrador del artículo:
+`docs/ARTICULO_BORRADOR.md`.

@@ -1,0 +1,7 @@
+tipo,grupo,municipios,filas,brotes,poco_fiable,pr_auc,auc,vp,fp,fn,sensibilidad,precision,especificidad,mcc
+estado,Campeche,11,517,42,False,0.259,0.836,34,94,8,0.81,0.266,0.802,0.387
+estado,Quintana Roo,11,517,22,False,0.696,0.944,19,121,3,0.864,0.136,0.756,0.281
+estado,Yucatán,106,4982,37,False,0.078,0.884,15,129,22,0.405,0.104,0.974,0.194
+estrato,intermedio (20–100 mil),29,1363,57,False,0.356,0.852,40,213,17,0.702,0.158,0.837,0.277
+estrato,grande (≥ 100 mil hab.),7,329,13,True,0.376,0.895,9,62,4,0.692,0.127,0.804,0.235
+estrato,pequeño (< 20 mil),92,4324,31,False,0.169,0.905,19,69,12,0.613,0.216,0.984,0.357
