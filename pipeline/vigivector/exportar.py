@@ -298,13 +298,50 @@ def _meta(p: pd.DataFrame) -> dict:
             "region": "Península de Yucatán (piloto: Mérida)", "fuentes": fuentes}
 
 
+# ---------------------------------------------------------------- modelo vigente guardado (plan 2.1)
+
+ARCHIVO_MODELOS = config.CACHE / "modelos_vigentes.pkl"
+DIAS_MAX_MODELO = 8   # si la corrida semanal falló o GitHub la omitió, la diaria reentrena
+
+
+def modelos_vigentes(p: pd.DataFrame, anio_calib: int, ahora: pd.Timestamp | None = None) -> dict:
+    """Modelos del pronóstico vigente: los guardados por la última corrida semanal si siguen siendo válidos
+    (misma versión del modelo, mismo año de calibración y menos de DIAS_MAX_MODELO días); si no, se entrenan
+    y se guardan. VV_REENTRENAR=1 obliga a reentrenar (corrida semanal)."""
+    import pickle
+
+    from .historico import version_modelo
+    ahora = ahora or pd.Timestamp.now()
+    version = version_modelo()
+    if os.environ.get("VV_REENTRENAR") != "1" and ARCHIVO_MODELOS.exists():
+        try:
+            with open(ARCHIVO_MODELOS, "rb") as fh:
+                guardado = pickle.load(fh)
+            edad = (ahora - pd.Timestamp(guardado["entrenado"])).days
+            if guardado["version"] == version and guardado["anio_calib"] == anio_calib and edad <= DIAS_MAX_MODELO:
+                log.info("Modelo vigente reutilizado (entrenado %s, hace %d días)", guardado["entrenado"], edad)
+                return guardado["modelos"]
+            log.info("Modelo guardado no válido (versión %s, calibración %s, %d días): se reentrena",
+                     guardado["version"], guardado["anio_calib"], edad)
+        except Exception as e:  # noqa: BLE001 — archivo dañado o de otra versión de las librerías
+            log.warning("No se pudo leer el modelo guardado (%s): se reentrena", e)
+    modelos = entrenar(p, anio_calib, incluir_posteriores=True)
+    ARCHIVO_MODELOS.parent.mkdir(parents=True, exist_ok=True)
+    with open(ARCHIVO_MODELOS, "wb") as fh:
+        pickle.dump({"version": version, "anio_calib": anio_calib, "entrenado": ahora.isoformat(timespec="seconds"),
+                     "modelos": modelos}, fh)
+    log.info("Modelo vigente entrenado y guardado")
+    return modelos
+
+
 def ejecutar() -> None:
     hoy = pd.Timestamp.today().normalize()
     p = construir()
     ultimo_anio_completo = hoy.year - 1
     p = etiquetar(p, hasta_anio=ultimo_anio_completo)
-    # Modelo vigente: calibra los colores con el último año completo y entrena con todos los demás
-    modelos = entrenar(p, ultimo_anio_completo, incluir_posteriores=True)
+    # Modelo vigente: calibra los colores con el último año completo y entrena con todos los demás.
+    # Se reentrena una vez por semana (corrida «todo» de los viernes); las corridas diarias lo reutilizan.
+    modelos = modelos_vigentes(p, ultimo_anio_completo)
 
     vigente = p["semana"].max()
     fechas = [vigente - pd.Timedelta(weeks=k) for k in range(SEMANAS_HISTORIA_MAPA, -1, -1)]

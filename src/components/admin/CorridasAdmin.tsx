@@ -16,8 +16,8 @@ const BOTONES: { tipo: string; es: string; en: string; ayuda: [string, string]; 
   {
     tipo: "actualizar", es: "Actualizar datos y pronóstico ahora", en: "Update data and forecast now",
     ayuda: [
-      "Descarga todas las fuentes (casos de la Secretaría de Salud, clima, lluvia, vegetación, censo y reportes de la app), vuelve a entrenar el modelo, calcula el pronóstico vigente, actualiza el histórico y publica todo en el sitio. Tarda de 5 a 30 minutos. Es lo mismo que hacen las actualizaciones automáticas.",
-      "Downloads every source (health ministry cases, weather, rainfall, vegetation, census and app reports), retrains the model, computes the current forecast, updates the history and publishes everything. Takes 5–30 minutes. Same as the automatic updates.",
+      "Descarga todas las fuentes (casos de la Secretaría de Salud, clima, lluvia, censo, OpenStreetMap y reportes de la app), vuelve a entrenar el modelo, calcula el pronóstico vigente, actualiza el histórico y publica todo en el sitio. Tarda de 5 a 30 minutos. Es lo que hace la corrida semanal de los viernes; las corridas diarias solo actualizan datos y pronóstico con el modelo de la semana.",
+      "Downloads every source (health ministry cases, weather, rainfall, census, OpenStreetMap and app reports), retrains the model, computes the current forecast, updates the history and publishes everything. Takes 5–30 minutes. This is what the weekly Friday run does; daily runs only refresh data and the forecast with that week's model.",
     ],
     conf: ["Se descargarán todas las fuentes, se reentrenará el modelo y se publicará el pronóstico (5–30 min). ¿Continuar?", "All sources will be downloaded, the model retrained and the forecast published (5–30 min). Continue?"],
   },

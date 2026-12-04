@@ -1,19 +1,22 @@
 name: VigiVector — datos y modelo
 # El nombre de cada corrida lleva sus etapas: el panel lo usa para estimar cuánto tardará
-run-name: "Datos · ${{ github.event_name == 'schedule' && (github.event.schedule == '5 14 * * *' && 'boletin' || 'todo') || inputs.etapas || 'todo' }} · ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}"
+run-name: "Datos · ${{ github.event_name == 'schedule' && (github.event.schedule == '5 14 * * *' && 'boletin' || github.event.schedule == '47 17 * * 5' && 'todo' || 'diario') || inputs.etapas || 'todo' }} · ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}"
 
 on:
   workflow_dispatch:
     inputs:
       etapas:
-        description: "Etapas (separadas por espacio): inegi osm dge power imerg descargar modelo predecir todo"
+        description: "Etapas (separadas por espacio): todo (semanal, reentrena) · diario (ligera, sin reentrenar) · inegi osm dge power imerg descargar modelo predecir"
         default: "todo"
         required: true
   schedule:
-    # Tres veces al día (05:17, 11:47 y 17:47 de Mérida): GitHub a veces retrasa u omite una
-    # ejecución programada; así siempre queda registrada la emisión diaria del histórico.
+    # Cadencia (plan 2.1). La DGE publica su corte casi siempre los jueves (a veces el miércoles):
+    #  - Semanal, viernes 11:47 de Mérida: todas las fuentes, reentrenamiento y backtesting («todo»).
+    #  - Diaria ligera, 05:17 y 17:47 de Mérida: casos, clima, lluvia, app y pronóstico con el modelo de la
+    #    semana, sin reentrenar («diario»). Son dos porque GitHub a veces retrasa u omite una ejecución
+    #    programada; si el modelo guardado tiene más de 8 días, la diaria lo reentrena.
+    - cron: "47 17 * * 5"
     - cron: "17 11 * * *"
-    - cron: "47 17 * * *"
     - cron: "47 23 * * *"
     # Revisión diaria del boletín a las 8:05 de Mérida (solo la etapa «boletin»: se genera y envía
     # si es el día configurado en Administración → Boletín; las demás corridas también lo revisan)
@@ -69,7 +72,7 @@ jobs:
           restore-keys: vv-cache-
 
       - name: Correr pipeline
-        run: python -m vigivector ${{ github.event.schedule == '5 14 * * *' && 'boletin' || github.event.inputs.etapas || 'todo' }}
+        run: python -m vigivector ${{ github.event_name == 'schedule' && (github.event.schedule == '5 14 * * *' && 'boletin' || github.event.schedule == '47 17 * * 5' && 'todo' || 'diario') || github.event.inputs.etapas || 'todo' }}
 
       - name: Vigilancia (fallos y datos atrasados)
         if: always()

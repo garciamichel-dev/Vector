@@ -3,6 +3,9 @@
 Etapas: inegi, osm, dge, dge_cortes, power, imerg, app, descargar (todas las anteriores),
         experimentales (fuera de «todo»): modis, osm_hospedaje, serotipos,
         modelo (entrena + backtesting), predecir (pronóstico vigente + JSON de la app),
+        diario (corrida ligera: casos, clima, lluvia, app, pronóstico con el modelo de la semana, histórico,
+                boletín y avisos; sin reentrenar), todo (corrida semanal: todas las fuentes, reentrenamiento,
+                backtesting y lo anterior),
         historico (Predicción vs Real), retrospectivo (regenera los pronósticos simulados),
         experimentos (selección pre-registrada de variables), diagnostico, todo
 """
@@ -11,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import os
 import sys
 import time
 import traceback
@@ -62,8 +66,6 @@ def _correr_base(nombre: str, fn, indice: int = 1, total: int = 1) -> bool:
 
 def _publicar_sistema(etapas: list[str], fallos: list[str]) -> None:
     """Estado del sistema para Administración (public/data/v1/sistema.json): sin secretos ni datos personales."""
-    import os
-
     from . import __version__
     ruta = config.SALIDA_WEB / "sistema.json"
     try:
@@ -100,6 +102,11 @@ def _publicar_sistema(etapas: list[str], fallos: list[str]) -> None:
     ruta.write_text(json.dumps(previo, ensure_ascii=False, indent=1))
 
 
+# Corrida diaria ligera (plan 2.1): sin INEGI ni OSM (fijos), sin reentrenar ni backtesting
+DIARIO = ("dge", "dge_cortes", "power", "imerg", "app", "predecir", "historico", "validacion_colonias",
+          "publicacion", "boletin", "avisos")
+
+
 def main(etapas: list[str]) -> int:
     from . import operacion
     from .fuentes import app_firestore, dge, dge_cortes, imerg, inegi, modis, osm, power
@@ -113,6 +120,10 @@ def main(etapas: list[str]) -> int:
     experimentales = {"modis": modis.ejecutar, "osm_hospedaje": lambda: osm.ejecutar(hospedajes=True),
                       "serotipos": lambda: dge_cortes.ejecutar(serotipos=True)}
     explicitas = set(etapas)
+    if "todo" in etapas or "modelo" in etapas:
+        os.environ.setdefault("VV_REENTRENAR", "1")   # semanal: el pronóstico vigente usa un modelo recién entrenado
+    if "diario" in etapas:
+        etapas = [e for e in etapas if e != "diario"] + list(DIARIO)
     if "descargar" in etapas or "todo" in etapas:
         etapas = [e for e in etapas if e not in ("descargar", "todo")] + list(descargas) + (
             ["modelo", "predecir", "historico", "validacion_colonias", "publicacion", "boletin", "avisos"]

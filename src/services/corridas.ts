@@ -89,7 +89,8 @@ export function verboCorrida(etapas: string, en = false): string {
 
 export function describirCorrida(etapas: string, en = false): string {
   const e = etapas.trim();
-  if (e === "todo") return en ? "Data and forecast update" : "Actualización de datos y pronóstico";
+  if (e === "todo") return en ? "Weekly update (data, retraining and forecast)" : "Actualización semanal (datos, reentrenamiento y pronóstico)";
+  if (e === "diario") return en ? "Daily update (data and forecast, no retraining)" : "Actualización diaria (datos y pronóstico, sin reentrenar)";
   if (e === "boletin") return en ? "Weekly bulletin" : "Boletín semanal";
   if (e.startsWith("experimentos")) return en ? "Variable selection experiments" : "Experimentos de selección de variables";
   if (e.startsWith("retrospectivo")) return en ? "Retrospective history" : "Histórico retrospectivo";
