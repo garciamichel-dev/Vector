@@ -97,6 +97,25 @@ jobs:
             gh issue create --title "VigiVector: revisar el proceso automático" --label vigilancia --body "$cuerpo"
           fi
 
+      - name: Publicar archivos pesados en GitHub Releases
+        # Mapas por colonia antiguos (Parquet) y descargas grandes del histórico: no se versionan en Git
+        # (pipeline/vigivector/archivo.py). Si falla, la corrida sigue; los datos siguen en el historial de Git.
+        if: always() && github.ref_name == 'main'
+        continue-on-error: true
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          crear() { gh release view "$1" >/dev/null 2>&1 || gh release create "$1" --prerelease --title "$2" --notes "$3"; }
+          crear archivo-colonias "Archivo: mapas por colonia" "Mapas por colonia (AGEB) de las semanas que ya salieron de la línea de tiempo del mapa, en Parquet (una fila por colonia). Se agrega un archivo por semana."
+          crear descargas-historico "Descargas del histórico Predicción vs Real" "Pronósticos contra casos reales por año y último corte de casos. Se reemplazan en cada corrida. Diccionario: public/data/v1/historico/descargas/DICCIONARIO.md."
+          if compgen -G "pipeline/.archivo/colonias/*.parquet" >/dev/null; then
+            gh release upload archivo-colonias pipeline/.archivo/colonias/*.parquet --clobber
+          fi
+          if compgen -G "pipeline/.archivo/descargas/*" >/dev/null; then
+            gh release upload descargas-historico pipeline/.archivo/descargas/* --clobber
+          fi
+
       - name: Guardar descargas
         if: always()
         uses: actions/cache/save@v4

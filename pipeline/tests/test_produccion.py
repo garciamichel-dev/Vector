@@ -317,3 +317,25 @@ def test_ficha_municipal_publica_casos_aproximados_y_senal_de_aumento():
     assert "tendencia" not in z["casos_pronostico"][0]          # la dirección de casos no se publica
     z = exportar._props_municipio(fila, {0: 40, 1: 42, 2: 30, 3: 50}, fila, 38)
     assert z["riesgo_sube_14d"] is False
+
+
+# ---------------------------------------------------------------- archivo fuera de Git (plan 5)
+
+def test_archivar_colonias_conserva_la_linea_de_tiempo(tmp_path, monkeypatch):
+    from vigivector import archivo
+    monkeypatch.setattr(archivo, "CARPETA", tmp_path / "archivo")
+    web = tmp_path / "web"
+    semanas = [str(d.date()) for d in pd.date_range("2026-08-02", periods=12, freq="7D")]
+    for s in semanas:
+        (web / "riesgo" / s / "colonias").mkdir(parents=True)
+        (web / "riesgo" / s / "municipios.json").write_text("{}")
+        (web / "riesgo" / s / "colonias" / "31050.json").write_text(json.dumps(
+            {"3105000010027": {"id": "3105000010027", "irv": 40, "nivel": "amarillo", "componentes": {"clima": 50},
+                               "pronostico": [{"horizonte_dias": 14, "irv": 45}]}}))
+    archivadas = archivo.archivar_colonias(web)
+    assert archivadas == semanas[:3]
+    assert archivo.semanas_con_colonias(web) == semanas[3:]                   # quedan las 9 más recientes
+    assert all((web / "riesgo" / s / "municipios.json").exists() for s in semanas)   # el IRV municipal se queda
+    t = pd.read_parquet(tmp_path / "archivo" / "colonias" / f"colonias_{semanas[0]}.parquet")
+    assert t.loc[0, "irv"] == 40 and t.loc[0, "pronostico_14d"] == 45 and t.loc[0, "componentes_clima"] == 50
+    assert archivo.archivar_colonias(web) == []                               # idempotente

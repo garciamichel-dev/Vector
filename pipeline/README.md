@@ -33,6 +33,9 @@ python -m vigivector diario             # corrida diaria ligera: datos y pronós
 python -m vigivector modis osm_hospedaje serotipos   # fuentes experimentales (fuera de «todo» desde la 0.4)
 ```
 
+**Archivo (0.4):** los mapas por colonia que salen de la línea de tiempo (9 semanas) y las descargas grandes del
+histórico se publican en GitHub Releases, no en Git (`vigivector/archivo.py`, `docs/ARCHIVO.md`).
+
 **Cadencia (0.4):** el viernes a las 11:47 de Mérida corre `todo` (la DGE publica su corte casi siempre los
 jueves) y reentrena; a las 05:17 y 17:47 corre `diario`, que reutiliza el modelo guardado en la caché
 (`.cache/modelos_vigentes.pkl`) y lo reentrena solo si tiene más de 8 días o cambió la versión del modelo.

@@ -406,9 +406,13 @@ def ejecutar() -> None:
                 _escribir(carpeta / "colonias" / f"{mid}.json",
                           {c["id"]: _props_colonia(c, munis[mid]) for _, c in grupo.iterrows()})
         escritas += 1
-    # Fechas disponibles: todas las semanas registradas (las más recientes alimentan la línea de tiempo)
+    # Fechas disponibles: todas las semanas registradas (las más recientes alimentan la línea de tiempo).
+    # Los mapas por colonia fuera de la línea de tiempo pasan a GitHub Releases (archivo.py, plan 5).
+    from . import archivo
+    archivo.archivar_colonias(salida)
     disponibles = sorted(d.name for d in (salida / "riesgo").iterdir() if (d / "municipios.json").exists())
-    _escribir(salida / "riesgo" / "index.json", {"vigente": str(vigente.date()), "fechas": disponibles})
+    _escribir(salida / "riesgo" / "index.json", {"vigente": str(vigente.date()), "fechas": disponibles,
+                                                 "fechas_colonias": archivo.semanas_con_colonias(salida)})
 
     # Series por municipio: IRV registrado en cada semana congelada; antes de eso, el del modelo vigente
     registrado: dict[str, dict[str, int]] = {}

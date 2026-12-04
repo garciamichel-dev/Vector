@@ -13,3 +13,8 @@ dev-dist/
 public/assets/aistudio/
 .aistudio/
 pipeline/.cache/
+# Archivo para GitHub Releases (pipeline/vigivector/archivo.py) y artefactos detallados de experimentos
+pipeline/.archivo/
+pipeline/reports/v030/experimentos/
+pipeline/reports/v030/predicciones/
+pipeline/reports/v040/articulo/experimentos_v030/

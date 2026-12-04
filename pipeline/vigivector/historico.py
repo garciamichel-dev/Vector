@@ -322,18 +322,24 @@ def _publicar(df: pd.DataFrame) -> None:
     }
     (SALIDA / "index.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")))
 
-    # Descargas completas para análisis científico
+    # Descargas completas para análisis científico. Los archivos grandes van a GitHub Releases (archivo.py):
+    # cambian en cada corrida y, comprimidos, Git no puede guardarlos por diferencias.
+    from . import archivo
     desc = SALIDA / "descargas"
+    desc.mkdir(parents=True, exist_ok=True)
+    grandes = archivo.CARPETA / "descargas"
+    grandes.mkdir(parents=True, exist_ok=True)
     salida = df.copy()
     for c in ("fecha_emision", "semana_referencia", "objetivo_inicio", "objetivo_fin"):
         salida[c] = salida[c].dt.date
     salida.insert(salida.columns.get_loc("municipio_id") + 1, "municipio", salida["municipio_id"].map(nombres))
-    # Un archivo por año: los años cerrados no cambian (gzip determinista), así el repositorio no crece de más
     for anio, d in salida.groupby(pd.to_datetime(salida["semana_referencia"]).dt.year):
-        _csv_gz(d, desc / f"pronosticos_vs_real_municipios_{anio}.csv.gz")
+        _csv_gz(d, grandes / f"pronosticos_vs_real_municipios_{anio}.csv.gz")
     cortes = sorted((HIST / "observados").glob("corte_*.csv.gz"))
     if cortes:
-        shutil.copy(cortes[-1], desc / "casos_observados_ultimo_corte.csv.gz")
+        shutil.copy(cortes[-1], grandes / "casos_observados_ultimo_corte.csv.gz")
+    for viejo in desc.glob("*.csv.gz"):   # antes se versionaban en el sitio
+        viejo.unlink()
     ajustes = HIST / "colonias_ajustes.csv"
     if ajustes.exists():
         shutil.copy(ajustes, desc / "colonias_ajustes.csv")
@@ -352,7 +358,9 @@ DICCIONARIO = """# VigiVector — Diccionario de datos del histórico Predicció
 Versión de modelo vigente: `{version}`
 
 Archivos `pronosticos_vs_real_municipios_AAAA.csv.gz` (uno por año de la semana de referencia): una fila por pronóstico (municipio × semana de
-referencia × horizonte × fecha de emisión).
+referencia × horizonte × fecha de emisión). Se descargan de la release `descargas-historico` del repositorio
+(https://github.com/garciamichel-dev/Vector/releases/tag/descargas-historico), que se actualiza en cada corrida.
+Los mapas por colonia de semanas anteriores a la línea de tiempo están en la release `archivo-colonias` (Parquet).
 
 | Columna | Descripción |
 |---|---|
@@ -370,7 +378,7 @@ referencia × horizonte × fecha de emisión).
 | probabilidad_calibrada | Probabilidad de brote calibrada con regresión isotónica en el año de calibración (úsela para Brier y confiabilidad) |
 | ajuste_campo | Puntos sumados al IRV por reportes ciudadanos, ovitrampas y encuestas larvarias (regla experta; 0 si no hubo datos) |
 | grupo_casos | Municipio cuyos casos se usaron (distinto del propio en municipios nuevos que la DGE registra con su municipio de origen) |
-| irv | Índice de Riesgo Vectorial 0–100 (ver /conoceme) |
+| irv | Índice de Riesgo Vectorial 0–100 emitido (desde la 0.4, con la regla de confirmación del naranja; ver /conoceme) |
 | nivel | verde (0–24), amarillo (25–49), naranja (50–69), rojo (70–100) |
 | alerta_naranja / alerta_roja | 1 si IRV ≥ 50 / IRV ≥ 70 |
 | regla_sin_casos | 1 si no hubo casos en t−2…t−5 y el IRV se limitó a 49 |

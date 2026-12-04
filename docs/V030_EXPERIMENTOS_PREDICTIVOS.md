@@ -2,7 +2,7 @@
 
 Código: `pipeline/vigivector/v030/` · Protocolo: `pipeline/reports/v030/PREREGISTRO.md` ·
 Registros por experimento (configuración, variables, hiperparámetros, umbrales, métricas, commit, huella de datos,
-semilla, tiempo): `pipeline/reports/v030/experimentos/*.json` · Tablas: `pipeline/reports/v030/resumen_*.csv`.
+semilla, tiempo): `pipeline/reports/v030/experimentos/*.json` (desde la 0.4, en la release `experimentos-v0.3-v0.4` del repositorio) · Tablas: `pipeline/reports/v030/resumen_*.csv`.
 
 Reproducir (≈ 15 min en un portátil):
 

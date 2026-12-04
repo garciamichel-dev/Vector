@@ -1,0 +1,37 @@
+name: Archivar artefactos de experimentos (una sola vez)
+# Sube a la release «experimentos-v0.3-v0.4» los resultados detallados de cada experimento de las versiones 0.3 y
+# 0.4 y los retira del árbol de Git (los resúmenes, protocolos y figuras se quedan). Se corre a mano, una vez,
+# desde Actions → «Archivar artefactos de experimentos» → Run workflow, en la rama main.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archivar:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empaquetar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rutas="pipeline/reports/v030/experimentos pipeline/reports/v030/predicciones pipeline/reports/v040/articulo/experimentos_v030"
+          existentes=$(for r in $rutas; do [ -e "$r" ] && echo "$r"; done)
+          [ -n "$existentes" ] || { echo "Nada que archivar"; exit 0; }
+          tar -czf experimentos_v030_v040.tar.gz $existentes
+          sha256sum experimentos_v030_v040.tar.gz > experimentos_v030_v040.tar.gz.sha256
+          gh release view experimentos-v0.3-v0.4 >/dev/null 2>&1 || gh release create experimentos-v0.3-v0.4 --prerelease \
+            --title "Artefactos de experimentos 0.3 y 0.4" \
+            --notes "Resultados detallados de cada experimento (JSON por experimento y predicciones), retirados del árbol de Git. Commit de origen: ${GITHUB_SHA}. Resúmenes, protocolos y figuras siguen en pipeline/reports/v030 y v040."
+          gh release upload experimentos-v0.3-v0.4 experimentos_v030_v040.tar.gz experimentos_v030_v040.tar.gz.sha256 --clobber
+      - name: Retirar del árbol de Git
+        run: |
+          git config user.name "vigivector-bot"
+          git config user.email "vigivector-bot@users.noreply.github.com"
+          git rm -r -q --ignore-unmatch pipeline/reports/v030/experimentos pipeline/reports/v030/predicciones \
+            pipeline/reports/v040/articulo/experimentos_v030
+          git diff --cached --quiet || { git commit -m "Artefactos de experimentos 0.3 y 0.4 movidos a la release experimentos-v0.3-v0.4"; git push; }

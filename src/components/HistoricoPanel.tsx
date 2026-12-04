@@ -63,6 +63,8 @@ const HORIZONTES: Record<L, string[]> = {
 };
 const pct = (x: number | null) => (x === null ? "—" : `${(x * 100).toFixed(1)} %`);
 const num = (x: number | null, d = 3) => (x === null ? "—" : x.toFixed(d));
+/** Descargas grandes del histórico: se publican en GitHub Releases en cada corrida (no se versionan en Git). */
+const DESCARGAS_RELEASE = "https://github.com/garciamichel-dev/Vector/releases/download/descargas-historico";
 
 function descargarCsv(nombre: string, contenido: string) {
   const blob = new Blob(["﻿" + contenido], { type: "text/csv;charset=utf-8" });
@@ -716,14 +718,14 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
         </p>
         <div className="flex flex-wrap gap-2">
           {indice.anios.map((a) => (
-            <a key={a} href={`${BASE}/descargas/pronosticos_vs_real_municipios_${a}.csv.gz`} download className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
+            <a key={a} href={`${DESCARGAS_RELEASE}/pronosticos_vs_real_municipios_${a}.csv.gz`} rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
               <Download className="w-4 h-4" /> {tx("Pronósticos vs real", "Forecasts vs actual")} {a}
             </a>
           ))}
           <a href={`${BASE}/descargas/DICCIONARIO.md`} download className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
             <Download className="w-4 h-4" /> {tx("Diccionario de datos", "Data dictionary")}
           </a>
-          <a href={`${BASE}/descargas/casos_observados_ultimo_corte.csv.gz`} download className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
+          <a href={`${DESCARGAS_RELEASE}/casos_observados_ultimo_corte.csv.gz`} rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
             <Download className="w-4 h-4" /> {tx("Casos observados", "Observed cases")}
           </a>
           <a href={`${BASE}/descargas/colonias_ajustes.csv`} download className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs font-semibold text-[#0E5A6B] hover:bg-slate-50">
