@@ -24,12 +24,14 @@ def test_progreso_registra_etapas_y_mensajes(monkeypatch):
     manejador = progreso.ManejadorProgreso()
     registro = logging.getLogger("vigivector.dge")
     registro.addHandler(manejador)
-    monkeypatch.setattr(registro, "level", logging.INFO)
+    nivel_previo = registro.level
+    registro.setLevel(logging.INFO)   # setLevel (no asignar .level) limpia la caché de niveles del logger
     try:
         registro.info("Descargando el archivo de la DGE\nlínea extra")
         registro.info("==== dge ====")  # encabezado interno: no se copia
     finally:
         registro.removeHandler(manejador)
+        registro.setLevel(nivel_previo)
     p.fin_etapa("dge", "ok", 75)
     p.terminar([])
     textos = [m["x"] for m in doc.datos["mensajes"]]

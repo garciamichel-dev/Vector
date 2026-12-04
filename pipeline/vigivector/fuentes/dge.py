@@ -91,6 +91,29 @@ def _leer(zip_path) -> pd.DataFrame:
     return df
 
 
+ESTATUS_VALIDOS = {"1", "2", "3"}
+TOLERANCIA_INVALIDOS = 0.05
+
+
+def validar(df: pd.DataFrame, nombre: str = "") -> None:
+    """Detiene la etapa si la DGE cambió la codificación (plan 2.4): estatus fuera del catálogo 1/2/3,
+    fechas que no se pueden leer o claves de municipio no numéricas en más del 5 % de los registros."""
+    if df.empty:
+        raise ValueError(f"{nombre}: la base no trae registros de la Península")
+    est = df["estatus"].astype(str).str.strip()
+    raros = float((~est.isin(ESTATUS_VALIDOS)).mean())
+    if raros > TOLERANCIA_INVALIDOS:
+        raise ValueError(f"{nombre}: {raros:.0%} de ESTATUS_CASO fuera del catálogo 1/2/3 "
+                         f"(valores: {est.value_counts().head(5).to_dict()}); ¿cambió la codificación?")
+    sin_fecha = float(df["fecha"].isna().mean())
+    if sin_fecha > TOLERANCIA_INVALIDOS:
+        raise ValueError(f"{nombre}: {sin_fecha:.0%} de fechas de inicio de síntomas ilegibles; ¿cambió el formato?")
+    mun = df["mun"].astype(str).str.strip()
+    no_num = float((~mun.str.fullmatch(r"\d{1,3}")).mean())
+    if no_num > TOLERANCIA_INVALIDOS:
+        raise ValueError(f"{nombre}: {no_num:.0%} de MUNICIPIO_RES no son claves numéricas; ¿cambió la codificación?")
+
+
 def ejecutar(hoy: dt.date | None = None) -> None:
     s = sesion()
     hoy = hoy or dt.date.today()
@@ -111,6 +134,7 @@ def ejecutar(hoy: dt.date | None = None) -> None:
         destino = config.CACHE / "dge" / f"dengue_{corte:%Y%m%d}.zip"
         descargar(s, url, destino)
         df = _leer(destino)
+        validar(df, destino.name)
         df["anio_base"] = anio
         tablas.append(df)
         fuentes[str(anio)] = {"url": url, "corte": corte.isoformat(), "casos_peninsula": int(len(df))}

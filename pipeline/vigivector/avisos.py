@@ -246,6 +246,46 @@ def ejecutar() -> None:
 
 # ---------------------------------------------------------------- Vigilancia del sistema
 
+ESTADO_VIGILANCIA = config.RAIZ_PIPELINE / "historico" / "vigilancia_estado.json"
+SALTO_ALERTAS = 25       # municipios en naranja o rojo: cambio semana a semana que se revisa a mano (de 130)
+FACTOR_ANCLA = 3.0       # el ancla del naranja (a50) se multiplica o divide por más de 3 entre reentrenamientos
+
+
+def revisar_saltos(salida=None, ruta_estado=None) -> list[str]:
+    """Saltos anómalos que no son fallos pero conviene revisar (plan 2.4): número de municipios en alerta y
+    anclas de calibración del IRV. Guarda lo visto para compararlo en la siguiente corrida."""
+    salida = salida or config.SALIDA_WEB
+    ruta_estado = ruta_estado or ESTADO_VIGILANCIA
+    estado = json.loads(ruta_estado.read_text()) if ruta_estado.exists() else {}
+    problemas = []
+    idx = salida / "riesgo" / "index.json"
+    if idx.exists():
+        vigente = json.loads(idx.read_text())["vigente"]
+        mun = salida / "riesgo" / vigente / "municipios.json"
+        if mun.exists():
+            n = sum(1 for z in json.loads(mun.read_text()).values() if z.get("nivel") in ("naranja", "rojo"))
+            previo = estado.get("alertas")
+            if previo and previo["semana"] != vigente and abs(n - previo["n"]) > SALTO_ALERTAS:
+                problemas.append(f"Salto en municipios en alerta: {previo['n']} (semana {previo['semana']}) → {n} "
+                                 f"(semana {vigente}); revisar los datos de la DGE antes de difundir")
+            if not previo or previo["semana"] != vigente:
+                estado["alertas"] = {"semana": vigente, "n": n, "previo": previo}
+    mod = salida / "metodologia" / "modelo.json"
+    if mod.exists():
+        anclas = {h: a[2] for h, a in json.loads(mod.read_text()).get("anclas_probabilidad", {}).items() if len(a) == 5}
+        previas = estado.get("anclas", {})
+        for h, a50 in anclas.items():
+            p = previas.get(h)
+            if p and a50 > 0 and p > 0 and not (1 / FACTOR_ANCLA <= a50 / p <= FACTOR_ANCLA):
+                problemas.append(f"Salto en la calibración del IRV (horizonte {h}): el ancla del naranja pasó de "
+                                 f"{p:.4f} a {a50:.4f}; revisar el reentrenamiento")
+        if anclas:
+            estado["anclas"] = anclas
+    ruta_estado.parent.mkdir(parents=True, exist_ok=True)
+    ruta_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=1, sort_keys=True))
+    return problemas
+
+
 def vigilancia() -> dict:
     """Revisa fallos de la corrida y antigüedad de los datos. Devuelve el diagnóstico (y avisa)."""
     ahora = dt.datetime.now(ZoneInfo(config.ZONA_HORARIA))
@@ -255,6 +295,10 @@ def vigilancia() -> dict:
         f = json.loads(ruta_f.read_text())
         for etapa in f.get("fallos", []):
             problemas.append(f"Falló la etapa «{etapa}»: {f.get('detalle', {}).get(etapa, '')[:300]}")
+    try:
+        problemas += revisar_saltos()
+    except Exception as e:  # noqa: BLE001 — la vigilancia nunca debe fallar por esta revisión
+        log.warning("No se pudo revisar saltos anómalos: %s", e)
     meta = config.SALIDA_WEB / "meta.json"
     if meta.exists():
         m = json.loads(meta.read_text())

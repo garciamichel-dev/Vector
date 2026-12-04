@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auc, bootstrapIC, calcularMetricas, confiabilidad, type FilaHistorico } from "../utils/metricasHistorico";
+import { auc, bootstrapIC, calcularMetricas, confiabilidad, prAuc, type FilaHistorico } from "../utils/metricasHistorico";
 
 function fila(p: Partial<FilaHistorico>): FilaHistorico {
   return {
@@ -57,5 +57,18 @@ describe("confiabilidad y bootstrap", () => {
     const m = calcularMetricas(filas, 50);
     expect(ic.sensibilidad![0]).toBeLessThanOrEqual(m.sensibilidad!);
     expect(ic.sensibilidad![1]).toBeGreaterThanOrEqual(m.sensibilidad!);
+  });
+});
+
+describe("PR-AUC (precisión promedio, igual que scikit-learn)", () => {
+  it("coincide con average_precision_score sin y con empates", () => {
+    // Valores de referencia calculados con sklearn.metrics.average_precision_score
+    expect(prAuc([0.9, 0.8, 0.7, 0.6, 0.5, 0.4], [1, 0, 1, 0, 0, 1])).toBeCloseTo(0.7222222, 6);
+    expect(prAuc([0.9, 0.9, 0.5, 0.5], [1, 0, 1, 0])).toBeCloseTo(0.5, 6);
+    expect(prAuc([0.2, 0.2, 0.9, 0.4, 0.2], [0, 1, 1, 0, 1])).toBeCloseTo(0.7333333, 6);
+  });
+  it("es nula sin brotes o sin semanas sin brote", () => {
+    expect(prAuc([0.1, 0.2], [0, 0])).toBeNull();
+    expect(prAuc([0.1, 0.2], [1, 1])).toBeNull();
   });
 });
