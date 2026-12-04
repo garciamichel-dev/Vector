@@ -1,6 +1,6 @@
 {
   "title": "VigiVector: sistema abierto de alerta temprana de dengue para la Península de Yucatán",
-  "description": "Plataforma y modelo de pronóstico de brotes de dengue por municipio y colonia (AGEB) con datos abiertos de la Secretaría de Salud (DGE), NASA (POWER, GPM IMERG, MODIS), INEGI y OpenStreetMap. Incluye el archivo permanente de pronósticos (Predicción vs Real) para evaluación prospectiva.",
+  "description": "Plataforma y modelo de pronóstico de brotes de dengue por municipio, con priorización estructural por colonia (AGEB), construidos con datos abiertos de la Secretaría de Salud (DGE), NASA (POWER y GPM IMERG), INEGI y OpenStreetMap. Incluye el archivo permanente de pronósticos (Predicción vs Real) para evaluación prospectiva y protocolos de evaluación pre-registrados.",
   "upload_type": "software",
   "license": "apache-2.0",
   "keywords": [
@@ -26,5 +26,5 @@
     }
   ],
   "language": "spa",
-  "notes": "Datos publicados bajo CC-BY-4.0; código bajo Apache-2.0. Pipeline 0.2.0."
+  "notes": "Datos publicados bajo CC-BY-4.0; código bajo Apache-2.0. Pipeline 0.4.0."
 }

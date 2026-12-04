@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Si usa VigiVector, cítelo con estos metadatos."
 title: "VigiVector: sistema abierto de alerta temprana de dengue para la Península de Yucatán"
-version: "0.2.0"
-date-released: 2026-12-02
+version: "0.4.0"
+date-released: 2026-12-04
 license: Apache-2.0
 repository-code: "https://github.com/garciamichel-dev/Vector"
 url: "https://vigivector.ai.studio"
-abstract: "Plataforma y modelo de pronóstico de brotes de dengue por municipio y colonia (AGEB) con datos abiertos de la Secretaría de Salud (DGE), NASA (POWER, GPM IMERG, MODIS), INEGI y OpenStreetMap. Incluye el archivo permanente de pronósticos (Predicción vs Real) para evaluación prospectiva."
+abstract: "Plataforma y modelo de pronóstico de brotes de dengue por municipio, con priorización estructural por colonia (AGEB), construidos con datos abiertos de la Secretaría de Salud (DGE), NASA (POWER y GPM IMERG), INEGI y OpenStreetMap. Incluye el archivo permanente de pronósticos (Predicción vs Real) para evaluación prospectiva y protocolos de evaluación pre-registrados."
 keywords:
   - "dengue"
   - "alerta temprana"

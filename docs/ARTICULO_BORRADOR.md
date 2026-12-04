@@ -168,11 +168,16 @@ beneficio neto fue negativo desde pt = 0.17.
 Municipios intermedios (20–100 mil hab.) 0.356; pequeños (< 20 mil) 0.169; grandes 0.376 (solo 13 brotes,
 poco fiable).
 
-### 3.7 Calibración y bandas de casos (resultados negativos)
+### 3.7 Calibración, bandas y dirección de los casos (resultados negativos)
 Ninguna alternativa a la calibración isotónica (Platt, beta, ventana de 26 semanas, pesos por recencia, últimos
 3 años) cumplió el criterio pre-registrado (`v040/calibracion.json`). Ningún método de bandas de casos alcanzó
 una cobertura del 80 % ± 8 puntos en todos los pliegues: cubrieron 93–99 % en años de baja transmisión (dominados
-por semanas sin casos) y 65–78 % en 2023 (`v040/bandas.json`); por eso no se publican.
+por semanas sin casos) y 65–78 % en 2023 (`v040/bandas.json`); por eso no se publican. La dirección del
+pronóstico de casos (sube, estable o baja frente a las 4 semanas conocidas) acertó a +14 días 71.6 % de las veces en
+2025 y 76.4 % en 2026, sin superar a decir siempre «estable» (72.1 % y 77.4 %; `metricas.json`,
+`tendencia_casos`). En cambio, las semanas en que el IRV a +14 días superó en más de 5 puntos al de hoy tuvieron
+2.8 (2025) y 5.5 (2026) veces más brotes que las demás (`metricas.json`, `direccion_riesgo`); una baja del IRV no
+anticipó menos casos.
 
 ## 4. Discusión
 - Principales hallazgos y su implicación operativa: datos tal como se publican bastan; el retraso no requiere

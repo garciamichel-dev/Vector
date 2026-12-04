@@ -314,11 +314,11 @@ const FUENTES: { nombre: string; url: string; aporta: Txt; resolucion: Txt; frec
     nombre: "NASA MODIS vía ORNL DAAC — MOD13Q1 (NDVI) y MOD11A2 (temperatura nocturna de superficie)",
     url: "https://modis.ornl.gov/data/modis_webservice.html",
     aporta: {
-      es: "Vegetación y temperatura nocturna de la superficie, en una ventana de 11 × 11 km por celda de ~0.5°.",
-      en: "Vegetation and night-time land surface temperature, in an 11 × 11 km window per ~0.5° cell.",
+      es: "Vegetación y temperatura nocturna de la superficie, en una ventana de 11 × 11 km por celda de ~0.5°. Solo se usó en experimentos: no mejoró al modelo y desde la versión 0.4 no se descarga en producción.",
+      en: "Vegetation and night-time land surface temperature, in an 11 × 11 km window per ~0.5° cell. Used only in experiments: it did not improve the model and since version 0.4 it is not downloaded in production.",
     },
     resolucion: { es: "250 m (NDVI) y 1 km (LST), compuestos de 16 y 8 días", en: "250 m (NDVI) and 1 km (LST), 16- and 8-day composites" },
-    frecuencia: { es: "Cada 8–16 días", en: "Every 8–16 days" },
+    frecuencia: { es: "Solo experimentos (compuestos de 8–16 días)", en: "Experiments only (8–16-day composites)" },
     acceso: { es: "Abierto, sin clave", en: "Open, no key" },
   },
   {
@@ -1060,8 +1060,8 @@ Línea base: "habrá brote si la última semana completa (t−2) ya era de brote
       <Seccion id="reproducir" titulo={tituloSeccion("reproducir").titulo[l]} icono={tituloSeccion("reproducir").icono}>
         <p>
           {l === "es"
-            ? "Todos los datos procesados y los parámetros del modelo se publican como archivos abiertos, actualizados cada día:"
-            : "All processed data and model parameters are published as open files, updated daily:"}
+            ? "Todos los datos procesados y los parámetros del modelo se publican como archivos abiertos. Los datos se actualizan cada día; el modelo y sus métricas, cada semana (viernes):"
+            : "All processed data and model parameters are published as open files. Data are updated daily; the model and its metrics, weekly (Fridays):"}
         </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {DESCARGAS.map((d) => (

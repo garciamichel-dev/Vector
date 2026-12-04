@@ -68,6 +68,17 @@ producción tampoco (ΔMCC −0.018 en desarrollo, con IC que excluye 0; −0.00
 corrección actual no aporta; cambiarla a "datos tal como se publican" es candidata para el siguiente protocolo
 pre-registrado (no se cambió ahora porque no estaba pre-registrado como decisión).
 
+## Ajustes antes de fusionar (4 de diciembre, tarde)
+
+| Punto | Qué se hizo |
+|---|---|
+| 1 | `public/data/v1/metodologia` sincronizada con `pipeline/reports`; una prueba y la vigilancia lo exigen |
+| 2 | Casos esperados como «≈ N por semana» con aviso de alta incertidumbre (ficha, boletín, Histórico, Conóceme). La dirección de casos se validó y **no** se publica (acierto 71.6 % vs 72.1 % de decir «estable», 2025); en su lugar, la señal «el riesgo sube» (IRV +14 d > hoy + 5): 2.8 veces más brotes en 2025 y 5.5 en 2026 que las demás semanas |
+| 3 | Tablero → «Prioridades semana»: los 7 municipios (5 %) de mayor riesgo a +14 días, ajustable a 5/10/15; el semáforo oficial no cambia |
+| 4 | `pipeline/reports/v050/PREREGISTRO.md`: dos hipótesis (retirar la corrección de retraso; Platt vs. isotónica por beneficio neto), 2025 pasa a desarrollo y 2026 completo es la única prueba |
+| 5 | Mapas por colonia fuera de la línea de tiempo y descargas grandes del histórico → GitHub Releases (`docs/ARCHIVO.md`); artefactos detallados de experimentos → release por un flujo manual de una vez |
+| 6 | Metadatos 0.4.0 coherentes y `docs/CHECKLIST_VERSION_CITABLE.md` |
+
 ## Lo que no se hizo (por tu indicación o porque depende de terceros)
 1.5 (retirar casos predichos), 2.2c (almacenamiento externo), 2.2d (reescribir historial), 3.4 (DOI), 4.2 y 4.3
 (piloto y protocolo con personal de campo). De 3.1 se entrega un borrador; de 4.4, el paquete de revisión.

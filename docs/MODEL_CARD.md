@@ -6,7 +6,7 @@
 > experimental (`docs/V030_MODEL_CARD.md`).
 
 > Documento vivo. Las cifras exactas del modelo vigente (métricas, intervalos de confianza, variante
-> elegida, anclas del IRV) se publican cada día en `public/data/v1/metodologia/` (`metricas.json`,
+> elegida, anclas del IRV) se publican en `public/data/v1/metodologia/` (el pronóstico, cada día; el modelo y sus métricas, cada semana) (`metricas.json`,
 > `modelo.json`, `experimentos.json`) y en la sección **Conóceme** de la app.
 
 ## 1. Descripción
@@ -71,7 +71,7 @@ Periodo: 2020 en adelante. Detalle de variables: sección **Variables** de Conó
 
 ## 6. Resultados
 
-Ver `metricas.json`, `experimentos.json` y `pipeline/reports/BACKTESTING.md` (se regeneran cada día).
+Ver `metricas.json`, `experimentos.json` y `pipeline/reports/BACKTESTING.md` (se regeneran cada semana, con el reentrenamiento de los viernes), y `docs/V040_RESULTADOS.md`.
 
 ## 7. Limitaciones y riesgos
 
@@ -83,6 +83,11 @@ Ver `metricas.json`, `experimentos.json` y `pipeline/reports/BACKTESTING.md` (se
 - La corrección por retraso de notificación no mejoró al modelo frente a usar los datos tal como se publican
   (análisis de la 0.4); se mantiene mientras no se decida lo contrario con un protocolo prospectivo.
 - No se publica un intervalo para los casos pronosticados: ningún método alcanzó la cobertura pre-registrada.
+  Los casos esperados se muestran como «≈ N por semana» con un aviso de alta incertidumbre (R² negativo en
+  Mérida). Su dirección (sube/estable/baja) no se publica: no superó a decir siempre «estable». Sí se publica la
+  señal «el riesgo sube» (IRV a +14 días más de 5 puntos sobre el de hoy), asociada a 2.8–5.5 veces más brotes.
+- La vista «Top municipios prioritarios de la semana» ordena por riesgo a +14 días para brigadas con presupuesto
+  fijo; detecta menos brotes que el semáforo en algunos años (51 % frente a 71 % en 2025).
 - El riesgo por colonia es una estimación no validada (no hay casos públicos por colonia; el módulo
   `validacion_colonias.py` la evaluará cuando existan datos).
 - La epidemia de 2023 domina los datos de entrenamiento.

@@ -34,18 +34,18 @@ manuscrito.
 | 12g | Actualización del modelo | Reentrenamiento semanal (viernes) y corridas diarias sin reentrenar; cambios solo por protocolos pre-registrados (`pipeline/reports/v040/PREREGISTRO.md`) |
 | 12h | Desbalance de clases | `scale_pos_weight` (máx. 20); anclas del IRV por sensibilidad |
 | 12i | Equidad | Métricas por municipio y estado; limitación documentada |
-| 13 | Comparación con métodos existentes | Persistencia y canal endémico por cuartiles (`modelo.evaluar`) |
-| 14 | Salida del modelo | IRV 0–100 con 4 niveles; probabilidad calibrada; casos esperados |
+| 13 | Comparación con métodos existentes | Persistencia y canal endémico por cuartiles (`modelo.evaluar`); curvas de decisión contra intervenir en todos/ninguno (`v040/dca.json`) |
+| 14 | Salida del modelo | IRV 0–100 con 4 niveles (naranja confirmado); probabilidad calibrada; casos esperados como cifra aproximada con aviso; señal «el riesgo sube»; orden semanal de prioridades |
 | 15 | Diferencias entre desarrollo y evaluación | Ninguna en definición; los datos de prueba son "en tiempo real" |
 | 16 | Ética | `docs/MODEL_CARD.md` §8; datos abiertos agregados |
-| 17 | Financiamiento | Manuscrito (pendiente) |
+| 17 | Financiamiento | Manuscrito (pendiente: lo declaran los autores) |
 | 18 | Conflictos de interés | Manuscrito (pendiente) |
-| 19 | Protocolo | Selección pre-registrada en `experimentos.py` (regla en el código y en `experimentos.json`) |
-| 20 | Registro | Archivo prospectivo con fecha certificada (GitHub); DOI de cada versión (Zenodo) |
+| 19 | Protocolo | Selección pre-registrada en `experimentos.py`; protocolos con fecha verificable en `pipeline/reports/v030/`, `v040/` y `v050/PREREGISTRO.md` |
+| 20 | Registro | Archivo prospectivo con fecha certificada (GitHub, desde el 2-dic-2026); DOI por versión en Zenodo (pendiente: `docs/CHECKLIST_VERSION_CITABLE.md`) |
 | 21 | Acceso a datos | `public/data/v1/` (CC BY 4.0); `DATA_LICENSE.md` |
 | 22 | Acceso al código | Este repositorio (Apache-2.0); `CITATION.cff` |
 | 23 | Participación del público | Reportes ciudadanos; app trilingüe (español, inglés, maya en revisión) |
-| 24–27 | Resultados: participantes, desempeño, calibración, subgrupos | `metricas.json`, `experimentos.json`, panel Histórico, `BACKTESTING.md` |
+| 24–27 | Resultados: participantes, desempeño, calibración, subgrupos | `metricas.json` (incluye desglose por estado y tamaño), `docs/V040_RESULTADOS.md`, `docs/ARTICULO_BORRADOR.md`, panel Histórico, `BACKTESTING.md` |
 | 28–31 | Discusión: interpretación, limitaciones, uso, implicaciones | `docs/MODEL_CARD.md` §7; Conóceme → Limitaciones |
 
 Referencia: Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for
