@@ -1,0 +1,4 @@
+# Dependencias adicionales SOLO para los experimentos 0.3 (python -m vigivector.v030); producción no las usa.
+-r requirements.txt
+statsmodels>=0.14
+pygam>=0.9

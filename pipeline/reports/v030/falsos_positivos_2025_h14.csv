@@ -1,0 +1,433 @@
+municipio_id,nombre,estado,tipo,semana,semana_epi,irv,umbral_brote,max_casos_ventana,casos_previos_4s,nc_casos_l1,final_l1,brote_cerca,brote_antes,causa
+04001,Calkiní,Campeche,intermedio,2025-07-20,31,58.46208779118438,3.0,1.0,0.5,0.0,1.0,0.0,0.0,sin_actividad
+04001,Calkiní,Campeche,intermedio,2025-07-27,32,60.398261132474666,3.0,2.0,1.0,0.0,2.0,0.0,0.0,casi_brote
+04001,Calkiní,Campeche,intermedio,2025-08-03,33,86.13270480185523,3.0,2.0,1.0,0.0,0.0,0.0,0.0,casi_brote
+04001,Calkiní,Campeche,intermedio,2025-08-10,34,73.05139777671582,3.0,2.0,0.75,0.0,0.0,0.0,0.0,casi_brote
+04001,Calkiní,Campeche,intermedio,2025-08-17,35,58.803560931817564,3.0,1.0,0.75,1.5062509414068384,1.0,1.0,0.0,desfase_temporal
+04001,Calkiní,Campeche,intermedio,2025-08-24,36,81.41010050124096,3.0,1.0,0.75,1.5062509414068384,2.0,1.0,0.0,desfase_temporal
+04001,Calkiní,Campeche,intermedio,2025-08-31,37,90.10541970240835,3.0,1.0,1.0,1.5062509414068384,1.0,1.0,0.0,desfase_temporal
+04001,Calkiní,Campeche,intermedio,2025-10-19,44,67.19210360752339,3.0,0.0,2.75,1.5062509414068384,1.0,1.0,1.0,desfase_temporal
+04001,Calkiní,Campeche,intermedio,2025-10-26,45,60.1335631804719,3.0,1.0,3.5,4.518752824220515,4.0,1.0,1.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-07-13,30,58.54748293622603,31.0,17.0,6.75,16.56876035547522,13.0,1.0,0.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-07-20,31,50.4841032535239,31.0,17.0,8.0,7.531254707034192,7.0,1.0,0.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-09-14,39,93.53742960797447,31.0,20.0,34.25,43.68127730079831,31.0,1.0,1.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-09-21,40,62.769886902673214,31.0,20.0,34.25,22.593764121102573,31.0,1.0,1.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-09-28,41,60.171547187821865,31.0,20.0,32.5,22.593764121102573,19.0,1.0,1.0,desfase_temporal
+04002,Campeche,Campeche,urbano,2025-10-05,42,53.085882410874255,31.0,16.0,25.0,27.11251694532309,19.0,0.0,1.0,cola_de_brote
+04003,Carmen,Campeche,urbano,2025-06-29,28,50.52890140666587,46.0,26.0,7.0,9.03750564844103,7.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-07-13,30,62.83351590019005,46.0,26.0,10.0,16.56876035547522,11.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-07-20,31,78.21332161356949,46.0,19.0,10.25,21.087513179695737,7.0,0.0,0.0,sobreestimacion_nowcast
+04003,Carmen,Campeche,urbano,2025-07-27,32,63.04667042475462,46.0,19.0,15.0,21.087513179695737,26.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-08-03,33,80.66259325370913,46.0,15.0,15.75,30.125018828136767,19.0,0.0,0.0,sin_actividad
+04003,Carmen,Campeche,urbano,2025-08-10,34,52.997866016703405,46.0,16.0,17.75,10.543756589847868,19.0,0.0,0.0,sin_actividad
+04003,Carmen,Campeche,urbano,2025-08-17,35,67.87527578729589,46.0,16.0,19.75,24.100015062509414,15.0,0.0,0.0,sin_actividad
+04003,Carmen,Campeche,urbano,2025-08-24,36,90.22411721470233,46.0,16.0,16.0,12.050007531254707,11.0,0.0,0.0,sin_actividad
+04003,Carmen,Campeche,urbano,2025-08-31,37,75.40315822815553,46.0,19.0,13.0,9.03750564844103,7.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-09-07,38,81.48278669380207,46.0,23.0,12.25,21.087513179695737,16.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-09-14,39,83.54171690080501,46.0,24.0,11.75,19.581262238288897,13.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-09-21,40,62.92149510375319,46.0,24.0,11.5,12.050007531254707,10.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-09-28,41,51.07896426912363,46.0,24.0,14.5,16.56876035547522,19.0,0.0,0.0,aumento_estacional
+04003,Carmen,Campeche,urbano,2025-10-05,42,72.46511775366798,46.0,17.0,16.25,27.11251694532309,23.0,0.0,0.0,aumento_estacional
+04004,Champotón,Campeche,intermedio,2025-06-29,28,67.02338221717318,3.0,0.0,0.75,0.0,1.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-07-06,29,65.89610183890338,3.0,0.0,1.25,1.5062509414068384,2.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-07-13,30,83.77505441284303,3.0,1.0,1.0,0.0,0.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-07-20,31,76.44159348843405,3.0,1.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-07-27,32,69.70707850902853,3.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-08-03,33,82.5120074739672,3.0,1.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-08-17,35,92.98718727703678,3.0,1.0,0.25,1.5062509414068384,0.0,0.0,0.0,sin_actividad
+04004,Champotón,Campeche,intermedio,2025-08-24,36,88.14174941907764,3.0,2.0,0.25,0.0,0.0,0.0,0.0,casi_brote
+04004,Champotón,Campeche,intermedio,2025-08-31,37,76.70733874587086,3.0,2.0,0.5,0.0,1.0,1.0,0.0,desfase_temporal
+04004,Champotón,Campeche,intermedio,2025-09-07,38,79.49344500848878,3.0,2.0,0.5,0.0,1.0,1.0,0.0,desfase_temporal
+04004,Champotón,Campeche,intermedio,2025-09-14,39,71.7295387204496,3.0,1.0,0.5,0.0,0.0,1.0,0.0,desfase_temporal
+04004,Champotón,Campeche,intermedio,2025-11-02,46,75.37818489284822,3.0,1.0,2.5,4.518752824220515,4.0,1.0,1.0,desfase_temporal
+04004,Champotón,Campeche,intermedio,2025-11-09,47,79.43634315445277,3.0,1.0,3.0,4.518752824220515,3.0,1.0,1.0,desfase_temporal
+04004,Champotón,Campeche,intermedio,2025-11-16,48,51.92223512797529,3.0,0.0,2.25,0.0,0.0,1.0,1.0,desfase_temporal
+04005,Hecelchakán,Campeche,intermedio,2025-08-03,33,75.92075721619153,3.0,1.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+04005,Hecelchakán,Campeche,intermedio,2025-08-31,37,75.92162107370217,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04005,Hecelchakán,Campeche,intermedio,2025-09-07,38,90.16259136311189,3.0,1.0,0.25,1.5062509414068384,0.0,0.0,0.0,sin_actividad
+04005,Hecelchakán,Campeche,intermedio,2025-09-14,39,69.46633681811623,3.0,1.0,0.5,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04005,Hecelchakán,Campeche,intermedio,2025-09-21,40,64.52825057103078,3.0,0.0,0.5,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04006,Hopelchén,Campeche,intermedio,2025-05-18,22,52.72640626124542,4.0,1.0,1.25,0.0,0.0,0.0,0.0,sin_actividad
+04006,Hopelchén,Campeche,intermedio,2025-05-25,23,59.39822222007955,4.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+04006,Hopelchén,Campeche,intermedio,2025-08-24,36,61.88694330739518,4.0,2.0,3.5,0.0,1.0,1.0,1.0,desfase_temporal
+04006,Hopelchén,Campeche,intermedio,2025-08-31,37,74.88384897676514,4.0,1.0,3.75,3.0125018828136767,5.0,1.0,1.0,desfase_temporal
+04006,Hopelchén,Campeche,intermedio,2025-09-07,38,79.8084475956984,4.0,0.0,2.75,3.0125018828136767,2.0,1.0,1.0,desfase_temporal
+04006,Hopelchén,Campeche,intermedio,2025-09-14,39,51.7702963437156,4.0,1.0,2.25,0.0,1.0,0.0,1.0,cola_de_brote
+04007,Palizada,Campeche,rural,2025-02-02,7,52.03476013263273,3.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+04007,Palizada,Campeche,rural,2025-03-16,13,55.45738558981032,3.0,2.0,0.5,1.5062509414068384,1.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-03-23,14,57.476726771968885,3.0,2.0,1.0,0.0,2.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-03-30,15,75.99761435713731,3.0,2.0,1.25,3.0125018828136767,2.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-04-27,19,55.93868715088608,3.0,1.0,0.75,0.0,1.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-05-04,20,88.40314921146097,3.0,1.0,1.5,4.518752824220515,3.0,1.0,1.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-05-11,21,77.80168042100401,3.0,1.0,1.0,0.0,0.0,1.0,1.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-05-18,22,64.09196617445356,3.0,1.0,1.25,1.5062509414068384,1.0,0.0,1.0,cola_de_brote
+04007,Palizada,Campeche,rural,2025-06-08,25,51.2628732017222,3.0,1.0,0.5,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04007,Palizada,Campeche,rural,2025-06-15,26,56.939071798189985,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04007,Palizada,Campeche,rural,2025-06-22,27,75.31094362035411,3.0,0.0,0.5,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04007,Palizada,Campeche,rural,2025-06-29,28,71.37123854770718,3.0,0.0,0.5,0.0,0.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-07-06,29,77.36238706226493,3.0,0.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-07-13,30,78.76537891786286,3.0,0.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-08-24,36,96.41725132174562,3.0,0.0,1.25,1.5062509414068384,2.0,1.0,1.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-08-31,37,96.85499148213225,3.0,1.0,1.5,1.5062509414068384,1.0,1.0,1.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-09-07,38,89.7636549840361,3.0,1.0,1.5,0.0,0.0,1.0,1.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-09-14,39,86.58094213987104,3.0,1.0,0.75,0.0,0.0,1.0,0.0,desfase_temporal
+04007,Palizada,Campeche,rural,2025-11-16,48,68.35330732975224,3.0,1.0,2.25,3.0125018828136767,2.0,1.0,1.0,desfase_temporal
+04008,Tenabo,Campeche,rural,2025-05-11,21,59.637586481076355,3.0,0.0,0.5,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-05-18,22,55.90310951359851,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-05-25,23,52.86938761876459,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-06-22,27,55.91298293123285,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-06-29,28,51.94476023938355,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-07-06,29,54.79185002267594,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-07-13,30,65.83883381273634,3.0,1.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-08-03,33,68.10953804788566,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-08-10,34,80.876306366339,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-08-17,35,81.50130291236326,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-08-24,36,87.08052228185198,3.0,1.0,0.25,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-08-31,37,84.4367692659858,3.0,0.0,0.25,1.5062509414068384,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-09-07,38,70.01308875016106,3.0,0.0,0.5,0.0,1.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-09-14,39,68.74091886283519,3.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-09-21,40,57.88881798951018,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-09-28,41,56.14327406137621,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04008,Tenabo,Campeche,rural,2025-11-09,47,67.5602134878626,3.0,0.0,0.75,3.0125018828136767,2.0,0.0,0.0,sin_actividad
+04009,Escárcega,Campeche,intermedio,2025-09-07,38,50.37855493138849,9.0,5.0,2.75,0.0,8.0,0.0,0.0,aumento_estacional
+04009,Escárcega,Campeche,intermedio,2025-09-14,39,61.013231247410864,9.0,5.0,3.5,1.5062509414068384,3.0,0.0,0.0,aumento_estacional
+04009,Escárcega,Campeche,intermedio,2025-09-21,40,50.743102777966214,9.0,3.0,3.25,0.0,2.0,0.0,0.0,sin_actividad
+04009,Escárcega,Campeche,intermedio,2025-09-28,41,54.06639212192734,9.0,3.0,4.5,4.518752824220515,5.0,0.0,0.0,sin_actividad
+04010,Calakmul,Campeche,turistico,2025-08-03,33,60.65912982931233,4.0,2.0,0.25,0.0,0.0,0.0,0.0,aumento_estacional
+04010,Calakmul,Campeche,turistico,2025-08-10,34,62.075350926097784,4.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+04010,Calakmul,Campeche,turistico,2025-08-17,35,76.59172145278146,4.0,1.0,0.5,3.0125018828136767,2.0,0.0,0.0,sin_actividad
+04010,Calakmul,Campeche,turistico,2025-08-24,36,77.03240221903762,4.0,1.0,0.5,1.5062509414068384,0.0,0.0,0.0,sin_actividad
+04010,Calakmul,Campeche,turistico,2025-08-31,37,93.86648951285707,4.0,1.0,0.75,4.518752824220515,1.0,0.0,0.0,sobreestimacion_nowcast
+04010,Calakmul,Campeche,turistico,2025-09-07,38,81.87379129028027,4.0,1.0,1.0,1.5062509414068384,1.0,0.0,0.0,sin_actividad
+04010,Calakmul,Campeche,turistico,2025-09-14,39,57.183865887913704,4.0,1.0,0.75,0.0,1.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-06-22,27,50.82143170754132,6.0,1.0,0.5,1.5062509414068384,2.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-07-06,29,51.63911267342273,6.0,0.0,1.25,0.0,1.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-07-13,30,51.784543101331664,6.0,1.0,1.5,0.0,1.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-07-20,31,61.77269927020319,6.0,5.0,1.0,0.0,0.0,0.0,0.0,casi_brote
+04011,Candelaria,Campeche,intermedio,2025-07-27,32,52.905552041196174,6.0,5.0,0.5,0.0,0.0,0.0,0.0,casi_brote
+04011,Candelaria,Campeche,intermedio,2025-08-17,35,69.14804306810117,6.0,2.0,1.5,4.518752824220515,5.0,0.0,0.0,aumento_estacional
+04011,Candelaria,Campeche,intermedio,2025-08-24,36,82.95568992692696,6.0,2.0,2.5,1.5062509414068384,4.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-08-31,37,82.03954722231998,6.0,2.0,3.0,1.5062509414068384,2.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-09-07,38,63.250265585705584,6.0,2.0,3.25,0.0,2.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-09-14,39,66.93048283395186,6.0,1.0,2.0,0.0,0.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-09-21,40,59.47545196058209,6.0,1.0,1.5,0.0,2.0,0.0,0.0,sin_actividad
+04011,Candelaria,Campeche,intermedio,2025-10-05,42,50.37728769586623,6.0,0.0,0.75,0.0,1.0,0.0,0.0,sin_actividad
+23001,Cozumel,Quintana Roo,turistico,2025-03-02,11,51.173535852262376,6.0,3.0,2.25,4.197565412061005,4.0,0.0,0.0,aumento_estacional
+23001,Cozumel,Quintana Roo,turistico,2025-03-09,12,57.19530406593206,6.0,3.0,3.0,4.197565412061005,4.0,0.0,0.0,sin_actividad
+23001,Cozumel,Quintana Roo,turistico,2025-03-16,13,57.62618618238067,6.0,4.0,3.5,4.197565412061005,2.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-03-23,14,51.08912556961032,6.0,4.0,3.0,1.3991884706870015,2.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-03-30,15,60.104061386541616,6.0,4.0,2.75,4.197565412061005,3.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-05-04,20,65.3342674603877,6.0,4.0,3.5,5.596753882748006,7.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-05-11,21,74.82705252689956,6.0,4.0,2.5,2.798376941374003,0.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-05-18,22,75.69512461508167,6.0,2.0,3.25,5.596753882748006,3.0,0.0,1.0,cola_de_brote
+23001,Cozumel,Quintana Roo,turistico,2025-05-25,23,88.15053633335243,6.0,2.0,3.5,4.197565412061005,4.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-06-01,24,96.32264583558145,6.0,5.0,2.25,2.798376941374003,2.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-06-08,25,91.8448273404794,6.0,5.0,2.75,2.798376941374003,2.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-09-14,39,99.82961065040325,6.0,5.0,15.25,8.39513082412201,10.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-09-21,40,99.38108535988391,6.0,5.0,11.75,5.596753882748006,7.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-10-19,44,92.16640048026987,6.0,1.0,3.75,2.798376941374003,1.0,1.0,0.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-10-26,45,65.87573240531289,6.0,0.0,4.0,2.798376941374003,6.0,1.0,1.0,desfase_temporal
+23001,Cozumel,Quintana Roo,turistico,2025-11-02,46,65.90559508588103,6.0,0.0,3.25,0.0,1.0,1.0,1.0,desfase_temporal
+23003,Isla Mujeres,Quintana Roo,turistico,2025-02-02,7,60.35478117976184,4.0,2.0,0.5,1.3991884706870015,1.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-02-09,8,66.30872474439205,4.0,2.0,0.75,1.3991884706870015,1.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-02-16,9,52.44419428786701,4.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-02-23,10,62.4486399429193,4.0,2.0,1.25,2.798376941374003,2.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-03-02,11,63.44775597727103,4.0,2.0,1.0,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-03-09,12,64.84027701493031,4.0,2.0,1.0,1.3991884706870015,1.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-03-16,13,62.80460640112343,4.0,1.0,1.0,1.3991884706870015,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-03-23,14,61.86814965362803,4.0,1.0,1.0,0.0,2.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-03-30,15,61.5297729754449,4.0,1.0,1.0,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-04-06,16,56.745655844314605,4.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-04-13,17,61.308169295778626,4.0,1.0,1.0,1.3991884706870015,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-04-20,18,67.22897740636145,4.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-04-27,19,65.87810433962738,4.0,2.0,0.75,1.3991884706870015,1.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-05-04,20,61.104750445856844,4.0,2.0,0.5,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-05-11,21,63.572278396492514,4.0,2.0,0.25,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-05-25,23,75.42209328672187,4.0,1.0,0.75,0.0,2.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-06-01,24,91.88432046263205,4.0,2.0,1.25,2.798376941374003,2.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-06-08,25,90.1928176501505,4.0,3.0,1.25,0.0,0.0,0.0,0.0,casi_brote
+23003,Isla Mujeres,Quintana Roo,turistico,2025-06-15,26,91.46997426169996,4.0,3.0,1.25,1.3991884706870015,1.0,0.0,0.0,casi_brote
+23003,Isla Mujeres,Quintana Roo,turistico,2025-06-22,27,77.21247724375354,4.0,3.0,0.75,0.0,0.0,0.0,0.0,casi_brote
+23003,Isla Mujeres,Quintana Roo,turistico,2025-06-29,28,74.96047924604146,4.0,1.0,0.75,0.0,2.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-07-06,29,98.56626703319046,4.0,1.0,1.5,5.596753882748006,3.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-07-13,30,97.83745924672206,4.0,1.0,1.5,1.3991884706870015,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-07-20,31,94.321480645956,4.0,1.0,1.5,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-07-27,32,88.25569135214643,4.0,0.0,1.0,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-08-03,33,87.15315611941244,4.0,0.0,0.5,1.3991884706870015,1.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-08-10,34,76.19854412377653,4.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-08-17,35,52.111338348785225,4.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-08-24,36,53.73741502548762,4.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-08-31,37,58.324818635524814,4.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-10-12,43,51.858113010548706,4.0,2.0,0.25,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-10-19,44,53.35600881417403,4.0,2.0,0.25,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-10-26,45,50.934130268368115,4.0,2.0,0.75,0.0,2.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-11-02,46,69.46173895705827,4.0,2.0,0.5,0.0,0.0,0.0,0.0,aumento_estacional
+23003,Isla Mujeres,Quintana Roo,turistico,2025-11-09,47,53.28337142500979,4.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23003,Isla Mujeres,Quintana Roo,turistico,2025-11-16,48,62.49457998546123,4.0,0.0,1.0,1.3991884706870015,2.0,0.0,0.0,sin_actividad
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-07-27,32,55.212869740929534,30.0,9.0,7.5,5.596753882748006,4.0,0.0,0.0,aumento_estacional
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-08-03,33,62.151376792854165,30.0,9.0,7.25,12.592696236183015,8.0,0.0,0.0,aumento_estacional
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-08-24,36,63.39860376816615,30.0,8.0,8.0,13.991884706870016,9.0,0.0,0.0,sin_actividad
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-08-31,37,62.20859523154425,30.0,8.0,7.0,8.39513082412201,4.0,0.0,0.0,sobreestimacion_nowcast
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-09-07,38,55.27475353474343,30.0,11.0,6.25,2.798376941374003,6.0,0.0,0.0,aumento_estacional
+23004,Othón P. Blanco,Quintana Roo,urbano,2025-09-14,39,51.07057434350829,30.0,11.0,6.75,9.79431929480901,8.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-05-18,22,50.689075844390366,240.0,37.0,50.25,54.56835035679306,59.0,0.0,0.0,sin_actividad
+23005,Benito Juárez,Quintana Roo,urbano,2025-05-25,23,60.21015379349364,240.0,54.0,49.0,61.56429271022807,42.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-06-01,24,65.87233566314126,240.0,54.0,47.25,39.17727717923604,35.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-06-08,25,60.26433086693028,240.0,54.0,43.25,47.57240800335805,37.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-06-15,26,68.19448415077485,240.0,52.0,35.25,54.56835035679306,27.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-06-22,27,60.316461079512486,240.0,52.0,38.25,62.96348118091507,54.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-06-29,28,69.64100870570142,240.0,30.0,42.5,46.17321953267105,52.0,0.0,0.0,sin_actividad
+23005,Benito Juárez,Quintana Roo,urbano,2025-07-06,29,80.84103654757165,240.0,32.0,46.25,57.36672729816706,52.0,0.0,0.0,sin_actividad
+23005,Benito Juárez,Quintana Roo,urbano,2025-07-13,30,91.126691248309,240.0,34.0,47.0,41.975654120610045,30.0,0.0,0.0,sin_actividad
+23005,Benito Juárez,Quintana Roo,urbano,2025-07-20,31,74.39598762909507,240.0,34.0,40.25,48.97159647404505,27.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-07-27,32,70.88651850007577,240.0,34.0,34.25,53.16916188610606,28.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-08-03,33,59.754637720436136,240.0,26.0,29.25,64.36266965160208,32.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-08-10,34,67.13834527278105,240.0,30.0,30.25,36.37890023786204,34.0,0.0,0.0,sin_actividad
+23005,Benito Juárez,Quintana Roo,urbano,2025-08-17,35,68.71038399646827,240.0,30.0,29.25,46.17321953267105,23.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-08-24,36,63.605838098953875,240.0,30.0,28.75,43.374842591297046,26.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-08-31,37,66.20161303930254,240.0,30.0,27.0,40.576465649923044,25.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-09-07,38,64.34373832412923,240.0,46.0,26.0,43.374842591297046,30.0,0.0,0.0,aumento_estacional
+23005,Benito Juárez,Quintana Roo,urbano,2025-09-14,39,79.8146429374413,240.0,47.0,27.75,53.16916188610606,30.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-09-21,40,52.84160485736886,240.0,47.0,28.25,47.57240800335805,28.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-09-28,41,60.03976571294567,240.0,47.0,28.5,47.57240800335805,26.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-10-05,42,50.38972726543316,240.0,47.0,32.5,79.7537428291591,46.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-10-12,43,60.53171205240845,240.0,47.0,36.75,85.3504967119071,47.0,0.0,0.0,sobreestimacion_nowcast
+23005,Benito Juárez,Quintana Roo,urbano,2025-10-19,44,64.6734124001062,240.0,47.0,40.5,92.3464390653421,43.0,0.0,0.0,sobreestimacion_nowcast
+23006,José María Morelos,Quintana Roo,intermedio,2025-05-25,23,57.929656031645074,4.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23006,José María Morelos,Quintana Roo,intermedio,2025-06-15,26,61.72889424403031,4.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23006,José María Morelos,Quintana Roo,intermedio,2025-09-07,38,92.7428203115297,4.0,0.0,0.5,1.3991884706870015,1.0,0.0,0.0,sin_actividad
+23006,José María Morelos,Quintana Roo,intermedio,2025-09-14,39,71.36580235347363,4.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23006,José María Morelos,Quintana Roo,intermedio,2025-09-21,40,62.29124102647455,4.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23006,José María Morelos,Quintana Roo,intermedio,2025-09-28,41,68.91420505592538,4.0,0.0,0.25,1.3991884706870015,0.0,0.0,0.0,sin_actividad
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-06-01,24,53.99027534479654,10.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-06-15,26,54.451027028962876,10.0,5.0,0.25,0.0,0.0,0.0,0.0,aumento_estacional
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-07-06,29,54.059918201324464,10.0,4.0,1.0,1.3991884706870015,3.0,0.0,0.0,aumento_estacional
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-07-13,30,83.70457585614241,10.0,4.0,2.25,5.596753882748006,5.0,0.0,0.0,aumento_estacional
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-07-20,31,84.31694612117798,10.0,4.0,2.5,1.3991884706870015,1.0,1.0,0.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-07-27,32,89.17912885350984,10.0,7.0,3.25,4.197565412061005,4.0,1.0,0.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-08-03,33,88.6099776415061,10.0,7.0,3.5,2.798376941374003,4.0,1.0,0.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-08-31,37,88.44002458358142,10.0,7.0,3.25,1.3991884706870015,3.0,1.0,0.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-09-07,38,89.21880521816473,10.0,7.0,6.0,6.995942353435008,12.0,1.0,1.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-09-14,39,93.28740830239784,10.0,3.0,7.0,4.197565412061005,6.0,1.0,1.0,desfase_temporal
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-09-21,40,87.37334380045532,10.0,3.0,7.0,4.197565412061005,7.0,0.0,1.0,cola_de_brote
+23007,Lázaro Cárdenas,Quintana Roo,intermedio,2025-09-28,41,67.82824757512073,10.0,3.0,6.5,4.197565412061005,1.0,0.0,1.0,cola_de_brote
+23008,Playa del Carmen,Quintana Roo,urbano,2025-06-15,26,51.11704056427794,48.0,13.0,6.25,4.197565412061005,4.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-07-06,29,54.205322458065005,48.0,12.0,6.75,15.391073177557017,13.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-07-20,31,56.91630839140635,48.0,19.0,7.0,1.3991884706870015,4.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-07-27,32,53.87908369229731,48.0,19.0,9.0,2.798376941374003,12.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-08-03,33,62.72120852945927,48.0,19.0,7.5,4.197565412061005,7.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-08-10,34,59.76810072043028,48.0,16.0,6.75,8.39513082412201,4.0,0.0,0.0,sobreestimacion_nowcast
+23008,Playa del Carmen,Quintana Roo,urbano,2025-08-24,36,63.370625411722415,48.0,12.0,10.25,16.79026164824402,11.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-08-31,37,57.07937956424316,48.0,12.0,12.5,5.596753882748006,16.0,0.0,0.0,sin_actividad
+23008,Playa del Carmen,Quintana Roo,urbano,2025-09-07,38,62.813124427720915,48.0,15.0,13.5,8.39513082412201,8.0,0.0,0.0,aumento_estacional
+23008,Playa del Carmen,Quintana Roo,urbano,2025-09-14,39,74.69949829366327,48.0,16.0,11.75,13.991884706870016,12.0,0.0,0.0,aumento_estacional
+23009,Tulum,Quintana Roo,turistico,2025-05-04,20,50.774753362564695,6.0,0.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-05-11,21,57.38446376136853,6.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-06-29,28,59.55335939660305,6.0,2.0,0.5,1.3991884706870015,1.0,0.0,0.0,aumento_estacional
+23009,Tulum,Quintana Roo,turistico,2025-07-20,31,80.5030501150792,6.0,0.0,0.75,2.798376941374003,2.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-07-27,32,75.66363308219415,6.0,0.0,0.5,1.3991884706870015,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-08-03,33,65.01160450268065,6.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-08-10,34,66.887035939557,6.0,0.0,0.5,1.3991884706870015,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-08-17,35,64.90974356042905,6.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23009,Tulum,Quintana Roo,turistico,2025-09-07,38,61.80437464854015,6.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23010,Bacalar,Quintana Roo,turistico,2025-05-18,22,50.19148892942359,7.0,5.0,1.25,0.0,1.0,0.0,0.0,casi_brote
+23010,Bacalar,Quintana Roo,turistico,2025-05-25,23,55.179413345711836,7.0,5.0,1.0,0.0,1.0,0.0,0.0,casi_brote
+23010,Bacalar,Quintana Roo,turistico,2025-06-08,25,63.66028790351379,7.0,2.0,1.25,2.798376941374003,2.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-06-15,26,69.43341899799549,7.0,4.0,2.25,2.798376941374003,5.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-06-22,27,65.47483693812481,7.0,4.0,2.0,0.0,0.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-06-29,28,60.43735810319636,7.0,4.0,2.25,2.798376941374003,2.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-07-20,31,68.34780587466972,7.0,2.0,2.25,5.596753882748006,3.0,0.0,0.0,sin_actividad
+23010,Bacalar,Quintana Roo,turistico,2025-07-27,32,82.38922627162297,7.0,3.0,2.25,2.798376941374003,2.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-08-03,33,73.97095228219811,7.0,6.0,2.5,1.3991884706870015,1.0,0.0,0.0,casi_brote
+23010,Bacalar,Quintana Roo,turistico,2025-08-10,34,61.85366460063658,7.0,6.0,1.75,0.0,1.0,0.0,0.0,casi_brote
+23010,Bacalar,Quintana Roo,turistico,2025-08-17,35,62.14998834349934,7.0,6.0,1.5,1.3991884706870015,2.0,0.0,0.0,casi_brote
+23010,Bacalar,Quintana Roo,turistico,2025-08-24,36,69.74588070974832,7.0,3.0,1.75,2.798376941374003,3.0,0.0,0.0,aumento_estacional
+23010,Bacalar,Quintana Roo,turistico,2025-08-31,37,83.62465594765897,7.0,2.0,3.0,5.596753882748006,6.0,0.0,0.0,sin_actividad
+23010,Bacalar,Quintana Roo,turistico,2025-09-07,38,77.24113288077282,7.0,2.0,3.5,1.3991884706870015,3.0,0.0,0.0,sin_actividad
+23010,Bacalar,Quintana Roo,turistico,2025-09-14,39,63.33071575735057,7.0,2.0,3.0,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-03-02,11,55.05857692894425,3.0,0.0,0.5,1.3991884706870015,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-05-25,23,63.913685420489756,3.0,1.0,0.25,0.0,1.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-06-22,27,50.81015468882308,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-06-29,28,61.03545194680779,3.0,1.0,0.5,0.0,1.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-07-06,29,64.29807652243024,3.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-07-13,30,68.56651144179378,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-08-10,34,82.26100887504519,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-08-17,35,71.66220146378764,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-08-24,36,69.37275147479698,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-09-07,38,83.58368815965483,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-09-14,39,94.20947584791105,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-09-21,40,64.20951604344276,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-09-28,41,55.440151186707524,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+23011,Puerto Morelos,Quintana Roo,turistico,2025-10-12,43,59.83504105946399,3.0,1.0,0.25,1.3991884706870015,0.0,0.0,0.0,sin_actividad
+31002,Acanceh,Yucatán,intermedio,2025-07-13,30,59.19527445118888,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31004,Baca,Yucatán,rural,2025-08-10,34,51.54891029797597,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31004,Baca,Yucatán,rural,2025-08-24,36,67.05826976207308,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31004,Baca,Yucatán,rural,2025-08-31,37,64.99022954525185,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31006,Buctzotz,Yucatán,rural,2025-08-03,33,86.39586721259359,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31006,Buctzotz,Yucatán,rural,2025-08-10,34,76.24732153271009,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31006,Buctzotz,Yucatán,rural,2025-08-17,35,54.00492431194793,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31006,Buctzotz,Yucatán,rural,2025-08-24,36,62.09706748614564,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31011,Celestún,Yucatán,turistico,2025-07-13,30,81.22054922140842,3.0,1.0,0.75,0.0,1.0,1.0,0.0,desfase_temporal
+31011,Celestún,Yucatán,turistico,2025-07-20,31,94.18929299516269,3.0,2.0,0.75,0.0,0.0,1.0,0.0,desfase_temporal
+31011,Celestún,Yucatán,turistico,2025-08-17,35,71.6427079518811,3.0,0.0,0.75,0.0,2.0,1.0,0.0,desfase_temporal
+31011,Celestún,Yucatán,turistico,2025-08-24,36,95.12147378163368,3.0,0.0,1.5,1.5976993129892954,4.0,1.0,1.0,desfase_temporal
+31011,Celestún,Yucatán,turistico,2025-08-31,37,94.46214980685367,3.0,0.0,1.5,0.0,0.0,1.0,1.0,desfase_temporal
+31011,Celestún,Yucatán,turistico,2025-09-07,38,71.36618629014501,3.0,0.0,1.5,0.0,0.0,0.0,1.0,cola_de_brote
+31011,Celestún,Yucatán,turistico,2025-09-14,39,62.2071434204133,3.0,0.0,1.0,0.0,0.0,0.0,1.0,cola_de_brote
+31011,Celestún,Yucatán,turistico,2025-09-21,40,57.67707119831926,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31017,Chankom,Yucatán,rural,2025-09-14,39,89.55393830312207,3.0,1.0,0.75,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31017,Chankom,Yucatán,rural,2025-09-21,40,56.68015629697251,3.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31017,Chankom,Yucatán,rural,2025-09-28,41,75.1356939815309,3.0,1.0,0.75,7.988496564946477,1.0,0.0,0.0,sobreestimacion_nowcast
+31019,Chemax,Yucatán,intermedio,2025-02-23,10,50.384699646241565,3.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-05-18,22,70.4389094220677,3.0,2.0,0.75,1.5976993129892954,1.0,1.0,0.0,desfase_temporal
+31019,Chemax,Yucatán,intermedio,2025-05-25,23,88.20084948897156,3.0,0.0,1.5,3.1953986259785907,4.0,1.0,1.0,desfase_temporal
+31019,Chemax,Yucatán,intermedio,2025-06-01,24,95.80961918426837,3.0,1.0,2.0,4.793097938967886,2.0,1.0,1.0,desfase_temporal
+31019,Chemax,Yucatán,intermedio,2025-06-08,25,89.93080704942632,3.0,1.0,1.75,0.0,0.0,0.0,1.0,cola_de_brote
+31019,Chemax,Yucatán,intermedio,2025-06-15,26,91.58097558889922,3.0,2.0,1.5,1.5976993129892954,0.0,0.0,1.0,cola_de_brote
+31019,Chemax,Yucatán,intermedio,2025-06-22,27,63.18645752229973,3.0,2.0,0.5,0.0,0.0,0.0,0.0,casi_brote
+31019,Chemax,Yucatán,intermedio,2025-06-29,28,55.43864290095005,3.0,2.0,0.25,0.0,1.0,0.0,0.0,casi_brote
+31019,Chemax,Yucatán,intermedio,2025-07-06,29,62.51882275197411,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-07-13,30,87.75678309934041,3.0,0.0,0.75,3.1953986259785907,2.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-07-20,31,90.92615414417462,3.0,0.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-07-27,32,85.73112449524689,3.0,1.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-08-03,33,95.47745288268088,3.0,1.0,0.5,3.1953986259785907,0.0,0.0,0.0,sobreestimacion_nowcast
+31019,Chemax,Yucatán,intermedio,2025-08-10,34,95.57554870222134,3.0,2.0,0.0,4.793097938967886,0.0,0.0,0.0,casi_brote
+31019,Chemax,Yucatán,intermedio,2025-08-31,37,90.36814582147468,3.0,1.0,0.25,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-09-07,38,85.56918175242076,3.0,1.0,0.75,3.1953986259785907,2.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-09-14,39,80.04374842026057,3.0,1.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-09-21,40,75.55453398668496,3.0,1.0,0.5,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-09-28,41,71.08735228254714,3.0,1.0,0.75,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-10-05,42,57.887732574736766,3.0,1.0,0.25,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-10-19,44,55.13034791469163,3.0,0.0,0.75,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-10-26,45,57.016521927479005,3.0,0.0,0.75,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31019,Chemax,Yucatán,intermedio,2025-11-02,46,56.07950456600799,3.0,0.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+31021,Chichimilá,Yucatán,rural,2025-06-08,25,59.83910723257456,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31021,Chichimilá,Yucatán,rural,2025-06-15,26,66.45319510364988,3.0,1.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31021,Chichimilá,Yucatán,rural,2025-07-20,31,62.12875939364157,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31021,Chichimilá,Yucatán,rural,2025-07-27,32,50.43235872131803,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31032,Espita,Yucatán,turistico,2025-05-11,21,55.24536055777647,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31033,Halachó,Yucatán,intermedio,2025-07-20,31,84.58157447193437,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31033,Halachó,Yucatán,intermedio,2025-07-27,32,83.26571006324193,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31033,Halachó,Yucatán,intermedio,2025-08-03,33,89.23899679674653,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31033,Halachó,Yucatán,intermedio,2025-08-10,34,81.32054727263896,3.0,0.0,0.0,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31038,Hunucmá,Yucatán,intermedio,2025-07-27,32,65.67440724886268,3.0,1.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31038,Hunucmá,Yucatán,intermedio,2025-08-17,35,67.54274492167417,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31038,Hunucmá,Yucatán,intermedio,2025-08-24,36,82.65865383077177,3.0,0.0,0.5,1.5976993129892954,1.0,1.0,0.0,desfase_temporal
+31038,Hunucmá,Yucatán,intermedio,2025-08-31,37,92.30544663614758,3.0,0.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+31038,Hunucmá,Yucatán,intermedio,2025-09-07,38,65.34685992467524,3.0,1.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+31038,Hunucmá,Yucatán,intermedio,2025-10-26,45,80.7841615652051,3.0,0.0,2.75,3.1953986259785907,4.0,1.0,1.0,desfase_temporal
+31038,Hunucmá,Yucatán,intermedio,2025-11-02,46,54.499220546846566,3.0,0.0,2.75,0.0,1.0,1.0,1.0,desfase_temporal
+31041,Kanasín,Yucatán,urbano,2025-07-13,30,56.24535814727412,20.0,6.0,3.25,4.793097938967886,4.0,0.0,0.0,aumento_estacional
+31041,Kanasín,Yucatán,urbano,2025-07-27,32,67.93816923723786,20.0,4.0,4.25,6.390797251957181,3.0,0.0,0.0,sin_actividad
+31041,Kanasín,Yucatán,urbano,2025-08-03,33,77.5638229272437,20.0,5.0,4.5,14.379293816903658,6.0,0.0,0.0,sobreestimacion_nowcast
+31041,Kanasín,Yucatán,urbano,2025-10-12,43,55.30840414757922,20.0,11.0,10.5,22.367790381850135,19.0,0.0,0.0,aumento_estacional
+31050,Mérida,Yucatán,urbano,2025-06-22,27,55.895236124201475,80.0,25.0,20.25,25.563189007828726,20.0,0.0,0.0,aumento_estacional
+31050,Mérida,Yucatán,urbano,2025-06-29,28,61.66340847098736,80.0,25.0,21.0,33.551685572775206,21.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-07-06,29,86.18577532084163,80.0,19.0,19.75,60.71257389359322,17.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-07-13,30,71.44028606772352,80.0,19.0,20.75,49.52867870266816,25.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-07-20,31,60.16244237608038,80.0,20.0,20.25,33.551685572775206,18.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-07-27,32,68.82079877849515,80.0,20.0,19.25,35.1493848857645,17.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-08-03,33,75.16689756191488,80.0,23.0,19.75,51.12637801565745,19.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-08-10,34,63.26079741483954,80.0,23.0,17.5,31.953986259785907,16.0,0.0,0.0,sobreestimacion_nowcast
+31050,Mérida,Yucatán,urbano,2025-08-17,35,65.87288663510745,80.0,29.0,18.0,46.33328007668957,20.0,1.0,0.0,desfase_temporal
+31050,Mérida,Yucatán,urbano,2025-08-24,36,52.92403852809217,80.0,35.0,17.25,30.35628694679661,14.0,1.0,0.0,desfase_temporal
+31050,Mérida,Yucatán,urbano,2025-08-31,37,63.681605008886145,80.0,38.0,18.25,39.94248282473239,23.0,1.0,0.0,desfase_temporal
+31050,Mérida,Yucatán,urbano,2025-10-19,44,71.29837783847726,80.0,55.0,79.5,159.76993129892955,87.0,1.0,1.0,desfase_temporal
+31050,Mérida,Yucatán,urbano,2025-10-26,45,56.79225705321597,80.0,53.0,90.5,105.4481546572935,82.0,1.0,1.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-06-01,24,55.91562346438087,4.0,2.0,0.75,0.0,0.0,0.0,0.0,aumento_estacional
+31052,Motul,Yucatán,intermedio,2025-06-08,25,57.02558817118286,4.0,2.0,1.25,1.5976993129892954,2.0,0.0,0.0,aumento_estacional
+31052,Motul,Yucatán,intermedio,2025-06-15,26,64.68769083861032,4.0,2.0,1.0,0.0,0.0,0.0,0.0,aumento_estacional
+31052,Motul,Yucatán,intermedio,2025-06-22,27,83.33816065830014,4.0,0.0,0.75,4.793097938967886,1.0,0.0,0.0,sobreestimacion_nowcast
+31052,Motul,Yucatán,intermedio,2025-06-29,28,89.68945922228974,4.0,0.0,1.25,3.1953986259785907,2.0,0.0,0.0,sin_actividad
+31052,Motul,Yucatán,intermedio,2025-07-06,29,80.20343117222555,4.0,0.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+31052,Motul,Yucatán,intermedio,2025-07-13,30,77.64947570829771,4.0,0.0,0.75,0.0,0.0,0.0,0.0,sin_actividad
+31052,Motul,Yucatán,intermedio,2025-07-20,31,70.0223555852751,4.0,2.0,0.5,0.0,0.0,0.0,0.0,aumento_estacional
+31052,Motul,Yucatán,intermedio,2025-07-27,32,78.30913999058191,4.0,2.0,0.0,1.5976993129892954,0.0,0.0,0.0,aumento_estacional
+31052,Motul,Yucatán,intermedio,2025-08-24,36,86.64300026730136,4.0,2.0,1.0,3.1953986259785907,2.0,1.0,0.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-08-31,37,90.29005833801378,4.0,2.0,1.25,0.0,1.0,1.0,0.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-10-19,44,53.5862200533823,4.0,1.0,2.5,7.988496564946477,6.0,1.0,1.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-10-26,45,78.82614562194397,4.0,2.0,4.0,6.390797251957181,6.0,1.0,1.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-11-02,46,63.281850053668116,4.0,2.0,3.25,1.5976993129892954,1.0,1.0,1.0,desfase_temporal
+31052,Motul,Yucatán,intermedio,2025-11-09,47,53.186287409705166,4.0,2.0,3.25,0.0,0.0,0.0,1.0,cola_de_brote
+31053,Muna,Yucatán,turistico,2025-07-20,31,57.77001465929788,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31053,Muna,Yucatán,turistico,2025-08-03,33,57.7327937481211,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31058,Peto,Yucatán,intermedio,2025-07-20,31,59.451357956500075,6.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31058,Peto,Yucatán,intermedio,2025-07-27,32,65.12036085908926,6.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31058,Peto,Yucatán,intermedio,2025-08-03,33,86.73661973428673,6.0,0.0,0.25,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31059,Progreso,Yucatán,turistico,2025-06-22,27,79.97459619024295,10.0,1.0,0.75,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31059,Progreso,Yucatán,turistico,2025-06-29,28,60.939888614129885,10.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31059,Progreso,Yucatán,turistico,2025-07-06,29,68.4249502145175,10.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31059,Progreso,Yucatán,turistico,2025-07-13,30,66.29809925002385,10.0,3.0,0.75,0.0,1.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-07-27,32,60.794762598232275,10.0,3.0,0.75,1.5976993129892954,0.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-08-17,35,61.668841054574116,10.0,4.0,1.0,0.0,0.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-08-24,36,54.8990113152424,10.0,4.0,1.0,1.5976993129892954,0.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-08-31,37,62.64743889290448,10.0,2.0,0.75,0.0,0.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-09-21,40,61.88744193702459,10.0,3.0,1.5,4.793097938967886,1.0,0.0,0.0,sobreestimacion_nowcast
+31059,Progreso,Yucatán,turistico,2025-09-28,41,50.5396894377641,10.0,3.0,2.0,4.793097938967886,2.0,0.0,0.0,aumento_estacional
+31059,Progreso,Yucatán,turistico,2025-10-26,45,54.59815445052771,10.0,2.0,2.0,3.1953986259785907,2.0,0.0,0.0,sin_actividad
+31059,Progreso,Yucatán,turistico,2025-11-02,46,53.5236613189098,10.0,2.0,2.0,3.1953986259785907,1.0,0.0,0.0,sin_actividad
+31068,Sinanché,Yucatán,rural,2025-08-31,37,50.30420401940936,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31070,Sucilá,Yucatán,rural,2025-08-03,33,65.16344962170609,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31070,Sucilá,Yucatán,rural,2025-08-10,34,56.66074555460322,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31076,Tecoh,Yucatán,intermedio,2025-07-13,30,52.5232945781948,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31085,Temozón,Yucatán,turistico,2025-05-18,22,54.68298622673392,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31085,Temozón,Yucatán,turistico,2025-05-25,23,66.98729079852711,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31085,Temozón,Yucatán,turistico,2025-09-14,39,68.47535312998565,3.0,1.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+31085,Temozón,Yucatán,turistico,2025-09-21,40,83.61360031668958,3.0,1.0,1.25,3.1953986259785907,4.0,1.0,1.0,desfase_temporal
+31091,Tinum,Yucatán,turistico,2025-03-23,14,52.37203073459371,3.0,0.0,0.25,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31091,Tinum,Yucatán,turistico,2025-09-14,39,94.46204509685239,3.0,0.0,0.25,0.0,0.0,1.0,0.0,desfase_temporal
+31091,Tinum,Yucatán,turistico,2025-10-19,44,67.96746441668081,3.0,1.0,0.75,4.793097938967886,3.0,1.0,1.0,desfase_temporal
+31091,Tinum,Yucatán,turistico,2025-10-26,45,51.81601737490095,3.0,1.0,0.75,0.0,0.0,1.0,1.0,desfase_temporal
+31091,Tinum,Yucatán,turistico,2025-11-02,46,51.209461979318576,3.0,0.0,1.0,1.5976993129892954,1.0,0.0,1.0,cola_de_brote
+31091,Tinum,Yucatán,turistico,2025-11-09,47,57.18975577823241,3.0,0.0,1.25,3.1953986259785907,1.0,0.0,1.0,cola_de_brote
+31093,Tixkokob,Yucatán,intermedio,2025-08-10,34,66.91352667169198,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31093,Tixkokob,Yucatán,intermedio,2025-08-17,35,64.31711535872235,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31093,Tixkokob,Yucatán,intermedio,2025-08-24,36,67.80149788616161,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31093,Tixkokob,Yucatán,intermedio,2025-08-31,37,68.04928650852165,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-05-25,23,55.305510167326744,12.0,0.0,1.25,3.1953986259785907,1.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-06-08,25,57.47879016198232,12.0,0.0,0.5,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-08-03,33,86.92742753413474,12.0,1.0,1.25,7.988496564946477,0.0,0.0,0.0,sobreestimacion_nowcast
+31096,Tizimín,Yucatán,turistico,2025-08-10,34,62.43220995888716,12.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-08-17,35,66.002477996418,12.0,1.0,1.0,3.1953986259785907,1.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-08-24,36,52.33374231523241,12.0,1.0,0.75,0.0,1.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-09-07,38,52.87548825586036,12.0,1.0,0.75,3.1953986259785907,1.0,0.0,0.0,sin_actividad
+31096,Tizimín,Yucatán,turistico,2025-09-14,39,52.137641750451714,12.0,1.0,0.5,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31098,Tzucacab,Yucatán,intermedio,2025-06-15,26,87.84703439461768,3.0,2.0,0.5,1.5976993129892954,1.0,0.0,0.0,casi_brote
+31098,Tzucacab,Yucatán,intermedio,2025-06-22,27,53.63107605858072,3.0,2.0,0.5,0.0,0.0,0.0,0.0,casi_brote
+31098,Tzucacab,Yucatán,intermedio,2025-07-13,30,53.78653968599419,3.0,2.0,0.75,0.0,1.0,0.0,0.0,casi_brote
+31098,Tzucacab,Yucatán,intermedio,2025-07-20,31,88.14142656324033,3.0,2.0,1.25,1.5976993129892954,2.0,0.0,0.0,casi_brote
+31098,Tzucacab,Yucatán,intermedio,2025-07-27,32,77.13238281860127,3.0,2.0,1.25,0.0,0.0,0.0,0.0,casi_brote
+31098,Tzucacab,Yucatán,intermedio,2025-08-03,33,80.66915508045655,3.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31098,Tzucacab,Yucatán,intermedio,2025-08-10,34,69.22414056121316,3.0,1.0,1.25,0.0,2.0,0.0,0.0,sin_actividad
+31098,Tzucacab,Yucatán,intermedio,2025-08-17,35,56.099079222537235,3.0,1.0,1.0,0.0,1.0,0.0,0.0,sin_actividad
+31098,Tzucacab,Yucatán,intermedio,2025-08-24,36,57.358383503348364,3.0,1.0,1.0,0.0,0.0,0.0,0.0,sin_actividad
+31098,Tzucacab,Yucatán,intermedio,2025-09-07,38,69.88833726646968,3.0,0.0,0.5,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31100,Ucú,Yucatán,rural,2025-06-22,27,55.26861570703994,3.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31100,Ucú,Yucatán,rural,2025-06-29,28,52.213773679311586,3.0,0.0,0.5,0.0,0.0,0.0,0.0,sin_actividad
+31100,Ucú,Yucatán,rural,2025-07-13,30,55.93911277672997,3.0,0.0,0.0,0.0,0.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-06-22,27,85.70646528994345,9.0,3.0,1.25,1.5976993129892954,0.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-06-29,28,68.3042570504611,9.0,2.0,1.0,0.0,0.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-07-06,29,69.36141798145222,9.0,4.0,1.25,1.5976993129892954,3.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-07-13,30,94.15625698975616,9.0,4.0,1.25,1.5976993129892954,2.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-07-20,31,77.37140084820918,9.0,4.0,1.75,0.0,2.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-07-27,32,83.4998329002896,9.0,3.0,2.0,0.0,1.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-08-03,33,97.45918564123386,9.0,3.0,2.25,6.390797251957181,4.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-08-10,34,69.14953620212958,9.0,3.0,2.25,1.5976993129892954,2.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-08-17,35,88.404911829816,9.0,2.0,2.25,3.1953986259785907,2.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-08-24,36,87.86199919896849,9.0,2.0,2.75,6.390797251957181,3.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-08-31,37,87.97978922458464,9.0,3.0,2.0,1.5976993129892954,1.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-09-07,38,55.345670513943205,9.0,4.0,1.5,0.0,0.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-09-14,39,50.61676903840585,9.0,5.0,1.5,1.5976993129892954,2.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-10-05,42,52.83262125945993,9.0,5.0,2.75,7.988496564946477,4.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-10-12,43,72.49720264322947,9.0,5.0,3.5,4.793097938967886,5.0,0.0,0.0,aumento_estacional
+31101,Umán,Yucatán,intermedio,2025-10-19,44,75.57123523189048,9.0,2.0,4.0,6.390797251957181,4.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-10-26,45,75.17089399363073,9.0,2.0,4.5,4.793097938967886,5.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-11-02,46,66.83540435660422,9.0,2.0,3.5,1.5976993129892954,0.0,0.0,0.0,sin_actividad
+31101,Umán,Yucatán,intermedio,2025-11-09,47,52.811331702685884,9.0,1.0,2.5,1.5976993129892954,1.0,0.0,0.0,sin_actividad
+31102,Valladolid,Yucatán,turistico,2025-06-22,27,56.081134065598036,12.0,1.0,1.0,6.390797251957181,1.0,0.0,0.0,sobreestimacion_nowcast
+31102,Valladolid,Yucatán,turistico,2025-07-20,31,52.82539801698302,12.0,4.0,0.5,4.793097938967886,1.0,0.0,0.0,sobreestimacion_nowcast
+31104,Yaxcabá,Yucatán,intermedio,2025-09-21,40,50.29337604284358,3.0,0.0,1.5,0.0,0.0,1.0,1.0,desfase_temporal
+31104,Yaxcabá,Yucatán,intermedio,2025-09-28,41,85.63312465987428,3.0,0.0,2.75,9.586195877935772,5.0,1.0,1.0,desfase_temporal
+31104,Yaxcabá,Yucatán,intermedio,2025-10-19,44,62.798383172765185,3.0,0.0,1.25,3.1953986259785907,0.0,0.0,1.0,cola_de_brote
+31106,Yobaín,Yucatán,rural,2025-10-26,45,51.154716027326835,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad
+31106,Yobaín,Yucatán,rural,2025-11-02,46,53.72743003603012,3.0,0.0,0.25,0.0,0.0,0.0,0.0,sin_actividad

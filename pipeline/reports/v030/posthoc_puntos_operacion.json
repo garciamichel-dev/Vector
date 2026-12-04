@@ -1,0 +1,262 @@
+{
+ "2025": {
+  "0": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.228,
+    "0.3": 0.211
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.212,
+    "0.3": 0.14
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.176,
+    "0.3": 0.115
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.273,
+    "sensibilidad_0.3": 0.347,
+    "precision_0.2": 0.28,
+    "precision_0.3": 0.356
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.562,
+    "sensibilidad_0.3": 0.512,
+    "precision_0.2": 0.231,
+    "precision_0.3": 0.211
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.711,
+    "sensibilidad_0.3": 0.612,
+    "precision_0.2": 0.162,
+    "precision_0.3": 0.14
+   }
+  },
+  "1": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.238,
+    "0.3": 0.317
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.192,
+    "0.3": 0.276
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.178,
+    "0.3": 0.172
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.366,
+    "sensibilidad_0.3": 0.416,
+    "precision_0.2": 0.308,
+    "precision_0.3": 0.35
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.594,
+    "sensibilidad_0.3": 0.634,
+    "precision_0.2": 0.199,
+    "precision_0.3": 0.213
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.802,
+    "sensibilidad_0.3": 0.723,
+    "precision_0.2": 0.15,
+    "precision_0.3": 0.135
+   }
+  },
+  "2": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.183,
+    "0.3": 0.235
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.168,
+    "0.3": 0.156
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.168,
+    "0.3": 0.104
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.307,
+    "sensibilidad_0.3": 0.347,
+    "precision_0.2": 0.258,
+    "precision_0.3": 0.292
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.545,
+    "sensibilidad_0.3": 0.535,
+    "precision_0.2": 0.183,
+    "precision_0.3": 0.179
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.743,
+    "sensibilidad_0.3": 0.653,
+    "precision_0.2": 0.139,
+    "precision_0.3": 0.122
+   }
+  },
+  "3": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.175,
+    "0.3": 0.158
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.159,
+    "0.3": 0.109
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.127,
+    "0.3": 0.091
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.257,
+    "sensibilidad_0.3": 0.317,
+    "precision_0.2": 0.217,
+    "precision_0.3": 0.267
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.525,
+    "sensibilidad_0.3": 0.485,
+    "precision_0.2": 0.176,
+    "precision_0.3": 0.163
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.693,
+    "sensibilidad_0.3": 0.564,
+    "precision_0.2": 0.129,
+    "precision_0.3": 0.105
+   }
+  }
+ },
+ "2026": {
+  "0": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.163,
+    "0.3": 0.389
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.127,
+    "0.3": 0.182
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.092,
+    "0.3": 0.143
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.339,
+    "sensibilidad_0.3": 0.536,
+    "precision_0.2": 0.207,
+    "precision_0.3": 0.326
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.571,
+    "sensibilidad_0.3": 0.625,
+    "precision_0.2": 0.139,
+    "precision_0.3": 0.152
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.661,
+    "sensibilidad_0.3": 0.786,
+    "precision_0.2": 0.089,
+    "precision_0.3": 0.106
+   }
+  },
+  "1": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.138,
+    "0.3": 0.343
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.13,
+    "0.3": 0.289
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.102,
+    "0.3": 0.166
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.304,
+    "sensibilidad_0.3": 0.587,
+    "precision_0.2": 0.147,
+    "precision_0.3": 0.284
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.652,
+    "sensibilidad_0.3": 0.717,
+    "precision_0.2": 0.127,
+    "precision_0.3": 0.139
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.783,
+    "sensibilidad_0.3": 0.848,
+    "precision_0.2": 0.085,
+    "precision_0.3": 0.092
+   }
+  },
+  "2": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.111,
+    "0.3": 0.329
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.108,
+    "0.3": 0.207
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.089,
+    "0.3": 0.125
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.217,
+    "sensibilidad_0.3": 0.543,
+    "precision_0.2": 0.105,
+    "precision_0.3": 0.263
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.5,
+    "sensibilidad_0.3": 0.652,
+    "precision_0.2": 0.097,
+    "precision_0.3": 0.127
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.717,
+    "sensibilidad_0.3": 0.804,
+    "precision_0.2": 0.077,
+    "precision_0.3": 0.087
+   }
+  },
+  "3": {
+   "precision_a_sens_0.5": {
+    "0.2": 0.087,
+    "0.3": 0.258
+   },
+   "precision_a_sens_0.6": {
+    "0.2": 0.06,
+    "0.3": 0.111
+   },
+   "precision_a_sens_0.7": {
+    "0.2": 0.044,
+    "0.3": 0.096
+   },
+   "con_2_alertas_por_100": {
+    "sensibilidad_0.2": 0.217,
+    "sensibilidad_0.3": 0.5,
+    "precision_0.2": 0.105,
+    "precision_0.3": 0.242
+   },
+   "con_5_alertas_por_100": {
+    "sensibilidad_0.2": 0.478,
+    "sensibilidad_0.3": 0.565,
+    "precision_0.2": 0.093,
+    "precision_0.3": 0.11
+   },
+   "con_9_alertas_por_100": {
+    "sensibilidad_0.2": 0.587,
+    "sensibilidad_0.3": 0.739,
+    "precision_0.2": 0.063,
+    "precision_0.3": 0.08
+   }
+  }
+ }
+}

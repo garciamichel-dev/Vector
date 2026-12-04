@@ -1,0 +1,3836 @@
+{
+ "tabla": {
+  "baseline_v020": {
+   "configuracion": {
+    "id": "final_baseline_v020",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "clima",
+     "estructura"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "isotonica",
+    "escenario": "v020",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [],
+    "descripcion": ""
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.9105,
+     "pr_auc": 0.2616,
+     "brier": 0.0173,
+     "brier_skill": 0.3051,
+     "ece": 0.0109,
+     "vp": 87,
+     "fp": 457,
+     "fn": 34,
+     "vn": 5310,
+     "sensibilidad": 0.719,
+     "precision": 0.1599,
+     "especificidad": 0.9208,
+     "f1": 0.2617,
+     "mcc": 0.3134,
+     "alertas_por_100": 9.2391,
+     "falsas_por_acierto": 5.2529,
+     "umbral": 0.3981
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9279,
+     "pr_auc": 0.3152,
+     "brier": 0.0136,
+     "brier_skill": 0.3433,
+     "ece": 0.0077,
+     "vp": 74,
+     "fp": 362,
+     "fn": 27,
+     "vn": 5553,
+     "sensibilidad": 0.7327,
+     "precision": 0.1697,
+     "especificidad": 0.9388,
+     "f1": 0.2756,
+     "mcc": 0.3327,
+     "alertas_por_100": 7.2473,
+     "falsas_por_acierto": 4.8919,
+     "umbral": 0.3617
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9139,
+     "pr_auc": 0.2483,
+     "brier": 0.0144,
+     "brier_skill": 0.3061,
+     "ece": 0.0103,
+     "vp": 72,
+     "fp": 458,
+     "fn": 29,
+     "vn": 5457,
+     "sensibilidad": 0.7129,
+     "precision": 0.1358,
+     "especificidad": 0.9226,
+     "f1": 0.2282,
+     "mcc": 0.288,
+     "alertas_por_100": 8.8098,
+     "falsas_por_acierto": 6.3611,
+     "umbral": 0.3372
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9003,
+     "pr_auc": 0.231,
+     "brier": 0.0149,
+     "brier_skill": 0.2796,
+     "ece": 0.0115,
+     "vp": 73,
+     "fp": 509,
+     "fn": 28,
+     "vn": 5406,
+     "sensibilidad": 0.7228,
+     "precision": 0.1254,
+     "especificidad": 0.9139,
+     "f1": 0.2138,
+     "mcc": 0.2767,
+     "alertas_por_100": 9.6742,
+     "falsas_por_acierto": 6.9726,
+     "umbral": 0.3472
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 17,
+     "porcentaje_anticipado": 77.3,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "mejor_definicion": {
+   "configuracion": {
+    "id": "final_definicion",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "clima",
+     "estructura"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "isotonica",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [],
+    "descripcion": ""
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.9105,
+     "pr_auc": 0.2616,
+     "brier": 0.0173,
+     "brier_skill": 0.3051,
+     "ece": 0.0109,
+     "vp": 86,
+     "fp": 429,
+     "fn": 35,
+     "vn": 5338,
+     "sensibilidad": 0.7107,
+     "precision": 0.167,
+     "especificidad": 0.9256,
+     "f1": 0.2704,
+     "mcc": 0.3196,
+     "alertas_por_100": 8.7466,
+     "falsas_por_acierto": 4.9884,
+     "umbral": 0.085
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9279,
+     "pr_auc": 0.3152,
+     "brier": 0.0136,
+     "brier_skill": 0.3433,
+     "ece": 0.0077,
+     "vp": 63,
+     "fp": 261,
+     "fn": 38,
+     "vn": 5654,
+     "sensibilidad": 0.6238,
+     "precision": 0.1944,
+     "especificidad": 0.9559,
+     "f1": 0.2965,
+     "mcc": 0.3299,
+     "alertas_por_100": 5.3856,
+     "falsas_por_acierto": 4.1429,
+     "umbral": 0.1032
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9139,
+     "pr_auc": 0.2483,
+     "brier": 0.0144,
+     "brier_skill": 0.3061,
+     "ece": 0.0103,
+     "vp": 73,
+     "fp": 464,
+     "fn": 28,
+     "vn": 5451,
+     "sensibilidad": 0.7228,
+     "precision": 0.1359,
+     "especificidad": 0.9216,
+     "f1": 0.2288,
+     "mcc": 0.2903,
+     "alertas_por_100": 8.9262,
+     "falsas_por_acierto": 6.3562,
+     "umbral": 0.0894
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9003,
+     "pr_auc": 0.231,
+     "brier": 0.0149,
+     "brier_skill": 0.2796,
+     "ece": 0.0115,
+     "vp": 68,
+     "fp": 432,
+     "fn": 33,
+     "vn": 5483,
+     "sensibilidad": 0.6733,
+     "precision": 0.136,
+     "especificidad": 0.927,
+     "f1": 0.2263,
+     "mcc": 0.2794,
+     "alertas_por_100": 8.3112,
+     "falsas_por_acierto": 6.3529,
+     "umbral": 0.1009
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 17,
+     "porcentaje_anticipado": 77.3,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "mejores_variables": {
+   "configuracion": {
+    "id": "final_variables",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "estructura",
+     "epi_historico",
+     "epi_t0"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "isotonica",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [],
+    "descripcion": ""
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.876,
+     "pr_auc": 0.2785,
+     "brier": 0.0171,
+     "brier_skill": 0.3141,
+     "ece": 0.0079,
+     "vp": 53,
+     "fp": 150,
+     "fn": 68,
+     "vn": 5617,
+     "sensibilidad": 0.438,
+     "precision": 0.2611,
+     "especificidad": 0.974,
+     "f1": 0.3272,
+     "mcc": 0.3204,
+     "alertas_por_100": 3.4477,
+     "falsas_por_acierto": 2.8302,
+     "umbral": 0.0761
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8926,
+     "pr_auc": 0.2824,
+     "brier": 0.0137,
+     "brier_skill": 0.3356,
+     "ece": 0.0038,
+     "vp": 43,
+     "fp": 116,
+     "fn": 58,
+     "vn": 5799,
+     "sensibilidad": 0.4257,
+     "precision": 0.2704,
+     "especificidad": 0.9804,
+     "f1": 0.3308,
+     "mcc": 0.3253,
+     "alertas_por_100": 2.643,
+     "falsas_por_acierto": 2.6977,
+     "umbral": 0.1443
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8577,
+     "pr_auc": 0.2317,
+     "brier": 0.0143,
+     "brier_skill": 0.3105,
+     "ece": 0.0061,
+     "vp": 42,
+     "fp": 158,
+     "fn": 59,
+     "vn": 5757,
+     "sensibilidad": 0.4158,
+     "precision": 0.21,
+     "especificidad": 0.9733,
+     "f1": 0.2791,
+     "mcc": 0.2789,
+     "alertas_por_100": 3.3245,
+     "falsas_por_acierto": 3.7619,
+     "umbral": 0.1034
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8547,
+     "pr_auc": 0.2164,
+     "brier": 0.0145,
+     "brier_skill": 0.3015,
+     "ece": 0.0054,
+     "vp": 36,
+     "fp": 135,
+     "fn": 65,
+     "vn": 5780,
+     "sensibilidad": 0.3564,
+     "precision": 0.2105,
+     "especificidad": 0.9772,
+     "f1": 0.2647,
+     "mcc": 0.2579,
+     "alertas_por_100": 2.8424,
+     "falsas_por_acierto": 3.75,
+     "umbral": 0.069
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 10,
+     "porcentaje_anticipado": 45.5,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "nowcasting": {
+   "configuracion": {
+    "id": "final_nowcasting",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "estructura",
+     "epi_historico",
+     "epi_t0"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "isotonica",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [],
+    "descripcion": ""
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.876,
+     "pr_auc": 0.2785,
+     "brier": 0.0171,
+     "brier_skill": 0.3141,
+     "ece": 0.0079,
+     "vp": 53,
+     "fp": 150,
+     "fn": 68,
+     "vn": 5617,
+     "sensibilidad": 0.438,
+     "precision": 0.2611,
+     "especificidad": 0.974,
+     "f1": 0.3272,
+     "mcc": 0.3204,
+     "alertas_por_100": 3.4477,
+     "falsas_por_acierto": 2.8302,
+     "umbral": 0.0761
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8926,
+     "pr_auc": 0.2824,
+     "brier": 0.0137,
+     "brier_skill": 0.3356,
+     "ece": 0.0038,
+     "vp": 43,
+     "fp": 116,
+     "fn": 58,
+     "vn": 5799,
+     "sensibilidad": 0.4257,
+     "precision": 0.2704,
+     "especificidad": 0.9804,
+     "f1": 0.3308,
+     "mcc": 0.3253,
+     "alertas_por_100": 2.643,
+     "falsas_por_acierto": 2.6977,
+     "umbral": 0.1443
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8577,
+     "pr_auc": 0.2317,
+     "brier": 0.0143,
+     "brier_skill": 0.3105,
+     "ece": 0.0061,
+     "vp": 42,
+     "fp": 158,
+     "fn": 59,
+     "vn": 5757,
+     "sensibilidad": 0.4158,
+     "precision": 0.21,
+     "especificidad": 0.9733,
+     "f1": 0.2791,
+     "mcc": 0.2789,
+     "alertas_por_100": 3.3245,
+     "falsas_por_acierto": 3.7619,
+     "umbral": 0.1034
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8547,
+     "pr_auc": 0.2164,
+     "brier": 0.0145,
+     "brier_skill": 0.3015,
+     "ece": 0.0054,
+     "vp": 36,
+     "fp": 135,
+     "fn": 65,
+     "vn": 5780,
+     "sensibilidad": 0.3564,
+     "precision": 0.2105,
+     "especificidad": 0.9772,
+     "f1": 0.2647,
+     "mcc": 0.2579,
+     "alertas_por_100": 2.8424,
+     "falsas_por_acierto": 3.75,
+     "umbral": 0.069
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 10,
+     "porcentaje_anticipado": 45.5,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "v030_final": {
+   "configuracion": {
+    "id": "final_v030",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "estructura",
+     "epi_historico",
+     "epi_t0"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "platt",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [
+     {
+      "modelo": "nb",
+      "params": {}
+     },
+     {
+      "modelo": "logit",
+      "params": {}
+     },
+     {
+      "modelo": "gam",
+      "params": {}
+     }
+    ],
+    "descripcion": "Configuración congelada en desarrollo (pliegues 2022–2024)"
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.9121,
+     "pr_auc": 0.2814,
+     "brier": 0.0171,
+     "brier_skill": 0.3142,
+     "ece": 0.0057,
+     "vp": 50,
+     "fp": 119,
+     "fn": 71,
+     "vn": 5648,
+     "sensibilidad": 0.4132,
+     "precision": 0.2959,
+     "especificidad": 0.9794,
+     "f1": 0.3448,
+     "mcc": 0.3336,
+     "alertas_por_100": 2.8702,
+     "falsas_por_acierto": 2.38,
+     "umbral": 0.1423
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9359,
+     "pr_auc": 0.3499,
+     "brier": 0.0132,
+     "brier_skill": 0.3615,
+     "ece": 0.0032,
+     "vp": 40,
+     "fp": 70,
+     "fn": 61,
+     "vn": 5845,
+     "sensibilidad": 0.396,
+     "precision": 0.3636,
+     "especificidad": 0.9882,
+     "f1": 0.3791,
+     "mcc": 0.3684,
+     "alertas_por_100": 1.8285,
+     "falsas_por_acierto": 1.75,
+     "umbral": 0.1749
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9186,
+     "pr_auc": 0.2618,
+     "brier": 0.0141,
+     "brier_skill": 0.316,
+     "ece": 0.0045,
+     "vp": 36,
+     "fp": 86,
+     "fn": 65,
+     "vn": 5829,
+     "sensibilidad": 0.3564,
+     "precision": 0.2951,
+     "especificidad": 0.9855,
+     "f1": 0.3229,
+     "mcc": 0.3116,
+     "alertas_por_100": 2.0279,
+     "falsas_por_acierto": 2.3889,
+     "umbral": 0.1521
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9021,
+     "pr_auc": 0.2198,
+     "brier": 0.0146,
+     "brier_skill": 0.2931,
+     "ece": 0.0058,
+     "vp": 38,
+     "fp": 142,
+     "fn": 63,
+     "vn": 5773,
+     "sensibilidad": 0.3762,
+     "precision": 0.2111,
+     "especificidad": 0.976,
+     "f1": 0.2705,
+     "mcc": 0.2656,
+     "alertas_por_100": 2.992,
+     "falsas_por_acierto": 3.7368,
+     "umbral": 0.1144
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 8,
+     "porcentaje_anticipado": 36.4,
+     "adelanto_mediano_dias": 17.5
+    }
+   }
+  },
+  "mejor_algoritmo": {
+   "configuracion": {
+    "id": "final_algoritmo",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "estructura",
+     "epi_historico",
+     "epi_t0"
+    ],
+    "modelo": "nb",
+    "params": {},
+    "calibracion": "platt",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [],
+    "descripcion": ""
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.9016,
+     "pr_auc": 0.2708,
+     "brier": 0.0175,
+     "brier_skill": 0.2954,
+     "ece": 0.0081,
+     "vp": 50,
+     "fp": 169,
+     "fn": 71,
+     "vn": 5598,
+     "sensibilidad": 0.4132,
+     "precision": 0.2283,
+     "especificidad": 0.9707,
+     "f1": 0.2941,
+     "mcc": 0.2878,
+     "alertas_por_100": 3.7194,
+     "falsas_por_acierto": 3.38,
+     "umbral": 0.1521
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9101,
+     "pr_auc": 0.3249,
+     "brier": 0.0135,
+     "brier_skill": 0.3479,
+     "ece": 0.0044,
+     "vp": 45,
+     "fp": 93,
+     "fn": 56,
+     "vn": 5822,
+     "sensibilidad": 0.4455,
+     "precision": 0.3261,
+     "especificidad": 0.9843,
+     "f1": 0.3766,
+     "mcc": 0.3689,
+     "alertas_por_100": 2.2939,
+     "falsas_por_acierto": 2.0667,
+     "umbral": 0.1711
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9067,
+     "pr_auc": 0.2519,
+     "brier": 0.0145,
+     "brier_skill": 0.3005,
+     "ece": 0.0064,
+     "vp": 40,
+     "fp": 127,
+     "fn": 61,
+     "vn": 5788,
+     "sensibilidad": 0.396,
+     "precision": 0.2395,
+     "especificidad": 0.9785,
+     "f1": 0.2985,
+     "mcc": 0.2929,
+     "alertas_por_100": 2.7759,
+     "falsas_por_acierto": 3.175,
+     "umbral": 0.1537
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.8877,
+     "pr_auc": 0.2193,
+     "brier": 0.0149,
+     "brier_skill": 0.2801,
+     "ece": 0.007,
+     "vp": 39,
+     "fp": 180,
+     "fn": 62,
+     "vn": 5735,
+     "sensibilidad": 0.3861,
+     "precision": 0.1781,
+     "especificidad": 0.9696,
+     "f1": 0.2438,
+     "mcc": 0.244,
+     "alertas_por_100": 3.6403,
+     "falsas_por_acierto": 4.6154,
+     "umbral": 0.1285
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 9,
+     "porcentaje_anticipado": 40.9,
+     "adelanto_mediano_dias": 21.0
+    }
+   }
+  },
+  "mejor_ensamble": {
+   "configuracion": {
+    "id": "final_ensamble",
+    "definicion": "A",
+    "grupos": [
+     "casos",
+     "estructura",
+     "epi_historico",
+     "epi_t0"
+    ],
+    "modelo": "xgb_v020",
+    "params": {},
+    "calibracion": "platt",
+    "escenario": "A",
+    "casos_modo": "tiempo_real",
+    "regla_sin_casos": true,
+    "ensamble": [
+     {
+      "modelo": "nb",
+      "params": {}
+     },
+     {
+      "modelo": "logit",
+      "params": {}
+     },
+     {
+      "modelo": "gam",
+      "params": {}
+     }
+    ],
+    "descripcion": "Promedio de: nb, logit, gam"
+   },
+   "resultados": {
+    "0": {
+     "n": 5888,
+     "positivos": 121,
+     "prevalencia": 0.0206,
+     "auc": 0.9121,
+     "pr_auc": 0.2814,
+     "brier": 0.0171,
+     "brier_skill": 0.3142,
+     "ece": 0.0057,
+     "vp": 50,
+     "fp": 119,
+     "fn": 71,
+     "vn": 5648,
+     "sensibilidad": 0.4132,
+     "precision": 0.2959,
+     "especificidad": 0.9794,
+     "f1": 0.3448,
+     "mcc": 0.3336,
+     "alertas_por_100": 2.8702,
+     "falsas_por_acierto": 2.38,
+     "umbral": 0.1423
+    },
+    "1": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9359,
+     "pr_auc": 0.3499,
+     "brier": 0.0132,
+     "brier_skill": 0.3615,
+     "ece": 0.0032,
+     "vp": 40,
+     "fp": 70,
+     "fn": 61,
+     "vn": 5845,
+     "sensibilidad": 0.396,
+     "precision": 0.3636,
+     "especificidad": 0.9882,
+     "f1": 0.3791,
+     "mcc": 0.3684,
+     "alertas_por_100": 1.8285,
+     "falsas_por_acierto": 1.75,
+     "umbral": 0.1749
+    },
+    "2": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9186,
+     "pr_auc": 0.2618,
+     "brier": 0.0141,
+     "brier_skill": 0.316,
+     "ece": 0.0045,
+     "vp": 36,
+     "fp": 86,
+     "fn": 65,
+     "vn": 5829,
+     "sensibilidad": 0.3564,
+     "precision": 0.2951,
+     "especificidad": 0.9855,
+     "f1": 0.3229,
+     "mcc": 0.3116,
+     "alertas_por_100": 2.0279,
+     "falsas_por_acierto": 2.3889,
+     "umbral": 0.1521
+    },
+    "3": {
+     "n": 6016,
+     "positivos": 101,
+     "prevalencia": 0.0168,
+     "auc": 0.9021,
+     "pr_auc": 0.2198,
+     "brier": 0.0146,
+     "brier_skill": 0.2931,
+     "ece": 0.0058,
+     "vp": 38,
+     "fp": 142,
+     "fn": 63,
+     "vn": 5773,
+     "sensibilidad": 0.3762,
+     "precision": 0.2111,
+     "especificidad": 0.976,
+     "f1": 0.2705,
+     "mcc": 0.2656,
+     "alertas_por_100": 2.992,
+     "falsas_por_acierto": 3.7368,
+     "umbral": 0.1144
+    },
+    "anticipacion": {
+     "inicios": 22,
+     "anticipados_14_21_dias": 8,
+     "porcentaje_anticipado": 36.4,
+     "adelanto_mediano_dias": 17.5
+    }
+   }
+  }
+ },
+ "comparacion_pareada": {
+  "0": {
+   "filas": 5888,
+   "brotes": 121,
+   "base": {
+    "sensibilidad": 0.719,
+    "precision": 0.1599,
+    "mcc": 0.3134,
+    "falsas": 457,
+    "aciertos": 87,
+    "especificidad": 0.9208
+   },
+   "nueva": {
+    "sensibilidad": 0.4132,
+    "precision": 0.2959,
+    "mcc": 0.3336,
+    "falsas": 119,
+    "aciertos": 50,
+    "especificidad": 0.9794
+   },
+   "diferencias": {
+    "d_precision": 0.1359,
+    "d_sensibilidad": -0.3058,
+    "d_mcc": 0.0201,
+    "d_pr_auc": 0.0198,
+    "d_auc": 0.0016,
+    "d_brier": -0.0002,
+    "d_falsas_por_100": -5.7405
+   },
+   "ic95_municipios": {
+    "d_precision": [
+     0.0228,
+     0.2212
+    ],
+    "d_sensibilidad": [
+     -0.5165,
+     -0.12
+    ],
+    "d_mcc": [
+     -0.1228,
+     0.1456
+    ],
+    "d_pr_auc": [
+     -0.062,
+     0.0986
+    ],
+    "d_auc": [
+     -0.036,
+     0.0453
+    ],
+    "d_brier": [
+     -0.0016,
+     0.0012
+    ],
+    "d_falsas_por_100": [
+     -7.9148,
+     -3.8553
+    ]
+   },
+   "ic95_bloques_4_semanas": {
+    "d_precision": [
+     0.0257,
+     0.2469
+    ],
+    "d_sensibilidad": [
+     -0.4444,
+     -0.0357
+    ],
+    "d_mcc": [
+     -0.1097,
+     0.1542
+    ],
+    "d_pr_auc": [
+     -0.0809,
+     0.1357
+    ],
+    "d_auc": [
+     -0.025,
+     0.0489
+    ],
+    "d_brier": [
+     -0.0019,
+     0.0014
+    ],
+    "d_falsas_por_100": [
+     -9.4773,
+     -2.3728
+    ]
+   }
+  },
+  "1": {
+   "filas": 6016,
+   "brotes": 101,
+   "base": {
+    "sensibilidad": 0.7327,
+    "precision": 0.1697,
+    "mcc": 0.3327,
+    "falsas": 362,
+    "aciertos": 74,
+    "especificidad": 0.9388
+   },
+   "nueva": {
+    "sensibilidad": 0.396,
+    "precision": 0.3636,
+    "mcc": 0.3684,
+    "falsas": 70,
+    "aciertos": 40,
+    "especificidad": 0.9882
+   },
+   "diferencias": {
+    "d_precision": 0.1939,
+    "d_sensibilidad": -0.3366,
+    "d_mcc": 0.0357,
+    "d_pr_auc": 0.0347,
+    "d_auc": 0.0079,
+    "d_brier": -0.0004,
+    "d_falsas_por_100": -4.8537
+   },
+   "ic95_municipios": {
+    "d_precision": [
+     0.1023,
+     0.2751
+    ],
+    "d_sensibilidad": [
+     -0.4906,
+     -0.2209
+    ],
+    "d_mcc": [
+     -0.0644,
+     0.1317
+    ],
+    "d_pr_auc": [
+     -0.0447,
+     0.1296
+    ],
+    "d_auc": [
+     -0.0205,
+     0.0491
+    ],
+    "d_brier": [
+     -0.0017,
+     0.0009
+    ],
+    "d_falsas_por_100": [
+     -6.8156,
+     -3.1582
+    ]
+   },
+   "ic95_bloques_4_semanas": {
+    "d_precision": [
+     0.0506,
+     0.3438
+    ],
+    "d_sensibilidad": [
+     -0.425,
+     -0.2055
+    ],
+    "d_mcc": [
+     -0.0973,
+     0.1662
+    ],
+    "d_pr_auc": [
+     -0.0389,
+     0.1152
+    ],
+    "d_auc": [
+     -0.0134,
+     0.0563
+    ],
+    "d_brier": [
+     -0.0013,
+     0.0004
+    ],
+    "d_falsas_por_100": [
+     -7.6341,
+     -2.1941
+    ]
+   }
+  },
+  "2": {
+   "filas": 6016,
+   "brotes": 101,
+   "base": {
+    "sensibilidad": 0.7129,
+    "precision": 0.1358,
+    "mcc": 0.288,
+    "falsas": 458,
+    "aciertos": 72,
+    "especificidad": 0.9226
+   },
+   "nueva": {
+    "sensibilidad": 0.3564,
+    "precision": 0.2951,
+    "mcc": 0.3116,
+    "falsas": 86,
+    "aciertos": 36,
+    "especificidad": 0.9855
+   },
+   "diferencias": {
+    "d_precision": 0.1592,
+    "d_sensibilidad": -0.3564,
+    "d_mcc": 0.0236,
+    "d_pr_auc": 0.0134,
+    "d_auc": 0.0046,
+    "d_brier": -0.0002,
+    "d_falsas_por_100": -6.1835
+   },
+   "ic95_municipios": {
+    "d_precision": [
+     0.0388,
+     0.2495
+    ],
+    "d_sensibilidad": [
+     -0.553,
+     -0.1864
+    ],
+    "d_mcc": [
+     -0.1149,
+     0.1498
+    ],
+    "d_pr_auc": [
+     -0.0545,
+     0.0819
+    ],
+    "d_auc": [
+     -0.0292,
+     0.0418
+    ],
+    "d_brier": [
+     -0.0013,
+     0.0009
+    ],
+    "d_falsas_por_100": [
+     -8.4948,
+     -4.2217
+    ]
+   },
+   "ic95_bloques_4_semanas": {
+    "d_precision": [
+     0.0384,
+     0.2991
+    ],
+    "d_sensibilidad": [
+     -0.4853,
+     -0.1622
+    ],
+    "d_mcc": [
+     -0.1134,
+     0.1528
+    ],
+    "d_pr_auc": [
+     -0.072,
+     0.1063
+    ],
+    "d_auc": [
+     -0.0219,
+     0.0464
+    ],
+    "d_brier": [
+     -0.0013,
+     0.0008
+    ],
+    "d_falsas_por_100": [
+     -9.7667,
+     -2.6997
+    ]
+   }
+  },
+  "3": {
+   "filas": 6016,
+   "brotes": 101,
+   "base": {
+    "sensibilidad": 0.7228,
+    "precision": 0.1254,
+    "mcc": 0.2767,
+    "falsas": 509,
+    "aciertos": 73,
+    "especificidad": 0.9139
+   },
+   "nueva": {
+    "sensibilidad": 0.3762,
+    "precision": 0.2111,
+    "mcc": 0.2656,
+    "falsas": 142,
+    "aciertos": 38,
+    "especificidad": 0.976
+   },
+   "diferencias": {
+    "d_precision": 0.0857,
+    "d_sensibilidad": -0.3465,
+    "d_mcc": -0.0111,
+    "d_pr_auc": -0.0111,
+    "d_auc": 0.0018,
+    "d_brier": -0.0003,
+    "d_falsas_por_100": -6.1004
+   },
+   "ic95_municipios": {
+    "d_precision": [
+     -0.0064,
+     0.1568
+    ],
+    "d_sensibilidad": [
+     -0.5529,
+     -0.1724
+    ],
+    "d_mcc": [
+     -0.1381,
+     0.0985
+    ],
+    "d_pr_auc": [
+     -0.0816,
+     0.056
+    ],
+    "d_auc": [
+     -0.0402,
+     0.0487
+    ],
+    "d_brier": [
+     -0.0013,
+     0.0008
+    ],
+    "d_falsas_por_100": [
+     -8.2954,
+     -4.1888
+    ]
+   },
+   "ic95_bloques_4_semanas": {
+    "d_precision": [
+     -0.0003,
+     0.1863
+    ],
+    "d_sensibilidad": [
+     -0.4583,
+     -0.093
+    ],
+    "d_mcc": [
+     -0.1145,
+     0.1065
+    ],
+    "d_pr_auc": [
+     -0.0878,
+     0.096
+    ],
+    "d_auc": [
+     -0.0318,
+     0.0546
+    ],
+    "d_brier": [
+     -0.0017,
+     0.001
+    ],
+    "d_falsas_por_100": [
+     -9.924,
+     -1.8863
+    ]
+   }
+  }
+ },
+ "desgloses": {
+  "baseline_v020": {
+   "estado": {
+    "Campeche": {
+     "sensibilidad": 0.8571,
+     "precision": 0.2293,
+     "mcc": 0.3579,
+     "falsas": 121,
+     "aciertos": 36,
+     "especificidad": 0.7453,
+     "n": 517,
+     "brotes": 42,
+     "pr_auc": 0.2536,
+     "poco_fiable": false
+    },
+    "Quintana Roo": {
+     "sensibilidad": 0.8636,
+     "precision": 0.1124,
+     "mcc": 0.2412,
+     "falsas": 150,
+     "aciertos": 19,
+     "especificidad": 0.697,
+     "n": 517,
+     "brotes": 22,
+     "pr_auc": 0.5946,
+     "poco_fiable": false
+    },
+    "Yucatán": {
+     "sensibilidad": 0.4595,
+     "precision": 0.0833,
+     "mcc": 0.1827,
+     "falsas": 187,
+     "aciertos": 17,
+     "especificidad": 0.9622,
+     "n": 4982,
+     "brotes": 37,
+     "pr_auc": 0.0705,
+     "poco_fiable": false
+    }
+   },
+   "tipo": {
+    "intermedio": {
+     "sensibilidad": 0.6087,
+     "precision": 0.1443,
+     "mcc": 0.2412,
+     "falsas": 166,
+     "aciertos": 28,
+     "especificidad": 0.853,
+     "n": 1175,
+     "brotes": 46,
+     "pr_auc": 0.1059,
+     "poco_fiable": false
+    },
+    "rural": {
+     "sensibilidad": 0.8571,
+     "precision": 0.169,
+     "mcc": 0.3758,
+     "falsas": 59,
+     "aciertos": 12,
+     "especificidad": 0.9815,
+     "n": 3196,
+     "brotes": 14,
+     "pr_auc": 0.1857,
+     "poco_fiable": true
+    },
+    "turistico": {
+     "sensibilidad": 0.7857,
+     "precision": 0.1294,
+     "mcc": 0.2886,
+     "falsas": 148,
+     "aciertos": 22,
+     "especificidad": 0.8851,
+     "n": 1316,
+     "brotes": 28,
+     "pr_auc": 0.5053,
+     "poco_fiable": false
+    },
+    "urbano": {
+     "sensibilidad": 0.7692,
+     "precision": 0.1053,
+     "mcc": 0.215,
+     "falsas": 85,
+     "aciertos": 10,
+     "especificidad": 0.731,
+     "n": 329,
+     "brotes": 13,
+     "pr_auc": 0.4446,
+     "poco_fiable": true
+    }
+   },
+   "temporada": {
+    "lluvias (jun–nov)": {
+     "sensibilidad": 0.7528,
+     "precision": 0.1438,
+     "mcc": 0.2912,
+     "falsas": 399,
+     "aciertos": 67,
+     "especificidad": 0.8717,
+     "n": 3200,
+     "brotes": 89,
+     "pr_auc": 0.2727,
+     "poco_fiable": false
+    },
+    "secas (dic–may)": {
+     "sensibilidad": 0.4167,
+     "precision": 0.0781,
+     "mcc": 0.1729,
+     "falsas": 59,
+     "aciertos": 5,
+     "especificidad": 0.979,
+     "n": 2816,
+     "brotes": 12,
+     "pr_auc": 0.0573,
+     "poco_fiable": true
+    }
+   },
+   "top_falsas": [
+    {
+     "municipio_id": "23003",
+     "nombre": "Isla Mujeres",
+     "falsas": 35
+    },
+    {
+     "municipio_id": "23005",
+     "nombre": "Benito Juárez",
+     "falsas": 24
+    },
+    {
+     "municipio_id": "31019",
+     "nombre": "Chemax",
+     "falsas": 23
+    },
+    {
+     "municipio_id": "04007",
+     "nombre": "Palizada",
+     "falsas": 22
+    },
+    {
+     "municipio_id": "31101",
+     "nombre": "Umán",
+     "falsas": 20
+    },
+    {
+     "municipio_id": "04003",
+     "nombre": "Carmen",
+     "falsas": 17
+    },
+    {
+     "municipio_id": "04008",
+     "nombre": "Tenabo",
+     "falsas": 16
+    },
+    {
+     "municipio_id": "23010",
+     "nombre": "Bacalar",
+     "falsas": 16
+    },
+    {
+     "municipio_id": "31052",
+     "nombre": "Motul",
+     "falsas": 16
+    },
+    {
+     "municipio_id": "04011",
+     "nombre": "Candelaria",
+     "falsas": 15
+    },
+    {
+     "municipio_id": "23001",
+     "nombre": "Cozumel",
+     "falsas": 14
+    },
+    {
+     "municipio_id": "04004",
+     "nombre": "Champotón",
+     "falsas": 14
+    }
+   ]
+  },
+  "v030_final": {
+   "estado": {
+    "Campeche": {
+     "sensibilidad": 0.3571,
+     "precision": 0.3061,
+     "mcc": 0.2664,
+     "falsas": 34,
+     "aciertos": 15,
+     "especificidad": 0.9284,
+     "n": 517,
+     "brotes": 42,
+     "pr_auc": 0.2791,
+     "poco_fiable": false
+    },
+    "Quintana Roo": {
+     "sensibilidad": 0.8182,
+     "precision": 0.45,
+     "mcc": 0.5845,
+     "falsas": 22,
+     "aciertos": 18,
+     "especificidad": 0.9556,
+     "n": 517,
+     "brotes": 22,
+     "pr_auc": 0.6584,
+     "poco_fiable": false
+    },
+    "Yucatán": {
+     "sensibilidad": 0.0811,
+     "precision": 0.0909,
+     "mcc": 0.0794,
+     "falsas": 30,
+     "aciertos": 3,
+     "especificidad": 0.9939,
+     "n": 4982,
+     "brotes": 37,
+     "pr_auc": 0.0576,
+     "poco_fiable": false
+    }
+   },
+   "tipo": {
+    "intermedio": {
+     "sensibilidad": 0.2174,
+     "precision": 0.1852,
+     "mcc": 0.1653,
+     "falsas": 44,
+     "aciertos": 10,
+     "especificidad": 0.961,
+     "n": 1175,
+     "brotes": 46,
+     "pr_auc": 0.1555,
+     "poco_fiable": false
+    },
+    "rural": {
+     "sensibilidad": 0.2857,
+     "precision": 0.3077,
+     "mcc": 0.2935,
+     "falsas": 9,
+     "aciertos": 4,
+     "especificidad": 0.9972,
+     "n": 3196,
+     "brotes": 14,
+     "pr_auc": 0.2271,
+     "poco_fiable": true
+    },
+    "turistico": {
+     "sensibilidad": 0.6429,
+     "precision": 0.439,
+     "mcc": 0.5191,
+     "falsas": 23,
+     "aciertos": 18,
+     "especificidad": 0.9821,
+     "n": 1316,
+     "brotes": 28,
+     "pr_auc": 0.5289,
+     "poco_fiable": false
+    },
+    "urbano": {
+     "sensibilidad": 0.3077,
+     "precision": 0.2857,
+     "mcc": 0.2664,
+     "falsas": 10,
+     "aciertos": 4,
+     "especificidad": 0.9684,
+     "n": 329,
+     "brotes": 13,
+     "pr_auc": 0.2275,
+     "poco_fiable": true
+    }
+   },
+   "temporada": {
+    "lluvias (jun–nov)": {
+     "sensibilidad": 0.3596,
+     "precision": 0.3232,
+     "mcc": 0.321,
+     "falsas": 67,
+     "aciertos": 32,
+     "especificidad": 0.9785,
+     "n": 3200,
+     "brotes": 89,
+     "pr_auc": 0.3054,
+     "poco_fiable": false
+    },
+    "secas (dic–may)": {
+     "sensibilidad": 0.3333,
+     "precision": 0.1739,
+     "mcc": 0.2363,
+     "falsas": 19,
+     "aciertos": 4,
+     "especificidad": 0.9932,
+     "n": 2816,
+     "brotes": 12,
+     "pr_auc": 0.1087,
+     "poco_fiable": true
+    }
+   },
+   "top_falsas": [
+    {
+     "municipio_id": "23001",
+     "nombre": "Cozumel",
+     "falsas": 17
+    },
+    {
+     "municipio_id": "31052",
+     "nombre": "Motul",
+     "falsas": 8
+    },
+    {
+     "municipio_id": "04001",
+     "nombre": "Calkiní",
+     "falsas": 7
+    },
+    {
+     "municipio_id": "04007",
+     "nombre": "Palizada",
+     "falsas": 7
+    },
+    {
+     "municipio_id": "04004",
+     "nombre": "Champotón",
+     "falsas": 7
+    },
+    {
+     "municipio_id": "31019",
+     "nombre": "Chemax",
+     "falsas": 6
+    },
+    {
+     "municipio_id": "31050",
+     "nombre": "Mérida",
+     "falsas": 5
+    },
+    {
+     "municipio_id": "04006",
+     "nombre": "Hopelchén",
+     "falsas": 5
+    },
+    {
+     "municipio_id": "04002",
+     "nombre": "Campeche",
+     "falsas": 5
+    },
+    {
+     "municipio_id": "31104",
+     "nombre": "Yaxcabá",
+     "falsas": 4
+    },
+    {
+     "municipio_id": "31038",
+     "nombre": "Hunucmá",
+     "falsas": 4
+    },
+    {
+     "municipio_id": "04011",
+     "nombre": "Candelaria",
+     "falsas": 3
+    }
+   ]
+  }
+ },
+ "curvas": {
+  "0.2 (baseline)": {
+   "0": {
+    "pr": [
+     [
+      1.0,
+      0.0206
+     ],
+     [
+      0.9752,
+      0.0369
+     ],
+     [
+      0.9752,
+      0.0369
+     ],
+     [
+      0.9752,
+      0.0369
+     ],
+     [
+      0.9669,
+      0.0403
+     ],
+     [
+      0.9587,
+      0.043
+     ],
+     [
+      0.9587,
+      0.043
+     ],
+     [
+      0.9587,
+      0.043
+     ],
+     [
+      0.9587,
+      0.043
+     ],
+     [
+      0.9421,
+      0.0546
+     ],
+     [
+      0.9421,
+      0.0546
+     ],
+     [
+      0.9339,
+      0.0593
+     ],
+     [
+      0.9091,
+      0.0704
+     ],
+     [
+      0.9091,
+      0.0705
+     ],
+     [
+      0.9091,
+      0.072
+     ],
+     [
+      0.8843,
+      0.0796
+     ],
+     [
+      0.8595,
+      0.0852
+     ],
+     [
+      0.8595,
+      0.0853
+     ],
+     [
+      0.843,
+      0.1107
+     ],
+     [
+      0.843,
+      0.1109
+     ],
+     [
+      0.843,
+      0.113
+     ],
+     [
+      0.8099,
+      0.1165
+     ],
+     [
+      0.8099,
+      0.1167
+     ],
+     [
+      0.7438,
+      0.136
+     ],
+     [
+      0.7438,
+      0.1362
+     ],
+     [
+      0.7438,
+      0.1364
+     ],
+     [
+      0.7438,
+      0.1366
+     ],
+     [
+      0.7025,
+      0.1756
+     ],
+     [
+      0.6942,
+      0.1739
+     ],
+     [
+      0.6942,
+      0.1743
+     ],
+     [
+      0.6942,
+      0.1746
+     ],
+     [
+      0.6942,
+      0.175
+     ],
+     [
+      0.6942,
+      0.1754
+     ],
+     [
+      0.6942,
+      0.1757
+     ],
+     [
+      0.6364,
+      0.1995
+     ],
+     [
+      0.6033,
+      0.2104
+     ],
+     [
+      0.6033,
+      0.2116
+     ],
+     [
+      0.5785,
+      0.216
+     ],
+     [
+      0.5785,
+      0.2167
+     ],
+     [
+      0.4132,
+      0.2304
+     ],
+     [
+      0.4132,
+      0.2336
+     ],
+     [
+      0.2231,
+      0.3068
+     ],
+     [
+      0.1983,
+      0.3429
+     ],
+     [
+      0.1983,
+      0.3478
+     ],
+     [
+      0.1983,
+      0.3529
+     ],
+     [
+      0.1983,
+      0.3582
+     ],
+     [
+      0.1653,
+      0.4545
+     ],
+     [
+      0.1653,
+      0.4651
+     ],
+     [
+      0.1653,
+      0.4762
+     ],
+     [
+      0.1653,
+      0.4878
+     ],
+     [
+      0.124,
+      0.6
+     ],
+     [
+      0.124,
+      0.625
+     ],
+     [
+      0.124,
+      0.6522
+     ],
+     [
+      0.0744,
+      0.75
+     ],
+     [
+      0.0165,
+      1.0
+     ],
+     [
+      0.0083,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0051,
+      "n": 589
+     },
+     {
+      "p_media": 0.002,
+      "observado": 0.0017,
+      "n": 589
+     },
+     {
+      "p_media": 0.0079,
+      "observado": 0.0051,
+      "n": 589
+     },
+     {
+      "p_media": 0.0139,
+      "observado": 0.0068,
+      "n": 589
+     },
+     {
+      "p_media": 0.0257,
+      "observado": 0.0102,
+      "n": 589
+     },
+     {
+      "p_media": 0.0579,
+      "observado": 0.0289,
+      "n": 588
+     },
+     {
+      "p_media": 0.1967,
+      "observado": 0.148,
+      "n": 588
+     }
+    ]
+   },
+   "1": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      0.9604,
+      0.0439
+     ],
+     [
+      0.9604,
+      0.044
+     ],
+     [
+      0.9406,
+      0.0505
+     ],
+     [
+      0.9406,
+      0.0613
+     ],
+     [
+      0.9406,
+      0.0613
+     ],
+     [
+      0.9307,
+      0.0651
+     ],
+     [
+      0.8911,
+      0.0917
+     ],
+     [
+      0.8911,
+      0.0953
+     ],
+     [
+      0.8614,
+      0.1036
+     ],
+     [
+      0.8614,
+      0.1098
+     ],
+     [
+      0.8317,
+      0.1409
+     ],
+     [
+      0.8317,
+      0.1412
+     ],
+     [
+      0.8218,
+      0.1397
+     ],
+     [
+      0.8218,
+      0.1419
+     ],
+     [
+      0.8218,
+      0.1421
+     ],
+     [
+      0.8119,
+      0.1407
+     ],
+     [
+      0.7525,
+      0.1645
+     ],
+     [
+      0.7525,
+      0.1649
+     ],
+     [
+      0.7525,
+      0.1652
+     ],
+     [
+      0.6535,
+      0.1844
+     ],
+     [
+      0.5941,
+      0.198
+     ],
+     [
+      0.5941,
+      0.1987
+     ],
+     [
+      0.5941,
+      0.2069
+     ],
+     [
+      0.5941,
+      0.2076
+     ],
+     [
+      0.5545,
+      0.2276
+     ],
+     [
+      0.5545,
+      0.2286
+     ],
+     [
+      0.5446,
+      0.2254
+     ],
+     [
+      0.5446,
+      0.2263
+     ],
+     [
+      0.3564,
+      0.3243
+     ],
+     [
+      0.2673,
+      0.403
+     ],
+     [
+      0.2673,
+      0.4091
+     ],
+     [
+      0.2079,
+      0.5385
+     ],
+     [
+      0.2079,
+      0.5526
+     ],
+     [
+      0.1188,
+      0.75
+     ],
+     [
+      0.1089,
+      0.7333
+     ],
+     [
+      0.099,
+      0.7692
+     ],
+     [
+      0.0891,
+      0.9
+     ],
+     [
+      0.0792,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0066,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.005,
+      "observado": 0.0033,
+      "n": 601
+     },
+     {
+      "p_media": 0.0154,
+      "observado": 0.0067,
+      "n": 601
+     },
+     {
+      "p_media": 0.0345,
+      "observado": 0.0116,
+      "n": 601
+     },
+     {
+      "p_media": 0.1764,
+      "observado": 0.1398,
+      "n": 601
+     }
+    ]
+   },
+   "2": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      0.9802,
+      0.0284
+     ],
+     [
+      0.9802,
+      0.0285
+     ],
+     [
+      0.9802,
+      0.0312
+     ],
+     [
+      0.9802,
+      0.0312
+     ],
+     [
+      0.9802,
+      0.0312
+     ],
+     [
+      0.9802,
+      0.0312
+     ],
+     [
+      0.9406,
+      0.0461
+     ],
+     [
+      0.9406,
+      0.0461
+     ],
+     [
+      0.9406,
+      0.0461
+     ],
+     [
+      0.9109,
+      0.0484
+     ],
+     [
+      0.9109,
+      0.0484
+     ],
+     [
+      0.8911,
+      0.0597
+     ],
+     [
+      0.8713,
+      0.0775
+     ],
+     [
+      0.8614,
+      0.094
+     ],
+     [
+      0.8218,
+      0.1045
+     ],
+     [
+      0.8218,
+      0.1047
+     ],
+     [
+      0.7624,
+      0.1185
+     ],
+     [
+      0.703,
+      0.1682
+     ],
+     [
+      0.6733,
+      0.1683
+     ],
+     [
+      0.6733,
+      0.1687
+     ],
+     [
+      0.6634,
+      0.1667
+     ],
+     [
+      0.4752,
+      0.1853
+     ],
+     [
+      0.3663,
+      0.227
+     ],
+     [
+      0.3069,
+      0.2183
+     ],
+     [
+      0.198,
+      0.4082
+     ],
+     [
+      0.1683,
+      0.5667
+     ],
+     [
+      0.1287,
+      0.65
+     ],
+     [
+      0.0891,
+      0.6923
+     ],
+     [
+      0.0792,
+      0.7273
+     ],
+     [
+      0.0495,
+      0.8333
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0033,
+      "n": 602
+     },
+     {
+      "p_media": 0.0038,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0052,
+      "observado": 0.0066,
+      "n": 602
+     },
+     {
+      "p_media": 0.0091,
+      "observado": 0.005,
+      "n": 601
+     },
+     {
+      "p_media": 0.024,
+      "observado": 0.0067,
+      "n": 601
+     },
+     {
+      "p_media": 0.045,
+      "observado": 0.0183,
+      "n": 601
+     },
+     {
+      "p_media": 0.1743,
+      "observado": 0.1281,
+      "n": 601
+     }
+    ]
+   },
+   "3": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      0.9703,
+      0.0305
+     ],
+     [
+      0.9208,
+      0.0522
+     ],
+     [
+      0.9208,
+      0.0522
+     ],
+     [
+      0.9208,
+      0.0522
+     ],
+     [
+      0.9109,
+      0.0543
+     ],
+     [
+      0.901,
+      0.0566
+     ],
+     [
+      0.8515,
+      0.0639
+     ],
+     [
+      0.8119,
+      0.0794
+     ],
+     [
+      0.8119,
+      0.0795
+     ],
+     [
+      0.7921,
+      0.088
+     ],
+     [
+      0.7228,
+      0.104
+     ],
+     [
+      0.703,
+      0.1101
+     ],
+     [
+      0.6634,
+      0.1408
+     ],
+     [
+      0.6634,
+      0.1423
+     ],
+     [
+      0.6634,
+      0.1453
+     ],
+     [
+      0.6634,
+      0.1457
+     ],
+     [
+      0.6238,
+      0.1587
+     ],
+     [
+      0.6139,
+      0.1566
+     ],
+     [
+      0.6139,
+      0.157
+     ],
+     [
+      0.6139,
+      0.1574
+     ],
+     [
+      0.6139,
+      0.1578
+     ],
+     [
+      0.5248,
+      0.1791
+     ],
+     [
+      0.3168,
+      0.1988
+     ],
+     [
+      0.3069,
+      0.1938
+     ],
+     [
+      0.2178,
+      0.3492
+     ],
+     [
+      0.1782,
+      0.4865
+     ],
+     [
+      0.1287,
+      0.6842
+     ],
+     [
+      0.0792,
+      0.6154
+     ],
+     [
+      0.0792,
+      0.6667
+     ],
+     [
+      0.0693,
+      0.7778
+     ],
+     [
+      0.0594,
+      0.75
+     ],
+     [
+      0.0297,
+      0.75
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0,
+      "observado": 0.005,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.003,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0085,
+      "observado": 0.0066,
+      "n": 602
+     },
+     {
+      "p_media": 0.0085,
+      "observado": 0.0,
+      "n": 601
+     },
+     {
+      "p_media": 0.0224,
+      "observado": 0.0133,
+      "n": 601
+     },
+     {
+      "p_media": 0.0567,
+      "observado": 0.0283,
+      "n": 601
+     },
+     {
+      "p_media": 0.1743,
+      "observado": 0.1148,
+      "n": 601
+     }
+    ]
+   }
+  },
+  "0.3": {
+   "0": {
+    "pr": [
+     [
+      1.0,
+      0.0206
+     ],
+     [
+      1.0,
+      0.0208
+     ],
+     [
+      1.0,
+      0.0211
+     ],
+     [
+      1.0,
+      0.0215
+     ],
+     [
+      1.0,
+      0.022
+     ],
+     [
+      1.0,
+      0.0224
+     ],
+     [
+      1.0,
+      0.0229
+     ],
+     [
+      1.0,
+      0.0236
+     ],
+     [
+      1.0,
+      0.024
+     ],
+     [
+      1.0,
+      0.0246
+     ],
+     [
+      1.0,
+      0.0251
+     ],
+     [
+      1.0,
+      0.0261
+     ],
+     [
+      1.0,
+      0.0269
+     ],
+     [
+      1.0,
+      0.0275
+     ],
+     [
+      1.0,
+      0.0282
+     ],
+     [
+      1.0,
+      0.0289
+     ],
+     [
+      1.0,
+      0.0297
+     ],
+     [
+      1.0,
+      0.0304
+     ],
+     [
+      1.0,
+      0.0313
+     ],
+     [
+      1.0,
+      0.0322
+     ],
+     [
+      1.0,
+      0.033
+     ],
+     [
+      1.0,
+      0.0339
+     ],
+     [
+      1.0,
+      0.0349
+     ],
+     [
+      1.0,
+      0.036
+     ],
+     [
+      1.0,
+      0.037
+     ],
+     [
+      1.0,
+      0.0381
+     ],
+     [
+      1.0,
+      0.0398
+     ],
+     [
+      1.0,
+      0.0415
+     ],
+     [
+      1.0,
+      0.043
+     ],
+     [
+      1.0,
+      0.0444
+     ],
+     [
+      1.0,
+      0.0462
+     ],
+     [
+      1.0,
+      0.0489
+     ],
+     [
+      1.0,
+      0.0509
+     ],
+     [
+      1.0,
+      0.053
+     ],
+     [
+      0.9835,
+      0.0543
+     ],
+     [
+      0.9339,
+      0.0545
+     ],
+     [
+      0.9339,
+      0.0569
+     ],
+     [
+      0.9339,
+      0.0596
+     ],
+     [
+      0.9256,
+      0.0617
+     ],
+     [
+      0.9008,
+      0.0629
+     ],
+     [
+      0.8926,
+      0.0655
+     ],
+     [
+      0.8843,
+      0.0682
+     ],
+     [
+      0.876,
+      0.0712
+     ],
+     [
+      0.8678,
+      0.0752
+     ],
+     [
+      0.843,
+      0.078
+     ],
+     [
+      0.8264,
+      0.0814
+     ],
+     [
+      0.8182,
+      0.0863
+     ],
+     [
+      0.8099,
+      0.0918
+     ],
+     [
+      0.7769,
+      0.0952
+     ],
+     [
+      0.7521,
+      0.1002
+     ],
+     [
+      0.7438,
+      0.1086
+     ],
+     [
+      0.7107,
+      0.1147
+     ],
+     [
+      0.686,
+      0.1237
+     ],
+     [
+      0.6529,
+      0.1334
+     ],
+     [
+      0.595,
+      0.1406
+     ],
+     [
+      0.5702,
+      0.1594
+     ],
+     [
+      0.562,
+      0.1921
+     ],
+     [
+      0.4959,
+      0.2182
+     ],
+     [
+      0.4545,
+      0.2806
+     ],
+     [
+      0.3471,
+      0.359
+     ],
+     [
+      0.157,
+      0.5
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0037,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0055,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0062,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.007,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0079,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.0092,
+      "observado": 0.0,
+      "n": 589
+     },
+     {
+      "p_media": 0.012,
+      "observado": 0.017,
+      "n": 589
+     },
+     {
+      "p_media": 0.02,
+      "observado": 0.0204,
+      "n": 589
+     },
+     {
+      "p_media": 0.0415,
+      "observado": 0.034,
+      "n": 588
+     },
+     {
+      "p_media": 0.1388,
+      "observado": 0.1344,
+      "n": 588
+     }
+    ]
+   },
+   "1": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      1.0,
+      0.017
+     ],
+     [
+      1.0,
+      0.0173
+     ],
+     [
+      1.0,
+      0.0176
+     ],
+     [
+      1.0,
+      0.0179
+     ],
+     [
+      1.0,
+      0.0183
+     ],
+     [
+      1.0,
+      0.0187
+     ],
+     [
+      1.0,
+      0.0193
+     ],
+     [
+      1.0,
+      0.0196
+     ],
+     [
+      1.0,
+      0.0201
+     ],
+     [
+      1.0,
+      0.0206
+     ],
+     [
+      1.0,
+      0.0213
+     ],
+     [
+      1.0,
+      0.0219
+     ],
+     [
+      1.0,
+      0.0225
+     ],
+     [
+      1.0,
+      0.023
+     ],
+     [
+      1.0,
+      0.0236
+     ],
+     [
+      1.0,
+      0.0242
+     ],
+     [
+      1.0,
+      0.0249
+     ],
+     [
+      1.0,
+      0.0254
+     ],
+     [
+      1.0,
+      0.0261
+     ],
+     [
+      1.0,
+      0.0269
+     ],
+     [
+      1.0,
+      0.0277
+     ],
+     [
+      1.0,
+      0.0285
+     ],
+     [
+      1.0,
+      0.0293
+     ],
+     [
+      1.0,
+      0.0302
+     ],
+     [
+      1.0,
+      0.0311
+     ],
+     [
+      1.0,
+      0.0324
+     ],
+     [
+      1.0,
+      0.034
+     ],
+     [
+      1.0,
+      0.0351
+     ],
+     [
+      1.0,
+      0.0365
+     ],
+     [
+      1.0,
+      0.038
+     ],
+     [
+      1.0,
+      0.0401
+     ],
+     [
+      1.0,
+      0.0416
+     ],
+     [
+      1.0,
+      0.0433
+     ],
+     [
+      1.0,
+      0.0452
+     ],
+     [
+      1.0,
+      0.0474
+     ],
+     [
+      0.9802,
+      0.049
+     ],
+     [
+      0.9703,
+      0.0508
+     ],
+     [
+      0.9604,
+      0.0525
+     ],
+     [
+      0.9604,
+      0.0551
+     ],
+     [
+      0.9307,
+      0.0562
+     ],
+     [
+      0.9307,
+      0.0592
+     ],
+     [
+      0.9109,
+      0.0611
+     ],
+     [
+      0.901,
+      0.0644
+     ],
+     [
+      0.8911,
+      0.0683
+     ],
+     [
+      0.8812,
+      0.072
+     ],
+     [
+      0.8614,
+      0.0754
+     ],
+     [
+      0.8515,
+      0.0804
+     ],
+     [
+      0.8317,
+      0.0851
+     ],
+     [
+      0.8119,
+      0.0907
+     ],
+     [
+      0.7921,
+      0.0973
+     ],
+     [
+      0.7723,
+      0.1055
+     ],
+     [
+      0.7426,
+      0.1142
+     ],
+     [
+      0.7228,
+      0.127
+     ],
+     [
+      0.7228,
+      0.1481
+     ],
+     [
+      0.6931,
+      0.1703
+     ],
+     [
+      0.6535,
+      0.2006
+     ],
+     [
+      0.6139,
+      0.251
+     ],
+     [
+      0.5149,
+      0.3152
+     ],
+     [
+      0.3564,
+      0.4337
+     ],
+     [
+      0.0099,
+      1.0
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0021,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0033,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0038,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0043,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.005,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0059,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0077,
+      "observado": 0.0067,
+      "n": 601
+     },
+     {
+      "p_media": 0.0126,
+      "observado": 0.0133,
+      "n": 601
+     },
+     {
+      "p_media": 0.027,
+      "observado": 0.025,
+      "n": 601
+     },
+     {
+      "p_media": 0.1266,
+      "observado": 0.1231,
+      "n": 601
+     }
+    ]
+   },
+   "2": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      1.0,
+      0.017
+     ],
+     [
+      1.0,
+      0.0173
+     ],
+     [
+      1.0,
+      0.0176
+     ],
+     [
+      1.0,
+      0.018
+     ],
+     [
+      1.0,
+      0.0183
+     ],
+     [
+      1.0,
+      0.0188
+     ],
+     [
+      1.0,
+      0.0193
+     ],
+     [
+      1.0,
+      0.0197
+     ],
+     [
+      1.0,
+      0.0201
+     ],
+     [
+      1.0,
+      0.0205
+     ],
+     [
+      1.0,
+      0.0213
+     ],
+     [
+      1.0,
+      0.022
+     ],
+     [
+      1.0,
+      0.0225
+     ],
+     [
+      1.0,
+      0.023
+     ],
+     [
+      1.0,
+      0.0236
+     ],
+     [
+      1.0,
+      0.0243
+     ],
+     [
+      1.0,
+      0.0248
+     ],
+     [
+      1.0,
+      0.0254
+     ],
+     [
+      1.0,
+      0.0262
+     ],
+     [
+      1.0,
+      0.0269
+     ],
+     [
+      1.0,
+      0.0276
+     ],
+     [
+      1.0,
+      0.0284
+     ],
+     [
+      1.0,
+      0.0293
+     ],
+     [
+      1.0,
+      0.0302
+     ],
+     [
+      1.0,
+      0.031
+     ],
+     [
+      1.0,
+      0.0324
+     ],
+     [
+      1.0,
+      0.0339
+     ],
+     [
+      1.0,
+      0.035
+     ],
+     [
+      1.0,
+      0.0364
+     ],
+     [
+      1.0,
+      0.0381
+     ],
+     [
+      1.0,
+      0.04
+     ],
+     [
+      1.0,
+      0.0415
+     ],
+     [
+      1.0,
+      0.0432
+     ],
+     [
+      1.0,
+      0.045
+     ],
+     [
+      0.9604,
+      0.0457
+     ],
+     [
+      0.9406,
+      0.0467
+     ],
+     [
+      0.9406,
+      0.0489
+     ],
+     [
+      0.9406,
+      0.051
+     ],
+     [
+      0.9109,
+      0.0518
+     ],
+     [
+      0.9109,
+      0.0545
+     ],
+     [
+      0.901,
+      0.0566
+     ],
+     [
+      0.901,
+      0.06
+     ],
+     [
+      0.8812,
+      0.0625
+     ],
+     [
+      0.8614,
+      0.0649
+     ],
+     [
+      0.8515,
+      0.0683
+     ],
+     [
+      0.8416,
+      0.0723
+     ],
+     [
+      0.8218,
+      0.0759
+     ],
+     [
+      0.802,
+      0.08
+     ],
+     [
+      0.7822,
+      0.0849
+     ],
+     [
+      0.7525,
+      0.0894
+     ],
+     [
+      0.7327,
+      0.0962
+     ],
+     [
+      0.703,
+      0.1032
+     ],
+     [
+      0.6832,
+      0.1139
+     ],
+     [
+      0.6535,
+      0.1257
+     ],
+     [
+      0.6337,
+      0.1441
+     ],
+     [
+      0.5941,
+      0.1653
+     ],
+     [
+      0.5248,
+      0.1879
+     ],
+     [
+      0.4752,
+      0.2388
+     ],
+     [
+      0.3465,
+      0.2917
+     ],
+     [
+      0.1584,
+      0.4103
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0027,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0041,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0046,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0052,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0059,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0069,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0091,
+      "observado": 0.0116,
+      "n": 601
+     },
+     {
+      "p_media": 0.0152,
+      "observado": 0.015,
+      "n": 601
+     },
+     {
+      "p_media": 0.0326,
+      "observado": 0.0266,
+      "n": 601
+     },
+     {
+      "p_media": 0.1218,
+      "observado": 0.1148,
+      "n": 601
+     }
+    ]
+   },
+   "3": {
+    "pr": [
+     [
+      1.0,
+      0.0168
+     ],
+     [
+      1.0,
+      0.017
+     ],
+     [
+      1.0,
+      0.0173
+     ],
+     [
+      1.0,
+      0.0176
+     ],
+     [
+      1.0,
+      0.0179
+     ],
+     [
+      1.0,
+      0.0183
+     ],
+     [
+      1.0,
+      0.0187
+     ],
+     [
+      1.0,
+      0.0191
+     ],
+     [
+      1.0,
+      0.0196
+     ],
+     [
+      1.0,
+      0.02
+     ],
+     [
+      1.0,
+      0.0205
+     ],
+     [
+      1.0,
+      0.021
+     ],
+     [
+      1.0,
+      0.0218
+     ],
+     [
+      1.0,
+      0.0225
+     ],
+     [
+      1.0,
+      0.023
+     ],
+     [
+      1.0,
+      0.0236
+     ],
+     [
+      1.0,
+      0.0243
+     ],
+     [
+      1.0,
+      0.0249
+     ],
+     [
+      1.0,
+      0.0256
+     ],
+     [
+      1.0,
+      0.0264
+     ],
+     [
+      1.0,
+      0.027
+     ],
+     [
+      1.0,
+      0.0278
+     ],
+     [
+      1.0,
+      0.0286
+     ],
+     [
+      1.0,
+      0.0294
+     ],
+     [
+      1.0,
+      0.0303
+     ],
+     [
+      1.0,
+      0.0312
+     ],
+     [
+      1.0,
+      0.0323
+     ],
+     [
+      1.0,
+      0.034
+     ],
+     [
+      1.0,
+      0.0352
+     ],
+     [
+      1.0,
+      0.0365
+     ],
+     [
+      1.0,
+      0.0378
+     ],
+     [
+      1.0,
+      0.0398
+     ],
+     [
+      1.0,
+      0.0417
+     ],
+     [
+      1.0,
+      0.0436
+     ],
+     [
+      0.9505,
+      0.0432
+     ],
+     [
+      0.9208,
+      0.0442
+     ],
+     [
+      0.9208,
+      0.0463
+     ],
+     [
+      0.9109,
+      0.0479
+     ],
+     [
+      0.9109,
+      0.0501
+     ],
+     [
+      0.8812,
+      0.0509
+     ],
+     [
+      0.8713,
+      0.0528
+     ],
+     [
+      0.8713,
+      0.0556
+     ],
+     [
+      0.8614,
+      0.058
+     ],
+     [
+      0.8515,
+      0.0612
+     ],
+     [
+      0.8119,
+      0.0624
+     ],
+     [
+      0.802,
+      0.0656
+     ],
+     [
+      0.7921,
+      0.0695
+     ],
+     [
+      0.7822,
+      0.0739
+     ],
+     [
+      0.7525,
+      0.077
+     ],
+     [
+      0.7426,
+      0.0828
+     ],
+     [
+      0.7129,
+      0.0873
+     ],
+     [
+      0.6733,
+      0.0914
+     ],
+     [
+      0.6535,
+      0.0997
+     ],
+     [
+      0.6139,
+      0.1067
+     ],
+     [
+      0.5545,
+      0.112
+     ],
+     [
+      0.5248,
+      0.1265
+     ],
+     [
+      0.5149,
+      0.1538
+     ],
+     [
+      0.4554,
+      0.179
+     ],
+     [
+      0.3663,
+      0.2102
+     ],
+     [
+      0.2772,
+      0.2947
+     ],
+     [
+      0.0891,
+      0.6429
+     ]
+    ],
+    "confiabilidad": [
+     {
+      "p_media": 0.0035,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0052,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0058,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0065,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0073,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0084,
+      "observado": 0.0,
+      "n": 602
+     },
+     {
+      "p_media": 0.0108,
+      "observado": 0.0166,
+      "n": 601
+     },
+     {
+      "p_media": 0.0173,
+      "observado": 0.0166,
+      "n": 601
+     },
+     {
+      "p_media": 0.035,
+      "observado": 0.03,
+      "n": 601
+     },
+     {
+      "p_media": 0.1141,
+      "observado": 0.1048,
+      "n": 601
+     }
+    ]
+   }
+  }
+ },
+ "figuras": [
+  "figuras/pr_2025.png",
+  "figuras/confiabilidad_2025.png"
+ ],
+ "prospectivo_2026": {
+  "baseline_v020": {
+   "0": {
+    "n": 4608,
+    "positivos": 56,
+    "prevalencia": 0.0122,
+    "auc": 0.932,
+    "pr_auc": 0.1683,
+    "brier": 0.0111,
+    "brier_skill": 0.3922,
+    "ece": 0.0083,
+    "vp": 39,
+    "fp": 529,
+    "fn": 17,
+    "vn": 4023,
+    "sensibilidad": 0.6964,
+    "precision": 0.0687,
+    "especificidad": 0.8838,
+    "f1": 0.125,
+    "mcc": 0.1934,
+    "alertas_por_100": 12.3264,
+    "falsas_por_acierto": 13.5641,
+    "umbral": 0.1663
+   },
+   "1": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.9386,
+    "pr_auc": 0.1117,
+    "brier": 0.0095,
+    "brier_skill": 0.3609,
+    "ece": 0.0062,
+    "vp": 37,
+    "fp": 516,
+    "fn": 9,
+    "vn": 4174,
+    "sensibilidad": 0.8043,
+    "precision": 0.0669,
+    "especificidad": 0.89,
+    "f1": 0.1235,
+    "mcc": 0.212,
+    "alertas_por_100": 11.6765,
+    "falsas_por_acierto": 13.9459,
+    "umbral": 0.112
+   },
+   "2": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.928,
+    "pr_auc": 0.0962,
+    "brier": 0.0095,
+    "brier_skill": 0.3644,
+    "ece": 0.0073,
+    "vp": 33,
+    "fp": 529,
+    "fn": 13,
+    "vn": 4161,
+    "sensibilidad": 0.7174,
+    "precision": 0.0587,
+    "especificidad": 0.8872,
+    "f1": 0.1086,
+    "mcc": 0.1834,
+    "alertas_por_100": 11.8666,
+    "falsas_por_acierto": 16.0303,
+    "umbral": 0.1394
+   },
+   "3": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.9144,
+    "pr_auc": 0.1043,
+    "brier": 0.0095,
+    "brier_skill": 0.3668,
+    "ece": 0.0076,
+    "vp": 27,
+    "fp": 540,
+    "fn": 19,
+    "vn": 4150,
+    "sensibilidad": 0.587,
+    "precision": 0.0476,
+    "especificidad": 0.8849,
+    "f1": 0.0881,
+    "mcc": 0.1425,
+    "alertas_por_100": 11.9721,
+    "falsas_por_acierto": 20.0,
+    "umbral": 0.1612
+   },
+   "anticipacion": {
+    "inicios": 23,
+    "anticipados_14_21_dias": 9,
+    "porcentaje_anticipado": 39.1,
+    "adelanto_mediano_dias": 21.0
+   }
+  },
+  "v030_final": {
+   "0": {
+    "n": 4608,
+    "positivos": 56,
+    "prevalencia": 0.0122,
+    "auc": 0.9564,
+    "pr_auc": 0.3229,
+    "brier": 0.0097,
+    "brier_skill": 0.4676,
+    "ece": 0.0058,
+    "vp": 35,
+    "fp": 220,
+    "fn": 21,
+    "vn": 4332,
+    "sensibilidad": 0.625,
+    "precision": 0.1373,
+    "especificidad": 0.9517,
+    "f1": 0.2251,
+    "mcc": 0.2763,
+    "alertas_por_100": 5.5339,
+    "falsas_por_acierto": 6.2857,
+    "umbral": 0.0537
+   },
+   "1": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.9661,
+    "pr_auc": 0.2758,
+    "brier": 0.0081,
+    "brier_skill": 0.4543,
+    "ece": 0.0033,
+    "vp": 32,
+    "fp": 155,
+    "fn": 14,
+    "vn": 4535,
+    "sensibilidad": 0.6957,
+    "precision": 0.1711,
+    "especificidad": 0.967,
+    "f1": 0.2747,
+    "mcc": 0.3337,
+    "alertas_por_100": 3.9485,
+    "falsas_por_acierto": 4.8438,
+    "umbral": 0.0556
+   },
+   "2": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.9578,
+    "pr_auc": 0.2417,
+    "brier": 0.0083,
+    "brier_skill": 0.4401,
+    "ece": 0.0052,
+    "vp": 29,
+    "fp": 222,
+    "fn": 17,
+    "vn": 4468,
+    "sensibilidad": 0.6304,
+    "precision": 0.1155,
+    "especificidad": 0.9527,
+    "f1": 0.1953,
+    "mcc": 0.2553,
+    "alertas_por_100": 5.2998,
+    "falsas_por_acierto": 7.6552,
+    "umbral": 0.0417
+   },
+   "3": {
+    "n": 4736,
+    "positivos": 46,
+    "prevalencia": 0.0097,
+    "auc": 0.9472,
+    "pr_auc": 0.2518,
+    "brier": 0.0083,
+    "brier_skill": 0.4463,
+    "ece": 0.0055,
+    "vp": 26,
+    "fp": 247,
+    "fn": 20,
+    "vn": 4443,
+    "sensibilidad": 0.5652,
+    "precision": 0.0952,
+    "especificidad": 0.9473,
+    "f1": 0.163,
+    "mcc": 0.2157,
+    "alertas_por_100": 5.7644,
+    "falsas_por_acierto": 9.5,
+    "umbral": 0.0418
+   },
+   "anticipacion": {
+    "inicios": 23,
+    "anticipados_14_21_dias": 8,
+    "porcentaje_anticipado": 34.8,
+    "adelanto_mediano_dias": 21.0
+   }
+  }
+ }
+}
