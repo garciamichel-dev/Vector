@@ -98,3 +98,12 @@ Todas deben cumplirse a +14 días (horizonte principal), comparando con la regla
   2. El criterio de calibración (E4) se evalúa en el horizonte principal (+14 días), como el de las reglas;
      los demás horizontes se reportan.
   3. La habilidad de Brier usa como referencia la prevalencia del año de calibración (Y−1).
+
+- 2026-12-04, después de evaluar E1–E6 y antes de correrlo: **análisis adicional para el artículo (plan 3.1)**,
+  descriptivo y sin decisión de producción. Con M0.2 y la regla 0.2, se comparan cuatro formas de construir
+  las variables de casos: `final` (base definitiva, irreal en operación), `asof` (lo publicado en cada corte,
+  sin corregir el retraso), `tiempo_real` (corrección de producción) y `tiempo_real_v3` (curva sin tope de la
+  0.3). La etiqueta siempre es la de la base definitiva. Métricas: PR-AUC (puntuación cruda) y MCC a +14 días,
+  por año y agrupadas (desarrollo; 2025–2026), con diferencias frente a `asof` e IC 95 % por bootstrap pareado
+  de municipios (1000 réplicas). Hallazgo 1 = `final` vs `asof`; hallazgo 2 = `tiempo_real` y `tiempo_real_v3`
+  vs `asof`.
