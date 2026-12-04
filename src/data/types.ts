@@ -25,6 +25,10 @@ export interface RiskProps {
   /** Solo colonias: AGEB sin datos del Censo 2020; su vulnerabilidad se estimó con las AGEB vecinas. */
   estructura_imputada?: boolean;
   pronostico: { horizonte_dias: 7 | 14 | 21; irv: number; nivel: Nivel }[];
+  /** Solo municipios (0.4): casos esperados por semana; cifra aproximada y muy incierta. */
+  casos_pronostico?: { horizonte_dias: 7 | 14 | 21; casos: number }[];
+  /** Solo municipios (0.4): el IRV a +14 días supera en más de 5 puntos al de hoy (señal validada). */
+  riesgo_sube_14d?: boolean;
 }
 
 /** Entrada del índice de búsqueda de colonias (AGEB) de toda la región. */

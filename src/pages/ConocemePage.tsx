@@ -540,6 +540,12 @@ export const ConocemePage: React.FC<{ meta: Meta | null }> = ({ meta }) => {
   const [modelo, setModelo] = useState<ModeloInfo | null>(null);
   const [experimentos, setExperimentos] = useState<Experimentos | null>(null);
   const [cita, setCita] = useState<Cita | null>(null);
+  // Enlaces directos a una sección (p. ej. /conoceme#validacion desde la ficha): desplazarse cuando ya cargó
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || !metricas) return;
+    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+  }, [metricas]);
   // Contacto e instituciones (Administración → Contenido institucional)
   const [publico, setPublico] = useState<ConfigPublica | null>(null);
   useEffect(() => {
@@ -818,7 +824,13 @@ componente_g = 100 / (1 + e^(−φ_g))`}</Formula>
             : "A second XGBoost model (squared loss) forecasts how much cases will change relative to the recent level, on a log scale."}
         </p>
         <Formula>{`c̄(m,t) = promedio de casos de t−2 a t−5
-log(1 + ĉ(m,t+h)) = log(1 + c̄(m,t)) + f_h( x(m,t) )`}</Formula>
+log(1 + ĉ(m,t+h)) = log(1 + c̄(m,t)) + f_h( x(m,t) )
+Señal «el riesgo sube»: IRV(+14 días) − IRV(hoy) > 5`}</Formula>
+        <p className="text-xs">
+          {l === "es"
+            ? "La cifra de casos es muy incierta: en Mérida su R² es negativo (2025 y 2026), es decir, falla más que suponer el promedio. Por eso se muestra como «≈ N» con un aviso. Su dirección (sube, estable, baja) tampoco se publica: acertó igual o menos que decir siempre «estable». En cambio, la señal «el riesgo sube» sí anticipa: las semanas con esa señal tuvieron entre 2.8 y 5.5 veces más brotes a +14 días que las demás (2025 y 2026). Una «baja» del IRV no anticipa menos casos, así que no se muestra. Las bandas de incertidumbre se evaluaron y no alcanzaron la cobertura fijada antes del experimento, por eso no se publican."
+            : "The case count is highly uncertain: in Mérida its R² is negative (2025 and 2026), i.e. it does worse than assuming the average. It is therefore shown as \"≈ N\" with a notice. Its direction (up, stable, down) is not published either: it was right as often as, or less than, always saying \"stable\". The \"risk rises\" signal, however, does anticipate: weeks with that signal had 2.8 to 5.5 times more outbreaks at +14 days than the rest (2025 and 2026). An IRV drop does not anticipate fewer cases, so it is not shown. Uncertainty bands were evaluated and did not reach the coverage fixed before the experiment, so they are not published."}
+        </p>
 
         {modelo && (
           <details className="rounded-xl border border-slate-200 p-3">

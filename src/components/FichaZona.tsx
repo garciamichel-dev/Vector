@@ -1,5 +1,6 @@
 import {
   Activity,
+  AlertTriangle,
   Calendar,
   Camera,
   Hospital,
@@ -136,6 +137,8 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
 
   const fechaHoyLabel =
     ultimoHistoriaIdx >= 0 ? serie[ultimoHistoriaIdx]?.fecha.slice(5) : undefined;
+
+  const casos14 = zona.casos_pronostico?.find((c) => c.horizonte_dias === 14);
 
   const componentes = [
     { key: "clima", label: t("ficha.clima"), value: zona.componentes.clima, termino: "compClima" as const },
@@ -282,6 +285,30 @@ export const FichaZona: React.FC<FichaZonaProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Casos esperados (0.4): cifra aproximada con aviso de incertidumbre y señal de aumento del riesgo */}
+        {zona.tipo === "municipio" && casos14 && (
+          <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-700">{t("ficha.casosEsperados")}</span>
+              <span className="text-sm font-bold font-mono tabular-nums text-slate-900">
+                {t("ficha.casosEsperadosValor", { casos: casos14.casos })}
+              </span>
+            </div>
+            {zona.riesgo_sube_14d && (
+              <div className="inline-flex items-center gap-1 rounded-md bg-orange-50 border border-orange-300 px-1.5 py-0.5 text-[11px] font-bold text-orange-900">
+                <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" /> {t("ficha.riesgoSube")}
+              </div>
+            )}
+            <p className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-600">
+              <AlertTriangle className="w-3.5 h-3.5 mt-px shrink-0 text-amber-600" aria-hidden="true" />
+              <span>
+                {t("ficha.avisoCasos")}{" "}
+                <a href="/conoceme#validacion" className="font-semibold text-[#0E5A6B] underline">{t("ficha.verValidacion")}</a>
+              </span>
+            </p>
+          </div>
+        )}
 
         {/* ¿Por qué este nivel? */}
         <div>

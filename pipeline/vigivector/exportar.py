@@ -30,7 +30,8 @@ from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
 from . import config
-from .modelo import PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, IRV_MAX_SIN_CASOS, UMBRAL_ALERTA, entrenar
+from .modelo import (IRV_MAX_SIN_CASOS, PARAMS_CLF, PARAMS_REG, SENSIBILIDAD_ANCLAS, UMBRAL_ALERTA, entrenar,
+                     direccion_riesgo)
 from .panel import GRUPOS, HORIZONTES, MODO_CASOS, OPCIONES, REZAGO_CASOS, VENTANAS, construir, etiquetar
 
 log = logging.getLogger("vigivector.exportar")
@@ -176,6 +177,11 @@ def _infra_municipios() -> dict[str, dict[str, int]]:
 
 
 def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: dict | None = None) -> dict:
+    casos_pron = []
+    for h in (1, 2, 3):
+        c = fila.get(f"casos_pred_h{h}")
+        if c is not None and not pd.isna(c):
+            casos_pron.append({"horizonte_dias": 7 * h, "casos": int(round(c))})
     return {
         **(infra or {}),
         "id": fila["municipio_id"],
@@ -193,6 +199,11 @@ def _props_municipio(fila, irv: dict[int, float], comp, irv_prev: float, infra: 
         "es_estimacion": bool(fila.get("fraccion_poblacion", 1.0) < 1),
         "pronostico": [{"horizonte_dias": 7 * h, "irv": int(round(irv[h])), "nivel": config.nivel_de(irv[h])}
                        for h in (1, 2, 3)],
+        # Casos esperados por semana: cifra aproximada y muy incierta (0.4); se muestra con un aviso.
+        "casos_pronostico": casos_pron,
+        # Señal de aumento: IRV a +14 días más de 5 puntos sobre el de hoy. Validada en el backtesting (en 2025–2026
+        # esas semanas tuvieron 2.8 a 5.5 veces más brotes que las demás). La «baja» no se publica: no anticipa descensos.
+        "riesgo_sube_14d": bool(direccion_riesgo(np.array([irv[2]]), np.array([irv[0]]))[0] == "ascenso"),
     }
 
 
@@ -349,6 +360,8 @@ def ejecutar() -> None:
     for h in HORIZONTES:
         ventana[f"irv_h{h}"] = modelos[h].irv(ventana, contexto=p)
     ventana = ventana.join(modelos[0].componentes(ventana).add_prefix("comp_"))
+    for h in (1, 2, 3):
+        ventana[f"casos_pred_h{h}"] = modelos[h].casos(ventana) * ventana["fraccion_poblacion"].values
     ventana = _aplicar_campo(ventana, fechas)
     # Casos de la última semana con datos (la semana t-1 puede estar incompleta)
     ventana["casos_ult"] = ventana.groupby("municipio_id")["casos"].ffill() * ventana["fraccion_poblacion"]

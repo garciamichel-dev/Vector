@@ -62,13 +62,13 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
         ax.legend(loc="lower left", fontsize=8, frameon=False, ncol=4)
         filas = [[z["nombre"][:28], z["nivel"].capitalize(), str(z["irv"]), z["tendencia"],
                   "—" if z.get("casos_semana") is None else f"{z['casos_semana']}{'*' if z.get('es_estimacion') else ''}",
-                  " / ".join(str(p["irv"]) for p in z.get("pronostico", []))] for z in zonas[:18]]
+                  " / ".join(str(p["irv"]) for p in z.get("pronostico", [])), _casos_14(z)] for z in zonas[:18]]
         axt = fig.add_axes([0.06, 0.06, 0.88, 0.39])
         axt.axis("off")
         axt.set_title("Municipios con mayor Índice de Riesgo Vectorial (IRV)", fontsize=11, loc="left", weight="bold")
         tabla = axt.table(cellText=filas, colLabels=["Municipio", "Nivel", "IRV", "Tendencia", "Casos/sem",
-                                                     "IRV +7/+14/+21 d"],
-                          loc="upper left", cellLoc="left", colWidths=[0.34, 0.12, 0.08, 0.12, 0.12, 0.22])
+                                                     "IRV +7/+14/+21 d", "Casos +14 d †"],
+                          loc="upper left", cellLoc="left", colWidths=[0.28, 0.11, 0.07, 0.11, 0.1, 0.17, 0.16])
         tabla.auto_set_font_size(False)
         tabla.set_fontsize(8)
         tabla.scale(1, 1.25)
@@ -80,6 +80,10 @@ def _dibujar(destino, vigente: str, munis: dict, previa: dict | None, geo: dict,
                 celda.set_facecolor(COLORES.get(filas[r - 1][1].lower(), "white"))
         fig.text(0.06, 0.035, "* Casos repartidos por población en municipios que la Secretaría de Salud registra "
                  "junto con su municipio de origen.", fontsize=7, color="#64748b")
+        fig.text(0.06, 0.022, "† Casos esperados a +14 días: cifra aproximada y muy incierta (en Mérida el error supera al de "
+                 "suponer el promedio).", fontsize=7, color="#64748b")
+        fig.text(0.06, 0.010, "  «↑ riesgo»: el IRV a +14 días sube más de 5 puntos sobre el de hoy. Ver Conóceme → Validación.",
+                 fontsize=7, color="#64748b")
         pdf.savefig(fig)
         plt.close(fig)
 
@@ -138,6 +142,13 @@ def _mostrar_sitio() -> bool:
 
 def config_url(ruta: str) -> str:
     return os.environ.get("VV_URL_APP", "https://vigivector.ai.studio") + ruta
+
+
+def _casos_14(z: dict) -> str:
+    """Casos esperados a +14 días como «≈ N» (cifra muy incierta) y «↑ riesgo» si el IRV a +14 días sube."""
+    p = next((c for c in z.get("casos_pronostico", []) if c["horizonte_dias"] == 14), None)
+    texto = "—" if p is None else f"≈ {p['casos']}"
+    return texto + (" ↑ riesgo" if z.get("riesgo_sube_14d") else "")
 
 
 def ejecutar(forzar: bool = False) -> None:

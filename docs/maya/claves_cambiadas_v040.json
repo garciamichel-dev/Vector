@@ -1,7 +1,12 @@
 [
  "capas.riesgoDesc",
+ "ficha.avisoCasos",
+ "ficha.casosEsperados",
+ "ficha.casosEsperadosValor",
  "ficha.notaEstimacion",
+ "ficha.riesgoSube",
  "ficha.subtituloColonia",
+ "ficha.verValidacion",
  "mapa.cambiarAColonias",
  "mapa.vistaColonias",
  "tablero.kpiAlerta",

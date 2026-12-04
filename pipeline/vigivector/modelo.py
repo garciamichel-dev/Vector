@@ -48,6 +48,26 @@ UMBRAL_ROJO = 70
 CONFIRMACION = True  # naranja solo con 2 semanas seguidas >= 50 (o rojo directo)
 
 
+# Dirección del pronóstico de casos frente al nivel reciente (0.4). La cifra puntual es muy incierta
+# (R² negativo en Mérida), así que se publica aproximada y acompañada de esta dirección.
+RAZON_ASCENSO, RAZON_DESCENSO = 1.25, 0.80
+
+
+BANDA_DIRECCION = 5   # puntos de IRV: diferencias menores se consideran «estable»
+
+
+def direccion_riesgo(irv_futuro: np.ndarray, irv_hoy: np.ndarray) -> np.ndarray:
+    """Dirección del riesgo publicada junto a los casos (0.4): IRV a +14 días frente al IRV de hoy."""
+    d = np.asarray(irv_futuro, float) - np.asarray(irv_hoy, float)
+    return np.where(d > BANDA_DIRECCION, "ascenso", np.where(d < -BANDA_DIRECCION, "descenso", "estable"))
+
+
+def tendencia_casos(casos: np.ndarray, nivel: np.ndarray) -> np.ndarray:
+    """«ascenso» / «estable» / «descenso» según (casos + 1) / (nivel reciente + 1)."""
+    r = (np.asarray(casos, float) + 1) / (np.asarray(nivel, float) + 1)
+    return np.where(r >= RAZON_ASCENSO, "ascenso", np.where(r <= RAZON_DESCENSO, "descenso", "estable"))
+
+
 def nivel_reciente(X: pd.DataFrame) -> np.ndarray:
     """Casos semanales promedio de las 4 semanas con datos completos (rezago 2)."""
     return (np.expm1(X["casos_4s_log"]) / 4).fillna(0).values
@@ -175,6 +195,21 @@ def entrenar(p: pd.DataFrame, anio_calib: int, incluir_posteriores: bool = False
     return modelos
 
 
+def _validar_tendencia(real: np.ndarray, pred: np.ndarray, nivel: np.ndarray) -> dict:
+    """¿Acierta la dirección publicada (ascenso/estable/descenso)? Frente a decir siempre «estable»."""
+    ok = ~np.isnan(np.asarray(real, float))
+    if ok.sum() == 0:
+        return {}
+    t_real, t_pred = tendencia_casos(real[ok], nivel[ok]), tendencia_casos(pred[ok], nivel[ok])
+    sub = t_real == "ascenso"
+    return {"n": int(ok.sum()), "acierto": round(float((t_real == t_pred).mean()), 3),
+            "acierto_si_siempre_estable": round(float((t_real == "estable").mean()), 3),
+            "ascensos_reales": int(sub.sum()),
+            "ascensos_anticipados": round(float((t_pred[sub] == "ascenso").mean()), 3) if sub.any() else None,
+            "ascensos_anunciados_que_ocurren": round(float((t_real[t_pred == "ascenso"] == "ascenso").mean()), 3)
+            if (t_pred == "ascenso").any() else None}
+
+
 ESTRATOS = ((100_000, "grande (≥ 100 mil hab.)"), (20_000, "intermedio (20–100 mil)"), (0, "pequeño (< 20 mil)"))
 
 
@@ -281,6 +316,7 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
             "canal_mcc": estadistica.redondear(bin_c)["mcc"],
             "r2_log_casos": round(float(r2_score(np.log1p(real_casos.fillna(0)), np.log1p(pred))), 3),
             "r2_casos_merida": None,
+            "tendencia_casos": _validar_tendencia(real_casos.values, pred, nivel_reciente(sel)),
             "casos_en_tiempo_real": round(float(sel["casos_en_tiempo_real"].mean()), 3)
             if "casos_en_tiempo_real" in sel else 0.0,
             # La misma evaluación sin la regla de confirmación (como en la 0.2), para comparar
@@ -327,6 +363,26 @@ def evaluar(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int, ic:
         "adelanto_mediano_dias": float(np.median(adelantos)) if adelantos else None,
     }
     return res
+
+
+def validar_direccion(p: pd.DataFrame, modelos: dict[int, ModeloHorizonte], anio: int) -> dict:
+    """¿Anticipa la dirección del riesgo (IRV +14 d vs hoy) lo que pasa con los casos y los brotes a +14 días?
+
+    Por grupo (sube / estable / baja): fracción con brote en la ventana de +14 días y fracción en que los casos de
+    la semana t+2 superan en 25 % o más el nivel de las 4 semanas conocidas."""
+    sel = p[((p["semana"] + pd.Timedelta(weeks=2)).dt.year == anio) & p["y_h2"].notna() & p["inc_l4"].notna()]
+    if sel.empty:
+        return {}
+    d = direccion_riesgo(modelos[2].irv(sel, contexto=p), modelos[0].irv(sel, contexto=p))
+    sube_casos = tendencia_casos(sel["casos_h2"].values, nivel_reciente(sel)) == "ascenso"
+    ok = sel["casos_h2"].notna().values
+    out = {}
+    for g in ("ascenso", "estable", "descenso"):
+        i = d == g
+        out[g] = {"filas": int(i.sum()),
+                  "brotes": round(float(sel["y_h2"].values[i].mean()), 4) if i.any() else None,
+                  "casos_suben": round(float(sube_casos[i & ok].mean()), 3) if (i & ok).any() else None}
+    return out
 
 
 def importancias(modelos: dict[int, ModeloHorizonte]) -> dict:
@@ -449,6 +505,7 @@ def entrenar_y_evaluar() -> dict:
         "generado_en": hoy.isoformat(timespec="seconds"),
         "municipios": int(p["municipio_id"].nunique()),
         "prueba": evaluar(p, modelos, config.ANIO_PRUEBA),
+        "direccion_riesgo": {str(config.ANIO_PRUEBA): validar_direccion(p, modelos, config.ANIO_PRUEBA)},
         "importancia": importancias(modelos),
     }
     # 2026 en vivo: solo semanas con al menos 4 semanas de antigüedad (notificación más completa)
@@ -456,6 +513,7 @@ def entrenar_y_evaluar() -> dict:
     if (vivo["semana"].dt.year == hoy.year).any():
         try:
             metricas["en_vivo"] = evaluar(vivo, modelos, hoy.year)
+            metricas["direccion_riesgo"][str(hoy.year)] = validar_direccion(vivo, modelos, hoy.year)
         except Exception as e:  # pocos datos aún
             log.warning("Evaluación en vivo no disponible: %s", e)
     metricas["graficas"] = _graficas(p, modelos, config.ANIO_PRUEBA)

@@ -502,8 +502,8 @@ export const HistoricoPanel: React.FC<{ municipioInicial: string }> = ({ municip
         </div>
         <p className="text-xs text-slate-600 mb-2">
           {tx(
-            "Barras: casos reales de la semana. Línea azul: casos que el modelo esperaba para esa semana. Línea naranja: IRV emitido (eje derecho). Línea punteada roja: umbral de brote del municipio.",
-            "Bars: actual weekly cases. Blue line: cases the model expected for that week. Orange line: issued IRV (right axis). Dashed red line: municipal outbreak threshold."
+            "Barras: casos reales de la semana. Línea azul: casos que el modelo esperaba para esa semana (cifra muy incierta: compárela con las barras para ver cuánto se equivoca). Línea naranja: IRV emitido (eje derecho). Línea punteada roja: umbral de brote del municipio.",
+            "Bars: actual weekly cases. Blue line: cases the model expected for that week (highly uncertain: compare it with the bars to see how far off it is). Orange line: issued IRV (right axis). Dashed red line: municipal outbreak threshold."
           )}
         </p>
         <div className="h-72">

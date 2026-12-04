@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-04T12:37:16",
+  "generado_en": "2026-12-04T13:59:39",
   "municipios": 130,
   "prueba": {
     "anio": 2025,
@@ -63,6 +63,14 @@
         "canal_mcc": 0.176,
         "r2_log_casos": 0.776,
         "r2_casos_merida": 0.212,
+        "tendencia_casos": {
+          "n": 5760,
+          "acierto": 0.73,
+          "acierto_si_siempre_estable": 0.727,
+          "ascensos_reales": 550,
+          "ascensos_anticipados": 0.136,
+          "ascensos_anunciados_que_ocurren": 0.268
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 82,
@@ -262,6 +270,14 @@
         "canal_mcc": 0.202,
         "r2_log_casos": 0.756,
         "r2_casos_merida": -0.334,
+        "tendencia_casos": {
+          "n": 6016,
+          "acierto": 0.728,
+          "acierto_si_siempre_estable": 0.72,
+          "ascensos_reales": 570,
+          "ascensos_anticipados": 0.218,
+          "ascensos_anunciados_que_ocurren": 0.29
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 74,
@@ -466,6 +482,14 @@
         "canal_mcc": 0.163,
         "r2_log_casos": 0.723,
         "r2_casos_merida": -0.89,
+        "tendencia_casos": {
+          "n": 6016,
+          "acierto": 0.716,
+          "acierto_si_siempre_estable": 0.721,
+          "ascensos_reales": 580,
+          "ascensos_anticipados": 0.26,
+          "ascensos_anunciados_que_ocurren": 0.272
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 73,
@@ -665,6 +689,14 @@
         "canal_mcc": 0.143,
         "r2_log_casos": 0.69,
         "r2_casos_merida": -1.296,
+        "tendencia_casos": {
+          "n": 6016,
+          "acierto": 0.709,
+          "acierto_si_siempre_estable": 0.721,
+          "ascensos_reales": 583,
+          "ascensos_anticipados": 0.321,
+          "ascensos_anunciados_que_ocurren": 0.257
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 75,
@@ -813,6 +845,42 @@
       "adelanto_mediano_dias": 21.0
     }
   },
+  "direccion_riesgo": {
+    "2025": {
+      "ascenso": {
+        "filas": 989,
+        "brotes": 0.0364,
+        "casos_suben": 0.144
+      },
+      "estable": {
+        "filas": 4867,
+        "brotes": 0.0125,
+        "casos_suben": 0.085
+      },
+      "descenso": {
+        "filas": 160,
+        "brotes": 0.025,
+        "casos_suben": 0.163
+      }
+    },
+    "2026": {
+      "ascenso": {
+        "filas": 724,
+        "brotes": 0.0387,
+        "casos_suben": 0.173
+      },
+      "estable": {
+        "filas": 4516,
+        "brotes": 0.0062,
+        "casos_suben": 0.07
+      },
+      "descenso": {
+        "filas": 136,
+        "brotes": 0.0368,
+        "casos_suben": 0.228
+      }
+    }
+  },
   "importancia": {
     "0": {
       "casos": 79.6,
@@ -897,6 +965,14 @@
         "canal_mcc": 0.155,
         "r2_log_casos": 0.798,
         "r2_casos_merida": 0.091,
+        "tendencia_casos": {
+          "n": 5248,
+          "acierto": 0.777,
+          "acierto_si_siempre_estable": 0.78,
+          "ascensos_reales": 419,
+          "ascensos_anticipados": 0.093,
+          "ascensos_anunciados_que_ocurren": 0.245
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 40,
@@ -1091,6 +1167,14 @@
         "canal_mcc": 0.121,
         "r2_log_casos": 0.779,
         "r2_casos_merida": 0.076,
+        "tendencia_casos": {
+          "n": 5248,
+          "acierto": 0.77,
+          "acierto_si_siempre_estable": 0.775,
+          "ascensos_reales": 444,
+          "ascensos_anticipados": 0.173,
+          "ascensos_anunciados_que_ocurren": 0.279
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 37,
@@ -1290,6 +1374,14 @@
         "canal_mcc": 0.13,
         "r2_log_casos": 0.759,
         "r2_casos_merida": -0.411,
+        "tendencia_casos": {
+          "n": 5376,
+          "acierto": 0.764,
+          "acierto_si_siempre_estable": 0.774,
+          "ascensos_reales": 473,
+          "ascensos_anticipados": 0.226,
+          "ascensos_anunciados_que_ocurren": 0.264
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 37,
@@ -1489,6 +1581,14 @@
         "canal_mcc": 0.123,
         "r2_log_casos": 0.737,
         "r2_casos_merida": -0.777,
+        "tendencia_casos": {
+          "n": 5504,
+          "acierto": 0.759,
+          "acierto_si_siempre_estable": 0.773,
+          "ascensos_reales": 489,
+          "ascensos_anticipados": 0.317,
+          "ascensos_anunciados_que_ocurren": 0.275
+        },
         "casos_en_tiempo_real": 1.0,
         "sin_confirmacion": {
           "vp": 42,

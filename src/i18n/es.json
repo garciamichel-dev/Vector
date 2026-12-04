@@ -148,7 +148,12 @@
     "tira": "Tira botellas, llantas, latas y cacharros sin uso.",
     "reportarAqui": "Reportar criadero aquí",
     "significadoMes": "Riesgo de brote en los próximos 7 a 28 días desde esta fecha.",
-    "significadoHorizonte": "Riesgo de brote alrededor de esta fecha (±7 días)."
+    "significadoHorizonte": "Riesgo de brote alrededor de esta fecha (±7 días).",
+    "casosEsperados": "Casos esperados en 2 semanas",
+    "casosEsperadosValor": "≈ {{casos}} por semana",
+    "riesgoSube": "El riesgo sube en las próximas 2 semanas",
+    "avisoCasos": "Cifra aproximada y muy incierta: en Mérida el error supera al de suponer el promedio. Úsela como orientación, no como número exacto.",
+    "verValidacion": "Ver la validación"
   },
   "reportar": {
     "titulo": "Reportar posible criadero",

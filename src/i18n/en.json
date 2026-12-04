@@ -148,7 +148,12 @@
     "tira": "Discard unused bottles, tires, cans and junk.",
     "reportarAqui": "Report breeding site here",
     "significadoMes": "Outbreak risk over the next 7 to 28 days from this date.",
-    "significadoHorizonte": "Outbreak risk around this date (±7 days)."
+    "significadoHorizonte": "Outbreak risk around this date (±7 days).",
+    "casosEsperados": "Expected cases in 2 weeks",
+    "casosEsperadosValor": "≈ {{casos}} per week",
+    "riesgoSube": "Risk rises over the next 2 weeks",
+    "avisoCasos": "Approximate and highly uncertain: in Mérida the error is larger than assuming the average. Use it as guidance, not as an exact number.",
+    "verValidacion": "See the validation"
   },
   "reportar": {
     "titulo": "Report breeding site",

@@ -296,3 +296,24 @@ def test_revisar_metodologia_detecta_diferencias(tmp_path):
     assert "metricas.json" in avisos.revisar_metodologia(r, p)[0]
     (p / "metricas.json").write_text("{\"v\": 2}")
     assert avisos.revisar_metodologia(r, p) == []
+
+
+# ---------------------------------------------------------------- casos esperados y señal de aumento (0.4)
+
+def test_direccion_del_riesgo_y_tendencia_de_casos():
+    d = modelo.direccion_riesgo(np.array([60, 52, 40]), np.array([50, 50, 50]))
+    assert d.tolist() == ["ascenso", "estable", "descenso"]
+    t = modelo.tendencia_casos(np.array([10, 4, 2, 0]), np.array([4, 4, 4, 0]))
+    assert t.tolist() == ["ascenso", "estable", "descenso", "estable"]
+
+
+def test_ficha_municipal_publica_casos_aproximados_y_senal_de_aumento():
+    fila = pd.Series({"municipio_id": "31050", "nombre": "Mérida", "casos_ult": 30.0, "poblacion": 995129.0,
+                      "fraccion_poblacion": 1.0, "comp_clima": 50, "comp_casos": 60, "comp_estructura": 40,
+                      "casos_pred_h1": 31.4, "casos_pred_h2": 33.6, "casos_pred_h3": np.nan})
+    z = exportar._props_municipio(fila, {0: 40, 1: 42, 2: 47, 3: 50}, fila, 38)
+    assert z["casos_pronostico"] == [{"horizonte_dias": 7, "casos": 31}, {"horizonte_dias": 14, "casos": 34}]
+    assert z["riesgo_sube_14d"] is True
+    assert "tendencia" not in z["casos_pronostico"][0]          # la dirección de casos no se publica
+    z = exportar._props_municipio(fila, {0: 40, 1: 42, 2: 30, 3: 50}, fila, 38)
+    assert z["riesgo_sube_14d"] is False
