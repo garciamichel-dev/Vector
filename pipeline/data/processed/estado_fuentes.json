@@ -1,49 +1,49 @@
 {
   "inegi": {
-    "ultimo_intento": "2026-12-04T13:45:13-06:00",
-    "ultima_actualizacion": "2026-12-04T13:45:13-06:00",
+    "ultimo_intento": "2026-12-04T18:14:38-06:00",
+    "ultima_actualizacion": "2026-12-04T18:14:38-06:00",
     "ok": true,
     "detalle": ""
   },
   "osm": {
-    "ultimo_intento": "2026-12-04T13:45:57-06:00",
-    "ultima_actualizacion": "2026-12-04T13:45:57-06:00",
+    "ultimo_intento": "2026-12-04T18:15:18-06:00",
+    "ultima_actualizacion": "2026-12-04T18:15:18-06:00",
     "ok": true,
     "detalle": ""
   },
   "dge": {
-    "ultimo_intento": "2026-12-04T13:46:01-06:00",
-    "ultima_actualizacion": "2026-12-04T13:46:01-06:00",
+    "ultimo_intento": "2026-12-04T18:15:23-06:00",
+    "ultima_actualizacion": "2026-12-04T18:15:23-06:00",
     "ok": true,
     "detalle": ""
   },
   "power": {
-    "ultimo_intento": "2026-12-04T13:46:27-06:00",
-    "ultima_actualizacion": "2026-12-04T13:46:27-06:00",
+    "ultimo_intento": "2026-12-04T18:15:43-06:00",
+    "ultima_actualizacion": "2026-12-04T18:15:43-06:00",
     "ok": true,
     "detalle": ""
   },
   "imerg": {
-    "ultimo_intento": "2026-12-04T13:46:47-06:00",
-    "ultima_actualizacion": "2026-12-04T13:46:47-06:00",
+    "ultimo_intento": "2026-12-04T18:16:01-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:01-06:00",
     "ok": true,
     "detalle": ""
   },
   "modelo": {
-    "ultimo_intento": "2026-12-04T13:47:32-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:32-06:00",
+    "ultimo_intento": "2026-12-04T18:16:37-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:37-06:00",
     "ok": true,
     "detalle": ""
   },
   "predecir": {
-    "ultimo_intento": "2026-12-04T13:47:47-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:47-06:00",
+    "ultimo_intento": "2026-12-04T18:16:50-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:50-06:00",
     "ok": true,
     "detalle": ""
   },
   "historico": {
-    "ultimo_intento": "2026-12-04T13:47:55-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:55-06:00",
+    "ultimo_intento": "2026-12-04T18:16:57-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:57-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -54,14 +54,14 @@
     "detalle": ""
   },
   "dge_cortes": {
-    "ultimo_intento": "2026-12-04T13:46:06-06:00",
-    "ultima_actualizacion": "2026-12-04T13:46:06-06:00",
+    "ultimo_intento": "2026-12-04T18:15:28-06:00",
+    "ultima_actualizacion": "2026-12-04T18:15:28-06:00",
     "ok": true,
     "detalle": ""
   },
   "modis": {
-    "ultimo_intento": "2026-12-04T13:46:56-06:00",
-    "ultima_actualizacion": "2026-12-04T13:46:56-06:00",
+    "ultimo_intento": "2026-12-04T18:16:05-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:05-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -72,38 +72,38 @@
     "detalle": ""
   },
   "vigilancia": {
-    "ultimo_intento": "2026-12-04T15:50:56-06:00",
-    "ultima_actualizacion": "2026-12-04T15:50:56-06:00",
+    "ultimo_intento": "2026-12-04T18:16:58-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:58-06:00",
     "ok": true,
     "detalle": ""
   },
   "app": {
-    "ultimo_intento": "2026-12-04T13:46:56-06:00",
+    "ultimo_intento": "2026-12-04T18:16:05-06:00",
     "ultima_actualizacion": null,
     "ok": false,
     "detalle": "omitida: sin credenciales: falta el secreto FIREBASE_SERVICE_ACCOUNT en GitHub"
   },
   "validacion_colonias": {
-    "ultimo_intento": "2026-12-04T13:47:55-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:55-06:00",
+    "ultimo_intento": "2026-12-04T18:16:57-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:57-06:00",
     "ok": true,
     "detalle": ""
   },
   "publicacion": {
-    "ultimo_intento": "2026-12-04T13:47:55-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:55-06:00",
+    "ultimo_intento": "2026-12-04T18:16:57-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:57-06:00",
     "ok": true,
     "detalle": ""
   },
   "boletin": {
-    "ultimo_intento": "2026-12-04T15:50:56-06:00",
-    "ultima_actualizacion": "2026-12-04T15:50:56-06:00",
+    "ultimo_intento": "2026-12-04T18:16:57-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:57-06:00",
     "ok": true,
     "detalle": ""
   },
   "avisos": {
-    "ultimo_intento": "2026-12-04T13:47:55-06:00",
-    "ultima_actualizacion": "2026-12-04T13:47:55-06:00",
+    "ultimo_intento": "2026-12-04T18:16:57-06:00",
+    "ultima_actualizacion": "2026-12-04T18:16:57-06:00",
     "ok": true,
     "detalle": ""
   }

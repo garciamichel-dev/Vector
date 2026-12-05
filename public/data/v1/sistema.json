@@ -1,10 +1,24 @@
 {
  "corrida": {
-  "fecha": "2026-12-04T15:50:56-06:00",
+  "fecha": "2026-12-04T18:16:57-06:00",
   "rama": "main",
-  "id": "47432421778",
+  "id": "47452783391",
   "etapas": [
-   "boletin"
+   "inegi",
+   "osm",
+   "dge",
+   "dge_cortes",
+   "power",
+   "imerg",
+   "modis",
+   "app",
+   "modelo",
+   "predecir",
+   "historico",
+   "validacion_colonias",
+   "publicacion",
+   "boletin",
+   "avisos"
   ],
   "fallos": []
  },
@@ -13,32 +27,32 @@
   "app": {
    "ok": false,
    "omitida": true,
-   "ultimo_intento": "2026-12-04T13:46:56-06:00",
+   "ultimo_intento": "2026-12-04T18:16:05-06:00",
    "ultima_actualizacion": null
   },
   "avisos": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:55-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:55-06:00"
+   "ultimo_intento": "2026-12-04T18:16:57-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:57-06:00"
   },
   "boletin": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T15:50:56-06:00",
-   "ultima_actualizacion": "2026-12-04T15:50:56-06:00"
+   "ultimo_intento": "2026-12-04T18:16:57-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:57-06:00"
   },
   "dge": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:46:01-06:00",
-   "ultima_actualizacion": "2026-12-04T13:46:01-06:00"
+   "ultimo_intento": "2026-12-04T18:15:23-06:00",
+   "ultima_actualizacion": "2026-12-04T18:15:23-06:00"
   },
   "dge_cortes": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:46:06-06:00",
-   "ultima_actualizacion": "2026-12-04T13:46:06-06:00"
+   "ultimo_intento": "2026-12-04T18:15:28-06:00",
+   "ultima_actualizacion": "2026-12-04T18:15:28-06:00"
   },
   "diagnostico": {
    "ok": true,
@@ -55,68 +69,68 @@
   "historico": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:55-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:55-06:00"
+   "ultimo_intento": "2026-12-04T18:16:57-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:57-06:00"
   },
   "imerg": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:46:47-06:00",
-   "ultima_actualizacion": "2026-12-04T13:46:47-06:00"
+   "ultimo_intento": "2026-12-04T18:16:01-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:01-06:00"
   },
   "inegi": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:45:13-06:00",
-   "ultima_actualizacion": "2026-12-04T13:45:13-06:00"
+   "ultimo_intento": "2026-12-04T18:14:38-06:00",
+   "ultima_actualizacion": "2026-12-04T18:14:38-06:00"
   },
   "modelo": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:32-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:32-06:00"
+   "ultimo_intento": "2026-12-04T18:16:37-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:37-06:00"
   },
   "modis": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:46:56-06:00",
-   "ultima_actualizacion": "2026-12-04T13:46:56-06:00"
+   "ultimo_intento": "2026-12-04T18:16:05-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:05-06:00"
   },
   "osm": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:45:57-06:00",
-   "ultima_actualizacion": "2026-12-04T13:45:57-06:00"
+   "ultimo_intento": "2026-12-04T18:15:18-06:00",
+   "ultima_actualizacion": "2026-12-04T18:15:18-06:00"
   },
   "power": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:46:27-06:00",
-   "ultima_actualizacion": "2026-12-04T13:46:27-06:00"
+   "ultimo_intento": "2026-12-04T18:15:43-06:00",
+   "ultima_actualizacion": "2026-12-04T18:15:43-06:00"
   },
   "predecir": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:47-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:47-06:00"
+   "ultimo_intento": "2026-12-04T18:16:50-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:50-06:00"
   },
   "publicacion": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:55-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:55-06:00"
+   "ultimo_intento": "2026-12-04T18:16:57-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:57-06:00"
   },
   "validacion_colonias": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T13:47:55-06:00",
-   "ultima_actualizacion": "2026-12-04T13:47:55-06:00"
+   "ultimo_intento": "2026-12-04T18:16:57-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:57-06:00"
   },
   "vigilancia": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-04T15:50:56-06:00",
-   "ultima_actualizacion": "2026-12-04T15:50:56-06:00"
+   "ultimo_intento": "2026-12-04T18:16:58-06:00",
+   "ultima_actualizacion": "2026-12-04T18:16:58-06:00"
   }
  },
  "integraciones": {
@@ -127,7 +141,7 @@
   "envio_avisos": true
  },
  "vigilancia": {
-  "fecha": "2026-12-04T15:50:56-06:00",
+  "fecha": "2026-12-04T18:16:58-06:00",
   "problemas": []
  },
  "modelo": {
@@ -139,5 +153,5 @@
   "seleccionado_en": "2026-12-02",
   "puntaje_seleccion": 0.6165
  },
- "generado_en": "2026-12-04T15:50:56-06:00"
+ "generado_en": "2026-12-04T18:16:58-06:00"
 }
