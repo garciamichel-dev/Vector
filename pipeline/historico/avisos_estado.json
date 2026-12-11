@@ -360,7 +360,7 @@
   "semana": "2026-11-29"
  },
  "31067": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-11-29"
  },
  "31068": {
@@ -392,8 +392,8 @@
   "semana": "2026-11-29"
  },
  "31075": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "amarillo",
+  "semana": "2026-11-29"
  },
  "31076": {
   "nivel": "amarillo",
@@ -464,15 +464,15 @@
   "semana": "2026-11-29"
  },
  "31093": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
- },
- "31094": {
   "nivel": "verde",
   "semana": "2026-11-29"
  },
- "31095": {
+ "31094": {
   "nivel": "amarillo",
+  "semana": "2026-11-29"
+ },
+ "31095": {
+  "nivel": "verde",
   "semana": "2026-11-29"
  },
  "31096": {
