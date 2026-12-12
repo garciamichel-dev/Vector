@@ -1,24 +1,10 @@
 {
  "corrida": {
-  "fecha": "2026-12-11T22:17:24-06:00",
+  "fecha": "2026-12-12T00:58:36-06:00",
   "rama": "main",
-  "id": "48929522368",
+  "id": "48944366987",
   "etapas": [
-   "inegi",
-   "osm",
-   "dge",
-   "dge_cortes",
-   "power",
-   "imerg",
-   "modis",
-   "app",
-   "modelo",
-   "predecir",
-   "historico",
-   "validacion_colonias",
-   "publicacion",
-   "boletin",
-   "avisos"
+   "boletin"
   ],
   "fallos": []
  },
@@ -39,8 +25,8 @@
   "boletin": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-11T22:17:24-06:00",
-   "ultima_actualizacion": "2026-12-11T22:17:24-06:00"
+   "ultimo_intento": "2026-12-12T00:58:36-06:00",
+   "ultima_actualizacion": "2026-12-12T00:58:36-06:00"
   },
   "dge": {
    "ok": true,
@@ -129,8 +115,8 @@
   "vigilancia": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-11T22:17:25-06:00",
-   "ultima_actualizacion": "2026-12-11T22:17:25-06:00"
+   "ultimo_intento": "2026-12-12T00:58:37-06:00",
+   "ultima_actualizacion": "2026-12-12T00:58:37-06:00"
   }
  },
  "integraciones": {
@@ -141,7 +127,7 @@
   "envio_avisos": true
  },
  "vigilancia": {
-  "fecha": "2026-12-11T22:17:25-06:00",
+  "fecha": "2026-12-12T00:58:37-06:00",
   "problemas": []
  },
  "modelo": {
@@ -153,5 +139,5 @@
   "seleccionado_en": "2026-12-02",
   "puntaje_seleccion": 0.6165
  },
- "generado_en": "2026-12-11T22:17:25-06:00"
+ "generado_en": "2026-12-12T00:58:37-06:00"
 }
