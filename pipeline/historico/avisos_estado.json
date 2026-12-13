@@ -1,15 +1,15 @@
 {
  "04001": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "verde",
+  "semana": "2026-12-06"
  },
  "04002": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "04003": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "04004": {
   "nivel": "rojo",
@@ -21,7 +21,7 @@
  },
  "04006": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "04007": {
   "nivel": "rojo",
@@ -29,11 +29,11 @@
  },
  "04008": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "04009": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "04010": {
   "nivel": "rojo",
@@ -41,15 +41,15 @@
  },
  "04011": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "04012": {
   "nivel": "rojo",
   "semana": "2026-11-22"
  },
  "04013": {
-  "nivel": "naranja",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "23001": {
   "nivel": "rojo",
@@ -60,8 +60,8 @@
   "semana": "2026-11-22"
  },
  "23003": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "rojo",
+  "semana": "2026-12-06"
  },
  "23004": {
   "nivel": "naranja",
@@ -97,75 +97,75 @@
  },
  "31001": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31002": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "naranja",
+  "semana": "2026-12-06"
  },
  "31003": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31004": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31005": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31006": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "31007": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31008": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31009": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31010": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31011": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31012": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31013": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "verde",
+  "semana": "2026-12-06"
  },
  "31014": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31015": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31016": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31017": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31018": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "naranja",
+  "semana": "2026-12-06"
  },
  "31019": {
   "nivel": "rojo",
@@ -173,23 +173,23 @@
  },
  "31020": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31021": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31022": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31023": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31024": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31025": {
   "nivel": "naranja",
@@ -197,27 +197,27 @@
  },
  "31026": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31027": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31028": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31029": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31030": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31031": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31032": {
   "nivel": "naranja",
@@ -225,103 +225,103 @@
  },
  "31033": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31034": {
-  "nivel": "verde",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "31035": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31036": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31037": {
-  "nivel": "verde",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "31038": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31039": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31040": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31041": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31042": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31043": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31044": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31045": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31046": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31047": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31048": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31049": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31050": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31051": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31052": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31053": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31054": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31055": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31056": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "naranja",
+  "semana": "2026-12-06"
  },
  "31057": {
-  "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "nivel": "naranja",
+  "semana": "2026-12-06"
  },
  "31058": {
   "nivel": "naranja",
@@ -329,15 +329,15 @@
  },
  "31059": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31060": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31061": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31062": {
   "nivel": "naranja",
@@ -345,91 +345,91 @@
  },
  "31063": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31064": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31065": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31066": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31067": {
-  "nivel": "verde",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "31068": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31069": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31070": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31071": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31072": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31073": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31074": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31075": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31076": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31077": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31078": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31079": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31080": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31081": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31082": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31083": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31084": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31085": {
   "nivel": "naranja",
@@ -437,15 +437,15 @@
  },
  "31086": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31087": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31088": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31089": {
   "nivel": "rojo",
@@ -453,35 +453,35 @@
  },
  "31090": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31091": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31092": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31093": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31094": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31095": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31096": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "rojo",
+  "semana": "2026-12-06"
  },
  "31097": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31098": {
   "nivel": "rojo",
@@ -489,34 +489,34 @@
  },
  "31099": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31100": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31101": {
   "nivel": "amarillo",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31102": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "rojo",
+  "semana": "2026-12-06"
  },
  "31103": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31104": {
-  "nivel": "naranja",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-06"
  },
  "31105": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  },
  "31106": {
   "nivel": "verde",
-  "semana": "2026-11-29"
+  "semana": "2026-12-06"
  }
 }
