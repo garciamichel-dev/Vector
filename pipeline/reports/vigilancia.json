@@ -1,6 +1,4 @@
 {
-  "fecha": "2026-12-13T01:28:14-06:00",
-  "problemas": [
-    "Falló la etapa «osm»: RuntimeError: Overpass no respondió: Expecting value: line 1 column 1 (char 0)"
-  ]
+  "fecha": "2026-12-13T04:42:48-06:00",
+  "problemas": []
 }
