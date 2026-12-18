@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-17T15:35:05-06:00",
+  "fecha": "2026-12-17T20:48:42-06:00",
   "problemas": [
-    "Falló la etapa «osm»: RuntimeError: Overpass no respondió: Expecting value: line 1 column 1 (char 0)"
+    "Falló la etapa «imerg»: ReadTimeout: HTTPSConnectionPool(host='urs.earthdata.nasa.gov', port=443): Read timed out. (read timeout=10)"
   ]
 }
