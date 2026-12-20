@@ -1,5 +1,5 @@
 name: VigiVector — datos y modelo
-# El nombre de cada corrida lleva sus etapas: el panel lo usa para estimar cuánto tardará
+# El nombre de cada  corrida lleva sus etapas: el panel lo usa para estimar cuánto tardará
 run-name: "Datos · ${{ github.event_name == 'schedule' && (github.event.schedule == '5 14 * * *' && 'boletin' || github.event.schedule == '47 17 * * 5' && 'todo' || 'diario') || inputs.etapas || 'todo' }} · ${{ github.event_name == 'schedule' && 'programada' || 'manual' }}"
 
 on:
