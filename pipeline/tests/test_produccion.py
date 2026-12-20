@@ -339,3 +339,43 @@ def test_archivar_colonias_conserva_la_linea_de_tiempo(tmp_path, monkeypatch):
     t = pd.read_parquet(tmp_path / "archivo" / "colonias" / f"colonias_{semanas[0]}.parquet")
     assert t.loc[0, "irv"] == 40 and t.loc[0, "pronostico_14d"] == 45 and t.loc[0, "componentes_clima"] == 50
     assert archivo.archivar_colonias(web) == []                               # idempotente
+
+
+def _simular_aviso(monkeypatch, tmp_path, con_sitio):
+    """Corre avisos.ejecutar con una subida a rojo y devuelve (asunto, html, texto, url_push, params_whatsapp)."""
+    from vigivector import avisos, operacion
+    sal = tmp_path / "web"
+    (sal / "riesgo" / "2026-12-14").mkdir(parents=True)
+    (sal / "riesgo" / "index.json").write_text(json.dumps({"vigente": "2026-12-14"}))
+    z = {"nombre": "Mérida", "nivel": "rojo", "irv": 80, "pronostico": [], "casos_semana": 3}
+    (sal / "riesgo" / "2026-12-14" / "municipios.json").write_text(json.dumps({"31050": z}))
+    est = tmp_path / "estado.json"
+    est.write_text(json.dumps({"31050": {"nivel": "verde", "semana": "2026-12-07"}}))
+    monkeypatch.setattr(avisos.config, "SALIDA_WEB", sal)
+    monkeypatch.setattr(avisos, "ESTADO", est)
+    monkeypatch.setattr(avisos, "_usuarios", lambda: [{"uid": "u", "email": "a@b.mx", "rol": "admin",
+                                                        "avisos": {"correo": True, "push": True, "whatsapp": True},
+                                                        "tokens_push": ["t"], "telefono": "+5219990000000"}])
+    monkeypatch.setattr(avisos, "_con_sitio", lambda: con_sitio)
+    op = operacion.cargar()
+    op["avisos"].update({"pausados": False, "correo": True, "push": True, "whatsapp": True, "correos_extra": []})
+    monkeypatch.setattr(operacion, "cargar", lambda: op)
+    visto = {}
+    monkeypatch.setattr(avisos, "enviar_correo", lambda d, t, h, x: visto.update(html=h, texto=x) or 1)
+    monkeypatch.setattr(avisos, "enviar_push", lambda tk, t, c, url: visto.update(push=url) or (1, []))
+    monkeypatch.setattr(avisos, "enviar_whatsapp", lambda tel, p: visto.update(wa=p) or 1)
+    monkeypatch.setattr(avisos, "_quitar_tokens", lambda i: None)
+    avisos.ejecutar()
+    return visto
+
+
+def test_avisos_no_enlazan_el_sitio_por_defecto(monkeypatch, tmp_path):
+    v = _simular_aviso(monkeypatch, tmp_path, con_sitio=False)
+    assert "vigivector" not in v["html"].lower() and "<a " not in v["html"]
+    assert "http" not in v["texto"] and "Mis avisos" not in v["html"]
+    assert v["push"] is None and all("http" not in p for p in v["wa"])
+
+
+def test_avisos_enlazan_el_sitio_si_se_activa(monkeypatch, tmp_path):
+    v = _simular_aviso(monkeypatch, tmp_path, con_sitio=True)
+    assert "/tablero?municipio=31050" in v["html"] and v["push"].startswith("http")

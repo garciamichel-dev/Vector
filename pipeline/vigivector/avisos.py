@@ -88,7 +88,14 @@ def _token_fcm() -> tuple[str, str] | None:
     return cred.token, app_cfg.get("projectId") or info["project_id"]
 
 
-def enviar_push(tokens: list[str], titulo: str, cuerpo: str, url: str) -> tuple[int, list[str]]:
+def _con_sitio() -> bool:
+    """Los avisos no enlazan el sitio mientras no esté en su dirección definitiva (mismo interruptor que el
+    boletín: Administración → Boletín → «Mostrar el sitio», o VV_BOLETIN_CON_SITIO=1)."""
+    from . import operacion
+    return os.environ.get("VV_BOLETIN_CON_SITIO") == "1" or bool(operacion.cargar()["boletin"]["mostrar_sitio"])
+
+
+def enviar_push(tokens: list[str], titulo: str, cuerpo: str, url: str | None) -> tuple[int, list[str]]:
     """Notificación web (FCM HTTP v1). Devuelve (enviados, tokens inválidos)."""
     if tokens and not envio_activo():
         log.info("[simulación] push «%s» a %d dispositivos", titulo, len(set(tokens)))
@@ -104,8 +111,8 @@ def enviar_push(tokens: list[str], titulo: str, cuerpo: str, url: str) -> tuple[
             headers={"Authorization": f"Bearer {token}"}, timeout=30,
             json={"message": {"token": t,
                               "notification": {"title": titulo, "body": cuerpo},
-                              "webpush": {"fcm_options": {"link": url},
-                                          "notification": {"icon": f"{URL_APP}/pwa-192x192.png"}}}})
+                              **({"webpush": {"fcm_options": {"link": url},
+                                              "notification": {"icon": f"{URL_APP}/pwa-192x192.png"}}} if url else {})}})
         if r.ok:
             enviados += 1
         elif r.status_code in (400, 404) and ("UNREGISTERED" in r.text or "INVALID_ARGUMENT" in r.text):
@@ -210,8 +217,9 @@ def ejecutar() -> None:
 
     invalidos: dict[str, list[str]] = {}
     totales = {"correo": 0, "push": 0, "whatsapp": 0}
+    con_sitio = _con_sitio()
     for mid, z, previo in subidas:
-        url = f"{URL_APP}/tablero?municipio={mid}"
+        url = f"{URL_APP}/tablero?municipio={mid}" if con_sitio else None
         titulo = f"VigiVector: {z['nombre']} subió a {z['nivel'].upper()}"
         pron = ", ".join(f"+{p['horizonte_dias']} d: {p['irv']}" for p in z.get("pronostico", []))
         cuerpo = (f"Índice de riesgo {z['irv']}/100 (antes {previo}). Pronóstico IRV {pron}. "
@@ -221,16 +229,16 @@ def ejecutar() -> None:
                 f"<p>Índice de Riesgo Vectorial: <strong>{z['irv']}/100</strong> (nivel anterior: {previo}).<br>"
                 f"Pronóstico: {pron}.<br>Casos recientes: {z.get('casos_semana') or 0} por semana"
                 f"{' (estimación)' if z.get('es_estimacion') else ''}.</p>"
-                f"<p><a href=\"{url}\">Abrir el tablero del municipio</a></p>"
+                + (f"<p><a href=\"{url}\">Abrir el tablero del municipio</a></p>" if url else "") +
                 f"<p style=\"color:#64748b;font-size:12px\">Herramienta de apoyo preventivo; no sustituye la "
-                f"información oficial de la Secretaría de Salud. Puede cambiar sus avisos en la app "
-                f"(Tablero → Mis avisos).</p>")
+                f"información oficial de la Secretaría de Salud."
+                f"{' Puede cambiar sus avisos en la app (Tablero → Mis avisos).' if url else ''}</p>")
         dest = _destinatarios(mid, usuarios)
         if not dest:
             dest = [{"email": ADMIN_RESPALDO, "rol": "admin"}]
         if op["correo"]:
             totales["correo"] += enviar_correo([u["email"] for u in dest if _quiere(u, "correo")] + op["correos_extra"],
-                                               titulo, html, f"{titulo}\n{cuerpo}\n{url}")
+                                               titulo, html, f"{titulo}\n{cuerpo}" + (f"\n{url}" if url else ""))
         for u in dest:
             if op["push"] and _quiere(u, "push") and u.get("tokens_push"):
                 n, inv = enviar_push(u["tokens_push"], titulo, cuerpo, url)
@@ -239,7 +247,7 @@ def ejecutar() -> None:
                     invalidos.setdefault(u["uid"], []).extend(inv)
         if op["whatsapp"]:
             totales["whatsapp"] += enviar_whatsapp([u.get("telefono", "") for u in dest if _quiere(u, "whatsapp")],
-                                                   [z["nombre"], z["nivel"], str(z["irv"]), url])
+                                                   [z["nombre"], z["nivel"], str(z["irv"]), url or "app VigiVector"])
     _quitar_tokens(invalidos)
     log.info("Avisos: %d municipios subieron; enviados %s", len(subidas), totales)
 
