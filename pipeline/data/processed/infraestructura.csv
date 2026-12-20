@@ -822,7 +822,6 @@ clinica,Centro de salud de Santa María Aznar,20.82373,-88.319334
 escuela,,21.220823,-86.725527
 escuela,Escuela Preescolar Ixtaccihuatl,21.158432,-86.868238
 escuela,Escuela Preescolar Indígena Nicte Ha,20.552959,-88.828208
-escuela,Avenida Xel-Há,20.681322,-87.047519
 escuela,Escuela Primaria Indígena 15 de mayo,20.772476,-87.252704
 clinica,Fundación Best,20.645603,-87.064839
 clinica,Centro Comunitario de Salud Mental y Adicciones,20.652782,-87.058979
@@ -989,10 +988,8 @@ clinica,Consultorio Médico,20.660325,-87.068645
 clinica,Consultorio Médico,20.661621,-87.072963
 escuela,Prepa Riviera,20.659942,-87.096487
 clinica,Consultorio Médico,20.670088,-87.11936
-clinica,Consultorio Médico,20.685609,-87.053211
+clinica,Consultorio Médico,20.685614,-87.053241
 clinica,Centro de Atención Primaria de Salud Petén,20.684284,-87.051261
-escuela,Estancia Infantil Municipal Patén,20.686242,-87.049851
-escuela,todo,20.686732,-87.049923
 escuela,Lucy's Miniclub,20.758975,-86.960028
 escuela,Facultad de Matemáticas (UADY),21.048226,-89.644406
 escuela,Facultad de Ingeniería Química (UADY),21.04824,-89.645364
@@ -2086,7 +2083,7 @@ escuela,Escuela Primaria Francisco I. Madero,18.506598,-88.301291
 escuela,Escuela Secundaria Tecnica No. 2 Justo Sierra Méndez,18.50656,-88.316149
 escuela,Escuela Primaria Nicolás Bravo,18.494018,-88.395472
 escuela,Escuela Preescolar Nicolas Bravo,20.96948,-89.630145
-escuela,Escuela Rivera Maya,20.685847,-87.056192
+escuela,Escuela Rivera Maya,20.685832,-87.056216
 escuela,Escuela Primaria Tiburcio Mena,20.88182,-87.523923
 escuela,Esc. Prim. Leona Vicario,21.169273,-86.849493
 escuela,Colegio de Bachilleres 3,21.089485,-86.857535
@@ -2106,7 +2103,7 @@ escuela,Cuna del mestizaje,21.115727,-86.91246
 escuela,Escuela Primaria Julio Sauri Espinosa,21.22545,-86.725852
 escuela,Escuela Secundaria Tec. Octavio Paz,20.481947,-86.952671
 escuela,Escuela Primaria Río Hondo,21.106519,-86.918288
-escuela,ESC. PRIM JOSE QUIAM CHAN,20.683795,-87.054884
+escuela,ESC. PRIM JOSE QUIAM CHAN,20.683805,-87.054878
 escuela,Escuela Primaria Cozumel,21.153562,-86.899222
 escuela,Primaria Constituyentes 1974,20.70623,-87.075427
 escuela,Jaime Sanibes Gutiérrez,21.076596,-87.000361
@@ -2123,7 +2120,7 @@ escuela,"Primaria ""Mi Patria es Primero""",21.108154,-86.933898
 escuela,Escuela Primaria Carlos Fuentes Macías,21.170897,-86.909846
 escuela,Esc. Prim. Jose Vasconcelos,21.134998,-86.848238
 escuela,Escuela Primaria Luis Donaldo Colosio,20.516094,-87.231976
-escuela,ESC. PRIM. URB. FED. JAIME TORRES,20.680492,-87.046739
+escuela,Jaime Torres,20.680498,-87.046728
 escuela,Escuela Primaria Mario Chan Hoyos,20.635661,-87.099877
 escuela,Escuela Primaria Urbana José Gonzalo López Esquivel,20.632666,-87.101932
 escuela,Telesecundaria Ramon Bravo Prieto,20.850661,-86.904104
@@ -2708,6 +2705,11 @@ clinica,Kodomo,20.670717,-87.05421
 escuela,Colegio Weston,20.659005,-87.060806
 escuela,Ramón López Velarde,20.66077,-87.072466
 escuela,Colegio Regional de México,20.656965,-87.070825
+escuela,Estancia Infantil Municipal Patén,20.686194,-87.04972
+escuela,Luis Donaldo Colosio Murrieta,20.686884,-87.05006
+escuela,Universidad Humanitas Campus Riviera Maya,20.680865,-87.04749
+escuela,,20.678736,-87.05543
+escuela,CECyTE Plantel Playa del Carmen II,20.678056,-87.055312
 escuela,La Inmaculada Catholic Primary School,18.079908,-88.558527
 clinica,Northern Regional Hospital,18.09386,-88.56285
 escuela,Escuela Primaria Francisco Sarabia,20.40017,-87.321946

@@ -1,9 +1,11 @@
 # VigiVector — Diccionario de datos del histórico Predicción vs Real
 
-Versión de modelo vigente: `vv0.2.0-8963ed4a`
+Versión de modelo vigente: `vv0.4.0-7c0e04d6`
 
 Archivos `pronosticos_vs_real_municipios_AAAA.csv.gz` (uno por año de la semana de referencia): una fila por pronóstico (municipio × semana de
-referencia × horizonte × fecha de emisión).
+referencia × horizonte × fecha de emisión). Se descargan de la release `descargas-historico` del repositorio
+(https://github.com/garciamichel-dev/Vector/releases/tag/descargas-historico), que se actualiza en cada corrida.
+Los mapas por colonia de semanas anteriores a la línea de tiempo están en la release `archivo-colonias` (Parquet).
 
 | Columna | Descripción |
 |---|---|
@@ -21,7 +23,7 @@ referencia × horizonte × fecha de emisión).
 | probabilidad_calibrada | Probabilidad de brote calibrada con regresión isotónica en el año de calibración (úsela para Brier y confiabilidad) |
 | ajuste_campo | Puntos sumados al IRV por reportes ciudadanos, ovitrampas y encuestas larvarias (regla experta; 0 si no hubo datos) |
 | grupo_casos | Municipio cuyos casos se usaron (distinto del propio en municipios nuevos que la DGE registra con su municipio de origen) |
-| irv | Índice de Riesgo Vectorial 0–100 (ver /conoceme) |
+| irv | Índice de Riesgo Vectorial 0–100 emitido (desde la 0.4, con la regla de confirmación del naranja; ver /conoceme) |
 | nivel | verde (0–24), amarillo (25–49), naranja (50–69), rojo (70–100) |
 | alerta_naranja / alerta_roja | 1 si IRV ≥ 50 / IRV ≥ 70 |
 | regla_sin_casos | 1 si no hubo casos en t−2…t−5 y el IRV se limitó a 49 |
