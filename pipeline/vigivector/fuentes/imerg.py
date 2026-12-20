@@ -19,6 +19,7 @@ import json
 import logging
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -63,7 +64,20 @@ class _Cliente:
 
     def _nueva_sesion(self) -> None:
         import earthaccess
-        earthaccess.login(strategy="environment")
+        # urs.earthdata.nasa.gov a veces tarda más que el tiempo de espera de earthaccess (10 s): se reintenta
+        ultimo = None
+        for intento in range(4):
+            try:
+                earthaccess.login(strategy="environment")
+                ultimo = None
+                break
+            except Exception as e:  # noqa: BLE001
+                ultimo = e
+                log.warning("Earthdata: inicio de sesión falló (intento %d/4): %s", intento + 1, str(e)[:160])
+                if intento < 3:
+                    time.sleep(10 * (intento + 1))
+        if ultimo is not None:
+            raise RuntimeError(f"Earthdata no respondió al iniciar sesión: {str(ultimo)[:160]}") from ultimo
         self.s = earthaccess.get_requests_https_session()
         from requests.adapters import HTTPAdapter
         from urllib3.util.retry import Retry
@@ -196,7 +210,14 @@ def _celdas_por_municipio() -> dict[str, list[tuple[int, int]]]:
 
 def ejecutar(hoy: dt.date | None = None) -> None:
     hoy = hoy or dt.date.today()
-    cliente = _Cliente()
+    try:
+        cliente = _Cliente()
+    except RuntimeError as e:
+        previo = config.PROCESADOS / "lluvia_semanal.csv"
+        if "Earthdata no respondió" in str(e) and previo.exists() and previo.stat().st_size > 0:
+            # La lluvia de NASA POWER cubre las semanas que falten; la vigilancia marca IMERG como atrasada
+            raise config.EtapaOmitida(f"{e}. Se conserva la copia previa de lluvia_semanal.csv") from e
+        raise
     corte_final = min(hoy - dt.timedelta(days=LATENCIA_FINAL_DIAS), FIN_FINAL_V07)
     # Final V08 (cuando NASA lo publique) para los meses posteriores al fin del V07
     usar_v08 = cliente.disponible("final08", FIN_FINAL_V07 + dt.timedelta(days=1))

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 
 import pandas as pd
 from shapely.geometry import shape
@@ -23,7 +24,11 @@ from ..red import sesion
 
 log = logging.getLogger("vigivector.osm")
 
-SERVIDORES = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+SERVIDORES = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+              "https://overpass.private.coffee/api/interpreter"]
+INTENTOS = 3                 # por servidor
+ESPERA_S = (15, 45)          # espera entre intentos (s); Overpass limita y satura con frecuencia
+SALIDAS = ("infraestructura.csv", "colonias_osm.csv")
 
 
 def _bbox_agebs() -> str:
@@ -36,17 +41,42 @@ def _bbox_agebs() -> str:
     return f"{min(ys):.4f},{min(xs):.4f},{max(ys):.4f},{max(xs):.4f}"
 
 
-def _consulta(s, q: str) -> list[dict]:
-    ultimo = None
-    for url in SERVIDORES:
-        try:
-            r = s.post(url, data={"data": q}, timeout=300)
-            r.raise_for_status()
-            return r.json()["elements"]
-        except Exception as e:  # probamos el siguiente servidor
-            ultimo = e
-            log.warning("Overpass %s falló: %s", url, e)
-    raise RuntimeError(f"Overpass no respondió: {ultimo}")
+def _leer_elementos(r) -> list[dict]:
+    """Valida la respuesta de Overpass; un error de servicio se reporta con claridad (no como fallo de JSON)."""
+    r.raise_for_status()
+    cuerpo = r.text.strip()
+    if not cuerpo:
+        raise ValueError("respuesta vacía")
+    try:
+        datos = r.json()
+    except ValueError:
+        # Overpass devuelve HTML/XML con el motivo cuando está saturado o la consulta expiró
+        raise ValueError(f"respuesta que no es JSON (HTTP {r.status_code}): {' '.join(cuerpo.split())[:120]}") from None
+    if "elements" not in datos:
+        raise ValueError("JSON sin 'elements'")
+    if datos.get("remark"):  # p. ej. «runtime error: Query timed out»: los resultados pueden ser parciales
+        raise ValueError(f"Overpass avisa: {str(datos['remark'])[:120]}")
+    return datos["elements"]
+
+
+def _consulta(s, q: str, espera=ESPERA_S, servidores=None) -> list[dict]:
+    """Prueba cada servidor INTENTOS veces con espera creciente; devuelve los elementos o lanza RuntimeError."""
+    errores = []
+    for url in servidores or SERVIDORES:
+        for intento in range(INTENTOS):
+            try:
+                r = s.post(url, data={"data": q}, timeout=300)
+                return _leer_elementos(r)
+            except Exception as e:  # noqa: BLE001 — se reintenta y luego se prueba el siguiente servidor
+                log.warning("Overpass %s (intento %d/%d) falló: %s", url, intento + 1, INTENTOS, e)
+                errores.append(f"{url.split('/')[2]}: {e}")
+                if intento < INTENTOS - 1:
+                    time.sleep(espera[min(intento, len(espera) - 1)])
+    raise RuntimeError("Overpass no respondió en ningún servidor; último error: " + errores[-1])
+
+
+def _hay_copia_previa() -> bool:
+    return all((config.PROCESADOS / f).exists() and (config.PROCESADOS / f).stat().st_size > 0 for f in SALIDAS)
 
 
 def _punto(e: dict) -> tuple[float, float] | None:
@@ -71,7 +101,15 @@ def ejecutar(hospedajes: bool = False) -> None:
 );
 out center tags;"""
     infra, colonias, hospedaje = [], [], []
-    for e in _consulta(s, q):
+    try:
+        elementos = _consulta(s, q)
+    except RuntimeError as e:
+        # Escuelas, clínicas y nombres de colonia cambian despacio: con una copia previa válida la corrida sigue
+        # (la etapa queda «omitida» y la vigilancia marca la fuente como atrasada si pasa demasiado tiempo).
+        if _hay_copia_previa() and not hospedajes:
+            raise config.EtapaOmitida(f"{e}. Se conserva la copia previa de {', '.join(SALIDAS)}") from e
+        raise
+    for e in elementos:
         pt = _punto(e)
         if not pt:
             continue
