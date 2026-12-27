@@ -1,8 +1,12 @@
 {
  "alertas": {
-  "n": 25,
-  "previo": null,
-  "semana": "2026-12-13"
+  "n": 28,
+  "previo": {
+   "n": 25,
+   "previo": null,
+   "semana": "2026-12-13"
+  },
+  "semana": "2026-12-20"
  },
  "anclas": {
   "0": 0.193003,
