@@ -1,10 +1,20 @@
 {
  "corrida": {
-  "fecha": "2026-12-29T15:05:47-06:00",
+  "fecha": "2026-12-29T21:51:47-06:00",
   "rama": "main",
-  "id": "52613515026",
+  "id": "52673397458",
   "etapas": [
-   "boletin"
+   "dge",
+   "dge_cortes",
+   "power",
+   "imerg",
+   "app",
+   "predecir",
+   "historico",
+   "validacion_colonias",
+   "publicacion",
+   "boletin",
+   "avisos"
   ],
   "fallos": []
  },
@@ -13,32 +23,32 @@
   "app": {
    "ok": false,
    "omitida": true,
-   "ultimo_intento": "2026-12-29T12:52:13-06:00",
+   "ultimo_intento": "2026-12-29T21:51:40-06:00",
    "ultima_actualizacion": null
   },
   "avisos": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:22-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:22-06:00"
+   "ultimo_intento": "2026-12-29T21:51:47-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:47-06:00"
   },
   "boletin": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T15:05:47-06:00",
-   "ultima_actualizacion": "2026-12-29T15:05:47-06:00"
+   "ultimo_intento": "2026-12-29T21:51:47-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:47-06:00"
   },
   "dge": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:51:36-06:00",
-   "ultima_actualizacion": "2026-12-29T12:51:36-06:00"
+   "ultimo_intento": "2026-12-29T21:45:33-06:00",
+   "ultima_actualizacion": "2026-12-29T21:45:33-06:00"
   },
   "dge_cortes": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:51:39-06:00",
-   "ultima_actualizacion": "2026-12-29T12:51:39-06:00"
+   "ultimo_intento": "2026-12-29T21:45:37-06:00",
+   "ultima_actualizacion": "2026-12-29T21:45:37-06:00"
   },
   "diagnostico": {
    "ok": true,
@@ -55,14 +65,14 @@
   "historico": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:22-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:22-06:00"
+   "ultimo_intento": "2026-12-29T21:51:47-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:47-06:00"
   },
   "imerg": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:13-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:13-06:00"
+   "ultimo_intento": "2026-12-29T21:51:40-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:40-06:00"
   },
   "inegi": {
    "ok": true,
@@ -91,32 +101,32 @@
   "power": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:51:57-06:00",
-   "ultima_actualizacion": "2026-12-29T12:51:57-06:00"
+   "ultimo_intento": "2026-12-29T21:45:55-06:00",
+   "ultima_actualizacion": "2026-12-29T21:45:55-06:00"
   },
   "predecir": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:18-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:18-06:00"
+   "ultimo_intento": "2026-12-29T21:51:44-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:44-06:00"
   },
   "publicacion": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:22-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:22-06:00"
+   "ultimo_intento": "2026-12-29T21:51:47-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:47-06:00"
   },
   "validacion_colonias": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T12:52:22-06:00",
-   "ultima_actualizacion": "2026-12-29T12:52:22-06:00"
+   "ultimo_intento": "2026-12-29T21:51:47-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:47-06:00"
   },
   "vigilancia": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2026-12-29T15:05:48-06:00",
-   "ultima_actualizacion": "2026-12-29T15:05:48-06:00"
+   "ultimo_intento": "2026-12-29T21:51:48-06:00",
+   "ultima_actualizacion": "2026-12-29T21:51:48-06:00"
   }
  },
  "integraciones": {
@@ -127,7 +137,7 @@
   "envio_avisos": true
  },
  "vigilancia": {
-  "fecha": "2026-12-29T15:05:48-06:00",
+  "fecha": "2026-12-29T21:51:48-06:00",
   "problemas": [
    "Fuente atrasada"
   ]
@@ -141,5 +151,5 @@
   "seleccionado_en": "2026-12-02",
   "puntaje_seleccion": 0.6165
  },
- "generado_en": "2026-12-29T15:05:48-06:00"
+ "generado_en": "2026-12-29T21:51:48-06:00"
 }
