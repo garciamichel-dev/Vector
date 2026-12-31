@@ -12,20 +12,20 @@
     "detalle": ""
   },
   "dge": {
-    "ultimo_intento": "2026-12-30T17:21:50-06:00",
-    "ultima_actualizacion": "2026-12-30T17:21:50-06:00",
+    "ultimo_intento": "2026-12-30T21:55:19-06:00",
+    "ultima_actualizacion": "2026-12-30T21:55:19-06:00",
     "ok": true,
     "detalle": ""
   },
   "power": {
-    "ultimo_intento": "2026-12-30T17:22:10-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:10-06:00",
+    "ultimo_intento": "2026-12-30T21:55:39-06:00",
+    "ultima_actualizacion": "2026-12-30T21:55:39-06:00",
     "ok": true,
     "detalle": ""
   },
   "imerg": {
-    "ultimo_intento": "2026-12-30T17:22:38-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:38-06:00",
+    "ultimo_intento": "2026-12-30T21:55:51-06:00",
+    "ultima_actualizacion": "2026-12-30T21:55:51-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -36,14 +36,14 @@
     "detalle": ""
   },
   "predecir": {
-    "ultimo_intento": "2026-12-30T17:22:44-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:44-06:00",
+    "ultimo_intento": "2026-12-30T21:55:57-06:00",
+    "ultima_actualizacion": "2026-12-30T21:55:57-06:00",
     "ok": true,
     "detalle": ""
   },
   "historico": {
-    "ultimo_intento": "2026-12-30T17:22:49-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:49-06:00",
+    "ultimo_intento": "2026-12-30T21:56:02-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:02-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -54,8 +54,8 @@
     "detalle": ""
   },
   "dge_cortes": {
-    "ultimo_intento": "2026-12-30T17:21:53-06:00",
-    "ultima_actualizacion": "2026-12-30T17:21:53-06:00",
+    "ultimo_intento": "2026-12-30T21:55:21-06:00",
+    "ultima_actualizacion": "2026-12-30T21:55:21-06:00",
     "ok": true,
     "detalle": ""
   },
@@ -72,38 +72,38 @@
     "detalle": ""
   },
   "vigilancia": {
-    "ultimo_intento": "2026-12-30T17:24:06-06:00",
-    "ultima_actualizacion": "2026-12-30T17:24:06-06:00",
+    "ultimo_intento": "2026-12-30T21:56:03-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:03-06:00",
     "ok": true,
     "detalle": ""
   },
   "app": {
-    "ultimo_intento": "2026-12-30T17:22:38-06:00",
+    "ultimo_intento": "2026-12-30T21:55:51-06:00",
     "ultima_actualizacion": null,
     "ok": false,
     "detalle": "omitida: sin credenciales: falta el secreto FIREBASE_SERVICE_ACCOUNT en GitHub"
   },
   "validacion_colonias": {
-    "ultimo_intento": "2026-12-30T17:22:49-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:49-06:00",
+    "ultimo_intento": "2026-12-30T21:56:02-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:02-06:00",
     "ok": true,
     "detalle": ""
   },
   "publicacion": {
-    "ultimo_intento": "2026-12-30T17:22:49-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:49-06:00",
+    "ultimo_intento": "2026-12-30T21:56:02-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:02-06:00",
     "ok": true,
     "detalle": ""
   },
   "boletin": {
-    "ultimo_intento": "2026-12-30T17:24:06-06:00",
-    "ultima_actualizacion": "2026-12-30T17:24:06-06:00",
+    "ultimo_intento": "2026-12-30T21:56:02-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:02-06:00",
     "ok": true,
     "detalle": ""
   },
   "avisos": {
-    "ultimo_intento": "2026-12-30T17:22:49-06:00",
-    "ultima_actualizacion": "2026-12-30T17:22:49-06:00",
+    "ultimo_intento": "2026-12-30T21:56:02-06:00",
+    "ultima_actualizacion": "2026-12-30T21:56:02-06:00",
     "ok": true,
     "detalle": ""
   }
