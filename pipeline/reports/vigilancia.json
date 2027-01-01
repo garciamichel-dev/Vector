@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-31T14:48:51-06:00",
+  "fecha": "2026-12-31T22:04:56-06:00",
   "problemas": [
-    "Fuente atrasada: Secretaría de Salud — DGE (casos de dengue) (última: 2026-12-16T00:00:00-06:00)"
+    "Falló la etapa «power»: HTTPError: 422 Client Error: Unknown for url: https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CPRECTOTCORR&community=AG&latitude=20.5&longitude=-90.625&start=20270101&end=20261231&format=JSON"
   ]
 }

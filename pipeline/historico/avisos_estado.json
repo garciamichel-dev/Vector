@@ -8,7 +8,7 @@
   "semana": "2026-12-20"
  },
  "04003": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-12-20"
  },
  "04004": {
@@ -136,7 +136,7 @@
   "semana": "2026-12-20"
  },
  "31011": {
-  "nivel": "verde",
+  "nivel": "amarillo",
   "semana": "2026-12-20"
  },
  "31012": {
@@ -144,7 +144,7 @@
   "semana": "2026-12-20"
  },
  "31013": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-12-20"
  },
  "31014": {
@@ -192,8 +192,8 @@
   "semana": "2026-12-20"
  },
  "31025": {
-  "nivel": "naranja",
-  "semana": "2026-11-29"
+  "nivel": "amarillo",
+  "semana": "2026-12-20"
  },
  "31026": {
   "nivel": "verde",
@@ -224,7 +224,7 @@
   "semana": "2026-12-20"
  },
  "31033": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-12-20"
  },
  "31034": {
@@ -256,7 +256,7 @@
   "semana": "2026-12-20"
  },
  "31041": {
-  "nivel": "amarillo",
+  "nivel": "rojo",
   "semana": "2026-12-20"
  },
  "31042": {
@@ -292,7 +292,7 @@
   "semana": "2026-12-20"
  },
  "31050": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-12-20"
  },
  "31051": {
@@ -300,7 +300,7 @@
   "semana": "2026-12-20"
  },
  "31052": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-12-20"
  },
  "31053": {
@@ -324,7 +324,7 @@
   "semana": "2026-12-20"
  },
  "31058": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-12-20"
  },
  "31059": {
@@ -392,7 +392,7 @@
   "semana": "2026-12-20"
  },
  "31075": {
-  "nivel": "verde",
+  "nivel": "amarillo",
   "semana": "2026-12-20"
  },
  "31076": {
@@ -432,8 +432,8 @@
   "semana": "2026-12-20"
  },
  "31085": {
-  "nivel": "naranja",
-  "semana": "2026-11-22"
+  "nivel": "amarillo",
+  "semana": "2026-12-20"
  },
  "31086": {
   "nivel": "verde",
@@ -460,7 +460,7 @@
   "semana": "2026-12-20"
  },
  "31092": {
-  "nivel": "amarillo",
+  "nivel": "verde",
   "semana": "2026-12-20"
  },
  "31093": {
@@ -496,7 +496,7 @@
   "semana": "2026-12-20"
  },
  "31101": {
-  "nivel": "amarillo",
+  "nivel": "naranja",
   "semana": "2026-12-20"
  },
  "31102": {

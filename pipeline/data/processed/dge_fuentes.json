@@ -33,5 +33,10 @@
     "url": "https://datosabiertos.salud.gob.mx/gobmx/salud/datos_abiertos/etv/historicos/2026/datos_abiertos_dengue_161226.zip",
     "corte": "2026-12-16",
     "casos_peninsula": 11120
+  },
+  "2027": {
+    "url": "https://datosabiertos.salud.gob.mx/gobmx/salud/datos_abiertos/etv/datos_abiertos_dengue.zip",
+    "corte": "2027-01-01",
+    "casos_peninsula": 11120
   }
 }
