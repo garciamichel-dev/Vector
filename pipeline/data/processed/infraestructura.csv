@@ -838,7 +838,6 @@ clinica,Orientación Médica,20.626942,-87.082069
 clinica,Módulo de Atención para Tarjetas de Salud y Control Venéreo,20.623487,-87.077371
 clinica,AmeriMed Hospital Playa del Carmen,20.63252,-87.080382
 escuela,UNID Campus PDC,20.630939,-87.080492
-escuela,CETEC,20.628096,-87.078147
 clinica,Consultorio Médico,20.626302,-87.089993
 escuela,Ekilibrio,20.623562,-87.097404
 escuela,Jacinto Pat,20.624602,-87.093788
@@ -990,6 +989,10 @@ escuela,Prepa Riviera,20.659942,-87.096487
 clinica,Consultorio Médico,20.670088,-87.11936
 clinica,Consultorio Médico,20.685614,-87.053241
 clinica,Petén,20.684284,-87.051261
+clinica,Consultorio Médico,20.687113,-87.055787
+escuela,Jardín de Niños de La Salle,20.684696,-87.057954
+clinica,Atención Médica,20.681496,-87.046889
+clinica,Consultorio Médico,20.654069,-87.106218
 escuela,Lucy's Miniclub,20.758975,-86.960028
 escuela,Facultad de Matemáticas (UADY),21.048226,-89.644406
 escuela,Facultad de Ingeniería Química (UADY),21.04824,-89.645364
@@ -999,7 +1002,6 @@ escuela,Montejo Godoy,19.85012,-90.531027
 escuela,Universidad del Caribe,21.200644,-86.823622
 escuela,Escuela Primaria,21.156526,-86.839052
 escuela,Escuela Primaria Federal Jesús Segundo Murillo,20.651038,-87.095774
-escuela,Colegio Mayaland,20.640476,-87.103513
 escuela,Colegio Joaquin Clausell,18.660156,-91.776172
 escuela,Colegio Continental,18.663132,-91.793327
 escuela,Nazarene Primary School,18.355296,-88.141586
@@ -1606,7 +1608,7 @@ escuela,Escuela Secundaria Técnica No. 4,19.344726,-90.722684
 escuela,"Jardín de Niños ""Elvia Ma. Perez""",19.864476,-90.4971
 escuela,"ESCUELA PRIMARIA URBANA FEDERAL ""SEPTIMIO PÉREZ PALACIOS"" T.M.",19.864902,-90.497327
 escuela,Escuela Ko'oten Kaambal,20.660516,-87.052118
-escuela,"Escuela Secundaria Tecnica No 29 ""José González Zapata""",20.683069,-87.056534
+escuela,José González Zapata,20.682975,-87.05657
 escuela,"Primaria ""Enrique F. Canabal""",19.76957,-90.49483
 escuela,Instituto Tecnológico de Chiná,19.770804,-90.50307
 escuela,Primaria Ignacio Zaragoza,19.83658,-90.550062
@@ -2120,7 +2122,7 @@ escuela,"Primaria ""Mi Patria es Primero""",21.108154,-86.933898
 escuela,Escuela Primaria Carlos Fuentes Macías,21.170897,-86.909846
 escuela,Esc. Prim. Jose Vasconcelos,21.134998,-86.848238
 escuela,Escuela Primaria Luis Donaldo Colosio,20.516094,-87.231976
-escuela,Jaime Torres,20.680498,-87.046728
+escuela,Jaime Torres Bodet,20.680498,-87.046728
 escuela,Escuela Primaria Mario Chan Hoyos,20.635661,-87.099877
 escuela,Escuela Primaria Urbana José Gonzalo López Esquivel,20.632666,-87.101932
 escuela,Telesecundaria Ramon Bravo Prieto,20.850661,-86.904104
@@ -2232,6 +2234,7 @@ escuela,Kukulkán,20.661336,-87.097102
 escuela,Rosaura Zapata Cano,20.660751,-87.096929
 escuela,Tecnológico Universitario Playacar,20.679164,-87.0581
 escuela,Escuela La Salle Playa del Carmen,20.684212,-87.05834
+escuela,CADI Guadalupana,20.684388,-87.054316
 escuela,Escuela Primaria Ignacio Zaragoza,20.961502,-89.593844
 escuela,"Telesecundaria ""Rosa María Ruz Rejón"" Turno Matutino",21.156387,-88.183948
 escuela,"Centro de Atención Multiple ""Dr. Roberto Solís Quiroga""",21.062262,-89.610787
@@ -2651,6 +2654,7 @@ escuela,Centro Educativo José Martí,20.636924,-87.097506
 escuela,Universidad Vizcaya de las Américas,20.673775,-87.047325
 escuela,Plaza Comunitaria Roberto Castellanos Tovar,20.623064,-87.080497
 escuela,don Quijote,20.628754,-87.07896
+escuela,CETEC,20.628182,-87.078142
 escuela,Jardín de Niños Playa del Carmen,20.666942,-87.078204
 escuela,Oxtaan-Kaaj,20.664917,-87.064301
 escuela,Secundaria General Sebastián Segundo Canul Tamayo,20.680963,-87.127734
@@ -2707,10 +2711,14 @@ escuela,Ramón López Velarde,20.66077,-87.072466
 escuela,Colegio Regional de México,20.656965,-87.070825
 escuela,Estancia Infantil Municipal Patén,20.686194,-87.04972
 escuela,Luis Donaldo Colosio Murrieta,20.686884,-87.05006
-escuela,Universidad Humanitas Campus Riviera Maya,20.680865,-87.04749
-escuela,,20.678736,-87.05543
-escuela,CECyTE Plantel Playa del Carmen II,20.678057,-87.055305
+escuela,Universidad Humanitas Campus Riviera Maya,20.680869,-87.04749
+escuela,Preescolar General Sian Ka'an,20.678738,-87.05543
+escuela,CECyTE Plantel Playa del Carmen II,20.678056,-87.055305
 escuela,Ak Lu'um,20.704301,-87.059592
+escuela,Escuela Primaria Emiliano Zapata,20.824323,-88.319593
+escuela,Preescolar Comunitario CONAFE,20.87779,-88.313579
+escuela,Kuxtal Montessori,20.679682,-87.042604
+escuela,Colegio Mayaland,20.641318,-87.103226
 escuela,La Inmaculada Catholic Primary School,18.079908,-88.558527
 clinica,Northern Regional Hospital,18.09386,-88.56285
 escuela,Escuela Primaria Francisco Sarabia,20.40017,-87.321946
