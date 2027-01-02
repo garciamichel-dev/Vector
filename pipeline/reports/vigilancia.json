@@ -1,6 +1,4 @@
 {
-  "fecha": "2027-01-01T17:03:13-06:00",
-  "problemas": [
-    "Falló la etapa «power»: HTTPError: 422 Client Error: Unknown for url: https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CPRECTOTCORR&community=AG&latitude=20.5&longitude=-90.625&start=20270101&end=20261231&format=JSON"
-  ]
+  "fecha": "2027-01-01T21:43:45-06:00",
+  "problemas": []
 }

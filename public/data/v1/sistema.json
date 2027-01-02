@@ -1,17 +1,14 @@
 {
  "corrida": {
-  "fecha": "2027-01-01T17:03:13-06:00",
+  "fecha": "2027-01-01T21:43:45-06:00",
   "rama": "main",
-  "id": "53212541131",
+  "id": "53243584285",
   "etapas": [
-   "inegi",
-   "osm",
    "dge",
    "dge_cortes",
    "power",
    "imerg",
    "app",
-   "modelo",
    "predecir",
    "historico",
    "validacion_colonias",
@@ -19,41 +16,39 @@
    "boletin",
    "avisos"
   ],
-  "fallos": [
-   "power"
-  ]
+  "fallos": []
  },
  "version": "0.4.0",
  "etapas": {
   "app": {
    "ok": false,
    "omitida": true,
-   "ultimo_intento": "2027-01-01T17:02:32-06:00",
+   "ultimo_intento": "2027-01-01T21:43:37-06:00",
    "ultima_actualizacion": null
   },
   "avisos": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   },
   "boletin": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   },
   "dge": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T16:56:33-06:00",
-   "ultima_actualizacion": "2027-01-01T16:56:33-06:00"
+   "ultimo_intento": "2027-01-01T21:43:11-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:11-06:00"
   },
   "dge_cortes": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T16:56:36-06:00",
-   "ultima_actualizacion": "2027-01-01T16:56:36-06:00"
+   "ultimo_intento": "2027-01-01T21:43:12-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:12-06:00"
   },
   "diagnostico": {
    "ok": true,
@@ -70,14 +65,14 @@
   "historico": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   },
   "imerg": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:02:32-06:00",
-   "ultima_actualizacion": "2027-01-01T17:02:32-06:00"
+   "ultimo_intento": "2027-01-01T21:43:37-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:37-06:00"
   },
   "inegi": {
    "ok": true,
@@ -104,34 +99,34 @@
    "ultima_actualizacion": "2027-01-01T16:56:29-06:00"
   },
   "power": {
-   "ok": false,
+   "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T16:56:36-06:00",
-   "ultima_actualizacion": "2026-12-31T12:48:24-06:00"
+   "ultimo_intento": "2027-01-01T21:43:25-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:25-06:00"
   },
   "predecir": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:07-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:07-06:00"
+   "ultimo_intento": "2027-01-01T21:43:41-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:41-06:00"
   },
   "publicacion": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   },
   "validacion_colonias": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   },
   "vigilancia": {
    "ok": true,
    "omitida": false,
-   "ultimo_intento": "2027-01-01T17:03:13-06:00",
-   "ultima_actualizacion": "2027-01-01T17:03:13-06:00"
+   "ultimo_intento": "2027-01-01T21:43:45-06:00",
+   "ultima_actualizacion": "2027-01-01T21:43:45-06:00"
   }
  },
  "integraciones": {
@@ -142,10 +137,8 @@
   "envio_avisos": true
  },
  "vigilancia": {
-  "fecha": "2027-01-01T17:03:13-06:00",
-  "problemas": [
-   "Falló la etapa «power»"
-  ]
+  "fecha": "2027-01-01T21:43:45-06:00",
+  "problemas": []
  },
  "modelo": {
   "variante": "B_tiempo_real",
@@ -156,5 +149,5 @@
   "seleccionado_en": "2026-12-02",
   "puntaje_seleccion": 0.6165
  },
- "generado_en": "2027-01-01T17:03:13-06:00"
+ "generado_en": "2027-01-01T21:43:45-06:00"
 }
